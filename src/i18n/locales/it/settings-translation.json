@@ -45,6 +45,7 @@
     "ready": "Pronto",
     "models_one": "{{count}} modello",
     "models_other": "{{count}} modelli",
+    "models_many": "{{count}} modelli",
     "noModels": "Nessun modello",
     "notReady": "Non pronto",
     "hasKey": "Chiave presente",

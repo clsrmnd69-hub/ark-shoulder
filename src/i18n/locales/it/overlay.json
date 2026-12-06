@@ -5,6 +5,7 @@
     "contentLabel": "Testo della risposta",
     "historyLabel_one": "Cronologia, {{count}} risposta",
     "historyLabel_other": "Cronologia, {{count}} risposte",
+    "historyLabel_many": "Cronologia, {{count}} risposte",
     "history": "Cronologia ·",
     "emptyHint": "Premi <k>{{key}}</k> per farti aiutare",
     "typeset": {
@@ -159,7 +160,8 @@
     },
     "preview": {
       "groups_one": "{{count}} gruppo di riquadri",
-      "groups_other": "{{count}} gruppi di riquadri"
+      "groups_other": "{{count}} gruppi di riquadri",
+      "groups_many": "{{count}} gruppi di riquadri"
     },
     "menu": {
       "label": "Disposizione",
@@ -206,6 +208,7 @@
   "speakerStats": {
     "speakers_one": "{{count}} voce",
     "speakers_other": "{{count}} voci",
+    "speakers_many": "{{count}} voci",
     "none": "Ancora nessuna voce registrata.",
     "justNow": "proprio ora",
     "secondsAgo": "{{count}} s fa",
@@ -373,8 +376,10 @@
     "noNewTranscript": "nessuna trascrizione nuova dall'ultima risposta",
     "newLinesSent_one": "{{count}} riga nuova di trascrizione inviata",
     "newLinesSent_other": "{{count}} righe nuove di trascrizione inviate",
+    "newLinesSent_many": "{{count}} righe nuove di trascrizione inviate",
     "lines_one": "{{count}} riga di trascrizione",
-    "lines_other": "{{count}} righe di trascrizione"
+    "lines_other": "{{count}} righe di trascrizione",
+    "lines_many": "{{count}} righe di trascrizione"
   },
   "responseHistory": {
     "label": "Tutte le risposte",
@@ -441,6 +446,7 @@
     "switchFailed": "Non è stato possibile cambiare il fornitore AI: {{error}}",
     "speakersDetected_one": "{{count}} voce rilevata",
     "speakersDetected_other": "{{count}} voci rilevate",
+    "speakersDetected_many": "{{count}} voci rilevate",
     "updateAria": "Guarda le novità della v{{version}} e installala",
     "updateReady": "Aggiornamento pronto · v{{version}}",
     "whatsNew": "Novità",
@@ -489,6 +495,7 @@
     "search": "Cerca nella trascrizione",
     "matches_one": "{{count}} risultato",
     "matches_other": "{{count}} risultati",
+    "matches_many": "{{count}} risultati",
     "clearSearch": "Cancella la ricerca",
     "text": "Testo",
     "smallerText": "Testo della trascrizione più piccolo",

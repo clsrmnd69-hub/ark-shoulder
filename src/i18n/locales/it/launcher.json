@@ -146,6 +146,7 @@
     "announceStarting": "Avvio di ARK Shoulder per {{app}}",
     "announceEnding_one": "Chiamata {{app}} terminata. La riunione finisce tra {{count}} secondo, a meno che tu non continui.",
     "announceEnding_other": "Chiamata {{app}} terminata. La riunione finisce tra {{count}} secondi, a meno che tu non continui.",
+    "announceEnding_many": "Chiamata {{app}} terminata. La riunione finisce tra {{count}} secondi, a meno che tu non continui.",
     "announceStarted": "Riunione avviata su {{app}}",
     "starting": "Avvio",
     "callEnded": "Chiamata terminata",

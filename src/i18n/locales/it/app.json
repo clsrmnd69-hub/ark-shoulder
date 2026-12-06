@@ -8,7 +8,8 @@
     "errorWizard": "Non riesco a caricare la configurazione guidata",
     "errorSettings": "Non riesco a caricare le Impostazioni",
     "transcriptLinesUnsaved_one": "{{count}} riga della trascrizione non è stata salvata. La riunione è ancora aperta. Premi di nuovo Chiudi.",
-    "transcriptLinesUnsaved_other": "{{count}} righe della trascrizione non sono state salvate. La riunione è ancora aperta. Premi di nuovo Chiudi."
+    "transcriptLinesUnsaved_other": "{{count}} righe della trascrizione non sono state salvate. La riunione è ancora aperta. Premi di nuovo Chiudi.",
+    "transcriptLinesUnsaved_many": "{{count}} righe della trascrizione non sono state salvate. La riunione è ancora aperta. Premi di nuovo Chiudi."
   },
   "common": {
     "close": "Chiudi",
@@ -54,8 +55,9 @@
   "databaseDamage": {
     "title": "Il file delle tue riunioni è un po' danneggiato",
     "keepsWorking": "ARK Shoulder continua a usarlo e non ha cambiato niente.",
-    "copies_one": "C'è una copia delle tue riunioni nella cartella dei dati dell'app: {{folder}}",
+    "copies_one": "Trovata {{count}} copia delle tue riunioni nella cartella dei dati dell'app: {{folder}}",
     "copies_other": "Ci sono {{count}} copie delle tue riunioni nella cartella dei dati dell'app: {{folder}}",
+    "copies_many": "Ci sono {{count}} copie delle tue riunioni nella cartella dei dati dell'app: {{folder}}",
     "noCopy": "Non è stata ancora trovata nessuna copia delle tue riunioni. Il file è nella cartella dei dati dell'app: {{folder}}"
   },
   "devLog": {
@@ -127,9 +129,11 @@
     "nothingToCallOut": "Piccoli miglioramenti, niente di nuovo da segnalare.",
     "showOlder_one": "Mostra {{count}} versione precedente",
     "showOlder_other": "Mostra {{count}} versioni precedenti",
+    "showOlder_many": "Mostra {{count}} versioni precedenti",
     "youreOn": "Hai la versione {{version}}",
     "releasesSince_one": "{{count}} versione dopo la tua",
     "releasesSince_other": "{{count}} versioni dopo la tua",
+    "releasesSince_many": "{{count}} versioni dopo la tua",
     "released": "Uscita il {{date}}",
     "installAndRestart": "Installa e riavvia",
     "restarting": "Riavvio…",
@@ -218,6 +222,7 @@
     "none": "Nessuna cosa da fare trovata in questa riunione",
     "found_one": "Trovata {{count}} cosa da fare",
     "found_other": "Trovate {{count}} cose da fare",
+    "found_many": "Trovate {{count}} cose da fare",
     "parseFailed": "Non riesco a leggere le cose da fare dalla risposta dell'IA. Riprova."
   },
   "bookmarks": {
@@ -274,7 +279,8 @@
     "tooManyLines": "Puoi scegliere al massimo {{max}} righe della trascrizione alla volta. Togline qualcuna per aggiungerne altre.",
     "tooMuchText": "È più testo di quanto ne possa portare una richiesta. Scegli meno righe.",
     "selectedLines_one": "{{count}} riga selezionata",
-    "selectedLines_other": "{{count}} righe selezionate"
+    "selectedLines_other": "{{count}} righe selezionate",
+    "selectedLines_many": "{{count}} righe selezionate"
   },
   "postMeeting": {
     "unknownError": "errore sconosciuto",
@@ -290,6 +296,7 @@
     "speakersFoundKept": "Trovate le persone che parlano in \"{{title}}\". La nuova trascrizione è in Versioni nella riunione.",
     "recognized_one": "Riconosciuta {{count}} persona in \"{{title}}\"",
     "recognized_other": "Riconosciute {{count}} persone in \"{{title}}\"",
+    "recognized_many": "Riconosciute {{count}} persone in \"{{title}}\"",
     "recognizedMaybe": "Nessun riconoscimento sicuro in \"{{title}}\", ma alcune voci potrebbero essere persone a cui hai dato un nome. Controlla la scheda Persone.",
     "recognizedNone": "In \"{{title}}\" non è stato riconosciuto nessuno a cui hai dato un nome",
     "viewPeople": "Vedi le persone"
@@ -307,6 +314,7 @@
   "rag": {
     "ollamaConnected_one": "Ollama collegato: {{count}} modello disponibile",
     "ollamaConnected_other": "Ollama collegato: {{count}} modelli disponibili",
+    "ollamaConnected_many": "Ollama collegato: {{count}} modelli disponibili",
     "ollamaUnreachable": "Ollama non è raggiungibile",
     "ollamaConnectFailed": "Non riesco a collegarmi a Ollama",
     "indexRebuilt": "Indice ricostruito",
@@ -384,10 +392,13 @@
   "pills": {
     "documents_one": "{{count}} documento",
     "documents_other": "{{count}} documenti",
+    "documents_many": "{{count}} documenti",
     "notes_one": "{{count}} nota",
     "notes_other": "{{count}} note",
+    "notes_many": "{{count}} note",
     "folders_one": "{{count}} cartella ({{labels}})",
     "folders_other": "{{count}} cartelle ({{labels}})",
+    "folders_many": "{{count}} cartelle ({{labels}})",
     "serverTools": "{{label}} ({{allowed}} di {{total}} strumenti)",
     "knowledge": {
       "title": "Conoscenze",

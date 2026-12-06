@@ -17,7 +17,8 @@
     "ready": "Bereit",
     "notRunning": "Läuft nicht",
     "noKey": "Kein Schlüssel",
-    "notSetUp": "Nicht eingerichtet"
+    "notSetUp": "Nicht eingerichtet",
+    "notSignedIn": "Nicht angemeldet"
   },
   "providers": {
     "title": "API- und lokale Anbieter",
@@ -53,6 +54,14 @@
     "custom": {
       "description": "Ihr eigener Endpunkt",
       "help": "Jeder Server, der das OpenAI-Chatformat spricht, etwa einer, den Sie selbst betreiben. Sie geben die Adresse und bei Bedarf ein Token an."
+    },
+    "chatgpt_plan": {
+      "description": "Your ChatGPT plan",
+      "help": "Uses your ChatGPT Plus or Pro plan: sign in with your account, no API key. The sign-in stays on this PC only. The usage is the same one you use in ChatGPT."
+    },
+    "grok": {
+      "description": "Grok by xAI",
+      "help": "Sends your requests to xAI Grok with your API key. The text leaves this PC and you pay per use."
     }
   },
   "viewing": {
@@ -222,5 +231,20 @@
       "favoriteHelp": "Heftet dieses Modell oben an die Favoritenliste an.",
       "unfavoriteHelp": "Entfernt dieses Modell aus der Favoritenliste."
     }
+  },
+  "chatgpt": {
+    "title": "ChatGPT plan",
+    "signIn": "Sign in with ChatGPT",
+    "waiting": "Finish the sign-in in your browser…",
+    "cancel": "Cancel",
+    "signedInAs": "Connected as {{account}}",
+    "signedIn": "Connected",
+    "notSignedIn": "Not connected",
+    "signOut": "Sign out",
+    "privacy": "The sign-in stays only on this PC, in the Windows Credential Manager. You can disconnect it at any time.",
+    "quotaHint": "The usage is the same as your ChatGPT. If it runs out, you can add an OpenAI API key.",
+    "useApiKey": "Use an OpenAI API key",
+    "signedOut": "ChatGPT disconnected from this PC.",
+    "connected": "ChatGPT connected."
   }
 }

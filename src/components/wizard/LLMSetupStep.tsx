@@ -31,6 +31,7 @@ import { ProviderLogo } from "../icons/ProviderLogos";
 import { useT } from "../../i18n";
 import { useSecretStore } from "../../lib/secretStore";
 import { HelpTip } from "../../ui";
+import { ChatGptPlanCard } from "../../settings/ChatGptPlanCard";
 import type { LLMProviderType, ModelInfo } from "../../lib/types";
 import {
   Server,
@@ -69,13 +70,18 @@ const CLOUD_PROVIDERS: ProviderCard[] = [
     type: "anthropic",
     label: "Anthropic",
     icon: <Brain className="h-5 w-5" />,
-    recommended: true,
     requiresKey: true,
   },
   {
     type: "openai",
     label: "OpenAI",
     icon: <Sparkles className="h-5 w-5" />,
+    requiresKey: true,
+  },
+  {
+    type: "grok",
+    label: "xAI Grok",
+    icon: <Cloud className="h-5 w-5" />,
     requiresKey: true,
   },
   {
@@ -112,7 +118,7 @@ export function LLMSetupStep({
       ? ollamaRunning
         ? "ollama"
         : "lm_studio"
-      : "anthropic"
+      : "chatgpt_plan"
   );
   const [selectedModel, setSelectedModel] = useState(llmModel || "");
   const [apiKey, setApiKeyValue] = useState("");
@@ -132,7 +138,7 @@ export function LLMSetupStep({
     }
   }, [selectedProvider]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const requiresApiKey = ["openai", "anthropic", "groq", "gemini", "openrouter"].includes(
+  const requiresApiKey = ["openai", "anthropic", "groq", "gemini", "openrouter", "grok"].includes(
     selectedProvider
   );
   const isCliProvider = isCliAgent(selectedProvider);
@@ -187,6 +193,20 @@ export function LLMSetupStep({
     setModels([]);
     setConnectionStatus("idle");
     setConnectionMessage("");
+  }
+
+  // After "Accedi con ChatGPT": use the plan and list its models, so one pick finishes the step.
+  async function handleChatGptConnected() {
+    await handleProviderSelect("chatgpt_plan");
+    setModelsLoading(true);
+    try {
+      setModels(await listModels(JSON.stringify({ provider_type: "chatgpt_plan" })));
+    } catch (err) {
+      setConnectionStatus("error");
+      setConnectionMessage(err instanceof Error ? err.message : String(err));
+    } finally {
+      setModelsLoading(false);
+    }
   }
 
   async function handleLoadModels() {
@@ -314,7 +334,11 @@ export function LLMSetupStep({
           </div>
         )}
 
-        {/* ARK: qui va Accedi con ChatGPT */}
+        {/* ARK Shoulder: "Accedi con ChatGPT", the user's own plan: the first and easiest way */}
+        <ChatGptPlanCard
+          onConnected={() => void handleChatGptConnected()}
+          onUseApiKey={() => void handleProviderSelect("openai")}
+        />
 
         {/* Subscription (local CLI): the agents found on this PC (never in ARK Shoulder) */}
         {installedAgents.length > 0 && (
@@ -532,7 +556,7 @@ export function LLMSetupStep({
                 value={apiKey}
                 onChange={(e) => setApiKeyValue(e.target.value)}
                 onBlur={handleSaveApiKey}
-                placeholder={t("llm.apiKeyPlaceholder", { provider: selectedProvider === "anthropic" ? "Anthropic" : selectedProvider === "openai" ? "OpenAI" : "Groq" })}
+                placeholder={t("llm.apiKeyPlaceholder", { provider: CLOUD_PROVIDERS.find((p) => p.type === selectedProvider)?.label ?? selectedProvider })}
                 className="w-full rounded-xl border border-border/40 bg-background px-4 py-3 pr-11 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
               />
               <button

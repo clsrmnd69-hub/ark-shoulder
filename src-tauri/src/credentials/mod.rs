@@ -109,6 +109,14 @@ impl CredentialManager {
             || Self::matches_reserved(provider, crate::net::PASSWORD_KEY)
             || Self::matches_reserved(provider, crate::export_file::FOLDER_KEY)
             || crate::calendar::is_feed_key(provider)
+            || Self::is_siwc(provider)
+    }
+
+    /// True for the "Sign in with ChatGPT" tokens and ids: only
+    /// `llm::openai_siwc` reads, writes or deletes them, never the window.
+    pub fn is_siwc(provider: &str) -> bool {
+        // Windows matches credential names without regard to case.
+        provider.trim().to_lowercase().starts_with(crate::llm::openai_siwc::CRED_PREFIX)
     }
 
     /// True when `provider` names an entry only the backend may write or delete:
@@ -119,6 +127,7 @@ impl CredentialManager {
         Self::matches_reserved(provider, crate::net::PASSWORD_KEY)
             || Self::matches_reserved(provider, crate::export_file::FOLDER_KEY)
             || crate::calendar::is_feed_key(provider)
+            || Self::is_siwc(provider)
     }
 
     /// Whether `provider` could reach the `reserved` entry. Windows matches

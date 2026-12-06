@@ -4,8 +4,10 @@
     "summary": {
       "edited_one": "{{count}} riga modificata",
       "edited_other": "{{count}} righe modificate",
+      "edited_many": "{{count}} righe modificate",
       "removed_one": "{{count}} riga tolta",
       "removed_other": "{{count}} righe tolte",
+      "removed_many": "{{count}} righe tolte",
       "join": "{{first}} · {{second}}"
     },
     "showOriginal": "Mostra l'originale",
@@ -21,9 +23,11 @@
   "row": {
     "removedCount_one": "{{count}} riga tolta",
     "removedCount_other": "{{count}} righe tolte",
+    "removedCount_many": "{{count}} righe tolte",
     "restore": "Ripristina",
-    "restoreTarget_one": "questa riga",
+    "restoreTarget_one": "{{count}} riga",
     "restoreTarget_other": "queste {{count}} righe",
+    "restoreTarget_many": "queste {{count}} righe",
     "removedChip": "Tolta",
     "editedHoverEdited": "Riga modificata. Passa sopra per il testo modificato.",
     "editedHoverOriginal": "Riga modificata. Passa sopra per l'originale.",
@@ -109,7 +113,8 @@
     "changedPrefix": "Cambiato:",
     "noneDiffer": "Nessuna parola diversa",
     "header_one": "{{number}} parola diversa ({{percent}})",
-    "header_other": "{{number}} parole diverse ({{percent}})"
+    "header_other": "{{number}} parole diverse ({{percent}})",
+    "header_many": "{{number}} parole diverse ({{percent}})"
   },
   "retranscribe": {
     "title": "Trascrivi di nuovo",
@@ -142,8 +147,10 @@
     "originAgainWith": "Trascritta di nuovo con {{who}}",
     "lines_one": "{{n}} riga",
     "lines_other": "{{n}} righe",
+    "lines_many": "{{n}} righe",
     "words_one": "{{n}} parola",
     "words_other": "{{n}} parole",
+    "words_many": "{{n}} parole",
     "size": "{{lines}} · {{words}}",
     "meta": "{{when}} · {{size}}",
     "metaEdited": "{{when}} · {{size}} · {{count}} modificate",

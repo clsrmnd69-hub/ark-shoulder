@@ -27,14 +27,19 @@
   "count": {
     "meetings_one": "{{formatted}} riunione",
     "meetings_other": "{{formatted}} riunioni",
+    "meetings_many": "{{formatted}} riunioni",
     "openItems_one": "{{formatted}} cosa da fare aperta",
     "openItems_other": "{{formatted}} cose da fare aperte",
+    "openItems_many": "{{formatted}} cose da fare aperte",
     "days_one": "{{count}} giorno",
     "days_other": "{{count}} giorni",
+    "days_many": "{{count}} giorni",
     "turns_one": "{{count}} turno",
     "turns_other": "{{count}} turni",
+    "turns_many": "{{count}} turni",
     "recordings_one": "{{count}} registrazione",
-    "recordings_other": "{{count}} registrazioni"
+    "recordings_other": "{{count}} registrazioni",
+    "recordings_many": "{{count}} registrazioni"
   },
   "rail": {
     "stats": "Statistiche",

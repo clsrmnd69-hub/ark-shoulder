@@ -189,8 +189,10 @@
     "addOwn": "Aggiungi una tua riga",
     "newLines_one": "{{count}} riga nuova",
     "newLines_other": "{{count}} righe nuove",
+    "newLines_many": "{{count}} righe nuove",
     "showEarlier_one": "Mostra {{count}} riga precedente ({{hidden}} chiuse)",
-    "showEarlier_other": "Mostra {{count}} righe precedenti ({{hidden}} chiuse)"
+    "showEarlier_other": "Mostra {{count}} righe precedenti ({{hidden}} chiuse)",
+    "showEarlier_many": "Mostra {{count}} righe precedenti ({{hidden}} chiuse)"
   },
   "clipboard": {
     "copied": "Copiato",

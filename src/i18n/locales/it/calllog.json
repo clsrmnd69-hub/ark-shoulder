@@ -93,15 +93,18 @@
     "rag": {
       "chunkCount_one": "{{count}} pezzo",
       "chunkCount_other": "{{count}} pezzi",
+      "chunkCount_many": "{{count}} pezzi",
       "noneRelevant": "0 utili",
       "title": "PEZZI DAI DOCUMENTI (RAG)",
       "query": "Ricerca:",
       "chunkOf": "{{source}} (pezzo {{index}})",
       "filtered_one": "{{count}} pezzo scartato (sotto la soglia)",
       "filtered_other": "{{count}} pezzi scartati (sotto la soglia)",
+      "filtered_many": "{{count}} pezzi scartati (sotto la soglia)",
       "noneFound": "Nessun pezzo utile trovato",
       "belowThreshold_one": "({{count}} candidato sotto la soglia)",
-      "belowThreshold_other": "({{count}} candidati sotto la soglia)"
+      "belowThreshold_other": "({{count}} candidati sotto la soglia)",
+      "belowThreshold_many": "({{count}} candidati sotto la soglia)"
     },
     "section": {
       "systemPrompt": "ISTRUZIONI DI SISTEMA",
@@ -118,6 +121,7 @@
       "documentContext": "Contesto dai documenti",
       "segments_one": "{{count}} parte",
       "segments_other": "{{count}} parti",
+      "segments_many": "{{count}} parti",
       "transcript": "Trascrizione",
       "question": "Domanda",
       "confidence": "Sicurezza {{percent}}%",

@@ -199,7 +199,8 @@
       "agent": "Usa {{name}} già presente su questo PC, con l'account con cui hai fatto l'accesso lì. ARK Shoulder non vede mai il tuo accesso.",
       "anthropic": "Manda le tue domande e il testo della riunione ai server di Anthropic per avere una risposta. Serve una tua chiave API di Anthropic.",
       "openai": "Manda le tue domande e il testo della riunione ai server di OpenAI per avere una risposta. Serve una tua chiave API di OpenAI.",
-      "groq": "Manda le tue domande e il testo della riunione ai server di Groq per avere una risposta. Serve una tua chiave API di Groq."
+      "groq": "Manda le tue domande e il testo della riunione ai server di Groq per avere una risposta. Serve una tua chiave API di Groq.",
+      "grok": "Manda le tue domande e il testo della riunione ai server di xAI per avere una risposta. Serve una tua chiave API di xAI."
     },
     "apiKey": "Chiave API",
     "apiKeyHelp": "La tua chiave per questo fornitore. ARK Shoulder la tiene {{store}} su questo PC e la manda solo a quel fornitore.",
@@ -227,15 +228,19 @@
     "localDetected": "Trovato un modello IA locale",
     "ollamaRunning_one": "Ollama è attivo con {{count}} modello.",
     "ollamaRunning_other": "Ollama è attivo con {{count}} modelli.",
+    "ollamaRunning_many": "Ollama è attivo con {{count}} modelli.",
     "lmStudioRunning_one": "LM Studio è attivo con {{count}} modello.",
     "lmStudioRunning_other": "LM Studio è attivo con {{count}} modelli.",
+    "lmStudioRunning_many": "LM Studio è attivo con {{count}} modelli.",
     "dataStaysLocal": "I tuoi dati restano sul tuo computer.",
     "modelsAvailable_one": "{{count}} modello disponibile",
     "modelsAvailable_other": "{{count}} modelli disponibili",
+    "modelsAvailable_many": "{{count}} modelli disponibili",
     "cloud": {
       "anthropic": "Claude Sonnet, Opus, Haiku",
       "openai": "GPT-4o, GPT-4, ecc.",
-      "groq": "Risposte velocissime"
+      "groq": "Risposte velocissime",
+      "grok": "Grok di xAI, con la tua chiave API"
     },
     "sectionOwnAccounts": "I tuoi account dei fornitori",
     "sectionSubscription": "Abbonamento",
@@ -270,13 +275,16 @@
     "audioDevices": "Dispositivi audio",
     "microphones_one": "{{count}} microfono",
     "microphones_other": "{{count}} microfoni",
+    "microphones_many": "{{count}} microfoni",
     "speakers_one": "{{count}} altoparlante",
     "speakers_other": "{{count}} altoparlanti",
+    "speakers_many": "{{count}} altoparlanti",
     "audioSummary": "{{microphones}}, {{speakers}}",
     "ollama": "Ollama (IA locale)",
     "lmStudio": "LM Studio (IA locale)",
     "running_one": "Attivo con {{count}} modello",
     "running_other": "Attivo con {{count}} modelli",
+    "running_many": "Attivo con {{count}} modelli",
     "notDetected": "Non trovato",
     "localFound": "Trovata un'IA locale! Puoi usare le funzioni IA anche senza internet.",
     "noLocal": "Nessuna IA locale trovata. Puoi impostare un fornitore online nei prossimi passi, oppure installare Ollama più tardi."

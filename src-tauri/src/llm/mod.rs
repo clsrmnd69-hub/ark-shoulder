@@ -5,6 +5,7 @@ pub mod gemini;
 pub mod gemini_cache;
 pub mod ollama;
 pub mod openai_compat;
+pub mod openai_siwc;
 pub mod openrouter_models;
 pub mod provider;
 pub mod stream_parser;
@@ -29,6 +30,10 @@ pub enum ProviderType {
     Gemini,
     Openrouter,
     Custom,
+    /// xAI Grok with the user's API key (OpenAI-compatible API).
+    Grok,
+    /// The user's own ChatGPT plan through "Sign in with ChatGPT" (official OpenAI flow).
+    ChatgptPlan,
     /// The local Claude Code CLI on the user's own subscription login.
     ClaudeCli,
     /// The local Antigravity CLI (`agy`) on the user's Google sign-in.
@@ -54,6 +59,8 @@ impl ProviderType {
             "gemini" => Ok(Self::Gemini),
             "openrouter" => Ok(Self::Openrouter),
             "custom" => Ok(Self::Custom),
+            "grok" => Ok(Self::Grok),
+            "chatgpt_plan" => Ok(Self::ChatgptPlan),
             "claude_cli" => Ok(Self::ClaudeCli),
             "antigravity_cli" => Ok(Self::AntigravityCli),
             "codex_cli" => Ok(Self::CodexCli),
@@ -74,6 +81,8 @@ impl ProviderType {
             Self::Gemini => "gemini",
             Self::Openrouter => "openrouter",
             Self::Custom => "custom",
+            Self::Grok => "grok",
+            Self::ChatgptPlan => "chatgpt_plan",
             Self::ClaudeCli => "claude_cli",
             Self::AntigravityCli => "antigravity_cli",
             Self::CodexCli => "codex_cli",
@@ -91,6 +100,8 @@ impl ProviderType {
             Self::Gemini => "Google Gemini",
             Self::Openrouter => "OpenRouter",
             Self::Custom => "Custom",
+            Self::Grok => "xAI Grok",
+            Self::ChatgptPlan => "ChatGPT (abbonamento)",
             Self::ClaudeCli => "Claude (subscription)",
             Self::AntigravityCli => "Antigravity (subscription)",
             Self::CodexCli => "Codex (subscription)",
@@ -107,6 +118,8 @@ impl ProviderType {
             Self::Groq => "https://api.groq.com/openai/v1",
             Self::Gemini => "https://generativelanguage.googleapis.com",
             Self::Openrouter => "https://openrouter.ai/api/v1",
+            Self::Grok => "https://api.x.ai/v1",
+            Self::ChatgptPlan => "https://api.openai.com/v1",
             Self::Custom | Self::ClaudeCli | Self::AntigravityCli | Self::CodexCli | Self::OpenCodeCli => "",
         }
     }
@@ -114,7 +127,7 @@ impl ProviderType {
     pub fn requires_api_key(&self) -> bool {
         matches!(
             self,
-            Self::Openai | Self::Anthropic | Self::Groq | Self::Gemini | Self::Openrouter
+            Self::Openai | Self::Anthropic | Self::Groq | Self::Gemini | Self::Openrouter | Self::Grok
         )
     }
 
@@ -255,6 +268,16 @@ pub fn create_provider(config: &ProviderConfig) -> Result<Box<dyn LLMProvider>, 
                 .ok_or_else(|| UserError::new("ai.openRouterKeyMissing").message)?;
             Box::new(openai_compat::create_openrouter_client(api_key).with_options(options))
         }
+        ProviderType::Grok => {
+            let api_key = config
+                .api_key
+                .as_deref()
+                .ok_or_else(|| UserError::new("ai.grokKeyMissing").message)?;
+            Box::new(openai_compat::create_grok_client(api_key).with_options(options))
+        }
+        // The tokens live in the Windows Credential Manager; the client reads
+        // (and refreshes) them itself for every request.
+        ProviderType::ChatgptPlan => Box::new(openai_siwc::SiwcClient::new()),
         ProviderType::Custom => {
             let base_url = config
                 .base_url
@@ -372,6 +395,8 @@ impl LLMRouter {
             ProviderType::Gemini,
             ProviderType::Openrouter,
             ProviderType::Custom,
+            ProviderType::Grok,
+            ProviderType::ChatgptPlan,
             ProviderType::ClaudeCli,
             ProviderType::AntigravityCli,
             ProviderType::CodexCli,

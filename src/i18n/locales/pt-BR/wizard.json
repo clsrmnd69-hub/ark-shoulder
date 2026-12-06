@@ -199,7 +199,8 @@
       "agent": "Usa o {{name}} que já está neste PC, com a conta em que você entrou lá. O NexQ nunca vê o seu login.",
       "anthropic": "Envia suas perguntas e o texto da reunião aos servidores da Anthropic para obter uma resposta. Precisa da sua própria chave de API da Anthropic.",
       "openai": "Envia suas perguntas e o texto da reunião aos servidores da OpenAI para obter uma resposta. Precisa da sua própria chave de API da OpenAI.",
-      "groq": "Envia suas perguntas e o texto da reunião aos servidores do Groq para obter uma resposta. Precisa da sua própria chave de API do Groq."
+      "groq": "Envia suas perguntas e o texto da reunião aos servidores do Groq para obter uma resposta. Precisa da sua própria chave de API do Groq.",
+      "grok": "Sends your questions and the meeting text to xAI's servers for an answer. You need your own xAI API key."
     },
     "apiKey": "Chave de API",
     "apiKeyHelp": "Sua chave para este provedor. O NexQ a guarda {{store}} neste PC e a envia só a esse provedor.",
@@ -238,7 +239,8 @@
     "cloud": {
       "anthropic": "Claude Sonnet, Opus, Haiku",
       "openai": "GPT-4o, GPT-4 etc.",
-      "groq": "Inferência ultrarrápida"
+      "groq": "Inferência ultrarrápida",
+      "grok": "Grok da xAI, com sua chave de API"
     },
     "sectionOwnAccounts": "Suas próprias contas de provedor",
     "sectionSubscription": "Assinatura",

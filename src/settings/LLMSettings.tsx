@@ -17,6 +17,8 @@ import type { CustomLlmAuthType as CustomAuthType, LLMProviderType, ModelInfo, O
 import { OpenRouterModelCatalog } from "./openrouter/OpenRouterModelCatalog";
 import { cliTierLabel, isCliAgent } from "../lib/cliAgents";
 import { ThinkingSettings } from "./ThinkingSettings";
+import { ChatGptPlanCard } from "./ChatGptPlanCard";
+import { siwcStatus } from "../lib/siwc";
 import { ProviderCard, type StatusTone } from "./ProviderCard";
 import { SettingsSection } from "./SettingsSection";
 import { requestOptionFields } from "../lib/llmRequestOptions";
@@ -52,6 +54,9 @@ const PROVIDER_DISPLAY: Record<LLMProviderType, { label: string; requiresKey: bo
   groq: { label: "Groq", requiresKey: true, isLocal: false },
   gemini: { label: "Google Gemini", requiresKey: true, isLocal: false },
   openrouter: { label: "OpenRouter", requiresKey: true, isLocal: false },
+  grok: { label: "xAI Grok", requiresKey: true, isLocal: false },
+  // ARK Shoulder: the user's own ChatGPT plan ("Accedi con ChatGPT"), no key.
+  chatgpt_plan: { label: "ChatGPT", requiresKey: false, isLocal: false },
   custom: { get label() { return i18n.t("common:llm.custom"); }, requiresKey: false, isLocal: false },
   // Not in ALL_PROVIDERS: it gets its own "Subscription (local CLI)" group.
   // isLocal is false here because that flag drives the local-server hints below.
@@ -62,8 +67,9 @@ const PROVIDER_DISPLAY: Record<LLMProviderType, { label: string; requiresKey: bo
   opencode_cli: { label: "OpenCode", requiresKey: false, isLocal: false },
 };
 
+// ARK Shoulder: the ChatGPT plan first (the way most people connect), then the API keys, then the local servers.
 const ALL_PROVIDERS: LLMProviderType[] = [
-  "ollama", "lm_studio", "openai", "anthropic", "groq", "gemini", "openrouter", "custom",
+  "chatgpt_plan", "openai", "anthropic", "gemini", "grok", "groq", "openrouter", "ollama", "lm_studio", "custom",
 ];
 
 // Filter out known embedding-only models
@@ -106,6 +112,12 @@ function getProviderStatus(
     return reach === "up"
       ? { label: t("status.ready"), tone: "ok" }
       : { label: t("status.notRunning"), tone: "warn" };
+  }
+  if (providerType === "chatgpt_plan") {
+    // keyExists carries "signed in with ChatGPT" for this card.
+    return keyExists
+      ? { label: t("status.ready"), tone: "ok" }
+      : { label: t("status.notSignedIn"), tone: "warn" };
   }
   if (info.requiresKey) {
     return verifiedProviders.includes(providerType) || keyExists
@@ -183,11 +195,12 @@ export function LLMSettings() {
   // Check which providers have stored API keys (for badge display)
   useEffect(() => {
     async function checkAllKeys() {
-      const cloudProviders = ["openai", "anthropic", "groq", "gemini", "openrouter"];
+      const cloudProviders = ["openai", "anthropic", "groq", "gemini", "openrouter", "grok"];
       const status: Record<string, boolean> = {};
       for (const p of cloudProviders) {
         try { status[p] = await hasApiKey(p); } catch { status[p] = false; }
       }
+      try { status.chatgpt_plan = (await siwcStatus()).signed_in; } catch { status.chatgpt_plan = false; }
       setKeyStatusMap(status);
     }
     checkAllKeys();
@@ -500,6 +513,18 @@ export function LLMSettings() {
             </Button>
           </Tooltip>
         </div>
+      )}
+
+      {/* ARK Shoulder: "Accedi con ChatGPT" (the user's own plan) */}
+      {selectedProvider === "chatgpt_plan" && (
+        <ChatGptPlanCard
+          onConnected={() => {
+            setKeyStatusMap((m) => ({ ...m, chatgpt_plan: true }));
+            void activateLLMProvider("chatgpt_plan", { model: selectedModel, providerConfig: buildProviderConfig() }).catch(() => {});
+          }}
+          onSignedOut={() => setKeyStatusMap((m) => ({ ...m, chatgpt_plan: false }))}
+          onUseApiKey={() => handleProviderChange("openai")}
+        />
       )}
 
       {/* API Key Input (for cloud providers) */}

@@ -953,6 +953,10 @@ pub fn run() {
             calendar_commands::get_next_calendar_event,
             calendar_commands::open_calendar_join,
             open_url::open_external_url,
+            // == COMMANDS: Sign in with ChatGPT (ARK Shoulder) ==
+            llm::openai_siwc::siwc_status,
+            llm::openai_siwc::siwc_sign_in,
+            llm::openai_siwc::siwc_sign_out,
             network_commands::set_proxy_config,
             network_commands::set_proxy_password,
             network_commands::has_proxy_password,

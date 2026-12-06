@@ -17,7 +17,8 @@
     "ready": "準備完了",
     "notRunning": "未実行",
     "noKey": "キーなし",
-    "notSetUp": "未設定"
+    "notSetUp": "未設定",
+    "notSignedIn": "未ログイン"
   },
   "providers": {
     "title": "APIとローカルのプロバイダー",
@@ -53,6 +54,14 @@
     "custom": {
       "description": "独自のエンドポイント",
       "help": "OpenAIのチャット形式に対応した任意のサーバー（自分でホストしたものなど）です。アドレスと、必要ならトークンを入力します。"
+    },
+    "chatgpt_plan": {
+      "description": "Your ChatGPT plan",
+      "help": "Uses your ChatGPT Plus or Pro plan: sign in with your account, no API key. The sign-in stays on this PC only. The usage is the same one you use in ChatGPT."
+    },
+    "grok": {
+      "description": "Grok by xAI",
+      "help": "Sends your requests to xAI Grok with your API key. The text leaves this PC and you pay per use."
     }
   },
   "viewing": {
@@ -221,5 +230,20 @@
       "favoriteHelp": "このモデルを、先頭の「お気に入り」の一覧に固定します。",
       "unfavoriteHelp": "このモデルを「お気に入り」の一覧から外します。"
     }
+  },
+  "chatgpt": {
+    "title": "ChatGPT plan",
+    "signIn": "Sign in with ChatGPT",
+    "waiting": "Finish the sign-in in your browser…",
+    "cancel": "Cancel",
+    "signedInAs": "Connected as {{account}}",
+    "signedIn": "Connected",
+    "notSignedIn": "Not connected",
+    "signOut": "Sign out",
+    "privacy": "The sign-in stays only on this PC, in the Windows Credential Manager. You can disconnect it at any time.",
+    "quotaHint": "The usage is the same as your ChatGPT. If it runs out, you can add an OpenAI API key.",
+    "useApiKey": "Use an OpenAI API key",
+    "signedOut": "ChatGPT disconnected from this PC.",
+    "connected": "ChatGPT connected."
   }
 }

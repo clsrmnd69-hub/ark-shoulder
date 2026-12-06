@@ -263,10 +263,7 @@ pub fn emit_error(app: &AppHandle, params: &GenerationParams, message: &str) {
     }
     let _ = app.emit(
         "llm_stream_error",
-        StreamErrorPayload {
-            message: message.to_string(),
-            request_id: params.request_id.clone(),
-        },
+        StreamErrorPayload::new(message, params.request_id.clone()),
     );
 }
 
@@ -521,6 +518,24 @@ pub struct StreamThinkingPayload {
 pub struct StreamErrorPayload {
     pub message: String,
     pub request_id: Option<String>,
+    /// The catalog code of the message, when it is a known one, so the window
+    /// shows it in its own language (ARK Shoulder: the ChatGPT quota message).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub params: Option<serde_json::Map<String, serde_json::Value>>,
+}
+
+impl StreamErrorPayload {
+    pub fn new(message: &str, request_id: Option<String>) -> Self {
+        let known = UserError::from(message);
+        let (code, params) = if known.code.is_empty() {
+            (None, None)
+        } else {
+            (Some(known.code), (!known.params.is_empty()).then_some(known.params))
+        };
+        Self { message: message.to_string(), request_id, code, params }
+    }
 }
 
 /// A single web search result/source surfaced by provider-native grounding (e.g. Gemini).

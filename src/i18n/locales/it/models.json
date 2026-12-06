@@ -235,6 +235,7 @@
     "tokensOutThinking": "uscita {{tokens}} (ragionamento {{thinking}})",
     "requests_one": "{{count}} richiesta",
     "requests_other": "{{count}} richieste",
+    "requests_many": "{{count}} richieste",
     "promptOut": "{{prompt}} / {{out}} in uscita",
     "avg": "media {{duration}}",
     "costEstimate": "≈ {{cost}} stimati",

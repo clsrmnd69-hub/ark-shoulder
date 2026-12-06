@@ -209,6 +209,7 @@
     "noModel": "Nessun modello scaricato. Prima scarica un modello qui sotto.",
     "readyModels_one": "Pronto: {{count}} modello disponibile",
     "readyModels_other": "Pronto: {{count}} modelli disponibili",
+    "readyModels_many": "Pronto: {{count}} modelli disponibili",
     "ready": "Pronto",
     "failed": "Connessione non riuscita"
   },

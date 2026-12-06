@@ -17,7 +17,8 @@
     "ready": "就绪",
     "notRunning": "未运行",
     "noKey": "没有密钥",
-    "notSetUp": "未设置"
+    "notSetUp": "未设置",
+    "notSignedIn": "未登录"
   },
   "providers": {
     "title": "API 和本地提供商",
@@ -53,6 +54,14 @@
     "custom": {
       "description": "你自己的端点",
       "help": "任何使用 OpenAI 聊天格式的服务器，例如你自己托管的服务器。你需要提供地址，必要时还要提供令牌。"
+    },
+    "chatgpt_plan": {
+      "description": "Your ChatGPT plan",
+      "help": "Uses your ChatGPT Plus or Pro plan: sign in with your account, no API key. The sign-in stays on this PC only. The usage is the same one you use in ChatGPT."
+    },
+    "grok": {
+      "description": "Grok by xAI",
+      "help": "Sends your requests to xAI Grok with your API key. The text leaves this PC and you pay per use."
     }
   },
   "viewing": {
@@ -221,5 +230,20 @@
       "favoriteHelp": "把此模型固定到顶部的“收藏”列表。",
       "unfavoriteHelp": "把此模型从“收藏”列表中取出。"
     }
+  },
+  "chatgpt": {
+    "title": "ChatGPT plan",
+    "signIn": "Sign in with ChatGPT",
+    "waiting": "Finish the sign-in in your browser…",
+    "cancel": "Cancel",
+    "signedInAs": "Connected as {{account}}",
+    "signedIn": "Connected",
+    "notSignedIn": "Not connected",
+    "signOut": "Sign out",
+    "privacy": "The sign-in stays only on this PC, in the Windows Credential Manager. You can disconnect it at any time.",
+    "quotaHint": "The usage is the same as your ChatGPT. If it runs out, you can add an OpenAI API key.",
+    "useApiKey": "Use an OpenAI API key",
+    "signedOut": "ChatGPT disconnected from this PC.",
+    "connected": "ChatGPT connected."
   }
 }

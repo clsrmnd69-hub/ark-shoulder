@@ -86,6 +86,7 @@
     "notFound": "Cartella non trovata",
     "notes_one": "{{shown}} nota",
     "notes_other": "{{shown}} note",
+    "notes_many": "{{shown}} note",
     "nameHelp": "Il nome mostrato per questa cartella. Premi Invio per salvare, Esc per annullare.",
     "nameOf": "Nome di {{path}}",
     "switchHelp": "Acceso: l'AI può cercare in questa cartella quando il pulsante Conoscenza della riunione è acceso. Spento: non viene mai letta.",
@@ -104,6 +105,7 @@
     "notCheckedYet": "Non ancora verificato. Verificalo per accenderlo",
     "ready_one": "Pronto con {{count}} strumento",
     "ready_other": "Pronto con {{count}} strumenti",
+    "ready_many": "Pronto con {{count}} strumenti",
     "failed": "Non riuscito: {{error}}",
     "didNotStart": "il server non è partito",
     "switchHelp": "Acceso: l'AI può usare gli strumenti permessi di questo server quando il pulsante Strumenti della riunione è acceso. Spento: non viene mai avviato.",
@@ -123,6 +125,7 @@
     "toolsHelp": "Mostra o nascondi gli strumenti di questo server. Spegni ogni strumento che non vuoi far usare all'AI.",
     "toolsAllowed_one": "{{allowed}} di {{count}} strumento permesso",
     "toolsAllowed_other": "{{allowed}} di {{count}} strumenti permessi",
+    "toolsAllowed_many": "{{allowed}} di {{count}} strumenti permessi",
     "toolHelp": "Acceso: l'AI può usare questo strumento. Spento: non lo userà mai.",
     "allow": "Permetti {{name}}"
   },

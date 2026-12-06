@@ -47,6 +47,7 @@
     "connected": "Ollama collegato",
     "models_one": "({{count}} modello)",
     "models_other": "({{count}} modelli)",
+    "models_many": "({{count}} modelli)",
     "disconnected": "Ollama non collegato",
     "startOllama": "Avvia Ollama per usare l'embedding",
     "modelAvailable": "{{model}} disponibile",
@@ -76,6 +77,7 @@
       "label": "Risultati da recuperare (top-K)",
       "option_one": "{{count}} pezzo",
       "option_other": "{{count}} pezzi",
+      "option_many": "{{count}} pezzi",
       "help": "Quanti brani adatti vanno all'AI insieme alla tua domanda. Più brani coprono di più ma costano più token e la risposta arriva un po' più tardi."
     },
     "mode": {
@@ -118,6 +120,7 @@
     "help": "Dimensione dei pezzi, sovrapposizione, soglie e dimensione dei gruppi. I valori normali vanno bene per quasi tutti i documenti.",
     "tokens_one": "{{count}} token",
     "tokens_other": "{{count}} token",
+    "tokens_many": "{{count}} token",
     "chunkSize": {
       "label": "Dimensione dei pezzi",
       "low": "128 · preciso",
@@ -153,6 +156,7 @@
       "label": "Dimensione dei gruppi",
       "option_one": "{{count}} pezzo/richiesta",
       "option_other": "{{count}} pezzi/richiesta",
+      "option_many": "{{count}} pezzi/richiesta",
       "help": "Quanti pezzi vanno a Ollama per ogni richiesta durante la lettura. Gruppi più grandi leggono più in fretta ma usano più memoria; la velocità di ricerca non cambia."
     },
     "reset": {

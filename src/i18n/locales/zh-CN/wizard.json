@@ -199,7 +199,8 @@
       "agent": "使用此电脑上已有的 {{name}}，以及你在那里登录的账户。NexQ 看不到你的登录信息。",
       "anthropic": "把你的问题和会议文本发送到 Anthropic 的服务器以获得回答。需要你自己的 Anthropic API 密钥。",
       "openai": "把你的问题和会议文本发送到 OpenAI 的服务器以获得回答。需要你自己的 OpenAI API 密钥。",
-      "groq": "把你的问题和会议文本发送到 Groq 的服务器以获得回答。需要你自己的 Groq API 密钥。"
+      "groq": "把你的问题和会议文本发送到 Groq 的服务器以获得回答。需要你自己的 Groq API 密钥。",
+      "grok": "Sends your questions and the meeting text to xAI's servers for an answer. You need your own xAI API key."
     },
     "apiKey": "API 密钥",
     "apiKeyHelp": "你在此提供商的密钥。NexQ 把它保存在此电脑的 {{store}}中，并且只发送给该提供商。",
@@ -232,7 +233,8 @@
     "cloud": {
       "anthropic": "Claude Sonnet、Opus、Haiku",
       "openai": "GPT-4o、GPT-4 等",
-      "groq": "超高速推理"
+      "groq": "超高速推理",
+      "grok": "xAI Grok，使用你的 API 密钥"
     },
     "sectionOwnAccounts": "你自己的提供商账户",
     "sectionSubscription": "订阅",

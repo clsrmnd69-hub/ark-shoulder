@@ -136,6 +136,6 @@ describe("fetchReleaseNotes", () => {
   });
 
   it("fails when the update has no notes instead of showing an empty list", async () => {
-    await expect(fetchReleaseNotes("2.29.1", "9.9.9", "")).rejects.toThrow("no release notes");
+    await expect(fetchReleaseNotes("2.29.1", "9.9.9", "")).rejects.toThrow("changelog:empty");
   });
 });

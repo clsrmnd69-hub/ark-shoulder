@@ -34,12 +34,16 @@
     "count": {
       "recording_one": "{{n}} registrazione",
       "recording_other": "{{n}} registrazioni",
+      "recording_many": "{{n}} registrazioni",
       "transcript_one": "{{n}} trascrizione",
       "transcript_other": "{{n}} trascrizioni",
+      "transcript_many": "{{n}} trascrizioni",
       "line_one": "{{n}} riga",
       "line_other": "{{n}} righe",
+      "line_many": "{{n}} righe",
       "meeting_one": "{{n}} riunione",
-      "meeting_other": "{{n}} riunioni"
+      "meeting_other": "{{n}} riunioni",
+      "meeting_many": "{{n}} riunioni"
     },
     "willGo": "Registrazioni da spostare nel {{trash}}: {{recordings}} ({{size}}).",
     "willDeleteTranscripts": "Trascrizioni da eliminare: {{transcripts}} ({{lines}}). Le riunioni restano, con riassunto, note e cose da fare.",

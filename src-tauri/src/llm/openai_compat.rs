@@ -338,6 +338,17 @@ pub fn create_openrouter_client(api_key: &str) -> OpenAICompatClient {
     })
 }
 
+/// Create an xAI Grok client (api.x.ai, OpenAI-compatible)
+pub fn create_grok_client(api_key: &str) -> OpenAICompatClient {
+    OpenAICompatClient::new(OpenAICompatConfig {
+        provider_name: "grok".to_string(),
+        base_url: "https://api.x.ai/v1".to_string(),
+        auth_header: Some("Authorization".to_string()),
+        auth_value: Some(format!("Bearer {}", api_key)),
+        extra_headers: vec![],
+    })
+}
+
 /// Create an LM Studio client (localhost)
 pub fn create_lm_studio_client(base_url: Option<&str>) -> OpenAICompatClient {
     OpenAICompatClient::new(OpenAICompatConfig {

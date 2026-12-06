@@ -1,6 +1,7 @@
 {
   "words_one": "{{count}} parola",
   "words_other": "{{count}} parole",
+  "words_many": "{{count}} parole",
   "actions": {
     "cancel": "Annulla",
     "tryAgain": "Riprova"
@@ -109,6 +110,7 @@
     "placeholder": "# Apertura\n\n- Cosa voglio che ricordino\n- L'unico numero che conta",
     "willImport_one": "Verrà importata {{count}} parola.",
     "willImport_other": "Verranno importate {{count}} parole.",
+    "willImport_many": "Verranno importate {{count}} parole.",
     "nothing": "Ancora niente da importare.",
     "submit": "Importa come nuova nota",
     "tooLarge": "Quel file è più grande di 2 MB. Le note sono fatte per essere lette ad alta voce, quindi tienile più corte.",
@@ -168,7 +170,8 @@
   "richEditor": {
     "placeholder": "Scrivi quello che vuoi dire",
     "counts_one": "{{count}} parola, circa {{time}} per dirla",
-    "counts_other": "{{count}} parole, circa {{time}} per dirle"
+    "counts_other": "{{count}} parole, circa {{time}} per dirle",
+    "counts_many": "{{count}} parole, circa {{time}} per dirle"
   },
   "time": {
     "seconds": "{{n}} s",

@@ -17,7 +17,8 @@
     "ready": "Pronto",
     "notRunning": "Non avviato",
     "noKey": "Manca la chiave",
-    "notSetUp": "Non configurato"
+    "notSetUp": "Non configurato",
+    "notSignedIn": "Non collegato"
   },
   "providers": {
     "title": "Fornitori API e sul PC",
@@ -53,6 +54,14 @@
     "custom": {
       "description": "Il tuo indirizzo",
       "help": "Qualsiasi server che parla il formato chat di OpenAI, per esempio uno che gestisci tu. Indichi l'indirizzo e, se serve, un token."
+    },
+    "chatgpt_plan": {
+      "description": "Il tuo abbonamento ChatGPT",
+      "help": "Usa il tuo abbonamento ChatGPT Plus o Pro: accedi con il tuo account, senza chiave API. L'accesso resta solo su questo PC. La quota è la stessa che usi in ChatGPT."
+    },
+    "grok": {
+      "description": "Grok di xAI",
+      "help": "Manda le tue richieste a xAI Grok con la tua chiave API. Il testo esce da questo PC e paghi a consumo."
     }
   },
   "viewing": {
@@ -187,6 +196,7 @@
     "all": "Tutti i modelli",
     "count_one": "{{count}} modello",
     "count_other": "{{count}} modelli",
+    "count_many": "{{count}} modelli",
     "filteredBy": "filtri: {{filters}}",
     "noMatch": "Nessun modello corrisponde ai filtri",
     "reset": "Azzera i filtri",
@@ -222,5 +232,20 @@
       "favoriteHelp": "Fissa questo modello nell'elenco Preferiti in cima.",
       "unfavoriteHelp": "Toglie questo modello dall'elenco Preferiti."
     }
+  },
+  "chatgpt": {
+    "title": "Abbonamento ChatGPT",
+    "signIn": "Accedi con ChatGPT",
+    "waiting": "Completa l'accesso nel browser…",
+    "cancel": "Annulla",
+    "signedInAs": "Collegato come {{account}}",
+    "signedIn": "Collegato",
+    "notSignedIn": "Non collegato",
+    "signOut": "Esci",
+    "privacy": "L'accesso resta solo su questo PC, nel portachiavi di Windows. Puoi scollegarlo quando vuoi.",
+    "quotaHint": "La quota è la stessa del tuo ChatGPT. Se finisce, puoi aggiungere una chiave API di OpenAI.",
+    "useApiKey": "Usa una chiave API di OpenAI",
+    "signedOut": "ChatGPT scollegato da questo PC.",
+    "connected": "ChatGPT collegato."
   }
 }

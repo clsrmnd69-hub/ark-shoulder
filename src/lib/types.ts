@@ -426,6 +426,8 @@ export type LLMProviderType =
   | "gemini"
   | "openrouter"
   | "custom"
+  | "grok"
+  | "chatgpt_plan"
   | "claude_cli"
   | "antigravity_cli"
   | "codex_cli"
@@ -1170,6 +1172,9 @@ export interface StreamThinkingEvent {
 export interface StreamErrorEvent {
   message: string;
   request_id: string | null;
+  /** Catalog code of a known backend message (shown in the window's language). */
+  code?: string;
+  params?: Record<string, unknown>;
 }
 
 export interface StreamSourcesEvent {

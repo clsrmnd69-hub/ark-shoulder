@@ -5,6 +5,7 @@
 import { emit, listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { NOTES_UPDATE_EVENT } from "./hotkeys";
 import { localizedActivity } from "./sourcesText";
+import { backendTextNow } from "./backendMessage";
 import type {
   BriefSettings, BriefSheetEvent, MemorySettings, BriefState, NotetakerSettings, MemoryChangedEvent, NotetakerDocEvent, NotetakerState,
   WorkspaceChatActivityEvent, WorkspaceChatApprovalEvent, WorkspaceChatApprovalClosedEvent, WorkspaceChatApprovalRefusedEvent, WorkspaceChatContextEvent, WorkspaceChatEndEvent,
@@ -122,9 +123,12 @@ export function onStreamSources(
 export function onStreamError(
   handler: (event: StreamErrorEvent) => void
 ): Promise<UnlistenFn> {
-  return listen<StreamErrorEvent>("llm_stream_error", (e) =>
-    handler(e.payload)
-  );
+  return listen<StreamErrorEvent>("llm_stream_error", (e) => {
+    const p = e.payload;
+    // A known backend sentence (e.g. the ChatGPT quota message) in the window's language.
+    const message = p.code ? backendTextNow({ code: p.code, params: p.params ?? {}, message: p.message }) : p.message;
+    handler({ ...p, message });
+  });
 }
 
 // == QUESTION DETECTION EVENTS ==

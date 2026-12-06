@@ -31,7 +31,8 @@
     "scopeChanged": "Lo spazio di lavoro è cambiato mentre partiva. Riprova.",
     "setProviderFailed": "Non riesco a cambiare il fornitore dell'AI: {{reason}}",
     "toolsStopped": "Il modello ha smesso di accettare strumenti a metà della risposta.",
-    "unknownProvider": "ARK Shoulder non conosce il fornitore AI \"{{provider}}\"."
+    "unknownProvider": "ARK Shoulder non conosce il fornitore AI \"{{provider}}\".",
+    "grokKeyMissing": "Prima inserisci la tua chiave API di xAI (Grok)."
   },
   "aiRun": {
     "cancelled": "Fermato.",
@@ -848,5 +849,17 @@
     "thisMeetingRunning": "Questa riunione è in corso. Prima terminala.",
     "unavailable": "Gli spazi di lavoro non sono disponibili in questa sessione.",
     "unavailableBecause": "Gli spazi di lavoro non sono disponibili: {{reason}}"
+  },
+  "siwc": {
+    "storeFailed": "Non riesco a salvare l'accesso a ChatGPT nel portachiavi di Windows: {{reason}}",
+    "openBrowserFailed": "Non riesco ad aprire il browser per l'accesso a ChatGPT: {{reason}}",
+    "timeout": "L'accesso con ChatGPT non è stato completato in tempo. Riprova.",
+    "denied": "L'accesso con ChatGPT è stato annullato o rifiutato.",
+    "failed": "L'accesso con ChatGPT non è riuscito: {{reason}}",
+    "signInAgain": "L'accesso a ChatGPT è scaduto. Vai in Impostazioni › Modelli e premi «Accedi con ChatGPT».",
+    "notSignedIn": "ChatGPT non è ancora collegato. Vai in Impostazioni › Modelli e premi «Accedi con ChatGPT».",
+    "planNotEligible": "Il tuo account ChatGPT non può usare l'abbonamento in altre app (serve Plus o Pro). Puoi usare una chiave API di OpenAI.",
+    "quotaExceeded": "Hai finito la quota del tuo abbonamento ChatGPT per ora. Riprova più tardi, oppure aggiungi una chiave API di OpenAI in Impostazioni › Modelli per continuare subito.",
+    "requestFailed": "ChatGPT non ha risposto: {{reason}}"
   }
 }

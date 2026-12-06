@@ -199,7 +199,8 @@
       "agent": "Nutzt das bereits auf diesem PC vorhandene {{name}} mit dem Konto, mit dem Sie sich dort angemeldet haben. NexQ sieht Ihre Anmeldung nie.",
       "anthropic": "Sendet Ihre Fragen und den Meeting-Text für eine Antwort an die Server von Anthropic. Braucht Ihren eigenen Anthropic-API-Schlüssel.",
       "openai": "Sendet Ihre Fragen und den Meeting-Text für eine Antwort an die Server von OpenAI. Braucht Ihren eigenen OpenAI-API-Schlüssel.",
-      "groq": "Sendet Ihre Fragen und den Meeting-Text für eine Antwort an die Server von Groq. Braucht Ihren eigenen Groq-API-Schlüssel."
+      "groq": "Sendet Ihre Fragen und den Meeting-Text für eine Antwort an die Server von Groq. Braucht Ihren eigenen Groq-API-Schlüssel.",
+      "grok": "Sends your questions and the meeting text to xAI's servers for an answer. You need your own xAI API key."
     },
     "apiKey": "API-Schlüssel",
     "apiKeyHelp": "Ihr Schlüssel für diesen Anbieter. NexQ bewahrt ihn {{store}} auf diesem PC auf und sendet ihn nur an diesen Anbieter.",
@@ -235,7 +236,8 @@
     "cloud": {
       "anthropic": "Claude Sonnet, Opus, Haiku",
       "openai": "GPT-4o, GPT-4 usw.",
-      "groq": "Extrem schnelle Inferenz"
+      "groq": "Extrem schnelle Inferenz",
+      "grok": "xAI Grok, mit deinem API-Schlüssel"
     },
     "sectionOwnAccounts": "Ihre eigenen Anbieterkonten",
     "sectionSubscription": "Abonnement",

@@ -31,7 +31,8 @@
     "scopeChanged": "启动期间工作区发生了变化。请重试。",
     "setProviderFailed": "无法切换 AI 提供商：{{reason}}",
     "toolsStopped": "回答进行到一半时，模型不再接受工具。",
-    "unknownProvider": "NexQ 不认识 AI 提供商“{{provider}}”。"
+    "unknownProvider": "NexQ 不认识 AI 提供商“{{provider}}”。",
+    "grokKeyMissing": "Enter your xAI (Grok) API key first."
   },
   "aiRun": {
     "cancelled": "已停止。",
@@ -848,5 +849,17 @@
     "thisMeetingRunning": "这场会议正在进行。请先结束它。",
     "unavailable": "本次运行中工作区不可用。",
     "unavailableBecause": "工作区不可用：{{reason}}"
+  },
+  "siwc": {
+    "storeFailed": "The ChatGPT sign-in could not be saved in the Windows Credential Manager: {{reason}}",
+    "openBrowserFailed": "The browser could not be opened for the ChatGPT sign-in: {{reason}}",
+    "timeout": "The ChatGPT sign-in was not completed in time. Try again.",
+    "denied": "The ChatGPT sign-in was cancelled or refused.",
+    "failed": "The ChatGPT sign-in did not work: {{reason}}",
+    "signInAgain": "Your ChatGPT sign-in has expired. Go to Settings › Models and press \"Sign in with ChatGPT\".",
+    "notSignedIn": "ChatGPT is not connected yet. Go to Settings › Models and press \"Sign in with ChatGPT\".",
+    "planNotEligible": "Your ChatGPT account cannot use its plan in other apps (Plus or Pro is needed). You can use an OpenAI API key instead.",
+    "quotaExceeded": "You have used up your ChatGPT plan's usage for now. Try again later, or add an OpenAI API key in Settings › Models to keep going right away.",
+    "requestFailed": "ChatGPT did not answer: {{reason}}"
   }
 }

@@ -34,7 +34,7 @@ export function releasesBetween(
  * one list for the new version. Throws if the update has no notes.
  */
 export async function fetchReleaseNotes(from: string, to: string, notes?: string | null): Promise<ChangelogRelease[]> {
-  if (!notes || !notes.trim()) throw new Error("The update has no release notes");
+  if (!notes || !notes.trim()) throw new Error("changelog:empty");
   const parsed = releasesBetween(parseChangelog(notes), from, to);
   if (parsed.length > 0) return parsed;
   const items = notes

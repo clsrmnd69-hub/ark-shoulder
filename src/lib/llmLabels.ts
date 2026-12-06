@@ -9,6 +9,8 @@ export const LLM_LABELS: Record<string, string> = {
   groq: "Groq",
   gemini: "Gemini",
   openrouter: "OpenRouter",
+  grok: "Grok",
+  chatgpt_plan: "ChatGPT",
   get custom() {
     return i18n.t("common:llm.custom");
   },

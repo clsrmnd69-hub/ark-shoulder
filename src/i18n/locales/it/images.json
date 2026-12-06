@@ -5,6 +5,7 @@
   "textOnlySuffix": " (solo testo)",
   "tooMany_one": "Puoi allegare al massimo {{count}} immagine",
   "tooMany_other": "Puoi allegare al massimo {{count}} immagini",
+  "tooMany_many": "Puoi allegare al massimo {{count}} immagini",
   "wrongType": "Puoi allegare solo immagini PNG, JPEG, GIF e WebP",
   "tooLarge": "L'immagine è troppo grande. Incolla una parte più piccola.",
   "ask": {

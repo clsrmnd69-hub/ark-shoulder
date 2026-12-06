@@ -25,6 +25,7 @@
   },
   "omitted_one": "{{count}} elemento più piccolo è stato lasciato fuori.",
   "omitted_other": "{{count}} elementi più piccoli sono stati lasciati fuori.",
+  "omitted_many": "{{count}} elementi più piccoli sono stati lasciati fuori.",
   "empty": {
     "failed": "La stima ora non è disponibile.",
     "estimating": "Sto stimando cosa verrebbe mandato.",
@@ -50,6 +51,7 @@
     "tokensPinnedDidntFit": "{{tokens}} token, fissato, non ci stava",
     "more_one": "Altri {{count}}.",
     "more_other": "Altri {{count}}.",
+    "more_many": "Altri {{count}}.",
     "keptOutOfAi": "Tenuta fuori dall'IA",
     "keptOutOfAiHelp": "Questa riunione è privata, quindi le chat dello spazio di lavoro non la usano mai. Puoi cambiarlo nella pagina della riunione.",
     "summariesTitle": "Riassunti delle riunioni mandati con questa domanda",

@@ -199,7 +199,8 @@
       "agent": "Uses the {{name}} already on this PC, with the account you signed in with there. NexQ never sees your sign-in.",
       "anthropic": "Sends your questions and the meeting text to Anthropic's servers to get an answer. Needs your own Anthropic API key.",
       "openai": "Sends your questions and the meeting text to OpenAI's servers to get an answer. Needs your own OpenAI API key.",
-      "groq": "Sends your questions and the meeting text to Groq's servers to get an answer. Needs your own Groq API key."
+      "groq": "Sends your questions and the meeting text to Groq's servers to get an answer. Needs your own Groq API key.",
+      "grok": "Sends your questions and the meeting text to xAI's servers for an answer. You need your own xAI API key."
     },
     "apiKey": "API key",
     "apiKeyHelp": "Your key for this provider. NexQ keeps it {{store}} on this PC and sends it only to that provider.",
@@ -235,7 +236,8 @@
     "cloud": {
       "anthropic": "Claude Sonnet, Opus, Haiku",
       "openai": "GPT-4o, GPT-4, etc.",
-      "groq": "Ultra-fast inference"
+      "groq": "Ultra-fast inference",
+      "grok": "xAI Grok, with your API key"
     },
     "sectionOwnAccounts": "Your own provider accounts",
     "sectionSubscription": "Subscription",

@@ -72,7 +72,9 @@
     "int8",
     "Ctrl",
     "Esc",
-    "MAI"
+    "MAI",
+    "xAI Grok",
+    "ChatGPT"
   ],
   "patterns": [
     "^[\\w-]*[._:/\\\\][\\w./:\\\\-]*$",
@@ -311,9 +313,18 @@
       "kind": "prose",
       "match": "ms after the signal",
       "reason": "Detail of a line for the developer log (Ctrl+Shift+L), not shown in the app."
+    },
+    {
+      "file": "settings/AboutSettings.tsx",
+      "kind": "constant",
+      "match": "Basato su NexQ",
+      "reason": "Credit to the original project (MIT license), shown as is in every language."
     }
   ],
   "unusedKeys": [
-    { "key": "backend:mcp.*", "reason": "ARK Shoulder removed the MCP server and the setup in other AI apps; the messages stay until upstream catalogs are pruned" }
+    {
+      "key": "backend:mcp.*",
+      "reason": "ARK Shoulder removed the MCP server and the setup in other AI apps; the messages stay until upstream catalogs are pruned"
+    }
   ]
 }
