@@ -255,7 +255,10 @@ pub async fn update_whisper_dual_pass_config(
 /// List available STT providers with their metadata.
 #[command]
 pub async fn get_available_stt_providers() -> Result<String, UserError> {
-    let providers = provider::list_available_providers();
+    let providers: Vec<_> = provider::list_available_providers()
+        .into_iter()
+        .filter(|p| !provider::is_cloud_stt(&p.provider_type))
+        .collect();
     serde_json::to_string(&providers)
         .map_err(UserError::internal)
 }

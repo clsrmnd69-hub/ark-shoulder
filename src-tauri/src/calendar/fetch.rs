@@ -53,7 +53,7 @@ fn client() -> reqwest::Client {
     static SHARED: OnceLock<SharedClient> = OnceLock::new();
     SHARED
         .get_or_init(SharedClient::new)
-        .get(|b| b.timeout(Duration::from_secs(30)).connect_timeout(Duration::from_secs(10)).redirect(reqwest::redirect::Policy::limited(5)).user_agent("NexQ"))
+        .get(|b| b.timeout(Duration::from_secs(30)).connect_timeout(Duration::from_secs(10)).redirect(reqwest::redirect::Policy::limited(5)).user_agent("ARK Shoulder"))
 }
 
 /// The link as the app stores it: `webcal://` read as `https://`, and nothing but

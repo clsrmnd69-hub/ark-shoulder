@@ -67,7 +67,7 @@ interface TranslationState {
 
 export const useTranslationStore = create<TranslationState>((set, get) => ({
   // Persisted defaults
-  provider: "microsoft",
+  provider: "llm",
   targetLang: "es",
   sourceLang: "auto",
   displayMode: "inline",
@@ -163,7 +163,8 @@ export const useTranslationStore = create<TranslationState>((set, get) => ({
       const cacheEnabled = await store.get<boolean>("cacheEnabled");
 
       set({
-        ...(provider != null && { provider }),
+        // ARK Shoulder: a cloud service saved by an older build falls back to the AI.
+        ...(provider != null && { provider: (["microsoft", "google", "deepl"] as string[]).includes(provider) ? "llm" : provider }),
         ...(targetLang != null && { targetLang }),
         ...(sourceLang != null && { sourceLang }),
         ...(displayMode != null && { displayMode }),

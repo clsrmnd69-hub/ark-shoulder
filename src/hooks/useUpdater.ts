@@ -50,14 +50,15 @@ const CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours
 const MEETING_WINDOWS = ["launcher", "overlay"];
 export const MEETING_END_TIMEOUT_MS = 60_000;
 
-/** Never hold up an install for longer than this waiting on GitHub. */
+/** Never hold up an install for longer than this waiting on the update server. */
 export const UPDATE_CHECK_LIMIT_MS = 8_000;
 export const UPDATE_DOWNLOAD_LIMIT_MS = 120_000;
 
-export const RELEASES_URL = "https://github.com/naxhq/NexQ/releases";
+// ARK Shoulder: no release page yet (the notes come with the update itself). Empty: no link.
+export const RELEASES_URL: string = "";
 
 export function releaseNotesUrl(version: string): string {
-  return `${RELEASES_URL}/tag/v${version}`;
+  return RELEASES_URL ? `${RELEASES_URL}/tag/v${version}` : "";
 }
 
 function errorMessage(err: unknown): string {

@@ -104,10 +104,8 @@ export function LLMSetupStep({
   const agentStatuses = useAgentStore((s) => s.statuses);
   const agentChecking = useAgentStore((s) => s.checking);
   const refreshAgentStatus = useAgentStore((s) => s.refreshStatus);
-  useEffect(() => {
-    for (const { id } of CLI_AGENTS) void refreshAgentStatus(id, { refresh: true });
-  }, [refreshAgentStatus]);
-  const installedAgents = CLI_AGENTS.filter((a) => !!agentStatuses[a.id]?.installed);
+  // ARK Shoulder: external CLI agents (Claude Code, Codex, Antigravity, OpenCode) are never detected nor started.
+  const installedAgents = CLI_AGENTS.filter(() => false);
 
   const [selectedProvider, setSelectedProvider] = useState<LLMProviderType>(
     hasLocalLLM
@@ -316,7 +314,9 @@ export function LLMSetupStep({
           </div>
         )}
 
-        {/* Subscription (local CLI): the agents found on this PC */}
+        {/* ARK: qui va Accedi con ChatGPT */}
+
+        {/* Subscription (local CLI): the agents found on this PC (never in ARK Shoulder) */}
         {installedAgents.length > 0 && (
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">

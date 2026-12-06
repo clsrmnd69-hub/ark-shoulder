@@ -109,8 +109,10 @@ impl CliAgentKind {
     }
 
     /// Whether this agent is offered and routable in this build.
+    /// ARK Shoulder never starts external CLI agents (Claude Code, Codex,
+    /// Antigravity, OpenCode): only the unit tests still reach this code.
     pub fn is_available(self) -> bool {
-        self.is_available_with(opencode_enabled())
+        cfg!(test) && self.is_available_with(opencode_enabled())
     }
 
     /// [`Self::is_available`] for a given state of the OpenCode flag.

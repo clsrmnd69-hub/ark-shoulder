@@ -84,7 +84,7 @@ describe("StarPrompt", () => {
     await flush();
 
     expect(shell.open).toHaveBeenCalledWith(NEXQ_REPO_URL);
-    expect(NEXQ_REPO_URL).toBe("https://github.com/naxhq/NexQ");
+    expect(NEXQ_REPO_URL).toBe("");
     expect(prompt.acknowledge).toHaveBeenCalled();
     expect(onCard(STAR_PROMPT_THANKS)).toHaveLength(1);
     expect(STAR_PROMPT_THANKS).toBe("Thanks. GitHub is open in your browser.");

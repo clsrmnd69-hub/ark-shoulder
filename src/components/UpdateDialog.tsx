@@ -178,6 +178,7 @@ export function UpdateDialog() {
   const progress = useUpdaterStore((s) => s.progress);
   const autoUpdate = useUpdaterStore((s) => s.autoUpdate);
   const setDialogOpen = useUpdaterStore((s) => s.setDialogOpen);
+  const updateNotes = useUpdaterStore((s) => s.notes);
 
   const visible = dialogOpen && phase === "ready" && !!version;
 
@@ -188,7 +189,7 @@ export function UpdateDialog() {
     if (!visible || !version) return;
     let stale = false;
     setNotes({ status: "loading" });
-    fetchReleaseNotes(NEXQ_VERSION, version)
+    fetchReleaseNotes(NEXQ_VERSION, version, updateNotes)
       .then((releases) => {
         if (!stale) setNotes({ status: "loaded", releases });
       })
@@ -199,7 +200,7 @@ export function UpdateDialog() {
     return () => {
       stale = true;
     };
-  }, [visible, version]);
+  }, [visible, version, updateNotes]);
 
   useEffect(() => {
     if (!visible) return;
@@ -288,6 +289,7 @@ export function UpdateDialog() {
         </ScrollingNotes>
 
         <footer className="flex items-center gap-2 border-t border-border/30 px-6 py-4">
+          {releaseNotesUrl(version) ? (
           <button
             onClick={() => open(releaseNotesUrl(version)).catch(() => {})}
             className="mr-auto flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
@@ -295,6 +297,9 @@ export function UpdateDialog() {
             {t("updateDialog.fullNotes")}
             <ArrowUpRight className="h-3 w-3" />
           </button>
+          ) : (
+            <span className="mr-auto" />
+          )}
           <Tooltip content={t("updateDialog.laterHelp")} disabled={!autoUpdate}>
             <button
               onClick={() => setDialogOpen(false)}

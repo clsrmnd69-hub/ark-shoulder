@@ -197,6 +197,11 @@ impl STTProviderType {
     // Returns an `Option`, not a `Result`, so it cannot be a `FromStr` impl without changing every caller.
     #[allow(clippy::should_implement_trait)]
     pub fn from_str(s: &str) -> Option<Self> {
+        // ARK Shoulder: the audio never leaves the PC, so cloud speech-to-text is
+        // refused (only the unit tests, which cover that code, still reach it).
+        if !cfg!(test) && is_cloud_stt(s) {
+            return None;
+        }
         match s {
             "windows_native" => Some(STTProviderType::WindowsNative),
             "gigaam" => Some(STTProviderType::GigaAm),
@@ -214,6 +219,14 @@ impl STTProviderType {
             _ => None,
         }
     }
+}
+
+/// Speech-to-text services that send the audio off the PC (ARK Shoulder never
+/// uses them). `web_speech` is the page's Web Speech API, which in WebView2
+/// sends the audio to an online service.
+pub fn is_cloud_stt(s: &str) -> bool {
+    matches!(s, "deepgram" | "whisper_api" | "azure_speech" | "groq_whisper" | "cartesia" | "web_speech")
+        || s == super::azure_mai_streaming::ID
 }
 
 /// Trait that all STT providers implement.

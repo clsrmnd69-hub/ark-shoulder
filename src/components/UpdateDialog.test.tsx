@@ -58,7 +58,8 @@ const CHANGELOG = `# [2.35.0](https://x/compare) (2026-11-06)
 * **overlay:** already installed, must not show ([eee5555](https://x/commit))
 `;
 
-const info = (version: string) => ({ version, body: null, date: null });
+// ARK Shoulder: the notes come with the update (latest.json "notes"), nothing is fetched.
+const info = (version: string) => ({ version, body: CHANGELOG, date: null });
 const state = () => useUpdaterStore.getState();
 const fetchMock = vi.fn();
 
@@ -66,8 +67,8 @@ function stubChangelog() {
   fetchMock.mockImplementation(async () => ({ ok: true, text: async () => CHANGELOG }));
 }
 
-function openWith(version = "2.34.0") {
-  state().setReady(version);
+function openWith(version = "2.34.0", notes: string | null = CHANGELOG) {
+  state().setReady(version, notes);
   render(<UpdateDialog />);
   act(() => state().setDialogOpen(true));
 }
@@ -140,19 +141,19 @@ describe("UpdateDialog", () => {
     expect(install.disabled).toBe(false);
   });
 
-  it("still offers the install when the notes can't be loaded", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-    openWith();
+  it("still offers the install when the update has no notes", async () => {
+    openWith("2.34.0", null);
 
     await screen.findByText(/couldn't load/i);
     fireEvent.click(screen.getByRole("button", { name: /install/i }));
     await waitFor(() => expect(installUpdateNow).toHaveBeenCalledTimes(1));
   });
 
-  it("links to the full notes of the exact release", async () => {
+  it("has no link to a release page (ARK Shoulder has none yet) and fetches nothing", async () => {
     openWith();
-    fireEvent.click(screen.getByRole("button", { name: /full release notes/i }));
-    expect(openExternal).toHaveBeenCalledWith("https://github.com/naxhq/NexQ/releases/tag/v2.34.0");
+    await screen.findByText("Answers come as soon as the speaker finishes");
+    expect(screen.queryByRole("button", { name: /full release notes/i })).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("Later closes it without installing and keeps the update ready", async () => {

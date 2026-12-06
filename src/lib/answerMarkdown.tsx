@@ -50,7 +50,7 @@ function AnswerLink({ href, children }: { href?: string; children?: ReactNode })
               type="button"
               onClick={() => {
                 setAsking(false);
-                void open(address);
+                void open(address).catch(() => {});
               }}
               className="cursor-pointer rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >

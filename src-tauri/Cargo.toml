@@ -1,8 +1,8 @@
 [package]
 name = "nexq"
-version = "3.6.0"
-description = "AI Meeting Assistant & Real-Time Interview Copilot"
-authors = ["NexQ"]
+version = "0.1.0"
+description = "ARK Shoulder: assistente per videochiamate su Windows (basato su NexQ)"
+authors = ["ARK Shoulder", "NexQ"]
 edition = "2021"
 
 [lib]
@@ -15,14 +15,13 @@ serde_json = "1"
 
 [dependencies]
 regex = "1"
-tauri = { version = "2", features = ["macos-private-api", "tray-icon", "protocol-asset"] }
+tauri = { version = "2", features = ["tray-icon", "protocol-asset"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
 tauri-plugin-global-shortcut = "2"
 tauri-plugin-notification = "2"
 tauri-plugin-os = "2"
 tauri-plugin-process = "2"
-tauri-plugin-shell = "2"
 tauri-plugin-store = "2"
 tauri-plugin-updater = "2"
 tauri-plugin-single-instance = "2"
@@ -76,11 +75,10 @@ icalendar = { version = "0.17", default-features = false, features = ["parser"] 
 rrule = "0.14"
 chrono-tz = "0.10"
 
-[target.'cfg(not(target_os = "macos"))'.dependencies]
-cpal = "0.18"
-
-# Windows-specific
+# Windows-specific (ARK Shoulder is Windows only)
 [target.'cfg(windows)'.dependencies]
+# Audio capture (microphone and system loopback).
+cpal = "0.18"
 # Per-application loopback capture (Them = only the call app), Windows 11 / build 20348+.
 wasapi = "0.28"
 windows = { version = "0.62", features = [
@@ -126,26 +124,6 @@ windows = { version = "0.62", features = [
     # Start on Login: the current user's Run key
     "Win32_System_Registry",
 ] }
-
-# Linux-specific
-[target.'cfg(target_os = "linux")'.dependencies]
-# PipeWire host (falls back to ALSA when PipeWire isn't running). An input stream
-# on a sink records what plays to it, which is how the "Them" side is captured.
-cpal = { version = "0.18", features = ["pipewire"] }
-# Secret Service (GNOME Keyring, KWallet, KeePassXC) for API keys
-# (src/credentials/linux_secret_service.rs).
-dbus-secret-service = { version = "4", features = ["crypto-rust"] }
-
-# macOS-specific
-[target.'cfg(target_os = "macos")'.dependencies]
-cpal = "0.18"
-# Used by src/commands/stealth_commands.rs to set the overlay NSWindow's
-# `sharingType` to NSWindowSharingNone (equivalent of Windows' WDA_EXCLUDEFROMCAPTURE).
-objc2 = "0.6"
-coreaudio-sys = "0.2"
-core-foundation = "0.10"
-# macOS Keychain credential backend (src/credentials/macos_keychain.rs).
-security-framework = "3"
 
 # The echo canceller's tests run minutes of audio through AEC3; unoptimized
 # that takes tens of seconds.

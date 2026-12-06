@@ -47,9 +47,7 @@ pub fn get_next_calendar_event() -> Option<NextEvent> {
 /// Opens an event's join link in the default browser. Only the link of an event
 /// read from the user's calendar is opened, whatever the page asks for.
 #[command]
-pub fn open_calendar_join(event_id: String, app: AppHandle) -> Result<(), UserError> {
-    use tauri_plugin_shell::ShellExt;
+pub fn open_calendar_join(event_id: String) -> Result<(), UserError> {
     let url = calendar::service().join_url(&event_id).ok_or_else(|| UserError::from("That event is no longer in your calendar"))?;
-    #[allow(deprecated)]
-    app.shell().open(url, None).map_err(|e| UserError::because("calendar.openFailed", e))
+    crate::open_url::open_https(&url, "calendar.openFailed")
 }

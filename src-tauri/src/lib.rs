@@ -1,3 +1,7 @@
+// ARK Shoulder is a Windows-only program.
+#[cfg(not(windows))]
+compile_error!("ARK Shoulder si compila solo per Windows");
+
 pub mod ai_privacy;
 pub mod ai_runs;
 pub mod app_paths;
@@ -33,9 +37,8 @@ pub mod idle_unload;
 pub mod login_item;
 pub mod net;
 pub mod nav_guard;
-pub mod mcp_install;
+pub mod open_url;
 pub mod mcp_rpc;
-pub mod meetings_mcp;
 pub mod notes_mcp;
 pub mod ort_runtime;
 pub mod state;
@@ -69,7 +72,6 @@ use commands::transcript_commands;
 // == MODULE COMMANDS: llm ==
 use commands::llm_commands;
 use commands::log_commands;
-use commands::mcp_commands;
 // == MODULE COMMANDS: intelligence ==
 use commands::intelligence_commands;
 // == MODULE COMMANDS: context ==
@@ -115,7 +117,6 @@ use commands::tray_commands;
 use commands::updater_commands;
 // == MODULE COMMANDS: claude cli ==
 use commands::claude_cli_commands;
-use commands::cli_agent_commands;
 // == MODULE COMMANDS: database recovery ==
 use commands::db_recovery_commands;
 // == MODULE COMMANDS: workspaces ==
@@ -283,7 +284,6 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_process::init())
-        .plugin(tauri_plugin_shell::init())
         .plugin(tauri_plugin_store::Builder::default().build())
         .plugin(tauri_plugin_updater::Builder::default().build())
         // Windows opened later (e.g. the dev log) follow stealth mode too.
@@ -845,11 +845,6 @@ pub fn run() {
             audio_commands::ensure_ipolicy_override,
             // == COMMANDS: stt ==
             stt_commands::set_stt_provider,
-            stt::azure_mai_streaming::azure_mai_register,
-            stt::azure_mai_streaming::azure_mai_read,
-            stt::azure_mai_streaming::azure_mai_event,
-            stt::azure_mai_streaming::azure_mai_token,
-            stt::azure_mai_streaming::test_azure_mai_connection,
             stt_commands::set_stt_language,
             stt_commands::test_stt_connection,
             stt_commands::get_available_stt_providers,
@@ -957,6 +952,7 @@ pub fn run() {
             calendar_commands::refresh_calendar,
             calendar_commands::get_next_calendar_event,
             calendar_commands::open_calendar_join,
+            open_url::open_external_url,
             network_commands::set_proxy_config,
             network_commands::set_proxy_password,
             network_commands::has_proxy_password,
@@ -1042,27 +1038,9 @@ pub fn run() {
             updater_commands::get_pending_update,
             updater_commands::is_quit_pending,
             // == COMMANDS: claude cli ==
-            claude_cli_commands::claude_cli_status,
-            claude_cli_commands::set_claude_cli_config,
-            claude_cli_commands::claude_cli_models,
-            claude_cli_commands::seed_claude_cli_models,
             claude_cli_commands::get_agent_sessions,
             claude_cli_commands::answer_workspace_approval,
-            // == COMMANDS: cli agents (Claude / Antigravity / Codex) ==
-            cli_agent_commands::cli_agent_status,
-            cli_agent_commands::cli_agent_models,
-            cli_agent_commands::seed_cli_agent_models,
-            cli_agent_commands::set_cli_agent_config,
-            cli_agent_commands::open_cli_login_terminal,
             sources_commands::inspect_notes_folder,
-            sources_commands::import_mcp_servers_json,
-            sources_commands::save_mcp_server_form,
-            sources_commands::list_claude_code_mcp_servers,
-            sources_commands::import_claude_code_mcp_servers,
-            sources_commands::check_mcp_server,
-            sources_commands::classify_secret_names,
-            sources_commands::discard_pending_mcp_servers,
-            sources_commands::delete_mcp_secrets,
             sources_commands::open_source_file,
             workspace_commands::get_workspaces_status,
             db_recovery_commands::restore_database_copy,
@@ -1163,15 +1141,10 @@ pub fn run() {
             workspace_commands::resolve_memory,
             sources_commands::set_personal_sources,
             sources_commands::repair_personal_sources,
-            claude_cli_commands::open_claude_login_terminal,
             settings_commands::take_store_recovery,
-            mcp_commands::get_mcp_status,
-            mcp_commands::set_mcp_access,
-            mcp_commands::install_mcp_app,
-            mcp_commands::remove_mcp_app,
         ]))
         .build(context)
-        .expect("error while building NexQ")
+        .expect("error while building ARK Shoulder")
         .run(|app, event| {
             // How NexQ ends up quitting, for bug reports (a window closing,
             // an exit request, or the OS terminating the app).

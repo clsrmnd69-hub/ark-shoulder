@@ -21,7 +21,11 @@ import { Button, SettingRow, Switch, Tooltip } from "../ui";
 import { SettingsSection } from "./SettingsSection";
 import { TruncatedText } from "../ui/TruncatedText";
 
-const GITHUB_URL = "https://github.com/naxhq/NexQ";
+import { NEXQ_REPO_URL } from "../lib/links";
+
+// ARK Shoulder: the public repository address (empty until it exists: then no links are shown).
+const GITHUB_URL = NEXQ_REPO_URL;
+const BASED_ON_NEXQ = "Basato su NexQ (licenza MIT).";
 
 function formatBuildDate(dateStr: string): string {
   try {
@@ -157,7 +161,7 @@ export function AboutSettings() {
 
   const canSkip = !!version && phase !== "checking" && phase !== "downloading" && skippedVersion !== version;
 
-  const links: Array<{ id: string; icon: ReactNode; url: string }> = [
+  const links: Array<{ id: string; icon: ReactNode; url: string }> = !GITHUB_URL ? [] : [
     { id: "github", icon: <GithubMark className="h-4 w-4 text-muted-foreground" />, url: GITHUB_URL },
     { id: "changelog", icon: <FileText className="h-4 w-4 text-muted-foreground" aria-hidden />, url: `${GITHUB_URL}/blob/main/CHANGELOG.md` },
     { id: "issue", icon: <AlertCircle className="h-4 w-4 text-muted-foreground" aria-hidden />, url: `${GITHUB_URL}/issues/new/choose` },
@@ -169,10 +173,11 @@ export function AboutSettings() {
       {/* App identity */}
       <div className="rounded-xl border border-border/30 bg-card/50 p-6">
         <div className="flex items-start gap-5">
-          <img src="/nexq-icon.png" alt="NexQ" className="h-14 w-14 shrink-0 rounded-2xl" />
+          <img src="/ark-shoulder-logo.png" alt="ARK Shoulder" className="h-14 w-14 shrink-0 object-contain" />
           <div>
-            <h3 className="text-lg font-bold text-foreground">NexQ</h3>
+            <h3 className="text-lg font-bold text-foreground">ARK Shoulder</h3>
             <p className="text-xs text-muted-foreground">v{NEXQ_VERSION}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{BASED_ON_NEXQ}</p>
             <p className="mt-2 text-sm text-muted-foreground">{t("about.tagline")}</p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {(["tauri", "stack", "platform"] as const).map((k) => (
@@ -229,6 +234,7 @@ export function AboutSettings() {
       <Diagnostics />
 
       {/* Quick links */}
+      {links.length > 0 && (
       <div className="grid grid-cols-4 gap-3">
         {links.map(({ id, icon, url }) => (
           <Tooltip key={id} content={t(`about.links.${id}.help`)}>
@@ -243,9 +249,11 @@ export function AboutSettings() {
           </Tooltip>
         ))}
       </div>
+      )}
 
       <div className="rounded-xl border border-border/30 bg-card/50 p-5">
         <p className="text-xs leading-relaxed text-muted-foreground/60">{t("about.footer")}</p>
+        {GITHUB_URL && (
         <Tooltip content={t("about.licenses.help")}>
           <button
             type="button"
@@ -255,6 +263,7 @@ export function AboutSettings() {
             {t("about.licenses.label")}
           </button>
         </Tooltip>
+        )}
       </div>
     </div>
   );

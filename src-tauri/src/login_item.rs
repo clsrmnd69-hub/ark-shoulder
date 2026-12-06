@@ -529,20 +529,20 @@ mod tests {
 
     #[test]
     fn the_real_app_uses_the_product_name_the_uninstaller_deletes() {
-        assert_eq!(entry_name("NexQ", "com.nexq.app"), "NexQ");
+        assert_eq!(entry_name("NexQ", "it.arkshoulder.app"), "NexQ");
         let nsis = include_str!("../nsis/installer.nsi");
         assert!(
             nsis.contains(r#"DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "${PRODUCTNAME}""#),
             "the uninstaller must delete the value named like the product"
         );
         let conf = include_str!("../tauri.conf.json");
-        assert!(conf.contains(r#""productName": "NexQ""#));
+        assert!(conf.contains(r#""productName": "ARK Shoulder""#));
     }
 
     #[test]
     fn another_identifier_never_shares_the_real_apps_entry() {
         let test_build = entry_name("NexQ", "com.nexq.r3ctest");
-        assert_ne!(test_build, entry_name("NexQ", "com.nexq.app"));
+        assert_ne!(test_build, entry_name("NexQ", "it.arkshoulder.app"));
         assert!(test_build.contains("com.nexq.r3ctest"));
     }
 

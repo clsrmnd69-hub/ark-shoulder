@@ -96,7 +96,7 @@ const AZURE_MAI_REGIONS = ["swedencentral", "centralus", "eastus2", "southeastas
 const AZURE_MAI_GUIDE_URL =
   "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe-2-streaming-speech-sdk";
 
-const PROVIDER_OPTIONS: ProviderOption[] = [
+const ALL_PROVIDER_OPTIONS: ProviderOption[] = [
   { value: "web_speech", label: "Web Speech", requiresApiKey: false, credentialKey: "", alwaysReady: true },
   { value: "windows_native", label: "Windows Speech", requiresApiKey: false, credentialKey: "", alwaysReady: true },
   { value: "gigaam", label: "GigaAM Streaming", requiresApiKey: false, credentialKey: "", requiresModels: "gigaam" },
@@ -127,6 +127,10 @@ const PROVIDER_OPTIONS: ProviderOption[] = [
   { value: "groq_whisper", label: "Groq Whisper", requiresApiKey: true, credentialKey: "groq_whisper" },
   { value: "cartesia", label: "Cartesia", requiresApiKey: true, credentialKey: "cartesia" },
 ];
+
+// ARK Shoulder: the audio never leaves the PC. Online engines (every one that needs a key) and
+// Web Speech (which sends the audio to an online service in WebView2) are not offered.
+const PROVIDER_OPTIONS: ProviderOption[] = ALL_PROVIDER_OPTIONS.filter((p) => !p.requiresApiKey && p.value !== "web_speech");
 
 type ConnectionStatus = "idle" | "testing" | "success" | "error";
 type BadgeVariant = "ready" | "warning" | "error";

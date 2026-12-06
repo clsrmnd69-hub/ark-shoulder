@@ -9,6 +9,8 @@ export default defineConfig(async () => ({
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
+      // ARK Shoulder: no tauri-plugin-shell; links open through our https-only command.
+      "@tauri-apps/plugin-shell": path.resolve(import.meta.dirname, "./src/lib/shell.ts"),
     },
   },
   // Catalogs and other JSON become a string for JSON.parse, which the engine reads faster than an object literal.

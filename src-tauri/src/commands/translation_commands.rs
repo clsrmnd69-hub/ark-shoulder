@@ -37,9 +37,6 @@ pub async fn set_translation_provider(
     }
 
     let provider_type = match provider.as_str() {
-        "microsoft" => TranslationProviderType::Microsoft,
-        "google" => TranslationProviderType::Google,
-        "deepl" => TranslationProviderType::Deepl,
         "opus-mt" => TranslationProviderType::OpusMt,
         "llm" => TranslationProviderType::Llm,
         other => return Err(UserError::internal(format!("Unknown translation provider: {}", other))),

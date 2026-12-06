@@ -27,15 +27,19 @@ export function releasesBetween(
   );
 }
 
-export function changelogUrl(version: string): string {
-  return `https://raw.githubusercontent.com/naxhq/NexQ/v${version}/CHANGELOG.md`;
-}
-
-const FETCH_LIMIT_MS = 8_000;
-
-/** What changed between the running version and the update. Throws if it can't be read. */
-export async function fetchReleaseNotes(from: string, to: string): Promise<ChangelogRelease[]> {
-  const response = await fetch(changelogUrl(to), { signal: AbortSignal.timeout(FETCH_LIMIT_MS) });
-  if (!response.ok) throw new Error(`Changelog request failed: ${response.status}`);
-  return releasesBetween(parseChangelog(await response.text()), from, to);
+/**
+ * What changed between the running version and the update. ARK Shoulder reads it from the
+ * notes that come with the update (the "notes" field of latest.json on our server): nothing is
+ * downloaded from GitHub. Notes written as a changelog are split by release; plain notes become
+ * one list for the new version. Throws if the update has no notes.
+ */
+export async function fetchReleaseNotes(from: string, to: string, notes?: string | null): Promise<ChangelogRelease[]> {
+  if (!notes || !notes.trim()) throw new Error("The update has no release notes");
+  const parsed = releasesBetween(parseChangelog(notes), from, to);
+  if (parsed.length > 0) return parsed;
+  const items = notes
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^\s*[-*]\s+/, "").trim())
+    .filter(Boolean);
+  return [{ version: to, date: null, sections: [{ title: `v${to}`, items }] }];
 }

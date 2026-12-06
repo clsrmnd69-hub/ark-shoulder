@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "NexQ",
-  "version": "3.6.0",
-  "identifier": "com.nexq.app",
+  "productName": "ARK Shoulder",
+  "version": "0.1.0",
+  "identifier": "it.arkshoulder.app",
   "build": {
     "beforeDevCommand": "node scripts/fetch-onnxruntime.mjs && npm run dev",
     "devUrl": "http://localhost:5173",
@@ -12,11 +12,10 @@
   },
   "app": {
     "withGlobalTauri": true,
-    "macOSPrivateApi": true,
     "windows": [
       {
         "label": "launcher",
-        "title": "NexQ",
+        "title": "ARK Shoulder",
         "width": 900,
         "height": 650,
         "minWidth": 700,
@@ -28,7 +27,7 @@
       },
       {
         "label": "overlay",
-        "title": "NexQ Overlay",
+        "title": "ARK Shoulder - Pannello",
         "width": 500,
         "height": 700,
         "minWidth": 400,
@@ -47,25 +46,28 @@
       "id": "main",
       "iconPath": "icons/icon.png",
       "iconAsTemplate": false,
-      "tooltip": "NexQ — AI Meeting Assistant"
+      "tooltip": "ARK Shoulder"
     },
     "security": {
-      "csp": null,
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data: blob:; font-src 'self' data:; media-src 'self' asset: http://asset.localhost blob:; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
       "assetProtocol": {
         "enable": true,
-        "scope": ["$APPDATA/recordings/**"]
+        "scope": [
+          "$APPDATA/recordings/**"
+        ]
       }
     }
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "createUpdaterArtifacts": false,
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
-      "icons/icon.icns",
       "icons/icon.ico"
     ],
     "windows": {
@@ -81,10 +83,13 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDMzM0VGQzk0QTQwN0UyOUEKUldTYTRnZWtsUHcrTXcxenlTdlRkZGVtWEgwVUZlMmZxOWRzNktwWGZFeWxCVGY5R2Jycml2bFIK",
+      "pubkey": "SOSTITUIRE_CON_CHIAVE_PUBBLICA_ARK_SHOULDER",
       "endpoints": [
-        "https://github.com/naxhq/NexQ/releases/latest/download/latest.json"
-      ]
+        "https://aggiornamenti.example.invalid/ark-shoulder/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
     }
   }
 }

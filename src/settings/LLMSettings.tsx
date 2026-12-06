@@ -15,7 +15,6 @@ import {
 } from "../lib/ipc";
 import type { CustomLlmAuthType as CustomAuthType, LLMProviderType, ModelInfo, OpenRouterModel } from "../lib/types";
 import { OpenRouterModelCatalog } from "./openrouter/OpenRouterModelCatalog";
-import { CliAgentSettings } from "./CliAgentSettings";
 import { cliTierLabel, isCliAgent } from "../lib/cliAgents";
 import { ThinkingSettings } from "./ThinkingSettings";
 import { ProviderCard, type StatusTone } from "./ProviderCard";
@@ -449,13 +448,7 @@ export function LLMSettings() {
         </div>
       </div>
 
-      {/* Subscription (local CLI) providers */}
-      <CliAgentSettings
-        selectedProvider={selectedProvider}
-        activeProvider={llmProvider}
-        inUseLabel={inUseLabel}
-        onSelect={handleProviderChange}
-      />
+      {/* ARK Shoulder: no subscription CLI agents (Claude Code, Codex...). CliAgentSettings is not shown. */}
 
       {/* Provider Selection */}
       <SettingsSection title={t("providers.title")} description={t("providers.description")}>

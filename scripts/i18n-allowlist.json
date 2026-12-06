@@ -312,5 +312,7 @@
       "reason": "Detail of a line for the developer log (Ctrl+Shift+L), not shown in the app."
     }
   ],
-  "unusedKeys": []
+  "unusedKeys": [
+    { "key": "backend:mcp.*", "reason": "ARK Shoulder removed the MCP server and the setup in other AI apps; the messages stay until upstream catalogs are pruned" }
+  ]
 }

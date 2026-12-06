@@ -81,9 +81,7 @@ const TAB_GROUPS: TabGroup[] = [
     items: [
       { id: "ai_actions", icon: <Sparkles className="h-4 w-4" /> },
       { id: "context_strategy", icon: <Database className="h-4 w-4" /> },
-      { id: "personal_sources", icon: <BookOpen className="h-4 w-4" /> },
       { id: "live_notes", icon: <NotebookText className="h-4 w-4" /> },
-      { id: "other_apps", icon: <Plug className="h-4 w-4" /> },
       { id: "scenarios", icon: <Theater className="h-4 w-4" /> },
       { id: "noise_presets", icon: <Volume2 className="h-4 w-4" /> },
       { id: "confidence", icon: <BarChart2 className="h-4 w-4" /> },

@@ -41,7 +41,9 @@ const LOCAL_PROVIDERS: ProviderOption[] = [
   { value: "llm", requiresApiKey: false, isLocal: true, credentialKey: "" },
 ];
 
-const CLOUD_PROVIDERS: ProviderOption[] = [
+// ARK Shoulder: no cloud translation services (the text stays with the AI the
+// user chose). The entries are kept for reference only.
+const CLOUD_PROVIDER_CATALOG: ProviderOption[] = [
   {
     value: "microsoft",
     requiresApiKey: true,
@@ -65,6 +67,9 @@ const CLOUD_PROVIDERS: ProviderOption[] = [
     helpUrl: "https://www.deepl.com/pro-api",
   },
 ];
+
+void CLOUD_PROVIDER_CATALOG;
+const CLOUD_PROVIDERS: ProviderOption[] = [];
 
 const ALL_PROVIDERS: ProviderOption[] = [...LOCAL_PROVIDERS, ...CLOUD_PROVIDERS];
 
@@ -537,6 +542,7 @@ export function TranslationSettings() {
                 ))}
               </div>
             </SettingRow>
+            {CLOUD_PROVIDERS.length > 0 && (
             <SettingRow
               layout="stacked"
               label={t("provider.cloud.title")}
@@ -560,6 +566,7 @@ export function TranslationSettings() {
                 ))}
               </div>
             </SettingRow>
+            )}
           </SettingsSection>
 
           {/* ── API Key Configuration (cloud providers only) ── */}

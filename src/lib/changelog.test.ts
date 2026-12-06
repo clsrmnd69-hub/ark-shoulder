@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  changelogUrl,
   compareVersions,
   fetchReleaseNotes,
   formatReleaseDate,
@@ -121,18 +120,22 @@ describe("fetchReleaseNotes", () => {
     vi.unstubAllGlobals();
   });
 
-  it("reads the changelog of the exact release being installed", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, text: async () => SAMPLE });
+  it("reads the notes that come with the update, without any download", async () => {
+    const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
 
-    const notes = await fetchReleaseNotes("2.29.1", "2.34.0");
+    const notes = await fetchReleaseNotes("2.29.1", "2.34.0", SAMPLE);
 
-    expect(fetchMock.mock.calls[0][0]).toBe(changelogUrl("2.34.0"));
+    expect(fetchMock).not.toHaveBeenCalled();
     expect(notes.map((r) => r.version)).toEqual(["2.34.0", "2.33.0"]);
   });
 
-  it("fails on a bad response instead of showing no notes", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 404, text: async () => "" }));
-    await expect(fetchReleaseNotes("2.29.1", "9.9.9")).rejects.toThrow("404");
+  it("turns plain notes into one list for the new version", async () => {
+    const notes = await fetchReleaseNotes("0.1.0", "0.1.1", "- Faster suggestions\n- Fixed the panel");
+    expect(notes).toEqual([{ version: "0.1.1", date: null, sections: [{ title: "v0.1.1", items: ["Faster suggestions", "Fixed the panel"] }] }]);
+  });
+
+  it("fails when the update has no notes instead of showing an empty list", async () => {
+    await expect(fetchReleaseNotes("2.29.1", "9.9.9", "")).rejects.toThrow("no release notes");
   });
 });

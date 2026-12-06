@@ -63,6 +63,8 @@ export function isGlossaryId(id: string): id is GlossaryId {
 
 /** The link of a term, if it has one. */
 export function glossaryLink(id: GlossaryId): string | undefined {
+  // ARK Shoulder: no "Learn more" until our own repository (and its guides) exists.
+  if (!NEXQ_REPO_URL) return undefined;
   return (GLOSSARY[id] as GlossaryEntry).link;
 }
 

@@ -35,7 +35,6 @@ import { useTraySync } from "./hooks/useTraySync";
 import { useStealthCursor } from "./hooks/useStealthCursor";
 import { useUpdater } from "./hooks/useUpdater";
 import { useAgentFallbackToast } from "./hooks/useAgentFallbackToast";
-import { refreshCliModelsOnStart } from "./stores/agentStore";
 import { useTranslationStore } from "./stores/translationStore";
 import { useWindowPlacement } from "./hooks/useWindowPlacement";
 import { ActiveMeetingProvider } from "./components/ActiveMeetingProvider";
@@ -358,12 +357,6 @@ function App() {
   // Toast when Claude is unavailable and requests move to the fallback provider
   useAgentFallbackToast(windowLabel);
 
-  // Claude's model catalog: asked once per app start by the launcher (no
-  // model call); the overlay gets it through the persisted config store.
-  useEffect(() => {
-    if (configLoaded && windowLabel === "launcher") refreshCliModelsOnStart();
-  }, [configLoaded, windowLabel]);
-
   const previousView = useMeetingStore((s) => s.previousView);
 
   // Listen for Escape key to close settings
@@ -589,7 +582,7 @@ function App() {
         <UpdateDialog />
 
         {/* One-time "star NexQ" card after the fifth finished meeting (launcher only) */}
-        {windowLabel === "launcher" && <StarPrompt />}
+        {/* ARK Shoulder: no "star us on GitHub" prompt. */}
 
         {/* Demo mode: scenario picker modal + floating exit badge (loaded when asked for) */}
         {(pickerOpen || isDemoActive) && (

@@ -12,7 +12,6 @@ pub mod intelligence_commands;
 pub mod live_commands;
 pub mod llm_commands;
 pub mod log_commands;
-pub mod mcp_commands;
 pub mod meeting_chat_commands;
 pub mod meeting_commands;
 pub mod calendar_commands;

@@ -47,7 +47,6 @@
     "notification:default",
     "os:default",
     "process:default",
-    "shell:default",
     "store:default",
     "updater:default"
   ]

@@ -26,7 +26,7 @@ export interface ProviderChoice {
 // The online engines the first-run step offers (the local ones are chosen in the card above; the other
 // local engines, such as Whisper.cpp, are chosen in Settings). Each one's "where audio goes" line and
 // its help are in the wizard catalog under stt.online.provider.<value>.
-export const WIZARD_STT_PROVIDERS: ProviderChoice[] = [
+const ONLINE_STT_CATALOG: ProviderChoice[] = [
   { value: "web_speech", label: "Web Speech API", icon: <Globe className="h-4 w-4" />, requiresKey: false, free: true },
   { value: "deepgram", label: "Deepgram", icon: <Cloud className="h-4 w-4" />, requiresKey: true, free: false },
   { value: "whisper_api", label: "Whisper API", icon: <Cloud className="h-4 w-4" />, requiresKey: true, free: false },
@@ -34,6 +34,10 @@ export const WIZARD_STT_PROVIDERS: ProviderChoice[] = [
   { value: "groq_whisper", label: "Groq Whisper", icon: <Zap className="h-4 w-4" />, requiresKey: true, free: false },
   { value: "cartesia", label: "Cartesia", icon: <Cloud className="h-4 w-4" />, requiresKey: true, free: false },
 ];
+void ONLINE_STT_CATALOG;
+
+// ARK Shoulder: the audio never leaves the PC, so the first-run step offers no online engine.
+export const WIZARD_STT_PROVIDERS: ProviderChoice[] = [];
 
 const themProviders = WIZARD_STT_PROVIDERS.filter((p) => p.value !== "web_speech");
 
@@ -100,6 +104,7 @@ export function STTSetupStep() {
       <div className="w-full max-w-lg space-y-6">
         <LocalSpeechCard />
 
+        {WIZARD_STT_PROVIDERS.length > 0 && (
         <div>
           <div className="mb-1 flex items-center">
             <h3 className="text-sm font-semibold text-foreground">{t("stt.online.heading")}</h3>
@@ -132,6 +137,7 @@ export function STTSetupStep() {
             note={t("stt.online.themNoWebSpeech")}
           />
         </div>
+        )}
       </div>
     </div>
   );

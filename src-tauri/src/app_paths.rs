@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 /// The identifier of the real app (`tauri.conf.json`).
-pub const DEFAULT_IDENTIFIER: &str = "com.nexq.app";
+pub const DEFAULT_IDENTIFIER: &str = "it.arkshoulder.app";
 
 struct Resolved {
     /// Tauri's app data folder for this identifier.
@@ -131,7 +131,7 @@ pub fn local_root_impl(identifier: &str, env: &Env, isolate: bool) -> PathBuf {
     if isolate {
         return test_root().join("local");
     }
-    let base = env.localappdata.clone().unwrap_or_else(std::env::temp_dir).join("NexQ");
+    let base = env.localappdata.clone().unwrap_or_else(std::env::temp_dir).join("ARKShoulder");
     if identifier == DEFAULT_IDENTIFIER { base } else { base.join(identifier) }
 }
 
@@ -153,7 +153,7 @@ mod tests {
         let set = Some((data.as_path(), "com.nexq.test"));
         assert_eq!(recordings_impl(set, &env(), false), data.join("recordings"));
         assert_eq!(context_impl(set, &env(), false), data.join("context"));
-        assert_eq!(local_root_impl("com.nexq.test", &env(), false), PathBuf::from("L").join("NexQ").join("com.nexq.test"));
+        assert_eq!(local_root_impl("com.nexq.test", &env(), false), PathBuf::from("L").join("ARKShoulder").join("com.nexq.test"));
         // Not before init either, once the identifier is known to be another one.
         assert_ne!(recordings_impl(set, &env(), false), recordings_impl(None, &env(), false));
     }
@@ -161,15 +161,15 @@ mod tests {
     #[test]
     fn the_real_identifier_keeps_the_paths_it_always_had() {
         let e = env();
-        let data = PathBuf::from("R").join("com.nexq.app");
+        let data = PathBuf::from("R").join("it.arkshoulder.app");
         let real = Some((data.as_path(), DEFAULT_IDENTIFIER));
-        assert_eq!(recordings_impl(real, &e, false), PathBuf::from("R").join("com.nexq.app").join("recordings"));
+        assert_eq!(recordings_impl(real, &e, false), PathBuf::from("R").join("it.arkshoulder.app").join("recordings"));
         assert_eq!(recordings_impl(None, &e, false), recordings_impl(real, &e, false));
-        assert_eq!(context_impl(real, &e, false), PathBuf::from("R").join("com.nexq.app").join("context"));
-        assert_eq!(local_root_impl(DEFAULT_IDENTIFIER, &e, false), PathBuf::from("L").join("NexQ"));
+        assert_eq!(context_impl(real, &e, false), PathBuf::from("R").join("it.arkshoulder.app").join("context"));
+        assert_eq!(local_root_impl(DEFAULT_IDENTIFIER, &e, false), PathBuf::from("L").join("ARKShoulder"));
         // Without APPDATA: where they always went.
         let none = Env { appdata: None, localappdata: Some(PathBuf::from("L")), home: Some(PathBuf::from("H")) };
-        assert_eq!(recordings_impl(None, &none, false), PathBuf::from("H").join(".config").join("com.nexq.app").join("recordings"));
+        assert_eq!(recordings_impl(None, &none, false), PathBuf::from("H").join(".config").join("it.arkshoulder.app").join("recordings"));
         assert_eq!(context_impl(None, &none, false), PathBuf::from("H").join(".nexq").join("context"));
         // Tauri's own folder is the same one on Windows.
         if cfg!(windows) {
@@ -181,11 +181,11 @@ mod tests {
 
     #[test]
     fn a_unit_test_never_reaches_the_real_folders_even_with_the_real_identifier() {
-        let data = PathBuf::from("R").join("com.nexq.app");
+        let data = PathBuf::from("R").join("it.arkshoulder.app");
         let real = Some((data.as_path(), DEFAULT_IDENTIFIER));
         for path in [recordings_impl(real, &env(), true), context_impl(None, &env(), true), local_root_impl(DEFAULT_IDENTIFIER, &env(), true)] {
             assert!(path.starts_with(std::env::temp_dir()), "{path:?}");
-            assert!(!path.to_string_lossy().contains("com.nexq.app"), "{path:?}");
+            assert!(!path.to_string_lossy().contains("it.arkshoulder.app"), "{path:?}");
         }
         // And the functions the app calls are those isolated ones under cargo test.
         for path in [recordings_dir(), context_dir(), local_root()] {

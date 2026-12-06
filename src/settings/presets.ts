@@ -26,23 +26,8 @@ export type DeviceHint =
   | "default_output" // Default output device
   | "mic_2";         // Second mic (for in-person with two mics)
 
+// ARK Shoulder: only presets that keep the audio on the PC (no Web Speech, no cloud engine).
 export const BUILT_IN_PRESETS: MeetingPreset[] = [
-  {
-    // Windows Speech can't transcribe system audio (it only listens to the
-    // default mic), so the other side uses a local model instead.
-    id: "free",
-    name: "Free",
-    you: { hint: "default_mic", stt: "web_speech" },
-    them: { hint: "default_output", stt: "parakeet_tdt" },
-    requiresDownload: "parakeet_tdt",
-  },
-  {
-    id: "bestQuality",
-    name: "Best Quality",
-    you: { hint: "default_mic", stt: "web_speech" },
-    them: { hint: "default_output", stt: "deepgram" },
-    requiresKey: "deepgram",
-  },
   {
     id: "fullyOffline",
     name: "Fully Offline",
@@ -50,13 +35,6 @@ export const BUILT_IN_PRESETS: MeetingPreset[] = [
     you: { hint: "default_mic", stt: "sherpa_onnx" },
     them: { hint: "default_output", stt: "sherpa_onnx" },
     requiresDownload: "sherpa_onnx",
-  },
-  {
-    id: "allCloud",
-    name: "All Cloud",
-    you: { hint: "default_mic", stt: "deepgram" },
-    them: { hint: "default_output", stt: "deepgram" },
-    requiresKey: "deepgram",
   },
   {
     id: "localOnly",
@@ -69,7 +47,7 @@ export const BUILT_IN_PRESETS: MeetingPreset[] = [
   {
     id: "inPerson",
     name: "In-Person",
-    you: { hint: "default_mic", stt: "web_speech" },
+    you: { hint: "default_mic", stt: "parakeet_tdt" },
     them: { hint: "mic_2", stt: "parakeet_tdt" },
     requiresDownload: "parakeet_tdt",
   },

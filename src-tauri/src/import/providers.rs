@@ -27,6 +27,10 @@ pub const PARAKEET: &str = "parakeet_tdt";
 pub const ORT: &str = "ort_streaming";
 pub const SHERPA: &str = "sherpa_onnx";
 
+/// ARK Shoulder: recordings are never sent to a cloud service. Only the unit
+/// tests, which cover that code, still list and resolve the cloud options.
+const CLOUD_IMPORT: bool = cfg!(test);
+
 /// A model on this PC.
 #[derive(Debug, Clone)]
 pub struct LocalModel {
@@ -201,28 +205,30 @@ pub fn listing(inv: &Inventory, language: &str, preferred: Option<(&str, Option<
 pub fn coded_options(inv: &Inventory, language: &str) -> Vec<CodedOption> {
     let mut out = Vec::new();
 
-    // Cloud
-    let dg_model = if inv.deepgram_model.is_empty() { "nova-3" } else { inv.deepgram_model.as_str() };
-    out.push(cloud_option(
-        DEEPGRAM,
-        Some(dg_model.to_string()),
-        format!("Deepgram ({dg_model})"),
-        UserError::new("import.detailDeepgram").with("service", "Deepgram"),
-        true,
-        has(&inv.deepgram_key),
-        UserError::new("import.needKey").with("service", "Deepgram"),
-    ));
-    let groq_model = if inv.groq_model.is_empty() { "whisper-large-v3-turbo" } else { inv.groq_model.as_str() };
-    out.push(cloud_option(GROQ, Some(groq_model.to_string()), format!("Groq ({groq_model})"), UserError::new("import.detailFastCloud").with("service", "Groq"), false, has(&inv.groq_key), UserError::new("import.needKey").with("service", "Groq")));
-    match custom_endpoint(&inv.openai) {
-        Some(base) => {
-            let host = host_of(&base);
-            let model = inv.openai.model.clone().filter(|m| !m.trim().is_empty()).unwrap_or_else(|| crate::stt::whisper_api::DEFAULT_MODEL.to_string());
-            out.push(cloud_option(OPENAI, Some(model.clone()), format!("Whisper server {host} ({model})"), UserError::new("import.detailSentTo").with("service", host.as_str()), false, true, UserError::new("import.needKey").with("service", host.as_str())));
-        }
-        None => {
-            let model = inv.openai.model.clone().filter(|m| !m.trim().is_empty()).unwrap_or_else(|| crate::stt::whisper_api::DEFAULT_MODEL.to_string());
-            out.push(cloud_option(OPENAI, Some(model.clone()), format!("OpenAI ({model})"), UserError::new("import.detailSentTo").with("service", "OpenAI"), false, has(&inv.openai.openai_key), UserError::new("import.needKey").with("service", "OpenAI")));
+    // Cloud (never in ARK Shoulder, see CLOUD_IMPORT)
+    if CLOUD_IMPORT {
+        let dg_model = if inv.deepgram_model.is_empty() { "nova-3" } else { inv.deepgram_model.as_str() };
+        out.push(cloud_option(
+            DEEPGRAM,
+            Some(dg_model.to_string()),
+            format!("Deepgram ({dg_model})"),
+            UserError::new("import.detailDeepgram").with("service", "Deepgram"),
+            true,
+            has(&inv.deepgram_key),
+            UserError::new("import.needKey").with("service", "Deepgram"),
+        ));
+        let groq_model = if inv.groq_model.is_empty() { "whisper-large-v3-turbo" } else { inv.groq_model.as_str() };
+        out.push(cloud_option(GROQ, Some(groq_model.to_string()), format!("Groq ({groq_model})"), UserError::new("import.detailFastCloud").with("service", "Groq"), false, has(&inv.groq_key), UserError::new("import.needKey").with("service", "Groq")));
+        match custom_endpoint(&inv.openai) {
+            Some(base) => {
+                let host = host_of(&base);
+                let model = inv.openai.model.clone().filter(|m| !m.trim().is_empty()).unwrap_or_else(|| crate::stt::whisper_api::DEFAULT_MODEL.to_string());
+                out.push(cloud_option(OPENAI, Some(model.clone()), format!("Whisper server {host} ({model})"), UserError::new("import.detailSentTo").with("service", host.as_str()), false, true, UserError::new("import.needKey").with("service", host.as_str())));
+            }
+            None => {
+                let model = inv.openai.model.clone().filter(|m| !m.trim().is_empty()).unwrap_or_else(|| crate::stt::whisper_api::DEFAULT_MODEL.to_string());
+                out.push(cloud_option(OPENAI, Some(model.clone()), format!("OpenAI ({model})"), UserError::new("import.detailSentTo").with("service", "OpenAI"), false, has(&inv.openai.openai_key), UserError::new("import.needKey").with("service", "OpenAI")));
+            }
         }
     }
 
@@ -368,6 +374,9 @@ pub fn whisper_language(language: &str) -> Option<String> {
 
 /// The provider the user chose, ready to run. `Err` is a sentence for the dialog or the failed job.
 pub fn resolve(inv: &Inventory, choice: &ProviderChoice, language: &str, vocabulary: &[String]) -> Result<FileProvider, UserError> {
+    if !CLOUD_IMPORT && matches!(choice.id.as_str(), DEEPGRAM | GROQ | OPENAI) {
+        return Err(UserError::new("import.providerNotAvailable"));
+    }
     match choice.id.as_str() {
         DEEPGRAM => {
             let api_key = inv.deepgram_key.clone().filter(|k| !k.trim().is_empty()).ok_or_else(|| UserError::new("import.needKey").with("service", "Deepgram"))?;
