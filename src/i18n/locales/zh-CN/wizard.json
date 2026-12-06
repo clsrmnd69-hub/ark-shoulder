@@ -200,7 +200,7 @@
       "anthropic": "把你的问题和会议文本发送到 Anthropic 的服务器以获得回答。需要你自己的 Anthropic API 密钥。",
       "openai": "把你的问题和会议文本发送到 OpenAI 的服务器以获得回答。需要你自己的 OpenAI API 密钥。",
       "groq": "把你的问题和会议文本发送到 Groq 的服务器以获得回答。需要你自己的 Groq API 密钥。",
-      "grok": "Sends your questions and the meeting text to xAI's servers for an answer. You need your own xAI API key."
+      "grok": "把你的问题和会议文本发送到 xAI 的服务器以获得回答。需要你自己的 xAI API 密钥。"
     },
     "apiKey": "API 密钥",
     "apiKeyHelp": "你在此提供商的密钥。ARK Shoulder 把它保存在此电脑的 {{store}}中，并且只发送给该提供商。",

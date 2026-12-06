@@ -75,6 +75,8 @@ async function emit(e: ModelDownloadProgress) {
 
 async function freshInstall() {
   saved.clear();
+  // English, as in App.test.tsx: the default (Italian) would switch the screens on load.
+  saved.set("uiLanguage", "en");
   useConfigStore.setState({ meetingAudioConfig: null, _loaded: false });
   await useConfigStore.getState().loadConfig();
 }
@@ -96,7 +98,7 @@ afterEach(() => {
 });
 
 describe("speech step on a fresh install", () => {
-  it("leads with 'On this PC (recommended)' and both sides already on Parakeet, the online engines below", async () => {
+  it("leads with 'On this PC (recommended)' and both sides already on Parakeet, with no online engine", async () => {
     await freshInstall();
     render(<STTSetupStep />);
     const local = await screen.findByRole("region", { name: /On this PC \(recommended\)/ });
@@ -105,9 +107,8 @@ describe("speech step on a fresh install", () => {
     expect(local).toHaveTextContent("465 MB, 25 languages");
     expect(local).toHaveTextContent("English, 100 MB");
     expect(local).toHaveTextContent("Used for You and Them.");
-    // the local card comes before the online heading in the page
-    const all = document.body.textContent ?? "";
-    expect(all.indexOf("On this PC (recommended)")).toBeLessThan(all.indexOf("Or send audio to an online service"));
+    // ARK Shoulder: online engines tolti: there is no online section after the local card.
+    expect(document.body.textContent ?? "").not.toContain("Or send audio to an online service");
     const cfg = useConfigStore.getState().meetingAudioConfig!;
     expect([cfg.you.stt_provider, cfg.them.stt_provider]).toEqual(["parakeet_tdt", "parakeet_tdt"]);
   });
@@ -118,73 +119,19 @@ describe("speech step on a fresh install", () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("no network in this test"));
     render(<STTSetupStep />);
     await screen.findByRole("region", { name: /On this PC/ });
-    await waitFor(() => expect(screen.getAllByRole("img", { name: "API key missing" }).length).toBeGreaterThan(0));
     expect(net.download).not.toHaveBeenCalled();
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(JSON.stringify(useConfigStore.getState().meetingAudioConfig)).toBe(before);
-    for (const radio of screen.getAllByRole("radio", { name: /Deepgram|Web Speech|Whisper API|Groq|Cartesia|Azure/ })) {
-      expect(radio).toHaveAttribute("aria-checked", "false");
-    }
+    // ARK Shoulder: online engines tolti: none is offered at all.
+    expect(screen.queryAllByRole("radio", { name: /Deepgram|Web Speech|Whisper API|Groq|Cartesia|Azure/ })).toEqual([]);
   });
 
-  it("says where the audio goes for every online engine, Web Speech included", async () => {
+  // ARK Shoulder: online engines tolti (where the audio goes, Web Speech for Them, picking one, key notes).
+  it("offers only the model choice: no radio group for an online engine on either side", async () => {
     await freshInstall();
     render(<STTSetupStep />);
     await screen.findByRole("region", { name: /On this PC/ });
-    const where: Array<[RegExp, RegExp]> = [
-      [/Web Speech API/, /microphone audio goes to an online speech service/],
-      [/Deepgram/, /Audio goes to Deepgram, online/],
-      [/Whisper API/, /Audio goes to OpenAI/],
-      [/Azure MAI Streaming/, /Audio goes to Microsoft Azure/],
-      [/Groq Whisper/, /Audio goes to Groq/],
-      [/Cartesia/, /Audio goes to Cartesia/],
-    ];
-    for (const [name, line] of where) {
-      const radios = screen.getAllByRole("radio", { name });
-      expect(radios.length).toBeGreaterThan(0);
-      expect(radios[0]).toHaveTextContent(line);
-    }
-    const mai = screen.getAllByRole("radio", { name: /Azure MAI Streaming/ });
-    expect(mai).toHaveLength(2);
-    for (const choice of mai) expect(choice).toHaveTextContent("Public Preview");
-  });
-
-  it("Web Speech is not offered for Them", async () => {
-    await freshInstall();
-    render(<STTSetupStep />);
-    const groups = await screen.findAllByRole("radiogroup");
-    // the model group, You, Them
-    expect(groups).toHaveLength(3);
-    expect(within(groups[1]).getByRole("radio", { name: /Web Speech API/ })).toBeInTheDocument();
-    expect(within(groups[2]).queryByRole("radio", { name: /Web Speech API/ })).toBeNull();
-    expect(screen.getByText(/Web Speech is not offered for Them/)).toBeInTheDocument();
-  });
-
-  it("picking an online engine for one side changes only that side, on a click", async () => {
-    await freshInstall();
-    render(<STTSetupStep />);
-    const groups = await screen.findAllByRole("radiogroup");
-    fireEvent.click(within(groups[2]).getByRole("radio", { name: /Deepgram/ }));
-    const cfg = useConfigStore.getState().meetingAudioConfig!;
-    expect(cfg.them.stt_provider).toBe("deepgram");
-    expect(cfg.them.local_model_id).toBeUndefined();
-    expect(cfg.you.stt_provider).toBe("parakeet_tdt");
-    expect(cfg.you.local_model_id).toBe(LARGE);
-    expect(await screen.findByText(/Deepgram needs an API key/)).toHaveTextContent("Or use the on this PC option above");
-    expect(screen.getByText("Used for You only. Them is set to an online service below.")).toBeInTheDocument();
-    // the button brings Them back
-    fireEvent.click(screen.getByRole("button", { name: "Use it for both sides" }));
-    expect(useConfigStore.getState().meetingAudioConfig!.them.stt_provider).toBe("parakeet_tdt");
-  });
-
-  it("shows no missing-key note when the key is saved", async () => {
-    net.keys.deepgram = true;
-    await freshInstall();
-    render(<STTSetupStep />);
-    const groups = await screen.findAllByRole("radiogroup");
-    fireEvent.click(within(groups[2]).getByRole("radio", { name: /Deepgram/ }));
-    await screen.findAllByRole("img", { name: "API key saved" });
-    expect(screen.queryByText(/needs an API key/)).toBeNull();
+    expect(screen.getAllByRole("radiogroup")).toHaveLength(1);
   });
 
   it("choosing the smaller model puts both sides on it", async () => {
@@ -323,17 +270,15 @@ describe("a config saved by an earlier version", () => {
     it(`${name}: the step shows what was saved, opening it changes nothing, and nothing is downloaded`, async () => {
       saved.clear();
       for (const [k, v] of make()) saved.set(k, structuredClone(v));
+      saved.set("uiLanguage", "en");
       useConfigStore.setState({ meetingAudioConfig: null, _loaded: false });
       await useConfigStore.getState().loadConfig();
       const before = JSON.stringify(useConfigStore.getState().meetingAudioConfig);
       expect(JSON.parse(before)).toEqual(make().get("meetingAudioConfig"));
 
       render(<STTSetupStep />);
-      const groups = await screen.findAllByRole("radiogroup");
-      expect(within(groups[1]).getByRole("radio", { name: /Web Speech API/ })).toHaveAttribute("aria-checked", "true");
-      expect(within(groups[2]).getByRole("radio", { name: /Deepgram/ })).toHaveAttribute("aria-checked", "true");
-      expect(screen.getByText("Not used yet. Both sides are set to an online service below.")).toBeInTheDocument();
-      await waitFor(() => expect(screen.getAllByRole("img", { name: /API key/ }).length).toBeGreaterThan(0));
+      await screen.findByRole("region", { name: /On this PC/ });
+      // ARK Shoulder: online engines tolti: the saved ones are not shown as choices, and not changed either.
       expect(JSON.stringify(useConfigStore.getState().meetingAudioConfig)).toBe(before);
       expect(net.download).not.toHaveBeenCalled();
     });

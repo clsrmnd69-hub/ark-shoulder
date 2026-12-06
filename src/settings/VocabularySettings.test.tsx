@@ -110,7 +110,7 @@ describe("VocabularySettings", () => {
     backend({ "": ["ARK Shoulder"] });
     render(<VocabularySettings />);
     await screen.findByText("ARK Shoulder");
-    await user.type(addBox(), "nexq{Enter}");
+    await user.type(addBox(), "ark shoulder{Enter}");
     expect(screen.getByRole("status")).toHaveTextContent("1 duplicate skipped");
     expect(ipc.set).not.toHaveBeenCalled();
   });

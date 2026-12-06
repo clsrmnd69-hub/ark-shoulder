@@ -41,9 +41,9 @@ describe("first-run STT step vs. the load-time migration", () => {
   });
   afterEach(() => vi.restoreAllMocks());
 
-  it("offers Azure MAI Streaming with its preview designation", async () => {
-    const mai = (await wizardChoices()).find((provider) => provider.value === "azure_mai_streaming");
-    expect(mai).toMatchObject({ label: "Azure MAI Streaming", requiresKey: true, preview: true });
+  // ARK Shoulder: online speech engines tolti (Azure MAI incluso): the step offers none.
+  it("offers no online engine", async () => {
+    expect(await wizardChoices()).toEqual([]);
   });
 
   it("keeps every engine it offers for You after the next launch", async () => {

@@ -42,36 +42,20 @@ beforeEach(() => {
   ipc.listOpusMtModels.mockResolvedValue([]);
   ipc.setTranslationProvider.mockResolvedValue(undefined);
   ipc.testTranslationConnection.mockResolvedValue({ connected: true, language_count: 30, response_ms: 120, error: null });
-  useTranslationStore.setState({ provider: "microsoft" });
+  // ARK Shoulder: cloud translation tolta (Microsoft, Google, DeepL); OPUS-MT is the active provider here.
+  useTranslationStore.setState({ provider: "opus-mt" });
 });
 afterEach(cleanup);
 
 describe("Translation settings help coverage", () => {
-  it("cloud provider with no key", async () => {
+  it("the local providers, with no key to ask for", async () => {
     const { container } = await renderTab();
+    expect(container.querySelector("input[type=password]")).toBeNull();
     expectHelpOnEveryControl(container);
   });
 
-  it("cloud provider with a typed key (Save & Test) and the key shown", async () => {
+  it("the LLM provider with Make Active offered", async () => {
     const { container } = await renderTab();
-    fireEvent.change(container.querySelector("input[type=password]")!, { target: { value: "abc" } });
-    fireEvent.click(screen.getByRole("button", { name: "Show API key" }));
-    expect(screen.getByRole("button", { name: /Save & Test/ })).toBeInTheDocument();
-    expectHelpOnEveryControl(container);
-  });
-
-  it("cloud provider with a stored key (Test Connection and Clear)", async () => {
-    ipc.hasApiKey.mockResolvedValue(true);
-    ipc.getApiKey.mockResolvedValue("stored");
-    const { container } = await renderTab();
-    expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
-    expectHelpOnEveryControl(container);
-  });
-
-  it("DeepL (no region) and the LLM provider with Make Active offered", async () => {
-    const { container } = await renderTab();
-    fireEvent.click(screen.getByRole("button", { name: /DeepL/ }));
-    expectHelpOnEveryControl(container);
     fireEvent.click(screen.getByRole("button", { name: /LLM Translation/ }));
     expect(screen.getByRole("button", { name: /Make Active/ })).toBeInTheDocument();
     expectHelpOnEveryControl(container);

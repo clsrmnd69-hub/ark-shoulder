@@ -200,7 +200,7 @@
       "anthropic": "Envía tus preguntas y el texto de la reunión a los servidores de Anthropic para obtener una respuesta. Necesita tu propia clave de API de Anthropic.",
       "openai": "Envía tus preguntas y el texto de la reunión a los servidores de OpenAI para obtener una respuesta. Necesita tu propia clave de API de OpenAI.",
       "groq": "Envía tus preguntas y el texto de la reunión a los servidores de Groq para obtener una respuesta. Necesita tu propia clave de API de Groq.",
-      "grok": "Sends your questions and the meeting text to xAI's servers for an answer. You need your own xAI API key."
+      "grok": "Envía tus preguntas y el texto de la reunión a los servidores de xAI para obtener una respuesta. Necesita tu propia clave de API de xAI."
     },
     "apiKey": "Clave de API",
     "apiKeyHelp": "Tu clave de este proveedor. ARK Shoulder la guarda {{store}} de este PC y solo la envía a ese proveedor.",

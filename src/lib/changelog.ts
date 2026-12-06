@@ -35,8 +35,10 @@ export function releasesBetween(
  */
 export async function fetchReleaseNotes(from: string, to: string, notes?: string | null): Promise<ChangelogRelease[]> {
   if (!notes || !notes.trim()) throw new Error("changelog:empty");
-  const parsed = releasesBetween(parseChangelog(notes), from, to);
-  if (parsed.length > 0) return parsed;
+  // Notes written as a changelog list only the releases in the jump (none: the dialog says so),
+  // never their raw markdown.
+  const all = parseChangelog(notes);
+  if (all.length > 0) return releasesBetween(all, from, to);
   const items = notes
     .split(/\r?\n/)
     .map((line) => line.replace(/^\s*[-*]\s+/, "").trim())

@@ -16,6 +16,8 @@ function startingAs(default_scenario: AIScenario) {
 }
 
 beforeEach(() => {
+  // jsdom reports the OS it runs on; on a Linux test machine detection would be switched off. The app ships for Windows.
+  vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 (Windows NT 10.0; Win64; x64)");
   useScenarioStore.setState({
     customScenarios: [{ id: "custom_1", name: "Board review", is_custom: true } as ScenarioTemplate],
   });
@@ -23,6 +25,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
   startingAs("team_meeting");
   useScenarioStore.setState({ customScenarios: [] });
 });

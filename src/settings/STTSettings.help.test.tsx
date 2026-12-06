@@ -3,7 +3,7 @@
 // (Audio & Devices, the footer chips) still carry as constants.
 
 import "@testing-library/jest-dom/vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 // @ts-ignore node typings are not part of the app's tsconfig
 import { readFileSync } from "node:fs";
@@ -110,18 +110,7 @@ describe("STT settings: help on every control (no allowlist)", () => {
     });
   }
 
-  it("a saved key shows Clear, and a typed key shows Save & Test", async () => {
-    creds.map.set("deepgram", "dg-key");
-    use("deepgram");
-    const { container } = render(<STTSettings />);
-    await screen.findByRole("button", { name: "Clear" });
-    expectHelpOnEveryControl(container, {});
-    fireEvent.change(screen.getByLabelText("API Key", { selector: "input" }), { target: { value: "dg-new" } });
-    await screen.findByRole("button", { name: "Save & Test" });
-    expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
-    expectHelpOnEveryControl(container, {});
-  });
-
+  // ARK Shoulder: API key fields of the cloud engines tolti (trascrizione in cloud).
   it("Deepgram shows every row in one flat list, and with Flux", async () => {
     use("deepgram");
     const { container } = render(<STTSettings />);
@@ -167,16 +156,7 @@ describe("STT settings: help on every control (no allowlist)", () => {
     expectHelpOnEveryControl(container, {});
   });
 
-  it("Whisper API with your own server (optional key, http warning)", async () => {
-    creds.map.set("whisper_api_base_url", "http://192.168.1.20:8000/v1");
-    creds.map.set("whisper_api_custom_key", "server-key");
-    use("whisper_api");
-    const { container } = render(<STTSettings />);
-    await screen.findByText(/the key is sent unencrypted/);
-    expect(screen.getByLabelText("API key for this server (optional)", { selector: "input" })).toBeInTheDocument();
-    expectHelpOnEveryControl(container, {});
-  });
-
+  // ARK Shoulder: Whisper API (own server, key, http warning) tolto con la trascrizione in cloud.
   it("Auto-detect warnings", async () => {
     use("web_speech", { sttLanguage: "auto" });
     const { container } = render(<STTSettings />);

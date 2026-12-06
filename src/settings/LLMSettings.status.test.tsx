@@ -4,7 +4,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ClaudeCliStatus, ClaudeModelInfo } from "../lib/types";
+import type { ClaudeCliStatus } from "../lib/types";
 
 vi.mock("@tauri-apps/api/event", () => ({ listen: async () => () => {} }));
 vi.mock("@tauri-apps/api/core", () => ({ invoke: async () => null }));
@@ -12,6 +12,14 @@ vi.mock("@tauri-apps/plugin-store", () => ({
   load: async () => ({ set: async () => {}, get: async () => undefined, onKeyChange: async () => () => {} }),
 }));
 vi.mock("@tauri-apps/plugin-shell", () => ({ open: vi.fn() }));
+
+// ARK Shoulder: "Sign in with ChatGPT" (chatgpt_plan) is the subscription provider; CLI agents are removed.
+const siwc = vi.hoisted(() => ({ signedIn: true }));
+vi.mock("../lib/siwc", () => ({
+  siwcStatus: async () => ({ signed_in: siwc.signedIn, account: siwc.signedIn ? "me@example.com" : null }),
+  siwcSignIn: async () => ({ signed_in: true, account: "me@example.com" }),
+  siwcSignOut: async () => ({ signed_in: false, account: null }),
+}));
 
 const ipc = vi.hoisted(() => ({
   cliAgentStatus: vi.fn(),
@@ -43,20 +51,6 @@ const LOGGED_IN: ClaudeCliStatus = {
   auth: { logged_in: true, auth_method: "claude.ai", subscription_type: "max", email: "me@example.com", login: "subscription" },
   npm_only: false, required_version: null,
 };
-const NOT_INSTALLED: ClaudeCliStatus = { installed: false, binary_path: null, version: null, auth: null, npm_only: false, required_version: null };
-const CODEX_MODEL: ClaudeModelInfo = {
-  value: "gpt-6-sol",
-  resolved_model: "gpt-6-sol",
-  display_name: "GPT-6 Sol",
-  description: "",
-  supports_effort: true,
-  effort_levels: ["low", "medium", "high"],
-  default_effort: "medium",
-};
-const LOGGED_OUT: ClaudeCliStatus = {
-  ...LOGGED_IN,
-  auth: { logged_in: false, auth_method: "none", subscription_type: null, email: null, login: "logged_out" },
-};
 
 /** Which local servers answer, by provider_type. */
 let localUp: Record<string, boolean>;
@@ -78,6 +72,7 @@ describe("LLM provider cards: in use, viewing, status", () => {
       customLlmBaseUrl: "",
     });
     ipc.cliAgentStatus.mockReset().mockResolvedValue(LOGGED_IN);
+    siwc.signedIn = true;
     ipc.testLLMConnection
       .mockReset()
       .mockImplementation(async (json: string) => localUp[JSON.parse(json).provider_type] ?? false);
@@ -99,14 +94,15 @@ describe("LLM provider cards: in use, viewing, status", () => {
     expect(screen.getByText(/In use: Groq · llama-3\.3-70b/)).toBeInTheDocument();
   });
 
-  it("marks exactly the provider in use with an In use pill (Claude subscription)", async () => {
-    useConfigStore.setState({ llmProvider: "claude_cli", llmModel: "haiku" });
+  it("marks exactly the provider in use with an In use pill (ChatGPT plan)", async () => {
+    useConfigStore.setState({ llmProvider: "chatgpt_plan", llmModel: "gpt-5" });
     render(<LLMSettings />);
     await screen.findByText("Not running");
     expect(screen.getAllByText("In use")).toHaveLength(1);
-    expect(within(card(/^Claude\b/)).getByText("In use")).toBeInTheDocument();
+    expect(within(card(/^ChatGPT\b/)).getByText("In use")).toBeInTheDocument();
+    await waitFor(() => expect(card(/^ChatGPT\b/)).toHaveAttribute("aria-label", "ChatGPT, ready, in use"));
     expect(card(/^Groq\b/)).toHaveAttribute("aria-label", "Groq, ready, not in use");
-    expect(screen.getByText(/In use: Claude \(subscription\) · Fast:/)).toBeInTheDocument();
+    expect(screen.getByText(/In use: ChatGPT · gpt-5/)).toBeInTheDocument();
   });
 
   it("never uses the word Active", async () => {
@@ -118,10 +114,10 @@ describe("LLM provider cards: in use, viewing, status", () => {
   });
 
   it("viewing a provider that isn't in use says what ARK Shoulder is using, with the switch right there", async () => {
-    useConfigStore.setState({ llmProvider: "claude_cli", llmModel: "haiku" });
+    useConfigStore.setState({ llmProvider: "chatgpt_plan", llmModel: "gpt-5" });
     render(<LLMSettings />);
     fireEvent.click(card(/^Ollama\b/));
-    expect(screen.getByText("Viewing Ollama. ARK Shoulder is using Claude (subscription).")).toBeInTheDocument();
+    expect(screen.getByText("Viewing Ollama. ARK Shoulder is using ChatGPT.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Use Ollama" })).toBeEnabled();
     // Viewing is a quiet ring, not the In use pill.
     expect(card(/^Ollama\b/)).toHaveAttribute("aria-pressed", "true");
@@ -134,11 +130,13 @@ describe("LLM provider cards: in use, viewing, status", () => {
     expect(screen.queryByText(/^Viewing /)).not.toBeInTheDocument();
   });
 
-  it("viewing Claude while another provider is in use says so", async () => {
+  it("viewing ChatGPT while another provider is in use says so, with its sign-in card", async () => {
+    siwc.signedIn = false;
     render(<LLMSettings />);
-    fireEvent.click(card(/^Claude\b/));
-    expect(await screen.findByText("Viewing Claude. ARK Shoulder is using Groq.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Use Claude" })).toBeInTheDocument();
+    fireEvent.click(card(/^ChatGPT\b/));
+    expect(await screen.findByText("Viewing ChatGPT. ARK Shoulder is using Groq.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Use ChatGPT" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Sign in with ChatGPT" })).toBeInTheDocument();
   });
 
   it("shows No key, Ready, Not running and Not set up from the provider itself", async () => {
@@ -193,40 +191,28 @@ describe("LLM provider cards: in use, viewing, status", () => {
     }
   });
 
-  it("Claude connected but not in use is Connected, not In use", async () => {
+  it("ChatGPT signed in but not in use is Ready, not In use", async () => {
     render(<LLMSettings />);
-    await waitFor(() => expect(within(card(/^Claude\b/)).getByText("Connected")).toBeInTheDocument());
-    expect(card(/^Claude\b/)).toHaveAttribute("aria-label", "Claude, connected, not in use");
-    expect(within(card(/^Claude\b/)).queryByText("In use")).not.toBeInTheDocument();
+    await waitFor(() => expect(within(card(/^ChatGPT\b/)).getByText("Ready")).toBeInTheDocument());
+    expect(card(/^ChatGPT\b/)).toHaveAttribute("aria-label", "ChatGPT, ready, not in use");
+    expect(within(card(/^ChatGPT\b/)).queryByText("In use")).not.toBeInTheDocument();
   });
 
-  it("Claude logged out reads Logged out, whether or not it is in use", async () => {
-    ipc.cliAgentStatus.mockResolvedValue(LOGGED_OUT);
+  it("ChatGPT not signed in reads Not signed in, whether or not it is in use", async () => {
+    siwc.signedIn = false;
+    useConfigStore.setState({ llmProvider: "chatgpt_plan", llmModel: "gpt-5" });
     render(<LLMSettings />);
-    await waitFor(() => expect(within(card(/^Claude\b/)).getByText("Logged out")).toBeInTheDocument());
-    expect(card(/^Claude\b/)).toHaveAttribute("aria-label", "Claude, logged out, not in use");
+    await waitFor(() => expect(within(card(/^ChatGPT\b/)).getByText("Not signed in")).toBeInTheDocument());
+    expect(card(/^ChatGPT\b/)).toHaveAttribute("aria-label", "ChatGPT, not signed in, in use");
   });
 
-  it("Antigravity and Codex are real tiles that read their own status, not Coming soon", async () => {
-    ipc.cliAgentStatus.mockImplementation(async (kind: string) =>
-      kind === "claude_cli" ? LOGGED_IN : NOT_INSTALLED,
-    );
+  // ARK Shoulder: CLI agents (Claude Code, Codex, Antigravity, OpenCode) removed: no tiles, no Fast/Deep banner.
+  it("offers no CLI agent tile, even when one is installed and logged in", async () => {
     render(<LLMSettings />);
-    await waitFor(() => expect(within(card(/^Antigravity\b/)).getByText("Not installed")).toBeInTheDocument());
-    expect(within(card(/^Codex\b/)).getByText("Not installed")).toBeInTheDocument();
-    expect(screen.queryByText("Coming soon")).not.toBeInTheDocument();
-    expect(card(/^Codex\b/)).not.toBeDisabled();
-  });
-
-  it("the In use banner names the active agent with its Fast and Deep models", async () => {
-    useConfigStore.setState({
-      llmProvider: "codex_cli",
-      llmModel: "",
-      cliAgentModels: { codex_cli: [CODEX_MODEL] },
-    });
-    render(<LLMSettings />);
-    expect(screen.getByText(/In use: Codex \(subscription\) · Fast: GPT-6 Sol · Low · Deep: GPT-6 Sol · Medium/)).toBeInTheDocument();
-    expect(within(card(/^Codex\b/)).getByText("In use")).toBeInTheDocument();
+    await screen.findByText("Not running");
+    for (const name of [/^Claude\b/, /^Codex\b/, /^Antigravity\b/, /^OpenCode\b/]) {
+      expect(screen.queryByRole("button", { name })).not.toBeInTheDocument();
+    }
   });
 });
 

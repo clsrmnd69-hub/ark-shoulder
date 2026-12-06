@@ -7,7 +7,7 @@ import { useT } from "../i18n";
 import { backendTextNow } from "../lib/backendMessage";
 import { siwcSignIn, siwcSignOut, siwcStatus, type SiwcStatus } from "../lib/siwc";
 import { showToast } from "../stores/toastStore";
-import { Button } from "../ui";
+import { Button, HelpTip, TruncatedText } from "../ui";
 import { SettingsSection } from "./SettingsSection";
 
 interface Props {
@@ -73,7 +73,7 @@ export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey }: Props
 
   return (
     <SettingsSection title={t("chatgpt.title")}>
-      <div className="space-y-4">
+      <div data-help-row="" className="space-y-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-2.5">
             {connected ? (
@@ -81,15 +81,20 @@ export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey }: Props
             ) : (
               <span className="h-2 w-2 shrink-0 rounded-full bg-muted-foreground/40" aria-hidden />
             )}
-            <p className="truncate text-sm text-foreground" aria-live="polite">
-              {waiting
-                ? t("chatgpt.waiting")
-                : connected
-                  ? status?.account
-                    ? t("chatgpt.signedInAs", { account: status.account })
-                    : t("chatgpt.signedIn")
-                  : t("chatgpt.notSignedIn")}
-            </p>
+            <TruncatedText
+              as="p"
+              className="text-sm text-foreground"
+              aria-live="polite"
+              text={
+                waiting
+                  ? t("chatgpt.waiting")
+                  : connected
+                    ? status?.account
+                      ? t("chatgpt.signedInAs", { account: status.account })
+                      : t("chatgpt.signedIn")
+                    : t("chatgpt.notSignedIn")
+              }
+            />
           </div>
           {waiting ? (
             <div className="flex shrink-0 items-center gap-2">
@@ -108,6 +113,7 @@ export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey }: Props
               {t("chatgpt.signIn")}
             </Button>
           )}
+          <HelpTip label={t("chatgpt.title")} body={t("chatgpt.help")} />
         </div>
         <p className="text-xs leading-relaxed text-muted-foreground">{t("chatgpt.privacy")}</p>
         <p className="text-xs leading-relaxed text-muted-foreground">

@@ -1,6 +1,6 @@
 // ARK Shoulder: "Sign in with ChatGPT" (the user's own ChatGPT plan, official OpenAI flow).
 // The tokens never reach the window: the backend keeps them in the Windows Credential Manager.
-import { invoke } from "@tauri-apps/api/core";
+import { invoke } from "./invoke";
 
 export interface SiwcStatus {
   signed_in: boolean;

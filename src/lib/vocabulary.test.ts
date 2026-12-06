@@ -26,7 +26,7 @@ describe("cleanTerm", () => {
 
 describe("previewTerms", () => {
   it("counts added, duplicate (case-insensitive) and invalid terms", () => {
-    const r = previewTerms(["ARK Shoulder", "nexq", " NEXQ ", "Zoom", "", "x".repeat(101)], []);
+    const r = previewTerms(["ARK Shoulder", "ark shoulder", " ARK  SHOULDER ", "Zoom", "", "x".repeat(101)], []);
     expect(r.terms).toEqual(["ARK Shoulder", "Zoom"]);
     expect([r.added, r.duplicates, r.invalid, r.overLimit]).toEqual([2, 2, 2, 0]);
   });
@@ -95,7 +95,7 @@ describe("parseTermsCsv", () => {
 describe("previewCsv", () => {
   it("previews a file with a BOM, quotes, duplicates and invalid rows", () => {
     const text =
-      "﻿term\r\nARK Shoulder\r\n\"Acme, Inc.\"\r\nnexq\r\n\"\"\r\n" + "x".repeat(101) + "\r\nZoom\r\n";
+      "﻿term\r\nARK Shoulder\r\n\"Acme, Inc.\"\r\nark shoulder\r\n\"\"\r\n" + "x".repeat(101) + "\r\nZoom\r\n";
     const r = previewCsv(text, ["zoom"]);
     expect(r.terms).toEqual(["ARK Shoulder", "Acme, Inc."]);
     expect([r.added, r.duplicates, r.invalid]).toEqual([2, 2, 2]);

@@ -527,6 +527,8 @@ describe("configStore: a saved STT config loads exactly as saved", () => {
         for (const themInput of [true, false]) {
           for (const modelsPresent of [true, false]) {
             saved.clear();
+            // English, as in the other tests: the Italian default would load its catalogs again on every launch.
+            saved.set("uiLanguage", "en");
             invoke.mockImplementation(async (cmd: string) => (cmd === "list_local_stt_engines" ? engines(modelsPresent) : null));
             const config = v310(side("You", youProvider, true), side("Them", themProvider, themInput));
             saved.set("meetingAudioConfig", structuredClone(config));
@@ -544,7 +546,7 @@ describe("configStore: a saved STT config loads exactly as saved", () => {
         }
       }
     }
-  }, 20_000); // every pair and device combination: slow when the full suite shares the CPU
+  }, 60_000); // every pair and device combination: slow when the full suite shares the CPU (NexQ base: ~20 s alone on this machine)
 
   it("a top-level whisper_cpp provider stays", async () => {
     saved.set("sttProvider", "whisper_cpp");

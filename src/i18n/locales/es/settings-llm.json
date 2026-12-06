@@ -246,6 +246,7 @@
     "quotaHint": "The usage is the same as your ChatGPT. If it runs out, you can add an OpenAI API key.",
     "useApiKey": "Use an OpenAI API key",
     "signedOut": "ChatGPT disconnected from this PC.",
-    "connected": "ChatGPT connected."
+    "connected": "ChatGPT connected.",
+    "help": "Uses your own ChatGPT plan: the browser opens OpenAI's sign-in page, then ARK Shoulder answers with your plan's models. If the plan's usage runs out, you can use an OpenAI API key instead."
   }
 }

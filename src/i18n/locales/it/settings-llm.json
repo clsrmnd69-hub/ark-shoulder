@@ -246,6 +246,7 @@
     "quotaHint": "La quota è la stessa del tuo ChatGPT. Se finisce, puoi aggiungere una chiave API di OpenAI.",
     "useApiKey": "Usa una chiave API di OpenAI",
     "signedOut": "ChatGPT scollegato da questo PC.",
-    "connected": "ChatGPT collegato."
+    "connected": "ChatGPT collegato.",
+    "help": "Usa il tuo abbonamento ChatGPT: il browser apre la pagina di accesso di OpenAI, poi ARK Shoulder risponde con i modelli del tuo piano. Se la quota del piano finisce, puoi usare invece una chiave API di OpenAI."
   }
 }

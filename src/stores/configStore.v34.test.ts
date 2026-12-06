@@ -267,7 +267,7 @@ describe("speakers: migrated from the saved Deepgram diarize, and the source of 
 describe("one vocabulary: the Deepgram keyterms move into the top of the global list, once", () => {
   it("v3.1.0 and v3.3.0 configs: keyterms first, then the person's own terms, repeats dropped whatever their case", async () => {
     for (const make of [V310, V330]) {
-      const backend = vocabularyBackend(["Kubernetes", "nexq", "Zed"]);
+      const backend = vocabularyBackend(["Kubernetes", "ark shoulder", "Zed"]);
       load(make());
       const store = await freshStore();
       await store.getState().loadConfig();
@@ -392,7 +392,8 @@ describe("a fresh install starts on this PC", () => {
     expect(sttSetupIssues(config, engines(true))).toEqual({});
   });
 
-  it("a fresh install has speakers off, no keyterms to move, English and the month view of all workspaces", async () => {
+  // ARK Shoulder: the default interface language is Italian.
+  it("a fresh install has speakers off, no keyterms to move, Italian and the month view of all workspaces", async () => {
     const store = await freshStore();
     await store.getState().loadConfig();
     const s = store.getState();
@@ -400,7 +401,7 @@ describe("a fresh install starts on this PC", () => {
     expect(s.deepgramConfig.diarize).toBe(false);
     await vi.waitFor(() => expect(store.getState().vocabularyMerged).toBe(true));
     expect(store.getState().vocabularyOverflow).toEqual([]);
-    expect(s.uiLanguage).toBe("en");
+    expect(s.uiLanguage).toBe("it");
     expect(s.statsScope).toBe("all");
     expect(s.statsPeriod).toBe("month");
   });
@@ -444,18 +445,19 @@ describe("a fresh install starts on this PC", () => {
 });
 
 describe("interface language", () => {
-  it("is English for a config saved by v3.1.0 or v3.3.0, and tells the i18n module", async () => {
+  // ARK Shoulder: a config with no saved language gets the default, Italian.
+  it("is Italian for a config saved by v3.1.0 or v3.3.0, and tells the i18n module", async () => {
     for (const make of [V310, V330]) {
       load(make());
       setLanguage.mockClear();
       const store = await freshStore();
       await store.getState().loadConfig();
-      expect(store.getState().uiLanguage).toBe("en");
-      expect(setLanguage).toHaveBeenCalledWith("en");
+      expect(store.getState().uiLanguage).toBe("it");
+      expect(setLanguage).toHaveBeenCalledWith("it");
     }
   });
 
-  it("restores a saved language, falls back to English for one it does not know, and persists a change", async () => {
+  it("restores a saved language, falls back to Italian for one it does not know, and persists a change", async () => {
     saved.set("uiLanguage", "pt-BR");
     const store = await freshStore();
     await store.getState().loadConfig();
@@ -470,7 +472,7 @@ describe("interface language", () => {
     saved.set("uiLanguage", "klingon");
     const other = await freshStore();
     await other.getState().loadConfig();
-    expect(other.getState().uiLanguage).toBe("en");
+    expect(other.getState().uiLanguage).toBe("it");
   });
 });
 
@@ -788,7 +790,7 @@ describe("two windows loading at once", () => {
 
   it("upgrade from v3.1.0 and v3.3.0: both migrate the same way, nothing is doubled, and the keyterms are moved once", async () => {
     for (const make of [V310, V330]) {
-      const backend = vocabularyBackend(["Kubernetes", "nexq"]);
+      const backend = vocabularyBackend(["Kubernetes", "ark shoulder"]);
       load(make());
       const a = await freshStore();
       const b = await freshStore();

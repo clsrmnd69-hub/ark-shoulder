@@ -19,15 +19,14 @@ import { useUpdaterStore } from "../stores/updaterStore";
 
 const state = () => useUpdaterStore.getState();
 
+// ARK Shoulder: the notes come with the update (latest.json "notes"), nothing is fetched.
+let notes: string | null = null;
 function changelog(markdown: string) {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn().mockResolvedValue({ ok: true, text: async () => markdown }),
-  );
+  notes = markdown;
 }
 
 function open(version: string) {
-  state().setReady(version);
+  state().setReady(version, notes);
   render(<UpdateDialog />);
   act(() => state().setDialogOpen(true));
 }
@@ -77,10 +76,13 @@ describe("UpdateDialog with unusual release notes", () => {
     expect(screen.queryByText("Too old to show")).toBeNull();
   });
 
-  it("text that isn't a changelog says the same", async () => {
-    changelog("<html>Rate limited</html>");
+  // ARK Shoulder: the notes come with the update, so text that isn't a changelog is plain notes, shown as a list.
+  it("text that isn't a changelog shows as plain notes for the new version", async () => {
+    changelog("Faster answers\n- A fix for the overlay");
     open("2.1.0");
-    await screen.findByText(FALLBACK);
+    await screen.findByText("Faster answers");
+    expect(screen.getByText("A fix for the overlay")).toBeTruthy();
+    expect(screen.queryByText(FALLBACK)).toBeNull();
   });
 
   it("skips empty releases in a jump, and still names the release that had changes", async () => {

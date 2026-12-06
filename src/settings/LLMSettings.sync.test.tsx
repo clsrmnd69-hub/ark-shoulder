@@ -2,6 +2,8 @@
 //
 // Reported bug: "activating" Claude in Settings left the footer on the old
 // provider until Claude was picked again in the footer.
+// ARK Shoulder: CLI agents (Claude Code...) removed; the same paths are checked with
+// "Sign in with ChatGPT" (chatgpt_plan).
 
 import "@testing-library/jest-dom/vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -14,6 +16,11 @@ vi.mock("@tauri-apps/plugin-store", () => ({
   load: async () => ({ set: async () => {}, get: async () => undefined, onKeyChange: async () => () => {} }),
 }));
 vi.mock("@tauri-apps/plugin-shell", () => ({ open: vi.fn() }));
+vi.mock("../lib/siwc", () => ({
+  siwcStatus: async () => ({ signed_in: true, account: "me@example.com" }),
+  siwcSignIn: async () => ({ signed_in: true, account: "me@example.com" }),
+  siwcSignOut: async () => ({ signed_in: false, account: null }),
+}));
 
 const ipc = vi.hoisted(() => ({
   cliAgentStatus: vi.fn(),
@@ -55,14 +62,17 @@ const LOGGED_IN: ClaudeCliStatus = {
   npm_only: false, required_version: null,
 };
 
-/** The footer's LLM chip: Claude's status chip, or the generic provider chip. */
-function footerShowsClaude(): boolean {
-  return screen.queryByTestId("agent-status-chip") !== null;
+/** The footer's LLM chip names the provider in use. */
+function footerShowsChatGpt(): boolean {
+  return /ChatGPT/.test(screen.getByRole("button", { name: /^LLM:/ }).getAttribute("aria-label") ?? "");
 }
 
-function claudeCard(): HTMLElement {
-  return screen.getByRole("button", { name: /^Claude\b/ });
+function chatGptCard(): HTMLElement {
+  return screen.getByRole("button", { name: /^ChatGPT\b/ });
 }
+
+/** The provider each setLLMProvider call activated. */
+const activatedProviders = () => ipc.setLLMProvider.mock.calls.map(([json]) => JSON.parse(json as string).provider_type);
 
 describe("Settings ↔ footer sync of the active LLM", () => {
   beforeEach(() => {
@@ -70,7 +80,7 @@ describe("Settings ↔ footer sync of the active LLM", () => {
     useConfigStore.setState({
       llmProvider: "ollama",
       llmModel: "llama3.2",
-      lastModelByProvider: { ollama: "llama3.2" },
+      lastModelByProvider: { ollama: "llama3.2", chatgpt_plan: "gpt-5" },
       cliAgentConfigs: DEFAULT_CLI_AGENT_CONFIGS,
       cliFallbackPinned: {},
       verifiedCloudProviders: [],
@@ -90,29 +100,29 @@ describe("Settings ↔ footer sync of the active LLM", () => {
     vi.restoreAllMocks();
   });
 
-  it("the Claude panel in Settings activates Claude, and the footer follows", async () => {
+  it("the ChatGPT panel in Settings activates ChatGPT, and the footer follows", async () => {
     render(
       <>
         <LLMSettings />
         <ServiceStatusBar />
       </>,
     );
-    expect(footerShowsClaude()).toBe(false);
+    expect(footerShowsChatGpt()).toBe(false);
 
-    // Open Claude in Settings: its panel shows the login and models...
-    fireEvent.click(claudeCard());
-    await screen.findByText("me@example.com · Max");
+    // Open ChatGPT in Settings: its panel shows the account...
+    fireEvent.click(chatGptCard());
+    await screen.findByText("Connected as me@example.com");
     // ...and offers activation right there, not only at the bottom of the page.
-    fireEvent.click(screen.getByRole("button", { name: "Use Claude" }));
+    fireEvent.click(screen.getByRole("button", { name: "Use ChatGPT" }));
 
-    await waitFor(() => expect(footerShowsClaude()).toBe(true));
-    expect(useConfigStore.getState().llmProvider).toBe("claude_cli");
-    expect(ipc.setLLMProvider).toHaveBeenCalledWith(JSON.stringify({ provider_type: "claude_cli" }));
-    expect(ipc.setActiveModel).toHaveBeenCalledWith("claude_cli", "haiku");
-    expect(within(claudeCard()).getByText("In use")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Use Claude" })).not.toBeInTheDocument();
+    await waitFor(() => expect(footerShowsChatGpt()).toBe(true));
+    expect(useConfigStore.getState().llmProvider).toBe("chatgpt_plan");
+    expect(activatedProviders()).toEqual(["chatgpt_plan"]);
+    expect(ipc.setActiveModel).toHaveBeenCalledWith("chatgpt_plan", "gpt-5");
+    expect(within(chatGptCard()).getByText("In use")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Use ChatGPT" })).not.toBeInTheDocument();
     // Same side effects as every other activation path.
-    expect(useConfigStore.getState().verifiedCloudProviders).toContain("claude_cli");
+    expect(useConfigStore.getState().verifiedCloudProviders).toContain("chatgpt_plan");
   });
 
   describe("Custom endpoint", () => {
@@ -171,11 +181,11 @@ describe("Settings ↔ footer sync of the active LLM", () => {
         <ServiceStatusBar />
       </>,
     );
-    fireEvent.click(claudeCard());
-    await screen.findByText("me@example.com · Max");
-    fireEvent.click(screen.getByRole("button", { name: /use claude \(subscription\) for ai responses/i }));
-    await waitFor(() => expect(footerShowsClaude()).toBe(true));
-    expect(ipc.setActiveModel).toHaveBeenCalledWith("claude_cli", "haiku");
+    fireEvent.click(chatGptCard());
+    await screen.findByText("Connected as me@example.com");
+    fireEvent.click(screen.getByRole("button", { name: /use chatgpt for ai responses/i }));
+    await waitFor(() => expect(footerShowsChatGpt()).toBe(true));
+    expect(ipc.setActiveModel).toHaveBeenCalledWith("chatgpt_plan", "gpt-5");
   });
 
   it("after an answer has streamed, the footer shows the newly activated provider, not the last stream's", async () => {
@@ -203,13 +213,13 @@ describe("Settings ↔ footer sync of the active LLM", () => {
     // Settings opened while Ollama is active: Ollama is the selected card.
     expect(screen.getByRole("button", { name: /^Ollama/ })).toHaveAttribute("aria-pressed", "true");
 
-    // The footer in the other window switches to Claude; the store's
+    // The footer in the other window switches to ChatGPT; the store's
     // cross-window sync (onKeyChange) applies it here.
-    act(() => useConfigStore.setState({ llmProvider: "claude_cli", llmModel: "haiku" }));
+    act(() => useConfigStore.setState({ llmProvider: "chatgpt_plan", llmModel: "gpt-5" }));
 
-    expect(screen.getByText(/In use: Claude \(subscription\)/)).toBeInTheDocument();
+    expect(screen.getByText(/In use: ChatGPT · gpt-5/)).toBeInTheDocument();
     // Settings shows the provider that is actually active...
-    expect(claudeCard()).toHaveAttribute("aria-pressed", "true");
+    expect(chatGptCard()).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: /^Ollama/ })).toHaveAttribute("aria-pressed", "false");
     // ...and doesn't offer to "activate" the provider that was just replaced.
     expect(screen.queryByRole("button", { name: /for ai responses$/i })).not.toBeInTheDocument();

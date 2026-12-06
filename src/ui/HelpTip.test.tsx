@@ -169,9 +169,14 @@ describe("HelpTip with the keyboard", () => {
     expect(trigger()).not.toHaveAttribute("aria-expanded");
   });
 
+  // ARK Shoulder: glossary "Learn more" links removed (GUIDES_PUBLISHED = false); the Tab order is checked with an explicit link.
   it("Tab goes from the button to Learn more in the bubble, and back", async () => {
     const user = userEvent.setup();
-    render(<HelpTip label="vocabulary" term="vocabulary" />);
+    render(
+      <HelpTip label="vocabulary" learnMore="https://example.com/vocabulary">
+        Words to recognize.
+      </HelpTip>,
+    );
     await user.tab();
     const link = await screen.findByRole("link", { name: "Learn more about vocabulary" });
     await user.tab();
@@ -185,7 +190,9 @@ describe("HelpTip with the keyboard", () => {
     render(
       <div>
         <button>Before</button>
-        <HelpTip label="vocabulary" term="vocabulary" />
+        <HelpTip label="vocabulary" learnMore="https://example.com/vocabulary">
+          Words to recognize.
+        </HelpTip>
         <button>After</button>
       </div>,
     );

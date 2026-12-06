@@ -8,7 +8,7 @@ vi.mock("@tauri-apps/plugin-shell", () => shell);
 
 import { noRemoteImages, withoutImages } from "./answerMarkdown";
 
-beforeEach(() => shell.open.mockReset());
+beforeEach(() => shell.open.mockReset().mockResolvedValue(undefined));
 afterEach(() => cleanup());
 
 describe("answer markdown", () => {

@@ -1,5 +1,5 @@
 {
-  "_readme": "NexQ translation term base. Read docs/translation.md before editing. One entry per product term: the English term, what it means in this app, and the wording each language must use. A translation of keep means the English word stays.",
+  "_readme": "ARK Shoulder translation term base. Read docs/translation.md before editing. One entry per product term: the English term, what it means in this app, and the wording each language must use. A translation of keep means the English word stays.",
   "version": 1,
   "languages": [
     "de",
@@ -26,7 +26,7 @@
   "doNotTranslate": {
     "_readme": "Every entry here stays exactly as written, in every language, including capitalisation. If a term entry's English text contains one of these, each translation must contain it too (the vitest test checks this).",
     "brands": [
-      "NexQ",
+      "ARK Shoulder",
       "Deepgram",
       "Parakeet",
       "Whisper",
@@ -193,7 +193,7 @@
       "name": "简体中文",
       "register": "Simplified Chinese for mainland China. Use 你, never 您, as Windows and Microsoft do. Plain, polite, no exclamation marks. Buttons are verbs or short noun phrases.",
       "casing": "There is no casing. Keep Latin product names, acronyms and key names in their original casing.",
-      "punctuation": "Use full-width punctuation (，。：；？！（）) and curly quotes “ ”, including full-width parentheses with no space before them (语音转文字（STT）). Put a space between Chinese characters and Latin letters or digits (使用 NexQ 录音, 5 分钟). Use … for the ellipsis.",
+      "punctuation": "Use full-width punctuation (，。：；？！（）) and curly quotes “ ”, including full-width parentheses with no space before them (语音转文字（STT）). Put a space between Chinese characters and Latin letters or digits (使用 ARK Shoulder 录音, 5 分钟). Use … for the ellipsis.",
       "length": "Chinese is much shorter than English, so length is rarely a problem. Prefer two to four characters for buttons.",
       "gender": "Not needed. Prefer 对方 for the other side so number and gender stay open.",
       "sides": "Labels 你 and 对方."
@@ -247,7 +247,7 @@
       "id": "them",
       "en": "Them",
       "pos": "label",
-      "meaning": "The speaker label for the other side of an online meeting: what NexQ hears from the other side (sound from this PC, one app or a microphone), including several remote voices.",
+      "meaning": "The speaker label for the other side of an online meeting: what ARK Shoulder hears from the other side (sound from this PC, one app or a microphone), including several remote voices.",
       "tr": {
         "de": "Andere",
         "es": "Otros",
@@ -571,7 +571,7 @@
       "id": "memory",
       "en": "Memory",
       "pos": "noun",
-      "meaning": "Facts and preferences NexQ keeps across meetings so the AI knows them next time.",
+      "meaning": "Facts and preferences ARK Shoulder keeps across meetings so the AI knows them next time.",
       "tr": {
         "de": "Gedächtnis",
         "es": "Memoria",
@@ -604,7 +604,7 @@
       "id": "indexed",
       "en": "Indexed",
       "pos": "adjective",
-      "meaning": "A document that NexQ has read and split into pieces it can search.",
+      "meaning": "A document that ARK Shoulder has read and split into pieces it can search.",
       "tr": {
         "de": "Indiziert",
         "es": "Indexado",
@@ -653,7 +653,7 @@
       "id": "detection",
       "en": "Meeting detection",
       "pos": "noun",
-      "meaning": "NexQ notices that a call app has started a meeting and offers to start recording.",
+      "meaning": "ARK Shoulder notices that a call app has started a meeting and offers to start recording.",
       "tr": {
         "de": "Meeting-Erkennung",
         "es": "Detección de reuniones",
@@ -685,7 +685,7 @@
       "id": "ics_feed",
       "en": "ICS feed",
       "pos": "noun",
-      "meaning": "A private web address that lists calendar events. NexQ reads it and cannot change the calendar.",
+      "meaning": "A private web address that lists calendar events. ARK Shoulder reads it and cannot change the calendar.",
       "tr": {
         "de": "ICS-Feed",
         "es": "Feed ICS",
@@ -750,7 +750,7 @@
       "id": "retention",
       "en": "Retention",
       "pos": "noun",
-      "meaning": "How long NexQ keeps recordings and transcripts before removing them. The meeting itself stays.",
+      "meaning": "How long ARK Shoulder keeps recordings and transcripts before removing them. The meeting itself stays.",
       "tr": {
         "de": "Aufbewahrung",
         "es": "Retención",
@@ -976,7 +976,7 @@
       "id": "meeting_summary",
       "en": "Meeting summary",
       "pos": "noun",
-      "meaning": "The one written summary of a meeting. It goes with every question in a workspace chat, for the 10 newest meetings and for meetings that match the question, when the whole workspace is too big to send. NexQ can write it after the meeting; there is no separate recap.",
+      "meaning": "The one written summary of a meeting. It goes with every question in a workspace chat, for the 10 newest meetings and for meetings that match the question, when the whole workspace is too big to send. ARK Shoulder can write it after the meeting; there is no separate recap.",
       "tr": {
         "de": "Meeting-Zusammenfassung",
         "es": "Resumen de la reunión",
@@ -993,7 +993,7 @@
       "id": "meeting_extract",
       "en": "Extract",
       "pos": "noun",
-      "meaning": "What NexQ sends of a meeting that has no summary: a short extract of its transcript with the title, the date, the key terms and a few lines, made on this PC without AI.",
+      "meaning": "What ARK Shoulder sends of a meeting that has no summary: a short extract of its transcript with the title, the date, the key terms and a few lines, made on this PC without AI.",
       "tr": {
         "de": "Auszug",
         "es": "Extracto",
@@ -1287,7 +1287,7 @@
       "id": "stt",
       "en": "Speech to text (STT)",
       "pos": "noun",
-      "meaning": "The engine that turns speech into written words. NexQ uses one for You and one for Them.",
+      "meaning": "The engine that turns speech into written words. ARK Shoulder uses one for You and one for Them.",
       "tr": {
         "de": "Spracherkennung (STT)",
         "es": "Reconocimiento de voz (STT)",
@@ -1514,7 +1514,7 @@
       "id": "system_sound",
       "en": "Sound from this PC",
       "pos": "noun",
-      "meaning": "Everything the PC plays through speakers or headphones. This is how NexQ hears the other side.",
+      "meaning": "Everything the PC plays through speakers or headphones. This is how ARK Shoulder hears the other side.",
       "tr": {
         "de": "Ton von diesem PC",
         "es": "Sonido de este PC",
@@ -1674,7 +1674,7 @@
       "id": "mute",
       "en": "Mute",
       "pos": "verb",
-      "meaning": "Stop sending your microphone to NexQ.",
+      "meaning": "Stop sending your microphone to ARK Shoulder.",
       "tr": {
         "de": "Stummschalten",
         "es": "Silenciar",
@@ -1755,7 +1755,7 @@
       "id": "cli_agent",
       "en": "CLI agent",
       "pos": "noun",
-      "meaning": "An AI app installed on the PC that runs in a command window, such as Claude Code. NexQ asks it for answers using the person's own login.",
+      "meaning": "An AI app installed on the PC that runs in a command window, such as Claude Code. ARK Shoulder asks it for answers using the person's own login.",
       "tr": {
         "de": "CLI-Agent",
         "es": "Agente de CLI",
@@ -1771,7 +1771,7 @@
       "id": "mcp_server",
       "en": "MCP server",
       "pos": "noun",
-      "meaning": "A server that lets AI apps connect to tools and data. NexQ can share meetings with apps that support it.",
+      "meaning": "A server that lets AI apps connect to tools and data. ARK Shoulder can share meetings with apps that support it.",
       "tr": {
         "de": "MCP-Server",
         "es": "Servidor MCP",
@@ -2062,7 +2062,7 @@
       "id": "ai_call_log",
       "en": "AI call log",
       "pos": "noun",
-      "meaning": "A log of every request NexQ sent to an AI model.",
+      "meaning": "A log of every request ARK Shoulder sent to an AI model.",
       "tr": {
         "de": "KI-Aufrufprotokoll",
         "es": "Registro de llamadas de IA",
@@ -2160,7 +2160,7 @@
       "id": "dashboard",
       "en": "Dashboard",
       "pos": "noun",
-      "meaning": "The full NexQ window with the library, settings and stats.",
+      "meaning": "The full ARK Shoulder window with the library, settings and stats.",
       "tr": {
         "de": "Dashboard",
         "es": "Panel",
@@ -2208,7 +2208,7 @@
       "id": "hide_from_screen_share",
       "en": "Hide from screen share",
       "pos": "verb",
-      "meaning": "Keeps NexQ's windows out of screen sharing and recordings while the person still sees them. Never call it stealth in the UI.",
+      "meaning": "Keeps ARK Shoulder's windows out of screen sharing and recordings while the person still sees them. Never call it stealth in the UI.",
       "tr": {
         "de": "Bei Bildschirmfreigabe ausblenden",
         "es": "Ocultar al compartir pantalla",
@@ -2337,7 +2337,7 @@
       "id": "test_connection",
       "en": "Test connection",
       "pos": "verb",
-      "meaning": "Checks that NexQ can reach the provider with the entered details.",
+      "meaning": "Checks that ARK Shoulder can reach the provider with the entered details.",
       "tr": {
         "de": "Verbindung testen",
         "es": "Probar conexión",
@@ -3062,7 +3062,7 @@
       "id": "forget",
       "en": "Forget",
       "pos": "verb",
-      "meaning": "Remove something from NexQ's memory.",
+      "meaning": "Remove something from ARK Shoulder's memory.",
       "tr": {
         "de": "Vergessen",
         "es": "Olvidar",
@@ -3190,7 +3190,7 @@
       "id": "recommended",
       "en": "Recommended",
       "pos": "adjective",
-      "meaning": "The choice NexQ suggests.",
+      "meaning": "The choice ARK Shoulder suggests.",
       "tr": {
         "de": "Empfohlen",
         "es": "Recomendado",
@@ -3206,7 +3206,7 @@
       "id": "automatic",
       "en": "Automatic",
       "pos": "adjective",
-      "meaning": "NexQ picks.",
+      "meaning": "ARK Shoulder picks.",
       "tr": {
         "de": "Automatisch",
         "es": "Automático",
@@ -3414,7 +3414,7 @@
       "id": "detected",
       "en": "Detected",
       "pos": "adjective",
-      "meaning": "NexQ found it on its own.",
+      "meaning": "ARK Shoulder found it on its own.",
       "tr": {
         "de": "Erkannt",
         "es": "Detectado",

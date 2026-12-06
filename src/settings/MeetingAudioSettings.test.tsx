@@ -362,9 +362,10 @@ describe("a language for each side", () => {
     });
     const user = userEvent.setup();
     render(<MeetingAudioSettings />);
-    await user.click(screen.getByRole("button", { name: "All Cloud" }));
+    // ARK Shoulder: preset "All Cloud" tolto con la trascrizione in cloud; a local preset instead.
+    await user.click(screen.getByRole("button", { name: /^Fully Offline/ }));
     const saved = useConfigStore.getState().meetingAudioConfig!;
-    expect(saved.preset_name).toBe("All Cloud");
+    expect(saved.preset_name).toBe("Fully Offline");
     expect([saved.you.language, saved.them.language]).toEqual(["en-US", "es-ES"]);
   });
 });

@@ -2,7 +2,7 @@
 // button explains itself until the speech model is there, and the download finishes the setup.
 import { expectHelpOnEveryControl, controlsWithoutHelp } from "../../test/helpCoverage";
 import { expectNoAxeViolations } from "../../test/axe";
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LocalSTTEngineInfo, ModelDownloadProgress } from "../../lib/types";
 
@@ -88,7 +88,8 @@ beforeEach(async () => {
     fetched.push(String(input));
     throw new Error("nothing is running here");
   });
-  // empty app data: nothing saved, nothing loaded
+  // empty app data: nothing saved, nothing loaded, except English, as in App.test.tsx (the default is Italian)
+  saved.set("uiLanguage", "en");
   useConfigStore.setState({ meetingAudioConfig: null, _loaded: false, firstRunCompleted: false });
   await useConfigStore.getState().loadConfig();
 });
@@ -166,15 +167,7 @@ describe("the first run, from empty app data", () => {
     expect([saved3.you.stt_provider, saved3.them.stt_provider]).toEqual(["parakeet_tdt", "parakeet_tdt"]);
   }, 30000);
 
-  it("choosing an online engine for one side is a click, and it is kept as chosen", async () => {
-    render(<FirstRunWizard />);
-    await goTo(2);
-    await goTo(3);
-    const groups = await screen.findAllByRole("radiogroup");
-    fireEvent.click(within(groups[2]).getByRole("radio", { name: /Deepgram/ }));
-    expect(useConfigStore.getState().meetingAudioConfig!.them.stt_provider).toBe("deepgram");
-    expect(useConfigStore.getState().meetingAudioConfig!.you.stt_provider).toBe("parakeet_tdt");
-  }, 30000);
+  // ARK Shoulder: online speech engines tolti: the speech step has no online engine to choose.
 
   it("every control of every step has help (what each button does) and passes axe", async () => {
     const { container } = render(<FirstRunWizard />);

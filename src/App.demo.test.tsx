@@ -34,6 +34,8 @@ beforeAll(() => {
     if (cmd === "plugin:store|load") return 1;
     if (cmd === "plugin:store|get") {
       const { key } = args as { key: string };
+      // ARK Shoulder: the app starts in Italian; these checks read the English text.
+      if (key === "uiLanguage") return ["en", true];
       return key === "firstRunCompleted" ? [true, true] : [null, false];
     }
     if (cmd === "list_meetings") return "[]";

@@ -139,12 +139,13 @@ describe("the checks and a language that is still in preview", () => {
   });
 });
 
+// ARK Shoulder: Italian ships (it has a term base column), so the scaffold examples use Dutch.
 describe("npm run i18n:new", () => {
   it("scaffolds a language: language.json, one empty catalog per English catalog, a term base column", () => {
     const repo = tempRepo();
-    const r = scaffoldLanguage({ code: "it", name: "Italiano", englishName: "Italian", repo });
-    const dir = path.join(repo, "src", "i18n", "locales", "it");
-    expect(JSON.parse(fs.readFileSync(path.join(dir, "language.json"), "utf8"))).toEqual({ code: "it", name: "Italiano", englishName: "Italian", preview: true, dir: "ltr" });
+    const r = scaffoldLanguage({ code: "nl", name: "Nederlands", englishName: "Dutch", repo });
+    const dir = path.join(repo, "src", "i18n", "locales", "nl");
+    expect(JSON.parse(fs.readFileSync(path.join(dir, "language.json"), "utf8"))).toEqual({ code: "nl", name: "Nederlands", englishName: "Dutch", preview: true, dir: "ltr" });
     const english = fs.readdirSync(path.join(LOCALES, "en")).filter((f: string) => f !== "language.json").sort();
     expect(fs.readdirSync(dir).filter((f: string) => f !== "language.json").sort()).toEqual(english);
     expect(r.namespaces.length).toBe(english.length);
@@ -154,30 +155,30 @@ describe("npm run i18n:new", () => {
 
   it("leaves the checks green: a fresh language is all warnings, no problems", () => {
     const repo = tempRepo();
-    scaffoldLanguage({ code: "it", name: "Italiano", englishName: "Italian", repo });
+    scaffoldLanguage({ code: "nl", name: "Nederlands", englishName: "Dutch", repo });
     const catalogs = loadCatalogs(path.join(repo, "src", "i18n", "locales"));
-    expect(catalogs.map((c: Catalog) => c.lang)).toEqual(["en", "it"]);
+    expect(catalogs.map((c: Catalog) => c.lang)).toEqual(["en", "nl"]);
     const { problems, warnings, coverage } = checkCatalogs(catalogs);
     expect(problems).toEqual([]);
     expect(warnings.length).toBeGreaterThan(1000);
-    expect(coverage.it).toBe(0);
+    expect(coverage.nl).toBe(0);
   });
 
   it("adds the term base column the term base tests ask for", () => {
     const repo = tempRepo();
-    scaffoldLanguage({ code: "it", name: "Italiano", englishName: "Italian", repo });
+    scaffoldLanguage({ code: "nl", name: "Nederlands", englishName: "Dutch", repo });
     const tb = JSON.parse(fs.readFileSync(path.join(repo, "src", "i18n", "termbase.json"), "utf8"));
-    expect(tb.languages).toContain("it");
+    expect(tb.languages).toContain("nl");
     for (const t of tb.terms) expect(Object.keys(t.tr).sort(), t.id).toEqual([...tb.languages].sort());
     const you = tb.terms.find((t: { id: string }) => t.id === "you");
     const them = tb.terms.find((t: { id: string }) => t.id === "them");
-    expect(tb.decisions.youThem.it).toBe(`${you.tr.it} / ${them.tr.it}`);
-    expect(tb.style.it.name).toBe("Italiano");
-    for (const key of ["register", "casing", "punctuation", "length", "sides"]) expect(tb.style.it[key].trim(), key).not.toBe("");
+    expect(tb.decisions.youThem.nl).toBe(`${you.tr.nl} / ${them.tr.nl}`);
+    expect(tb.style.nl.name).toBe("Nederlands");
+    for (const key of ["register", "casing", "punctuation", "length", "sides"]) expect(tb.style.nl[key].trim(), key).not.toBe("");
     // Every pre-filled term is marked todo for the new language, and only for it.
-    for (const t of tb.terms) expect(t.todo, t.id).toEqual(["it"]);
+    for (const t of tb.terms) expect(t.todo, t.id).toEqual(["nl"]);
     // Scaffolding the same language twice does not add it twice.
-    expect(() => scaffoldLanguage({ code: "it", name: "Italiano", englishName: "Italian", repo })).toThrow(/already exists/);
+    expect(() => scaffoldLanguage({ code: "nl", name: "Nederlands", englishName: "Dutch", repo })).toThrow(/already exists/);
   });
 
   it("keeps the term base's line endings", () => {
@@ -344,10 +345,10 @@ describe("npm run i18n:status", () => {
 
   it("counts the term base entries that are still English, and the style notes still to write", () => {
     const repo = tempRepo();
-    scaffoldLanguage({ code: "it", name: "Italiano", englishName: "Italian", repo });
+    scaffoldLanguage({ code: "nl", name: "Nederlands", englishName: "Dutch", repo });
     const locales = path.join(repo, "src", "i18n", "locales");
     const out: string[] = [];
-    expect(statusMain(["it"], (l: string) => out.push(l), locales)).toBe(0);
+    expect(statusMain(["nl"], (l: string) => out.push(l), locales)).toBe(0);
     const tbFile = path.join(repo, "src", "i18n", "termbase.json");
     const tb = JSON.parse(fs.readFileSync(tbFile, "utf8"));
     expect(out.join("\n")).toContain(`term base: ${tb.terms.length} of ${tb.terms.length} terms still English, 5 style notes to fill in`);
@@ -355,11 +356,11 @@ describe("npm run i18n:status", () => {
     const real = statusReport(loadCatalogs(), JSON.parse(fs.readFileSync(path.join(REPO, "src", "i18n", "termbase.json"), "utf8")));
     for (const r of real) expect(r.termbase, r.lang).toMatchObject({ todoTerms: 0, todoStyle: 0 });
     // A translator replaces a term, takes the language off its todo list, and writes the notes.
-    tb.terms[0].tr.it = "Tradotto";
+    tb.terms[0].tr.nl = "Vertaald";
     tb.terms[0].todo = [];
-    for (const k of Object.keys(tb.style.it)) if (k !== "name") tb.style.it[k] = "Scritto a mano.";
+    for (const k of Object.keys(tb.style.nl)) if (k !== "name") tb.style.nl[k] = "Met de hand geschreven.";
     fs.writeFileSync(tbFile, JSON.stringify(tb, null, 2));
-    const after = statusReport(loadCatalogs(locales), tb).find((r: { lang: string }) => r.lang === "it")!;
+    const after = statusReport(loadCatalogs(locales), tb).find((r: { lang: string }) => r.lang === "nl")!;
     expect(after.termbase).toEqual({ total: tb.terms.length, todoTerms: tb.terms.length - 1, todoStyle: 0 });
     // Without a term base the line is left out.
     expect(formatStatus(statusReport(loadCatalogs(locales)))).not.toContain("term base");

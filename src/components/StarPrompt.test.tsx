@@ -16,7 +16,7 @@ vi.mock("../hooks/useStarPrompt", () => ({
 
 import { StarPrompt } from "./StarPrompt";
 import { useToastStore } from "../stores/toastStore";
-import { NEXQ_NEW_ISSUE_URL, NEXQ_REPO_URL } from "../lib/links";
+import { NEXQ_REPO_URL } from "../lib/links";
 
 // The card's English words (the catalog's source text).
 const STAR_PROMPT_TITLE = "Is ARK Shoulder working for you?";
@@ -97,18 +97,7 @@ describe("StarPrompt", () => {
     expect(prompt.close).toHaveBeenCalledTimes(1);
   });
 
-  it("Send feedback opens the issue chooser and just closes", async () => {
-    render(<StarPrompt />);
-    fireEvent.click(screen.getByRole("button", { name: "Send feedback" }));
-    await flush();
-
-    expect(shell.open).toHaveBeenCalledWith(NEXQ_NEW_ISSUE_URL);
-    expect(NEXQ_NEW_ISSUE_URL).toBe("https://github.com/naxhq/NexQ/issues/new/choose");
-    expect(prompt.acknowledge).toHaveBeenCalled();
-    expect(onCard(STAR_PROMPT_THANKS)).toHaveLength(0);
-    await advance(250);
-    expect(prompt.close).toHaveBeenCalledTimes(1);
-  });
+  // ARK Shoulder: issue link to GitHub removed (NEXQ_REPO_URL empty), so no "Send feedback opens the issue chooser" case.
 
   it("Don't show again closes without opening anything", async () => {
     render(<StarPrompt />);

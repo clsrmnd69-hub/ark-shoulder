@@ -200,7 +200,7 @@
       "anthropic": "Envoie vos questions et le texte de la réunion aux serveurs d'Anthropic pour obtenir une réponse. Nécessite votre propre clé d'API Anthropic.",
       "openai": "Envoie vos questions et le texte de la réunion aux serveurs d'OpenAI pour obtenir une réponse. Nécessite votre propre clé d'API OpenAI.",
       "groq": "Envoie vos questions et le texte de la réunion aux serveurs de Groq pour obtenir une réponse. Nécessite votre propre clé d'API Groq.",
-      "grok": "Sends your questions and the meeting text to xAI's servers for an answer. You need your own xAI API key."
+      "grok": "Envoie vos questions et le texte de la réunion aux serveurs de xAI pour obtenir une réponse. Nécessite votre propre clé d'API xAI."
     },
     "apiKey": "Clé d'API",
     "apiKeyHelp": "Votre clé pour ce fournisseur. ARK Shoulder la conserve {{store}} sur ce PC et ne l'envoie qu'à ce fournisseur.",
@@ -240,7 +240,7 @@
       "anthropic": "Claude Sonnet, Opus, Haiku",
       "openai": "GPT-4o, GPT-4, etc.",
       "groq": "Inférence ultra-rapide",
-      "grok": "Grok de xAI, avec ta clé API"
+      "grok": "Grok de xAI, avec votre clé API"
     },
     "sectionOwnAccounts": "Vos propres comptes de fournisseurs",
     "sectionSubscription": "Abonnement",
