@@ -10,7 +10,7 @@ import { useT } from "../i18n";
 // Past meetings open in their own chunk.
 const MeetingDetails = lazyNamed(() => import("./meeting-details/MeetingDetailsContainer"), "MeetingDetails");
 import { MeetingSetupModal, type MeetingSetupChoice } from "./MeetingSetupModal";
-import { NEXQ_VERSION, NEXQ_DEVELOPER } from "../lib/version";
+import { NEXQ_VERSION } from "../lib/version";
 import { ServiceStatusBar } from "../components/ServiceStatusBar";
 import { showMeetingOverlay } from "../lib/windows";
 import { endMeetingFromThisWindow } from "../hooks/useUpdater";
@@ -157,9 +157,9 @@ export function LauncherView() {
       <div className="flex h-full flex-col bg-background">
         <SkipLinks />
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-2.5">
-          <div className="flex items-center gap-2.5">
-            <img src="/nexq-icon.png" alt="NexQ" className="h-7 w-7 rounded-lg" />
-            <span className="text-sm font-bold tracking-tight text-foreground">NexQ</span>
+          {/* ARK style: the logo alone, no box and no wordmark, with a slow breathing glow. */}
+          <div className="flex items-center">
+            <img src="/ark-shoulder-logo.png" alt="ARK Shoulder" className="ark-logo-breath h-8 w-8" />
           </div>
 
           {activeMeeting && (
@@ -211,9 +211,7 @@ export function LauncherView() {
         <footer id="region-footer" data-region tabIndex={-1} aria-label={t("view.status")} className="flex items-center justify-between border-t border-border outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/60">
           <ServiceStatusBar />
           <div className="flex shrink-0 items-center gap-2 whitespace-nowrap pr-5 ui-meta text-muted-foreground">
-            <span className="hidden min-[900px]:inline">&copy; {new Date().getFullYear()} {NEXQ_DEVELOPER}</span>
-            <span className="hidden text-muted-foreground/60 min-[900px]:inline">|</span>
-            <span className="font-medium">NexQ v{NEXQ_VERSION}</span>
+            <span className="font-medium">ARK Shoulder v{NEXQ_VERSION}</span>
           </div>
         </footer>
 

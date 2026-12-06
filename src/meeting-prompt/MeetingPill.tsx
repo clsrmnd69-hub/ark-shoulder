@@ -112,7 +112,7 @@ export function MeetingPill({ phase, appName, endsInMs = 0, meetingAgeMs = 0, on
       onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
       onBlur={() => setHeld(false)}
-      className="dark island-pill-in relative flex h-14 max-w-full items-center gap-3 overflow-hidden rounded-full border border-white/10 bg-[hsl(228_22%_9%/0.96)] pl-4 pr-2 text-foreground shadow-[0_10px_30px_-8px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+      className="dark island-pill-in relative flex h-14 max-w-full items-center gap-3 overflow-hidden rounded-full border border-white/10 bg-black/95 ark-lit-edge pl-4 pr-2 text-foreground shadow-[0_10px_30px_-8px_rgba(0,0,0,0.6)] backdrop-blur-xl"
     >
       <span className="sr-only">{announcement}</span>
       <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">

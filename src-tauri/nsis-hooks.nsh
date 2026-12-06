@@ -1,4 +1,4 @@
-; NexQ NSIS installer hooks
+﻿; NexQ NSIS installer hooks
 ; Where the installer template (nsis/installer.nsi) finds the rest of its files
 !define NEXQ_NSIS_DIR "${__FILEDIR__}\nsis"
 
@@ -18,7 +18,7 @@
     Goto vcredist_done
   ${EndIf}
 
-  DetailPrint "Downloading Visual C++ Runtime..."
+  DetailPrint "Scarico Visual C++ Runtime..."
   Delete "$TEMP\vc_redist.x64.exe"
 
   ; Quiet: NSISdl's own progress panel doesn't fit the installer's screens, so the
@@ -28,11 +28,11 @@
   Pop $0
 
   ${If} $0 == "success"
-    DetailPrint "Installing Visual C++ Runtime..."
+    DetailPrint "Installo Visual C++ Runtime..."
     ExecWait '"$TEMP\vc_redist.x64.exe" /install /quiet /norestart' $1
     Delete "$TEMP\vc_redist.x64.exe"
   ${Else}
-    MessageBox MB_ICONEXCLAMATION "Could not download Visual C++ Runtime.$\nPlease install it manually from:$\nhttps://aka.ms/vs/17/release/vc_redist.x64.exe"
+    MessageBox MB_ICONEXCLAMATION "Non riesco a scaricare Visual C++ Runtime.$\nInstallalo a mano da:$\nhttps://aka.ms/vs/17/release/vc_redist.x64.exe"
   ${EndIf}
 
   !insertmacro NqPulseStop

@@ -1,0 +1,212 @@
+{
+  "title": "Abbonamento (CLI sul PC)",
+  "beta": {
+    "label": "Beta",
+    "help": "Ancora in prova. Funziona, ma qualcosa può non andare liscio."
+  },
+  "intro": "Usa il tuo accesso a Claude, Antigravity, Codex o OpenCode su questo PC. ARK Shoulder non vede mai le tue credenziali.",
+  "tile": {
+    "help": "Mostra qui sotto la connessione, i modelli e la riserva di {{name}}."
+  },
+  "state": {
+    "checking": "Controllo…",
+    "failed": "Controllo non riuscito",
+    "connected": "Collegato",
+    "api_billed": "Account API",
+    "logged_out": "Non collegato",
+    "unknown": "Accesso non verificabile",
+    "not_installed": "Non installato",
+    "npm_only": "Serve l'installazione nativa",
+    "outdated": "Da aggiornare",
+    "pick_model": "Scegli un modello",
+    "limited": "Limite di uso",
+    "error": "Errore di sessione"
+  },
+  "line": {
+    "checking": "Cerco {{product}}…",
+    "failed": "Non sono riuscito a cercare {{product}}",
+    "notInstalled": "Non installato",
+    "npmOnly": "Trovata un'installazione npm di Claude Code. ARK Shoulder ha bisogno del programma di installazione nativo.",
+    "pickModel": "Accesso fatto. Scegli un modello per ogni livello qui sotto.",
+    "unknown": "Installato. Stato dell'accesso non disponibile.",
+    "apiKeyLogin": "Accesso con chiave API, serve ChatGPT",
+    "loggedOut": "Accesso non fatto",
+    "limited": "Limite di uso raggiunto",
+    "stopped": "La sessione si è fermata",
+    "google": "Accesso fatto con Google",
+    "provider": "Accesso fatto a un fornitore",
+    "loggedIn": "Accesso fatto",
+    "notSubscription": "Non con un abbonamento"
+  },
+  "outdated": {
+    "line": "{{product}} {{version}} è troppo vecchio",
+    "lineNoVersion": "{{product}} è troppo vecchio",
+    "needsRelease": "Serve OpenCode {{line}}",
+    "noteRelease": "ARK Shoulder è provato con OpenCode {{line}}. Installalo con `{{command}}`, poi controlla la connessione.",
+    "noteMinimum": "ARK Shoulder ha bisogno di Claude Code {{version}} o più recente. Aggiornalo, poi controlla la connessione.",
+    "noteNewer": "ARK Shoulder ha bisogno di un Claude Code più recente. Aggiornalo, poi controlla la connessione.",
+    "in": "In {{where}}:",
+    "terminal": "un terminale"
+  },
+  "result": {
+    "couldntCheckWhy": "Controllo non riuscito: {{error}}",
+    "couldntCheck": "Controllo non riuscito",
+    "connected": "✓ Collegato",
+    "notSubscription": "Non usa il tuo abbonamento",
+    "notLoggedIn": "Accesso non fatto",
+    "loginUnavailable": "Stato dell'accesso non disponibile",
+    "npmOnly": "Trovata un'installazione npm. ARK Shoulder ha bisogno del programma di installazione nativo.",
+    "updateNeeded": "Serve un aggiornamento",
+    "pickModel": "Scegli un modello",
+    "notInstalled": "Non installato",
+    "checked": "controllato {{ago}}"
+  },
+  "ago": {
+    "justNow": "proprio ora",
+    "minutes": "{{count}} min fa",
+    "hours": "{{count}} h fa",
+    "days": "{{count}} g fa"
+  },
+  "binary": {
+    "version": "v{{version}}",
+    "help": "Dove ARK Shoulder ha trovato il programma su questo PC: {{path}}"
+  },
+  "viewing": {
+    "line": "Stai guardando {{name}}. ARK Shoulder sta usando {{inUse}}.",
+    "anotherProvider": "un altro fornitore",
+    "use": "Usa {{name}}",
+    "useHelp": "Fa di {{name}} l'AI che risponde in ARK Shoulder. Resta spento finché {{name}} non è installato e collegato.",
+    "switchFailed": "Non sono riuscito a passare a {{name}}: {{message}}"
+  },
+  "check": {
+    "button": "Controlla la connessione",
+    "busy": "Controllo…",
+    "help": "Cerca di nuovo {{name}} e il tuo accesso, e aggiorna l'elenco dei modelli."
+  },
+  "install": {
+    "npmNote": "ARK Shoulder usa l'app nativa di Claude Code, non il pacchetto npm. Installala con il programma di installazione nativo, accedi una volta, poi controlla la connessione.",
+    "linkHelp": "Apre nel browser la pagina di installazione di {{name}}.",
+    "linkDefault": "Installa {{name}}",
+    "openFailed": "Non sono riuscito ad aprire il browser: {{message}}"
+  },
+  "login": {
+    "open": "Apri il terminale per accedere",
+    "help": "Apre un terminale dove accedi a {{name}}. ARK Shoulder non vede quello che scrivi lì.",
+    "waiting": "In attesa dell'accesso…",
+    "openFailed": "Non sono riuscito ad aprire un terminale: {{message}}"
+  },
+  "apiBilled": {
+    "note": "Questo accesso a {{name}} addebita un account API, non il tuo abbonamento.",
+    "hint": {
+      "claude_cli": "Funziona lo stesso, ma a prezzi API. Per usare il tuo abbonamento, accedi con il tuo account {{name}} in un terminale (lì scrivi /login).",
+      "codex_cli": "Funziona lo stesso, ma a prezzi API. Per usare il tuo abbonamento, accedi con il tuo account {{name}} in un terminale e scegli Sign in with ChatGPT.",
+      "other": "Funziona lo stesso, ma a prezzi API. Per usare il tuo abbonamento, accedi con il tuo account {{name}} in un terminale."
+    }
+  },
+  "codexApiKey": "Questo accesso a Codex usa una chiave API. ARK Shoulder ha bisogno di Codex collegato al tuo account ChatGPT: scrivi `codex login` e scegli Sign in with ChatGPT.",
+  "agents": {
+    "claude_cli": {
+      "loginHint": "Accedi una volta in un terminale: lì si apre Claude e ti guida. Il tuo accesso resta tra te e Claude.",
+      "installHint": "Claude Code non è installato su questo PC. Installalo, accedi una volta, poi controlla la connessione.",
+      "installLink": "Installa Claude Code"
+    },
+    "antigravity_cli": {
+      "loginHint": "Accedi una volta in un terminale: lì si apre Antigravity e ti chiede di accedere con Google. Il tuo accesso resta tra te e Google.",
+      "installHint": "Antigravity non è installato su questo PC. Installalo da antigravity.google, accedi una volta, poi controlla la connessione.",
+      "installLink": "Scarica Antigravity",
+      "effortNote": "Antigravity mette il livello di impegno nel nome del modello, quindi non c'è un'impostazione separata."
+    },
+    "codex_cli": {
+      "loginHint": "Accedi una volta in un terminale: lì scegli Sign in with ChatGPT. Il tuo accesso resta tra te e OpenAI.",
+      "installHint": "Codex non è installato su questo PC. Installalo con `npm i -g @openai/codex`, accedi una volta, poi controlla la connessione."
+    },
+    "opencode_cli": {
+      "loginHint": "Accedi una volta in un terminale: scrivi `opencode auth login` e scegli un fornitore. Le tue credenziali restano a OpenCode. ARK Shoulder usa solo i modelli dei fornitori a cui hai fatto l'accesso, e non ne sceglie mai uno al posto tuo.",
+      "installHint": "OpenCode non è installato su questo PC. Installa la versione con cui ARK Shoulder è provato (`{{command}}`), scrivi una volta `opencode auth login`, poi controlla la connessione.",
+      "installLink": "Scarica OpenCode",
+      "effortNote": "OpenCode usa per ogni modello il suo livello di impegno, quindi non c'è un'impostazione separata."
+    }
+  },
+  "models": {
+    "title": "Modelli",
+    "appliesNext": "Vale dalla prossima sessione",
+    "unavailableClaude": "Elenco dei modelli non disponibile. Mostro i modelli standard.",
+    "unavailableOther": "Elenco dei modelli non disponibile. Accedi e controlla la connessione.",
+    "stale": "Non sono riuscito ad aggiornare l'elenco dei modelli. Mostro l'ultimo che conosco.",
+    "latest": "Più recenti",
+    "pinned": "Versioni fisse",
+    "perUseGroup": "{{label}} (a consumo)",
+    "pick": "Scegli un modello",
+    "none": "Nessun modello disponibile",
+    "defaultModel": "Modello predefinito",
+    "noLongerClaude": "Non più disponibile",
+    "noLongerPick": "Non più offerto. Scegli un altro modello.",
+    "noLongerUsing": "Non più offerto, uso {{model}}",
+    "notSupported": "Non supportato",
+    "effortNone": "Questo modello non ha un livello di impegno.",
+    "defaultFirst": "Primo modello dell'elenco",
+    "defaultNone": "Nessuno, lo scegli tu",
+    "fast": {
+      "model": {
+        "label": "Modello veloce",
+        "description": "Risposte in diretta e azioni rapide",
+        "help": "Il modello che risponde mentre la riunione è in corso e fa le azioni rapide. Un modello più piccolo è più veloce."
+      },
+      "effort": {
+        "label": "Impegno del veloce",
+        "description": "Quanto ragiona prima di rispondere",
+        "help": "Quanto si impegna il modello veloce prima di rispondere. Più basso è più rapido, più alto è più accurato."
+      },
+      "thinking": {
+        "label": "Ragionamento esteso del veloce",
+        "help": "Lascia che il modello veloce ragioni passo passo prima di rispondere. Spento dà le risposte più rapide; acceso dà risposte più profonde, un po' più lente."
+      }
+    },
+    "deep": {
+      "model": {
+        "label": "Modello approfondito",
+        "description": "Riepiloghi e riunioni passate",
+        "help": "Il modello per i riepiloghi e le domande sulle riunioni passate. Un modello più grande legge con più cura e ci mette di più."
+      },
+      "effort": {
+        "label": "Impegno dell'approfondito",
+        "description": "Quanto ragiona prima di rispondere",
+        "help": "Quanto si impegna il modello approfondito prima di rispondere. Più basso è più rapido, più alto è più accurato."
+      },
+      "thinking": {
+        "label": "Ragionamento esteso dell'approfondito",
+        "help": "Lascia che il modello approfondito ragioni passo passo prima di rispondere. Spento dà le risposte più rapide; acceso dà risposte più profonde, un po' più lente."
+      }
+    },
+    "thinkingHint": "Spento: risposte più rapide · Acceso: ragionamento più profondo, più lento"
+  },
+  "effort": {
+    "low": "Basso",
+    "medium": "Medio",
+    "high": "Alto",
+    "xhigh": "Molto alto",
+    "max": "Massimo",
+    "ultra": "Ultra"
+  },
+  "opencode": {
+    "privacy": "OpenCode non tiene niente della tua riunione: le sue sessioni restano solo in memoria.",
+    "noProvider": "Ancora nessun fornitore collegato. Scrivi `opencode auth login`, poi controlla la connessione.",
+    "connected": "Collegati: {{providers}}. Scegli un modello per ogni livello; ARK Shoulder non ne sceglie mai uno al posto tuo.",
+    "perUseKey": "{{label}} (chiave di questo PC, a consumo)"
+  },
+  "fallback": {
+    "title": "Riserva",
+    "description": "Risponde quando {{name}} non è disponibile (accesso non fatto, limite di uso, blocco).",
+    "none": "Nessuna",
+    "firstModel": "Primo modello del fornitore",
+    "loading": "Carico i modelli…",
+    "provider": {
+      "label": "Fornitore di riserva",
+      "help": "Un'altra AI che risponde al posto tuo quando {{name}} non può, così la riunione non resta senza aiuto. Va configurata a parte in Impostazioni > Fornitori LLM."
+    },
+    "model": {
+      "label": "Modello di riserva",
+      "help": "Il modello che usa il fornitore di riserva. Lascia il primo modello per far scegliere al fornitore."
+    }
+  }
+}

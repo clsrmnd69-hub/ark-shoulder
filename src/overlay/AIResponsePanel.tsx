@@ -242,11 +242,11 @@ export function AIResponsePanel({ short = false }: { short?: boolean } = {}) {
             <SourceActivityLines lines={currentActivity.map((a) => a.label)} />
             <SourceNotices notices={currentNotices} />
             {currentContent && (
-              <div className="prose prose-sm prose-invert max-w-none leading-relaxed" style={proseStyle}>
+              <div className="ark-answer prose prose-sm prose-invert max-w-none leading-relaxed" style={proseStyle}>
                 <ReactMarkdown remarkPlugins={[remarkGfm]} components={noRemoteImages}>
                   {currentContent}
                 </ReactMarkdown>
-                <span className="inline-block h-3 w-0.5 animate-pulse bg-primary/60 ml-0.5" />
+                <span className="ark-caret inline-block h-3 w-0.5 animate-pulse ml-0.5" />
               </div>
             )}
           </div>
@@ -266,7 +266,7 @@ export function AIResponsePanel({ short = false }: { short?: boolean } = {}) {
               />
             )}
             <SourceNotices notices={currentResponse?.source_notices ?? []} />
-            <div className="prose prose-sm prose-invert max-w-none leading-relaxed" style={proseStyle}>
+            <div className="ark-answer prose prose-sm prose-invert max-w-none leading-relaxed" style={proseStyle}>
               <ReactMarkdown remarkPlugins={[remarkGfm]} components={noRemoteImages}>
                 {currentContent}
               </ReactMarkdown>
@@ -288,7 +288,7 @@ export function AIResponsePanel({ short = false }: { short?: boolean } = {}) {
               onPin={() => handlePin(displayResponse!.id)}
             />
             <SourceNotices notices={displayResponse.source_notices ?? []} />
-            <div className="prose prose-sm prose-invert max-w-none leading-relaxed" style={proseStyle}>
+            <div className="ark-answer prose prose-sm prose-invert max-w-none leading-relaxed" style={proseStyle}>
               <ReactMarkdown remarkPlugins={[remarkGfm]} components={noRemoteImages}>
                 {displayContent}
               </ReactMarkdown>

@@ -56,7 +56,7 @@ let targetLanguage: string = SOURCE_LANGUAGE;
 void i18n.use(initReactI18next).init({
   resources,
   lng: SOURCE_LANGUAGE,
-  fallbackLng: SOURCE_LANGUAGE,
+  fallbackLng: ["it", SOURCE_LANGUAGE],
   supportedLngs: false,
   ns: [...NAMESPACES],
   defaultNS: DEFAULT_NAMESPACE,

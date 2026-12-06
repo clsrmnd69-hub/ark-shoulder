@@ -1,0 +1,11 @@
+Geist and Geist Mono
+
+Copyright (c) 2023 Vercel, in collaboration with basement.studio.
+
+These fonts are licensed under the SIL Open Font License, Version 1.1.
+The license text and the font sources are available at:
+https://github.com/vercel/geist-font
+https://openfontlicense.org
+
+The font files in this folder (geist-sans.woff2, geist-mono.woff2) are bundled
+unmodified with ARK Shoulder and loaded locally; nothing is fetched from the web.

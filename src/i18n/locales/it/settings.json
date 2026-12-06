@@ -1,0 +1,749 @@
+{
+  "shortcut": {
+    "reset": "Ripristina",
+    "pressKeys": "Premi i tasti…",
+    "recordingLabel": "Premi la nuova scorciatoia, oppure Esc per annullare",
+    "changeLabel": "Cambia scorciatoia, ora è {{keys}}",
+    "alreadyUsed": "{{keys}} è già usato da \"{{action}}\"",
+    "set": "Scorciatoia impostata: {{keys}}"
+  },
+  "hotkeys": {
+    "title": "Scorciatoie da tastiera",
+    "description": "Questi tasti avviano le azioni dell'AI durante una riunione, quando una finestra di ARK Shoulder è in primo piano. Fai clic su un tasto, poi premi quello nuovo. Esc annulla.",
+    "reset": {
+      "label": "Ripristina predefiniti",
+      "aria": "Ripristina tutte le scorciatoie predefinite",
+      "help": "Rimette i sei tasti delle azioni come in origine. Le scorciatoie in Generale non cambiano."
+    },
+    "badKey": "Questo tasto non si può usare. Prova una lettera, un numero, Spazio, un tasto F o una freccia.",
+    "alreadyUsed": "{{keys}} è già usato da \"{{action}}\"",
+    "nowIs": "{{action}} ora è {{keys}}",
+    "resetDone": "Scorciatoie riportate ai valori predefiniti",
+    "pressFor": "Premi un tasto per {{action}}. Esc annulla.",
+    "pressKey": "Premi un tasto…",
+    "changeFor": "Cambia scorciatoia per {{action}}, ora è {{keys}}",
+    "cancel": "Annulla",
+    "footer": "Le modifiche si salvano da sole. I tasti delle azioni non funzionano mentre scrivi in una casella di testo. Un tasto segnato \"qualsiasi app\" viene tolto a tutte le altre app finché ARK Shoulder è aperto. Spegni il suo interruttore per restituirlo.",
+    "names": {
+      "mode_assist": "Aiuto",
+      "mode_say": "Cosa dire",
+      "mode_shorten": "Accorcia",
+      "mode_followup": "Domanda successiva",
+      "mode_recap": "Punto della situazione",
+      "mode_ask": "Fai una domanda",
+      "assistAnyApp": "Aiuto da qualsiasi app",
+      "capture": "Cattura lo schermo in Chiedi",
+      "stealth": "Nascondi dalla condivisione",
+      "settings": "Apri Impostazioni",
+      "bookmark": "Aggiungi segnalibro",
+      "stats": "Statistiche di chi parla",
+      "bookmarks": "Elenco segnalibri",
+      "mute": "Disattiva microfono",
+      "notes": "Aggiorna le note ora",
+      "closePanels": "Chiudi i riquadri aperti"
+    },
+    "where": {
+      "bookmark": "pannello, in riunione",
+      "stats": "pannello, in riunione",
+      "bookmarks": "pannello, in riunione",
+      "mute": "pannello, in riunione",
+      "notes": "finestra della riunione",
+      "closePanels": "pannello"
+    },
+    "actions": {
+      "mode_assist": {
+        "description": "Rispondi a quello che è appena stato detto.",
+        "help": "Chiede all'AI la risposta adatta alla conversazione in questo momento. Funziona quando una finestra di ARK Shoulder è in primo piano."
+      },
+      "mode_say": {
+        "description": "Suggerisci le parole da dire adesso.",
+        "help": "Scrive una risposta che potresti dire ad alta voce, in base alle ultime frasi. È solo un suggerimento: cosa dire lo decidi tu."
+      },
+      "mode_shorten": {
+        "description": "Rendi più corta l'ultima risposta.",
+        "help": "Riscrive l'ultima risposta con meno parole. Utile quando devi rispondere in fretta."
+      },
+      "mode_followup": {
+        "description": "Suggerisci una domanda da fare.",
+        "help": "Suggerisce una domanda da fare subito dopo, in base alla conversazione finora."
+      },
+      "mode_recap": {
+        "description": "Riassumi la riunione fin qui.",
+        "help": "Fa un breve riassunto di quello che è stato detto finora. Usa solo la trascrizione, non i tuoi documenti."
+      },
+      "mode_ask": {
+        "description": "Scrivi una tua domanda.",
+        "help": "Apre la casella Chiedi per scrivere una domanda all'AI. Invio la manda."
+      }
+    },
+    "other": {
+      "title": "Altre scorciatoie",
+      "description": "Questi tasti si impostano altrove o sono fissi: sono elencati solo per comodità.",
+      "fixedHelp": "Un tasto fisso che qui non si può cambiare.",
+      "assistAnyApp": "Aiuto da qualsiasi app (si cambia in Generale)",
+      "assistAnyAppHelp": "Chiede una risposta senza passare ad ARK Shoulder. Si cambia in Generale, sotto Nascondi dalla condivisione.",
+      "capture": "Cattura lo schermo in Chiedi (si cambia in Generale)",
+      "captureHelp": "Allega alla casella Chiedi lo schermo dove si trova il mouse. Si cambia in Generale.",
+      "stealth": "Nascondi dalla condivisione (si cambia in Generale)",
+      "stealthHelp": "Mostra o nasconde ARK Shoulder nella condivisione dello schermo e nelle registrazioni, da qualsiasi app. Si cambia in Generale.",
+      "startEnd": "Avvia / termina riunione (qualsiasi app)",
+      "startEndHelp": "Avvia una riunione, o termina quella in corso, da qualsiasi app. Spegnilo per restituire {{keys}} alle altre app.",
+      "switchView": "Passa dal pannello alla finestra principale (qualsiasi app)",
+      "switchViewHelp": "Passa dal piccolo pannello della riunione alla finestra completa e viceversa. Spegnilo per restituire {{keys}} alle altre app, come Word, dove mette il testo in grassetto.",
+      "settings": "Apri Impostazioni (qualsiasi app)",
+      "switchAria": "{{keys}} in tutte le app",
+      "where": "{{action}} ({{where}})",
+      "bookmarkHelp": "Segna questo momento della riunione per ritrovarlo dopo.",
+      "statsHelp": "Mostra quanto ha parlato ciascuno finora.",
+      "bookmarksHelp": "Apre l'elenco dei momenti che hai segnato.",
+      "muteHelp": "Spegne o riaccende il tuo microfono per ARK Shoulder. Gli altri nella chiamata non ne risentono.",
+      "notesHelp": "Fa aggiornare subito le note in diretta, senza aspettare.",
+      "closePanelsHelp": "Chiude i riquadri aperti e torna alla trascrizione.",
+      "settingsHelp": "Apre queste Impostazioni da qualsiasi punto di ARK Shoulder. Spegnilo per restituire {{keys}} alle altre app."
+    }
+  },
+  "retention": {
+    "title": "Conservazione di registrazioni e trascrizioni",
+    "description": "Non si cancella niente finché non scegli un periodo. ARK Shoulder controlla una volta al giorno, mai durante una riunione. Le riunioni fissate con Conserva non vengono mai toccate, e nemmeno le copie salvate nella cartella di esportazione. Le registrazioni finiscono nel {{trash}}.",
+    "previewFailed": "Non è stato possibile verificare cosa verrebbe eliminato, quindi non è cambiato niente",
+    "periods": {
+      "forever": "Per sempre",
+      "1y": "1 anno",
+      "3m": "3 mesi",
+      "1m": "1 mese",
+      "1w": "1 settimana",
+      "1d": "1 giorno"
+    },
+    "audio": {
+      "label": "Conserva le registrazioni audio",
+      "help": "Per quanto tempo l'audio di una riunione resta su questo PC. Le registrazioni più vecchie finiscono nel {{trash}}, quindi puoi ancora recuperarle."
+    },
+    "transcripts": {
+      "label": "Conserva le trascrizioni",
+      "help": "Per quanto tempo si tiene la trascrizione scritta di una riunione. Un periodo più breve libera spazio, ma una trascrizione eliminata non si recupera."
+    },
+    "deleteMeeting": {
+      "label": "Elimina invece l'intera riunione",
+      "description": "Quando una trascrizione scade, se ne va anche la riunione: riassunto, note, cose da fare e registrazione.",
+      "foreverNote": "Vale quando le trascrizioni non sono conservate per sempre.",
+      "help": "Elimina l'intera riunione quando la sua trascrizione scade, non solo la trascrizione. Lascialo spento per tenere riassunto, note e cose da fare."
+    },
+    "confirm": {
+      "titleSave": "Salvare questo periodo?",
+      "titleRemove": "Eliminare quello che è più vecchio?",
+      "save": "Salva",
+      "saveAndRemove": "Salva ed elimina",
+      "summary": "Registrazioni: {{audio}}. Trascrizioni: {{transcripts}}.",
+      "summary_wholeMeeting": "Registrazioni: {{audio}}. Trascrizioni: {{transcripts}}, con eliminazione dell'intera riunione.",
+      "nothingYet": "Niente è ancora così vecchio, quindi per ora non si elimina nulla. Gli elementi più vecchi verranno eliminati dal prossimo controllo giornaliero in poi.",
+      "willRemove": "ARK Shoulder eliminerà questi elementi al prossimo controllo giornaliero, e poi man mano che invecchiano:",
+      "listLabel": "Cosa verrà eliminato"
+    }
+  },
+  "stealth": {
+    "names": {
+      "assist": "Aiuto",
+      "capture": "Cattura lo schermo in Chiedi",
+      "stealth": "Nascondi dalla condivisione"
+    },
+    "toggleFailed": "Non è stato possibile cambiare la visibilità nella condivisione: {{error}}",
+    "hide": {
+      "label": "Nascondi dalla condivisione",
+      "description": "ARK Shoulder resta sul tuo schermo ma non compare nella condivisione dello schermo, nelle registrazioni o negli screenshot (Zoom, Teams, Meet, OBS e altri). Usalo solo dove è consentito.",
+      "help": "Nasconde le finestre di ARK Shoulder agli altri, mentre tu continui a vederle. Funziona con la maggior parte dei programmi di condivisione e registrazione.",
+      "unsupported": "Non disponibile su questo computer."
+    },
+    "shortcut": {
+      "label": "Scorciatoia",
+      "description": "Funziona da qualsiasi app. C'è anche nel menu dell'area di notifica e nel pannello della riunione.",
+      "help": "Il tasto che accende e spegne Nascondi dalla condivisione da qualsiasi app. Scegline uno che nessun altro programma usa."
+    },
+    "assist": {
+      "label": "Aiuto da qualsiasi app",
+      "description": "Durante una riunione, chiede una risposta senza passare ad ARK Shoulder. Spazio funziona solo nel pannello.",
+      "help": "Chiede una risposta all'AI mentre davanti c'è un'altra app, così non cambi finestra durante la chiamata."
+    },
+    "capture": {
+      "label": "Cattura lo schermo in Chiedi",
+      "description": "Durante una riunione, allega alla casella Chiedi lo schermo dove si trova il mouse. L'invio lo fai tu.",
+      "noImages": "Spento: questa AI non sa leggere le immagini. Usa Claude (abbonamento) oppure OpenCode.",
+      "help": "Fa una foto dello schermo dove si trova il mouse e la mette nella casella Chiedi. Non parte niente finché non premi invia."
+    }
+  },
+  "network": {
+    "title": "Rete",
+    "description": "Come ARK Shoulder raggiunge i servizi di AI, trascrizione e traduzione. Le app sul PC come Ollama e LM Studio non usano mai un proxy.",
+    "webViewNote": "Web Speech, Azure MAI Streaming e le note di aggiornamento girano dentro la pagina web interna dell'app. Seguono solo le impostazioni proxy di Windows, qualunque modo tu scelga qui.",
+    "mode": {
+      "label": "Modo proxy",
+      "system": "Sistema",
+      "none": "Nessun proxy",
+      "manual": "Manuale",
+      "systemNote": "Usa il proxy delle impostazioni di sistema e di HTTPS_PROXY, HTTP_PROXY e NO_PROXY. Gli script di configurazione automatica (PAC, WPAD) non sono supportati: scegli Manuale e scrivi l'indirizzo del proxy.",
+      "noneNote": "Si collega direttamente, ignorando qualsiasi proxy su questo computer.",
+      "manualNote": "Fa passare il traffico di AI, trascrizione e traduzione dal proxy qui sotto.",
+      "help": "Un proxy è un server attraverso cui la tua rete manda il traffico internet. Sistema segue le impostazioni di questo PC, che va bene per quasi tutti."
+    },
+    "url": {
+      "label": "Indirizzo del proxy",
+      "description": "http, https o socks5. Senza prefisso si usa http.",
+      "help": "L'indirizzo del tuo server proxy, per esempio proxy.azienda.it:8080. Si applica quando esci dal campo.",
+      "placeholder": "http://proxy.company.com:8080"
+    },
+    "user": {
+      "label": "Nome utente (facoltativo)",
+      "none": "Nessuno",
+      "help": "Serve solo se il proxy ti chiede di accedere. Altrimenti lascialo vuoto."
+    },
+    "password": {
+      "label": "Password",
+      "description": "La password è custodita nel portachiavi di sistema, non nelle impostazioni.",
+      "help": "Viene salvata {{store}} quando esci dal campo, mai nel file delle impostazioni di ARK Shoulder. ARK Shoulder non può più mostrartela.",
+      "saved": "Salvata. Scrivi per sostituirla",
+      "remove": "Elimina la password salvata",
+      "saveFailed": "Non è stato possibile salvare la password: {{error}}",
+      "removeFailed": "Non è stato possibile eliminare la password: {{error}}"
+    },
+    "bypass": {
+      "label": "Non usare il proxy per (facoltativo)",
+      "none": "Niente",
+      "description": "Separa con delle virgole. Vanno bene nomi di host, *.dominio, indirizzi IP e intervalli.",
+      "help": "Indirizzi che ARK Shoulder raggiunge direttamente, senza proxy, come i server aziendali. Tutto il resto passa comunque dal proxy.",
+      "placeholder": "intranet.company.com, *.internal, 10.0.0.0/8"
+    },
+    "test": {
+      "label": "Prova la connessione",
+      "testing": "Prova in corso…",
+      "help": "Applica quello che hai scritto, poi fa una richiesta di prova come la fa ARK Shoulder. Ti dice se ha funzionato e quanto è stata veloce.",
+      "okDirect": "Collegato direttamente in {{ms}} ms.",
+      "okVia": "Collegato tramite {{via}} in {{ms}} ms.",
+      "failed": "La connessione non è riuscita."
+    }
+  },
+  "thinking": {
+    "label": "Ragionamento",
+    "description": "Spento risponde più in fretta. Non tutti i modelli lo supportano: in quel caso ARK Shoulder si adegua da solo.",
+    "help": "Fa ragionare il modello prima di rispondere. Più ragionamento può dare risposte migliori, ma richiede più tempo e costa di più.",
+    "options": {
+      "auto": "Automatico",
+      "off": "Spento",
+      "low": "Basso",
+      "high": "Alto"
+    },
+    "advanced": "Avanzate: JSON aggiuntivo per le richieste",
+    "advancedHelp": "Mostra un campo per impostazioni extra inviate con ogni richiesta a questa AI. Quasi nessuno ne ha bisogno.",
+    "json": {
+      "label": "JSON aggiuntivo per le richieste",
+      "description": "Un oggetto JSON unito a ogni richiesta dopo i campi di ARK Shoulder.",
+      "ollamaNote": "\"options\" viene unito chiave per chiave.",
+      "ignored": "\"model\", \"messages\" e \"stream\" vengono ignorati.",
+      "invalid": "{{error}}. Non si invia niente finché non è corretto.",
+      "help": "Opzioni extra per questa AI, come un contesto più grande. Si salva e si invia solo JSON valido; lascialo vuoto per non inviare niente in più.",
+      "empty": "Vuoto",
+      "placeholder": "{\"top_p\": 0.9}",
+      "placeholderOllama": "{\"options\": {\"num_ctx\": 8192}}"
+    }
+  },
+  "detection": {
+    "unsupported": "Per ora disponibile su Windows; il supporto per macOS arriverà.",
+    "unsupportedLinux": "Non ancora disponibile su Linux. Per ora disponibile su Windows.",
+    "policy": {
+      "ask": "Chiedi",
+      "auto": "Avvio automatico",
+      "autoAria": "Avvia da solo",
+      "off": "Non chiedere"
+    },
+    "enabled": {
+      "label": "Riconosci le riunioni",
+      "description": "Quando parte una chiamata in una di queste app, un piccolo avviso propone di avviare ARK Shoulder, con il nome della chiamata. ARK Shoulder controlla solo quale app usa il tuo microfono: non ascolta niente finché non avvii tu.",
+      "help": "Controlla quali app usano il microfono e propone di avviare una riunione quando lo fa un'app di chiamata. Non registra e non ascolta finché non dici avvia."
+    },
+    "apps": {
+      "label": "Quando parte una chiamata in",
+      "groupLabel": "Cosa fare per ogni app",
+      "description": "Chiedi mostra l'avviso. Avvio automatico fa partire la riunione senza chiedere, Non chiedere lascia stare l'app. Le app di messaggi partono su Non chiedere, perché lì la chiamata è una funzione secondaria. Le chiamate nel browser si riconoscono dalla scheda attiva.",
+      "help": "Scegli per ogni app: Chiedi mostra un avviso, Avvio automatico fa partire subito la riunione, Non chiedere ignora l'app. Le app per riunioni partono su Chiedi, quelle di messaggi su Non chiedere."
+    },
+    "endWhenCallEnds": {
+      "label": "Termina la riunione quando finisce la chiamata",
+      "description": "Solo per una riunione avviata da una chiamata riconosciuta, mai per una avviata a mano o in presenza. Prima parte un conto alla rovescia di 30 secondi, e Continua lo annulla.",
+      "help": "Ferma la riunione al posto tuo quando l'app di chiamata smette di usare il microfono. Un avviso di 30 secondi ti permette di continuare."
+    },
+    "startAs": {
+      "label": "Avvia come",
+      "description": "Le riunioni riconosciute finiscono nel tuo spazio di lavoro predefinito, {{workspace}}, e partono con il suo scenario se ne ha uno. Nell'avviso puoi scegliere un altro spazio di lavoro.",
+      "help": "Lo scenario con cui parte una riunione riconosciuta, che decide come ti aiuta l'AI. Se lo spazio di lavoro predefinito ha un suo scenario, vale quello."
+    },
+    "dismiss": {
+      "label": "Nascondi l'avviso dopo",
+      "help": "Quanto aspetta l'avviso di avvio prima di sparire da solo. Fino alla fine della chiamata lo tiene visibile per tutta la chiamata.",
+      "options": {
+        "0": "Fino alla fine della chiamata",
+        "30": "30 secondi",
+        "60": "1 minuto",
+        "120": "2 minuti"
+      }
+    },
+    "check": {
+      "label": "Controlla le chiamate",
+      "description": "Ogni controllo dura pochi millisecondi. Più spesso significa che l'avviso compare prima, quando parte una chiamata.",
+      "help": "Ogni quanto ARK Shoulder guarda quali app usano il microfono. Controlli più frequenti trovano prima la chiamata e non pesano quasi niente.",
+      "options": {
+        "1": "Ogni secondo",
+        "2": "Ogni 2 secondi",
+        "3": "Ogni 3 secondi",
+        "5": "Ogni 5 secondi",
+        "10": "Ogni 10 secondi"
+      }
+    }
+  },
+  "general": {
+    "language": {
+      "label": "Lingua",
+      "description": "La lingua delle schermate di ARK Shoulder. L'inglese è la lingua predefinita.",
+      "help": "Cambia le parole nelle schermate di ARK Shoulder, subito, senza riavviare. Le lingue segnate Anteprima sono tradotte in automatico e non ancora controllate; i testi di licenza e privacy restano in inglese.",
+      "preview": "{{name}} (Anteprima)"
+    },
+    "theme": {
+      "label": "Tema",
+      "description": "Scegli l'aspetto che preferisci",
+      "help": "Scuro, chiaro, oppure come Windows. Cambia solo i colori.",
+      "dark": "Scuro",
+      "light": "Chiaro",
+      "system": "Sistema"
+    },
+    "behavior": {
+      "title": "Comportamento"
+    },
+    "autoSummary": {
+      "label": "Scrivi un riassunto dopo ogni riunione",
+      "description": "ARK Shoulder scrive il riassunto quando una riunione finisce. Le riunioni molto brevi e quelle tenute fuori dall'AI vengono saltate.",
+      "help": "Quando una riunione finisce, ARK Shoulder scrive lo stesso riassunto della scheda Riassunto, con il modello di AI che hai scelto, e lo salva con la riunione. Manda la trascrizione a quel modello, quindi non lo fa mai per una riunione tenuta fuori dall'AI, né per una molto breve (meno di 2 minuti o con poche frasi). Se non riesce, la scheda Riassunto della riunione mostra l'errore con Riprova. Spegnilo per scrivere i riassunti solo quando li chiedi. Una riunione senza riassunto si può sempre riassumere a mano."
+    },
+    "aiTitles": {
+      "label": "Titoli con l'AI",
+      "description": "Dà un nome a ogni riunione in base a quello che si dice. Un titolo che hai scritto tu non viene mai cambiato.",
+      "help": "Dà a ogni riunione un nome breve preso dalla conversazione, al posto della data. Un titolo scritto da te resta com'è."
+    },
+    "startOnLogin": {
+      "label": "Avvia all'accesso",
+      "description": "Apri ARK Shoulder da solo quando accedi",
+      "helpLinux": "Apre ARK Shoulder nell'area di notifica quando accedi, usando l'elenco di avvio automatico del desktop. Non compare nessuna finestra e non inizia mai a registrare da solo.",
+      "help": "Apre ARK Shoulder nell'area di notifica quando accedi a Windows. Non compare nessuna finestra e non inizia mai a registrare da solo."
+    },
+    "export": {
+      "title": "Esportazione",
+      "label": "Salva le riunioni in una cartella",
+      "description": "Dopo ogni riunione, salvala in una cartella a tua scelta",
+      "help": "Salva una copia di ogni riunione finita in una cartella che scegli tu, per app di note o per backup. La copia resta anche se in seguito la conservazione elimina la riunione.",
+      "folder": {
+        "label": "Cartella",
+        "none": "Nessuna cartella scelta",
+        "pick": "Scegli",
+        "choose": "Scegli una cartella per iniziare a salvare.",
+        "help": "Dove vengono salvate le copie. ARK Shoulder ricorda la cartella e crea un file per ogni formato."
+      },
+      "formats": {
+        "label": "Formati",
+        "groupLabel": "Formati di esportazione",
+        "pickOne": "Scegli almeno un formato.",
+        "default": "Markdown",
+        "help": "Quali tipi di file salvare. Markdown è per leggere, SRT e WebVTT sono file di sottotitoli, JSON tiene tutti i campi.",
+        "names": {
+          "markdown": "Markdown",
+          "srt": "SRT",
+          "vtt": "WebVTT",
+          "json": "JSON"
+        }
+      }
+    },
+    "moved": "Finestra di contesto, Riconoscimento domande, Risposta automatica e istruzioni per l'AI ora sono nella scheda Azioni AI.",
+    "window": {
+      "title": "Finestre"
+    },
+    "opacity": {
+      "label": "Trasparenza del pannello",
+      "description": "Quanto si vede attraverso la finestra della riunione. Con valori bassi si vede davvero cosa c'è dietro, riquadri compresi. Il testo mantiene un sottile bordo del colore della finestra, così resta leggibile. Il pulsante con l'occhio nella finestra della riunione passa da 100 a 85, 65, 45 e 30%.",
+      "help": "Quanto è trasparente la finestra della riunione. Più bassa mostra di più quello che c'è dietro, ma si legge peggio.",
+      "transparent": "Trasparente",
+      "solid": "Pieno"
+    },
+    "positions": {
+      "label": "Posizione delle finestre",
+      "description": "ARK Shoulder ricorda dov'era ogni finestra per ogni combinazione di schermi. Se una finestra è finita fuori portata, rimettile entrambe sullo schermo principale.",
+      "help": "Riporta la finestra principale e il pannello della riunione sullo schermo principale. Usalo quando una finestra è sparita dopo aver cambiato schermo.",
+      "reset": "Ripristina la posizione delle finestre"
+    },
+    "dataDir": {
+      "title": "Archivio",
+      "label": "Cartella dei dati",
+      "description": "Dove sono salvati i dati delle riunioni e le registrazioni",
+      "help": "La cartella che contiene riunioni, registrazioni e impostazioni. Cambiarla non sposta i dati già presenti.",
+      "default": "Cartella dati predefinita dell'app",
+      "change": "Cambia",
+      "pickerTitle": "Scegli la cartella dei dati"
+    }
+  },
+  "about": {
+    "tagline": "Assistente AI per riunioni e aiuto in tempo reale nei colloqui",
+    "chips": {
+      "tauri": "Tauri 2",
+      "stack": "React + Rust",
+      "platform": "Windows x64"
+    },
+    "facts": {
+      "buildDate": "Data di compilazione",
+      "developer": "Sviluppatore",
+      "architecture": "Architettura",
+      "architectureValue": "x86_64",
+      "license": "Licenza",
+      "licenseValue": "MIT"
+    },
+    "updates": {
+      "title": "Aggiornamenti",
+      "help": "Mostra se questa copia di ARK Shoulder è la più recente e ti permette di controllare a mano. Gli aggiornamenti vengono scaricati da GitHub e controllati con la firma di ARK Shoulder prima dell'installazione.",
+      "justNow": "proprio ora",
+      "lastChecked": "Ultimo controllo {{when}}",
+      "notChecked": "Non ancora controllato",
+      "upToDate": "Hai l'ultima versione",
+      "checking": "Ricerca aggiornamenti…",
+      "connecting": "Collegamento a GitHub",
+      "downloading": "Download dell'aggiornamento",
+      "downloadingVersion": "Download della v{{version}}",
+      "inBackground": "In sottofondo",
+      "ready": "v{{version}} pronta da installare",
+      "installsOnQuit": "Si installa quando esci da ARK Shoulder",
+      "openToInstall": "Aprila per installarla",
+      "downloadFailed": "Download non riuscito",
+      "checkFailed": "Controllo aggiornamenti non riuscito",
+      "unknownError": "Errore sconosciuto",
+      "available": "v{{version}} disponibile",
+      "autoOff": "Gli aggiornamenti automatici sono spenti",
+      "check": "Cerca aggiornamenti",
+      "checkHelp": "Chiede a GitHub se c'è una versione più nuova. Non si installa niente finché non lo dici tu, o finché non esci con gli aggiornamenti automatici accesi.",
+      "whatsNew": "Novità",
+      "whatsNewHelp": "Mostra cosa è cambiato nella nuova versione, con il pulsante per installarla.",
+      "retry": "Riprova",
+      "retryHelp": "Riprova il download.",
+      "download": "Scarica",
+      "downloadHelp": "Scarica subito la nuova versione. Si installa quando esci da ARK Shoulder, oppure dalla finestra Novità.",
+      "skip": {
+        "label": "Salta questa versione",
+        "action": "Salta questa versione",
+        "help": "Non propone più questa versione. Riceverai un avviso quando ne esce una più nuova."
+      },
+      "auto": {
+        "label": "Aggiornamenti automatici",
+        "description": "Scarica in sottofondo e installa quando esci",
+        "help": "Scarica le nuove versioni senza disturbare e le installa quando esci da ARK Shoulder, mai durante una riunione. Spegnilo per aggiornare solo quando vuoi tu."
+      }
+    },
+    "diagnostics": {
+      "title": "Diagnostica",
+      "description": "ARK Shoulder tiene un registro su questo computer per aiutare a capire i problemi. Le chiavi API vengono tolte da sole; allegalo quando segnali un problema.",
+      "copyFailed": "Non è stato possibile copiare il registro: {{error}}",
+      "folder": {
+        "label": "Cartella del registro",
+        "open": "Apri la cartella del registro",
+        "help": "Apre in Esplora file la cartella con i file di registro di ARK Shoulder."
+      },
+      "copy": {
+        "label": "Registro recente",
+        "action": "Copia il registro recente",
+        "done": "Copiato",
+        "help": "Copia negli appunti le ultime 400 righe del registro, pronte da incollare in una segnalazione. Le chiavi API sono già tolte."
+      },
+      "verbose": {
+        "label": "Registro dettagliato",
+        "description": "Registra più dettagli mentre riproduci un problema. Poi spegnilo.",
+        "help": "Scrive più dettagli nel registro, così un problema si trova più facilmente. Il registro cresce più in fretta, quindi spegnilo quando hai finito."
+      }
+    },
+    "links": {
+      "github": {
+        "label": "GitHub",
+        "help": "Apre nel browser la pagina del progetto ARK Shoulder su GitHub."
+      },
+      "changelog": {
+        "label": "Novità delle versioni",
+        "help": "Apre l'elenco di cosa è cambiato in ogni versione."
+      },
+      "issue": {
+        "label": "Segnala un problema",
+        "help": "Apre il modulo di GitHub per segnalare un problema o chiedere una funzione."
+      },
+      "docs": {
+        "label": "Guida",
+        "help": "Apre la guida nel browser."
+      }
+    },
+    "footer": "ARK Shoulder è un'applicazione desktop aperta. Tutto può funzionare sul PC con Ollama o LM Studio, oppure, se vuoi, collegarsi a fornitori di AI in cloud.",
+    "licenses": {
+      "label": "Licenze open source",
+      "help": "Apre l'elenco dei progetti open source usati da ARK Shoulder e delle loro licenze."
+    }
+  },
+  "scenarios": {
+    "cancel": "Annulla",
+    "save": "Salva",
+    "modified": "Modificato",
+    "customBadge": "Personale",
+    "customSuffix": "{{name}} (personale)",
+    "builtin": {
+      "team_meeting": {
+        "name": "Riunione di gruppo",
+        "description": "Segue decisioni, cose da fare e chi ha detto cosa"
+      },
+      "lecture": {
+        "name": "Lezione",
+        "description": "Concetti chiave, definizioni, domande e risposte"
+      },
+      "interview": {
+        "name": "Colloquio",
+        "description": "Domande, risposte, approfondimenti"
+      },
+      "webinar": {
+        "name": "Webinar",
+        "description": "Punti della presentazione, domande del pubblico"
+      },
+      "oral_exam": {
+        "name": "Prova di esame orale",
+        "description": "Simulazione di esame orale: domande di prova, commenti sulle tue risposte, lacune da colmare"
+      }
+    },
+    "custom": {
+      "description": "Scenario personale"
+    },
+    "active": {
+      "label": "Scenario attivo",
+      "description": "Decide come l'AI interpreta il contesto della riunione",
+      "help": "Il tipo di riunione che l'AI immagina. Cambia le istruzioni dietro le risposte in diretta, i riassunti e il riconoscimento delle domande."
+    },
+    "clone": {
+      "label": "Duplica",
+      "help": "Crea una copia modificabile dello scenario attivo, così puoi cambiarne le istruzioni senza toccare l'originale."
+    },
+    "create": {
+      "label": "Crea personale",
+      "help": "Crea un nuovo scenario tutto tuo, con istruzioni di partenza semplici da modificare."
+    },
+    "delete": {
+      "aria": "Elimina questo scenario personale",
+      "help": "Elimina questo scenario personale. Gli scenari già inclusi non si possono eliminare."
+    },
+    "resetAll": {
+      "label": "Ripristina tutto",
+      "help": "Riporta tutte le istruzioni di questo scenario al testo originale di ARK Shoulder."
+    },
+    "form": {
+      "cloneLabel": "Duplica lo scenario come:",
+      "createLabel": "Nome del nuovo scenario:",
+      "cloneHelp": "Il nome della copia. Puoi cambiarlo dopo modificando lo scenario personale.",
+      "createHelp": "Il nome mostrato nell'elenco degli scenari e nella finestra di avvio.",
+      "placeholder": "es. Chiamata di vendita, Incontro a due",
+      "clone": "Duplica",
+      "create": "Crea",
+      "copyName": "{{name}} (copia)"
+    },
+    "prompts": {
+      "title": "Istruzioni",
+      "resetHelp": "Riporta queste istruzioni al testo originale di ARK Shoulder.",
+      "resetAria": "Ripristina {{prompt}} al valore predefinito",
+      "editHelp": "Apre queste istruzioni per modificarle. Le modifiche valgono dalla prossima risposta.",
+      "editAria": "Modifica {{prompt}}",
+      "showHelp": "Mostra il testo attuale di queste istruzioni.",
+      "hideHelp": "Nasconde il testo di queste istruzioni.",
+      "showAria": "Mostra {{prompt}}",
+      "hideAria": "Nascondi {{prompt}}",
+      "system_prompt": {
+        "label": "Istruzioni di base",
+        "description": "Istruzioni sul ruolo e sul comportamento dell'AI durante la riunione",
+        "help": "Dice all'AI chi è e come rispondere in questo tipo di riunione. Istruzioni più chiare danno risposte più coerenti."
+      },
+      "summary_prompt": {
+        "label": "Istruzioni per il riassunto",
+        "description": "Struttura e punti su cui concentrare i riassunti dopo la riunione",
+        "help": "Decide cosa contiene il riassunto dopo la riunione e come è organizzato."
+      },
+      "question_detection_prompt": {
+        "label": "Riconoscimento domande",
+        "description": "Regole per riconoscere le domande nella trascrizione e decidere le priorità",
+        "help": "Regole che l'AI segue per trovare le domande nella conversazione e capire quali contano."
+      }
+    }
+  },
+  "noise": {
+    "label": "Rumore dell'ambiente",
+    "description": "Conta soprattutto per le riunioni in presenza",
+    "help": "Regola quanto ARK Shoulder è sensibile alla voce e quanto rumore di fondo ignora. Scegli la stanza in cui ti trovi; se non sei sicuro lascia Predefinito.",
+    "none": {
+      "name": "Predefinito",
+      "description": "Nessun filtro del rumore, valori predefiniti del fornitore"
+    },
+    "summary": "{{name}}: sensibilità alla voce {{vad}}%, soglia del rumore {{gate}} dB",
+    "presets": {
+      "quiet_office": {
+        "name": "Ufficio silenzioso",
+        "description": "Poco rumore, sensibilità alta, sente anche chi parla piano"
+      },
+      "classroom": {
+        "name": "Aula",
+        "description": "Rumore medio, regge l'eco, gestisce brusio e movimenti"
+      },
+      "conference_hall": {
+        "name": "Sala conferenze",
+        "description": "Molto rumore, filtro deciso, sale grandi e riverbero"
+      },
+      "cafe": {
+        "name": "Bar / Open space",
+        "description": "Rumore variabile, sensibilità equilibrata, musica e conversazioni vicine"
+      }
+    }
+  },
+  "liveNotes": {
+    "notesTitle": "Note in diretta",
+    "notesDescription": "Una pagina ordinata di argomenti, decisioni, cose da fare e domande, scritta mentre parli.",
+    "briefTitle": "Scheda in diretta",
+    "briefDescription": "Una breve scheda con quello che lo spazio di lavoro sa sull'argomento, tenuta aggiornata per le risposte in diretta. Si accende per ogni spazio di lavoro dal riquadro Scheda in diretta.",
+    "enabled": {
+      "label": "Prendi note in diretta",
+      "description": "Manda al modello che scegli solo la trascrizione della chiamata. Mai i tuoi documenti, le cartelle o lo spazio di lavoro.",
+      "help": "Scrive le note mentre la riunione va avanti. All'AI che scegli va solo la trascrizione della chiamata, e nient'altro dal tuo PC."
+    },
+    "scope": {
+      "label": "Accendi per",
+      "meeting": "Questa riunione",
+      "every": "Tutte le riunioni",
+      "help": "Se le note in diretta partono solo per la riunione in corso, o per tutte le riunioni da adesso in poi."
+    },
+    "updates": {
+      "label": "Aggiornamenti",
+      "automatic": "Automatici",
+      "manual": "Manuali",
+      "description": "Manuali: si aggiornano quando premi Aggiorna ora o N nella finestra della riunione.",
+      "help": "Automatici tiene le note aggiornate man mano che la riunione va avanti. Manuali aggiorna solo quando lo chiedi, e usa meno l'AI."
+    },
+    "detail": {
+      "label": "Dettaglio",
+      "brief": "Breve",
+      "standard": "Normale",
+      "detailed": "Dettagliato",
+      "help": "Quanto mettere nelle note. Dettagliato è più lungo e consuma di più il limite dell'AI."
+    },
+    "language": {
+      "label": "Lingua delle note",
+      "help": "La lingua in cui sono scritte le note. Di base segue la lingua parlata nella riunione."
+    },
+    "languages": {
+      "meeting": "La lingua della riunione",
+      "en": "Inglese",
+      "es": "Spagnolo",
+      "fr": "Francese",
+      "de": "Tedesco",
+      "it": "Italiano",
+      "pt": "Portoghese",
+      "nl": "Olandese",
+      "ja": "Giapponese",
+      "ko": "Coreano",
+      "zh": "Cinese",
+      "ar": "Arabo",
+      "hi": "Hindi"
+    },
+    "model": {
+      "label": "Modello",
+      "default": "Automatico",
+      "help": "Quale AI scrive le note. Automatico sceglie un modello per te; un modello in cloud manda la trascrizione a quel fornitore."
+    },
+    "briefModel": {
+      "help": "Quale AI scrive la scheda. Automatico sceglie un modello per te; un modello in cloud manda a quel fornitore quello che sa lo spazio di lavoro."
+    },
+    "cap": {
+      "label": "Limite per riunione",
+      "tokens": "{{amount}} token",
+      "notesDescription": "Al limite, le note si fermano e chiedono se continuare.",
+      "briefDescription": "Al limite, la scheda si ferma e chiede se continuare.",
+      "help": "Il massimo di testo AI che una riunione può usare per le note. Così il costo resta prevedibile.",
+      "briefHelp": "Il massimo di testo AI che una riunione può usare per la scheda. Così il costo resta prevedibile."
+    },
+    "colors": {
+      "label": "Colora persone e luoghi",
+      "description": "Date e numeri sono comunque in grassetto.",
+      "help": "Evidenzia a colori i nomi di persone e luoghi, così si notano subito nelle note."
+    }
+  },
+  "nav": {
+    "title": "Impostazioni",
+    "navLabel": "Menu delle impostazioni",
+    "back": "Indietro",
+    "backAria": "Torna alla finestra principale",
+    "backHelp": "Esci dalle Impostazioni e torna dov'eri.",
+    "wizard": "Avvia la configurazione guidata",
+    "wizardAria": "Avvia la configurazione guidata",
+    "wizardHelp": "Riapre la configurazione iniziale per scegliere microfono, trascrizione e AI. Le impostazioni attuali restano finché non le cambi.",
+    "closeAria": "Chiudi le impostazioni",
+    "closeHelp": "Chiudi le Impostazioni (Esc).",
+    "groups": {
+      "meeting": "Riunione",
+      "providers": "Fornitori",
+      "intelligence": "Intelligenza",
+      "system": "Sistema"
+    },
+    "tabs": {
+      "meeting_audio": "Audio e dispositivi",
+      "vocabulary": "Vocabolario",
+      "calendar": "Calendario",
+      "speakers": "Voci e persone",
+      "llm": "Fornitori di AI",
+      "stt": "Fornitori di trascrizione",
+      "translation": "Traduzione",
+      "ai_actions": "Azioni AI",
+      "context_strategy": "Uso del contesto",
+      "personal_sources": "Fonti personali",
+      "live_notes": "Note e scheda in diretta",
+      "other_apps": "Collega app di AI",
+      "scenarios": "Scenari AI",
+      "noise_presets": "Rumore dell'ambiente",
+      "confidence": "Affidabilità",
+      "hotkeys": "Scorciatoie",
+      "general": "Generale",
+      "about": "Informazioni"
+    },
+    "intros": {
+      "meeting_audio": "Scegli cosa ascolta ARK Shoulder da ogni lato della chiamata.",
+      "vocabulary": "Insegna ad ARK Shoulder i nomi e i termini delle tue riunioni.",
+      "calendar": "Mostra le prossime riunioni aggiungendo il link di un calendario.",
+      "speakers": "Distingui le voci e gestisci le persone che ARK Shoulder ricorda.",
+      "llm": "Scegli l'AI che risponde alle domande e scrive i riassunti.",
+      "stt": "Scegli i programmi di trascrizione che trasformano l'audio in parole.",
+      "translation": "Traduci la trascrizione mentre le persone parlano.",
+      "ai_actions": "Decidi come l'AI scrive le risposte e quali azioni offre.",
+      "context_strategy": "Decidi come i tuoi documenti arrivano all'AI.",
+      "personal_sources": "Fai leggere all'AI le tue cartelle di note e gli strumenti collegati.",
+      "live_notes": "Note e una scheda che si aggiornano mentre parli.",
+      "other_apps": "Fai leggere le tue riunioni a Claude, Cursor, Codex e altri.",
+      "scenarios": "Scegli il tipo di riunione e modifica le sue istruzioni.",
+      "noise_presets": "Adatta ARK Shoulder alla stanza in cui ti trovi.",
+      "confidence": "Segna le parole su cui la trascrizione non è sicura.",
+      "hotkeys": "Tasti che avviano le azioni dell'AI durante una riunione.",
+      "general": "Aspetto, privacy, archivio e comportamento di tutti i giorni.",
+      "about": "Versione, aggiornamenti e aiuto."
+    }
+  },
+  "confidence": {
+    "title": "Evidenzia le parole incerte",
+    "enabled": {
+      "label": "Evidenzia le parole incerte",
+      "description": "Sottolinea con dei puntini il testo che potrebbe essere sbagliato",
+      "help": "Sottolinea le parole su cui la trascrizione non era sicura, così sai dove ricontrollare. Cambia solo l'aspetto della trascrizione."
+    },
+    "threshold": {
+      "label": "Soglia di affidabilità",
+      "description": "Le parole sotto questo valore vengono sottolineate con dei puntini",
+      "help": "Quanto deve essere sicura la trascrizione perché una parola non venga segnata. Un valore più alto sottolinea più parole; uno più basso solo quelle dubbie.",
+      "disabledReason": "Accendi l'evidenziazione per cambiarlo.",
+      "never": "0% (mai)",
+      "half": "50%",
+      "always": "100% (sempre)"
+    }
+  }
+}

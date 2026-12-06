@@ -1,0 +1,284 @@
+{
+  "chrome": {
+    "setup": "Configurazione",
+    "stepOf": "Passo {{current}} di {{total}}",
+    "stepName": "Passo {{n}}: {{name}}",
+    "steps": {
+      "welcome": "Benvenuto",
+      "audio": "Audio",
+      "stt": "Trascrizione",
+      "llm": "Modello IA",
+      "ready": "Pronto"
+    },
+    "back": "Indietro",
+    "backHelp": "Torna al passo precedente. Non perdi niente di quello che hai scelto.",
+    "skip": "Salta",
+    "skipHelp": "Vai all'ultimo passo e tieni quello che è impostato ora. Puoi finire la configurazione più tardi nelle Impostazioni.",
+    "next": "Avanti",
+    "nextHelp": "Salva questo passo e vai avanti."
+  },
+  "stt": {
+    "title": "Trascrizione",
+    "intro": "Scegli dove l'audio della riunione viene trasformato in testo. Non viene mandato niente online, a meno che tu non scelga un servizio online qui sotto.",
+    "local": {
+      "heading": "Su questo PC (consigliato)",
+      "recommended": "Consigliato",
+      "blurb": "Gratis e privato. Il tuo audio non esce mai da questo computer. Lo scarichi una volta, poi funziona anche senza internet.",
+      "help": "Parakeet gira sul tuo processore, quindi niente account, niente chiave e niente costi all'ora. In cambio serve un download una tantum e un po' della potenza del PC durante la riunione.",
+      "modelsLabel": "Modello da scaricare",
+      "modelsHelp": "Il modello più grande è più preciso e capisce 25 lingue. Quello più piccolo è solo in inglese e più leggero su un PC vecchio.",
+      "model": {
+        "large": {
+          "name": "Parakeet TDT 0.6B v3",
+          "detail": "465 MB, 25 lingue, il più preciso",
+          "help": "La migliore precisione che ARK Shoulder offre su questo PC. Durante la riunione serve circa 750 MB di memoria per ogni lato."
+        },
+        "small": {
+          "name": "Più piccolo: Parakeet 110M",
+          "detail": "Inglese, 100 MB, più leggero",
+          "help": "Un quarto della grandezza e solo in inglese. Una buona scelta per un PC vecchio o se hai poco spazio sul disco."
+        }
+      },
+      "usedFor": {
+        "both": "Usato per Tu e Altri.",
+        "you": "Usato solo per Tu. Altri è impostato su un servizio online qui sotto.",
+        "them": "Usato solo per Altri. Tu è impostato su un servizio online qui sotto.",
+        "none": "Non ancora usato. Tutti e due i lati sono impostati su un servizio online qui sotto."
+      },
+      "use": "Usalo per tutti e due i lati",
+      "useHelp": "Rimette Tu e Altri su questo modello del PC.",
+      "status": {
+        "ready": "Scaricato e pronto. Funziona senza internet.",
+        "needsDownload": "Non ancora scaricato. Finché non lo è, le riunioni non possono partire con questo modello.",
+        "starting": "Avvio il download…",
+        "verifying": "Controllo il download…",
+        "extracting": "Estraggo i file…",
+        "cancelling": "Annullo…",
+        "cancelled": "Il download è stato annullato. Non è stato tenuto niente.",
+        "failed": "Il download non è finito. Controlla la connessione a internet e riprova.",
+        "failedReason": "Il download non è finito: {{reason}}"
+      },
+      "download": "Scarica {{size}}",
+      "downloadHelp": "Scarica il modello da internet su questo PC una volta sola. Dopo non serve più la connessione.",
+      "cancel": "Annulla",
+      "cancelHelp": "Ferma il download e cancella la parte già arrivata. Puoi ricominciare quando vuoi.",
+      "retry": "Riprova",
+      "retryHelp": "Ricomincia il download dall'inizio.",
+      "progress": "{{done}} di {{total}}",
+      "progressLabel": "Avanzamento del download",
+      "keepsGoing": "Puoi passare al passo successivo. Il download continua, e Avvia si sblocca quando ha finito."
+    },
+    "online": {
+      "heading": "Oppure manda l'audio a un servizio online",
+      "blurb": "Ognuno di questi manda il suono di quel lato ai server di un'azienda, e quasi tutti chiedono un account e una chiave.",
+      "headingHelp": "I servizi online possono essere un po' più veloci o migliori con alcuni accenti, e li paghi o usi la loro quota gratuita. In cambio il tuo audio esce da questo PC.",
+      "you": "Tu (il tuo microfono)",
+      "them": "Altri (l'altra parte)",
+      "themNoWebSpeech": "Web Speech non è disponibile per Altri: ascolta solo un microfono.",
+      "keyOk": "Chiave API salvata",
+      "keyMissing": "Manca la chiave API",
+      "needsKey": "{{name}} ha bisogno di una chiave API. Aggiungila in Impostazioni > Fornitori di trascrizione. Oppure usa l'opzione su questo PC qui sopra, che non ne ha bisogno.",
+      "needsKeyMai": "{{name}} ha bisogno di una chiave API provata e della regione della risorsa Speech. Impostale tutte e due in Impostazioni > Fornitori di trascrizione. Oppure usa l'opzione su questo PC qui sopra, che non ne ha bisogno.",
+      "free": "Gratis",
+      "preview": "Anteprima pubblica",
+      "provider": {
+        "web_speech": {
+          "audio": "L'audio del tuo microfono va a un servizio vocale online integrato nel motore del browser.",
+          "help": "Gratis e senza chiave, ma solo per il tuo microfono. La tua voce esce da questo PC."
+        },
+        "deepgram": {
+          "audio": "L'audio va a Deepgram, online.",
+          "help": "Trascrizione in diretta molto precisa. Serve la tua chiave Deepgram, si paga per ora di audio."
+        },
+        "whisper_api": {
+          "audio": "L'audio va a OpenAI, oppure all'indirizzo del server che inserisci.",
+          "help": "Funziona con OpenAI o con qualsiasi server compatibile, anche uno tuo. Per OpenAI serve una chiave."
+        },
+        "azure_mai_streaming": {
+          "audio": "L'audio va a Microsoft Azure, online.",
+          "help": "Il modello MAI-Transcribe-2-Streaming di Microsoft, in anteprima pubblica. Servono una chiave e una regione della risorsa Speech."
+        },
+        "groq_whisper": {
+          "audio": "L'audio va a Groq, online.",
+          "help": "Whisper molto veloce. Serve la tua chiave Groq; lavora a piccoli pezzi, quindi le righe arrivano un po' dopo rispetto ai servizi in diretta."
+        },
+        "cartesia": {
+          "audio": "L'audio va a Cartesia, online.",
+          "help": "Ink-2 in diretta, che chiude ogni riga dove finisce un pensiero. Serve la tua chiave Cartesia e fa pagare ogni secondo di audio che riceve."
+        }
+      },
+      "youBadge": "Tu",
+      "themBadge": "Altri"
+    }
+  },
+  "ready": {
+    "title": "Tutto pronto!",
+    "subtitle": "ARK Shoulder è pronto ad aiutarti nelle tue riunioni.",
+    "consent": "Controlla che sia permesso nella tua chiamata, e avvisa le persone quando le trascrivi o le registri.",
+    "audioHeading": "Impostazioni audio",
+    "you": "Tu:",
+    "them": "Altri:",
+    "onThisPc": "{{name}}, su questo PC",
+    "online": "{{name}}, online",
+    "needsSetup": "Da configurare",
+    "start": "Avvia la riunione",
+    "startHelp": "Avvia ora la tua prima riunione con l'audio impostato qui sopra.",
+    "startBlockedHelp": "Avvia resta spento finché ogni lato non ha un motore di trascrizione che può funzionare. La nota qui sotto dice cosa manca.",
+    "launcher": "Vai alla finestra principale",
+    "launcherHelp": "Finisci la configurazione e apri la finestra principale. Da lì puoi avviare una riunione.",
+    "resume": "Carica il tuo curriculum per risposte su misura",
+    "resumeHelp": "Finisci la configurazione e apri le Impostazioni per aggiungere il tuo curriculum o altri documenti.",
+    "blocked": {
+      "model": "Avvia resta spento finché non è scaricato il modello di trascrizione per {{sides}}.",
+      "other": "Avvia resta spento finché il motore di trascrizione per {{sides}} non può funzionare.",
+      "downloading": "Il modello si sta scaricando ({{percent}}%). Avvia si sblocca quando ha finito.",
+      "fix": "Torna al passo della trascrizione",
+      "fixHelp": "Apre il passo della trascrizione per scaricare il modello o scegliere un servizio online.",
+      "sides": {
+        "you": "Tu",
+        "them": "Altri",
+        "both": "Tu e Altri"
+      }
+    },
+    "shortcuts": "Scorciatoie da tastiera",
+    "shortcutList": {
+      "during": "Durante la riunione",
+      "global": "Ovunque",
+      "assist": "Chiedi Aiuto all'IA",
+      "assistAnywhere": "Aiuto da qualsiasi app",
+      "startEnd": "Avvia / Chiudi la riunione",
+      "say": "Modo Cosa dire",
+      "shorten": "Modo Accorcia",
+      "followUp": "Modo Domande di seguito",
+      "recap": "Modo Riepilogo",
+      "ask": "Modo Fai una domanda",
+      "settings": "Apri le Impostazioni"
+    }
+  },
+  "audio": {
+    "title": "Impostazioni audio",
+    "intro": "Scegli dove ARK Shoulder ascolta te e l'altra parte.",
+    "smartDetect": "Trova le fonti da solo",
+    "smartDetectHelp": "Ascolta ogni dispositivo per un attimo e sceglie quelli che hanno suono. Ascolta solo su questo PC e non tiene niente.",
+    "scanning": "Cerco i dispositivi…",
+    "youBadge": "Tu",
+    "themBadge": "Altri",
+    "source": "Fonte audio",
+    "youSourceLabel": "La tua fonte audio",
+    "youSourceHelp": "Il microfono che prende la tua voce. Per quasi tutti va bene il microfono predefinito.",
+    "themSourceLabel": "La fonte audio dell'altra parte",
+    "themSourceHelp": "Da dove arrivano le voci degli altri. L'uscita predefinita prende il suono che il PC riproduce, per esempio una chiamata, senza microfono.",
+    "detecting": "Cerco i dispositivi…",
+    "defaultMic": "Microfono predefinito",
+    "defaultOutput": "Uscita predefinita (loopback)",
+    "refresh": "Aggiorna i dispositivi",
+    "refreshHelp": "Cerca di nuovo microfoni e altoparlanti, per esempio dopo aver collegato una cuffia.",
+    "testHeading": "Prova del microfono",
+    "test": "Prova l'audio",
+    "testHelp": "Ascolta il tuo microfono per cinque secondi e mostra il livello, così vedi che funziona. Non viene salvato né mandato niente.",
+    "stop": "Ferma ({{seconds}}s)",
+    "speakNow": "Parla ora per provare il microfono…",
+    "testPrompt": "Premi Prova l'audio e parla per controllare",
+    "levelLabel": "Livello audio del microfono",
+    "mic": "Microfono",
+    "scanResults": "Risultati della ricerca",
+    "active": "Attivo",
+    "silent": "Muto",
+    "microphones": "Microfoni",
+    "speakersOutput": "Altoparlanti / Uscita"
+  },
+  "llm": {
+    "title": "Modello IA",
+    "intro": "Scegli l'IA che risponde alle tue domande durante la riunione.",
+    "localProviders": "Su questo PC",
+    "cloudProviders": "Fornitori online",
+    "recommended": "Consigliato",
+    "help": {
+      "ollama": "Fa girare il modello su questo PC con Ollama. Le tue domande e il testo della riunione non escono mai da questo PC.",
+      "lm_studio": "Fa girare il modello su questo PC con LM Studio. Le tue domande e il testo della riunione non escono mai da questo PC.",
+      "agent": "Usa {{name}} già presente su questo PC, con l'account con cui hai fatto l'accesso lì. ARK Shoulder non vede mai il tuo accesso.",
+      "anthropic": "Manda le tue domande e il testo della riunione ai server di Anthropic per avere una risposta. Serve una tua chiave API di Anthropic.",
+      "openai": "Manda le tue domande e il testo della riunione ai server di OpenAI per avere una risposta. Serve una tua chiave API di OpenAI.",
+      "groq": "Manda le tue domande e il testo della riunione ai server di Groq per avere una risposta. Serve una tua chiave API di Groq."
+    },
+    "apiKey": "Chiave API",
+    "apiKeyHelp": "La tua chiave per questo fornitore. ARK Shoulder la tiene {{store}} su questo PC e la manda solo a quel fornitore.",
+    "showKey": "Mostra la chiave API",
+    "hideKey": "Nascondi la chiave API",
+    "keyStored": "Salvata {{store}} su questo PC",
+    "test": "Prova la connessione",
+    "testHelp": "Manda una piccola richiesta di prova al fornitore per controllare che la chiave funzioni. Non viene mandato niente delle riunioni.",
+    "loadModels": "Carica i modelli",
+    "loadModelsHelp": "Chiede al fornitore quali modelli può usare la tua chiave e li elenca qui sotto.",
+    "selectModel": "Modello",
+    "selectModelHelp": "Il modello che risponde alle tue domande. Se ne scegli uno, questo fornitore diventa la tua IA.",
+    "chooseModel": "Scegli un modello…",
+    "useAgent": "Usa {{name}}",
+    "useAgentHelp": "Fa di {{name}} la tua IA. Usa l'accesso che hai già fatto su questo PC.",
+    "openTerminal": "Apri il terminale per accedere",
+    "openTerminalHelp": "Apre un terminale dove fai l'accesso a {{name}}. ARK Shoulder non vede quello che scrivi lì.",
+    "checkAgain": "Controlla di nuovo",
+    "checkAgainHelp": "Cerca di nuovo {{name}} e il tuo accesso, per esempio dopo che hai fatto l'accesso.",
+    "fastModel": "Modello veloce",
+    "fastModelHelp": "Il modello per le risposte rapide durante la riunione. Lo scegli tu; ARK Shoulder non lo sceglie mai al posto tuo.",
+    "deepModel": "Modello approfondito",
+    "deepModelHelp": "Il modello per le risposte più lunghe e lente, come i riassunti. Lo scegli tu; ARK Shoulder non lo sceglie mai al posto tuo.",
+    "pickModel": "Scegli un modello",
+    "localDetected": "Trovato un modello IA locale",
+    "ollamaRunning_one": "Ollama è attivo con {{count}} modello.",
+    "ollamaRunning_other": "Ollama è attivo con {{count}} modelli.",
+    "lmStudioRunning_one": "LM Studio è attivo con {{count}} modello.",
+    "lmStudioRunning_other": "LM Studio è attivo con {{count}} modelli.",
+    "dataStaysLocal": "I tuoi dati restano sul tuo computer.",
+    "modelsAvailable_one": "{{count}} modello disponibile",
+    "modelsAvailable_other": "{{count}} modelli disponibili",
+    "cloud": {
+      "anthropic": "Claude Sonnet, Opus, Haiku",
+      "openai": "GPT-4o, GPT-4, ecc.",
+      "groq": "Risposte velocissime"
+    },
+    "sectionOwnAccounts": "I tuoi account dei fornitori",
+    "sectionSubscription": "Abbonamento",
+    "beta": "Beta",
+    "agent": {
+      "outdatedInstall": "{{line}}: installa {{release}} per usarlo",
+      "outdatedUpdate": "{{line}}: aggiornalo per usarlo",
+      "loggedInOpencode": "I fornitori a cui hai fatto l'accesso in OpenCode",
+      "loggedIn": "Il tuo accesso a {{name}}",
+      "loggedInEmail": "Il tuo accesso a {{name}} ({{email}})",
+      "foundLogIn": "{{name}} trovato. Fai l'accesso per usarlo.",
+      "note": "Usa il tuo accesso a {{name}} su questo PC. ARK Shoulder non vede mai le tue credenziali.",
+      "noteOpencode": "Usa gli account o le chiavi dei fornitori che hai dato a OpenCode su questo PC. ARK Shoulder non vede mai le tue credenziali.",
+      "pickTiers": "Accesso fatto, ma non è pronto: scegli un modello per ogni livello. ARK Shoulder non lo sceglie mai al posto tuo.",
+      "loadingModels": "Carico i modelli…",
+      "noModels": "OpenCode non ha elencato nessun modello. {{hint}}",
+      "isYourProvider": "{{name}} è il tuo fornitore IA",
+      "switchFailed": "Non riesco a passare a {{name}}"
+    },
+    "apiKeyPlaceholder": "Inserisci la tua chiave API di {{provider}}",
+    "connected": "Connessione riuscita",
+    "connectionFailed": "Connessione non riuscita",
+    "switchFailed": "Non riesco a cambiare fornitore",
+    "contextSize": "({{size}}K ctx)",
+    "tip": "Consiglio:",
+    "tipLocal": "Per privacy e velocità ti consigliamo Ollama con llama3.2. Le tue conversazioni non escono mai dal tuo computer.",
+    "tipCloud": "Per il risultato migliore ti consigliamo Anthropic Claude. Per restare in locale, installa Ollama e avvialo prima di aprire ARK Shoulder."
+  },
+  "welcome": {
+    "title": "Benvenuto in ARK Shoulder",
+    "intro": "Prepariamo il tuo assistente per le riunioni. Ci vuole solo un minuto.",
+    "audioDevices": "Dispositivi audio",
+    "microphones_one": "{{count}} microfono",
+    "microphones_other": "{{count}} microfoni",
+    "speakers_one": "{{count}} altoparlante",
+    "speakers_other": "{{count}} altoparlanti",
+    "audioSummary": "{{microphones}}, {{speakers}}",
+    "ollama": "Ollama (IA locale)",
+    "lmStudio": "LM Studio (IA locale)",
+    "running_one": "Attivo con {{count}} modello",
+    "running_other": "Attivo con {{count}} modelli",
+    "notDetected": "Non trovato",
+    "localFound": "Trovata un'IA locale! Puoi usare le funzioni IA anche senza internet.",
+    "noLocal": "Nessuna IA locale trovata. Puoi impostare un fornitore online nei prossimi passi, oppure installare Ollama più tardi."
+  }
+}

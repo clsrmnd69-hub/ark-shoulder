@@ -1,0 +1,126 @@
+{
+  "wer": {
+    "term": "Tasso di errore sulle parole (WER)",
+    "body": "La parte di parole che un motore sbaglia su una registrazione di prova. Più basso è meglio: 5% vuol dire che circa 1 parola su 20 è sbagliata."
+  },
+  "cer": {
+    "term": "Tasso di errore sui caratteri (CER)",
+    "body": "Come il tasso di errore sulle parole, ma contato in caratteri. Si usa per lingue come il cinese e il giapponese, dove le parole non sono separate da spazi."
+  },
+  "speed": {
+    "term": "Velocità (RTF)",
+    "body": "Quanto tempo impiega il motore rispetto alla durata dell'audio. 0.2 vuol dire che un minuto di audio richiede circa 12 secondi; sotto 1.0 riesce a seguire una riunione dal vivo."
+  },
+  "liveVsFiles": {
+    "term": "Dal vivo e Solo file",
+    "body": "Un modello dal vivo segue la riunione mentre si svolge. Un modello Solo file legge una registrazione già finita: usalo per le importazioni e per Trascrivi di nuovo."
+  },
+  "partialFinal": {
+    "term": "Testo provvisorio e definitivo",
+    "body": "Il testo provvisorio è la prima ipotesi del motore mentre stai ancora parlando, e può cambiare. Il testo definitivo si fissa quando il motore sente una pausa."
+  },
+  "latency": {
+    "term": "Ritardo",
+    "body": "Il tempo che passa tra quando qualcuno parla e quando compaiono le parole. Più basso è meglio per le risposte dal vivo."
+  },
+  "vad": {
+    "term": "Rilevamento della voce (VAD)",
+    "body": "Trova i punti dell'audio in cui qualcuno parla e salta silenzi e rumori. Fa risparmiare lavoro, ma può tagliare una parola detta molto piano."
+  },
+  "tellingSpeakersApart": {
+    "term": "Distinguere chi parla",
+    "body": "Dà un nome a ogni voce dell'altra parte, come Persona 1, Persona 2 e così via, e puoi rinominarle. La tua voce è sempre Tu."
+  },
+  "keyterm": {
+    "term": "Parola chiave",
+    "body": "Una parola o un nome che chiedi al motore di riconoscere, come un prodotto o il nome di un collega. Lo aiuta a scriverlo giusto."
+  },
+  "vocabulary": {
+    "term": "Vocabolario",
+    "body": "La tua lista di nomi e termini tecnici che il riconoscimento vocale continua a sbagliare. ARK Shoulder la manda a ogni motore che la sa usare, e all'AI."
+  },
+  "soundFromThisPc": {
+    "term": "Audio di questo PC",
+    "body": "Tutto quello che il PC fa uscire da casse o cuffie: è così che ARK Shoulder sente l'altra parte di una chiamata. Il tuo microfono è a parte."
+  },
+  "echoCancellation": {
+    "term": "Cancellazione dell'eco",
+    "body": "Toglie dal microfono il suono che esce dalle casse, così l'altra parte non viene sentita due volte. Serve soprattutto quando non porti le cuffie."
+  },
+  "int8": {
+    "term": "int8",
+    "body": "Una versione compressa di un modello, più piccola e più veloce. Di solito è appena meno precisa di quella completa."
+  },
+  "memoryPerSide": {
+    "term": "Memoria per lato",
+    "body": "Quanta memoria usa il modello per ogni lato che lo usa. Se lo usano sia Tu sia Altri, ne serve il doppio."
+  },
+  "onPcVsOnline": {
+    "term": "Su questo PC e online",
+    "body": "Su questo PC vuol dire che l'audio non esce mai dal tuo computer. Online vuol dire che viene mandato all'azienda che gestisce il servizio."
+  },
+  "stt": {
+    "term": "Trascrizione (STT)",
+    "body": "Il motore che trasforma quello che le persone dicono in parole scritte. ARK Shoulder ne usa uno per Tu e uno per Altri."
+  },
+  "llm": {
+    "term": "Modello AI (LLM)",
+    "body": "Il modello linguistico che scrive risposte, riassunti e note. Scegli tu con quale parla ARK Shoulder."
+  },
+  "rag": {
+    "term": "I tuoi documenti",
+    "body": "File che aggiungi perché l'AI possa consultarli mentre risponde. ARK Shoulder li cerca su questo PC e manda solo le parti che servono."
+  },
+  "embeddings": {
+    "term": "Embedding",
+    "body": "Un codice numerico del significato di un testo, creato su questo PC. Permette ad ARK Shoulder di trovare le parti dei tuoi documenti adatte a una domanda."
+  },
+  "mcp": {
+    "term": "MCP",
+    "body": "Un modo standard per collegare le app di AI a strumenti e dati. ARK Shoulder può condividere le tue riunioni con un'app di AI che lo supporta."
+  },
+  "cliAgent": {
+    "term": "Agente CLI",
+    "body": "Un'app di AI che hai installato e che funziona in una finestra di comando, come Claude Code. ARK Shoulder le chiede le risposte usando il tuo account."
+  },
+  "workspace": {
+    "term": "Spazio di lavoro",
+    "body": "Una cartella per un progetto o un argomento. Tiene insieme le sue riunioni, note, documenti e vocabolario."
+  },
+  "transcriptVersion": {
+    "term": "Versione della trascrizione",
+    "body": "Una copia salvata della trascrizione di una riunione. Trascrivendo di nuovo si crea una nuova versione e quella vecchia resta com'era."
+  },
+  "editedLines": {
+    "term": "Righe modificate",
+    "body": "Righe che hai cambiato a mano. ARK Shoulder tiene la tua modifica, e puoi vedere l'originale o ripristinarlo."
+  },
+  "retention": {
+    "term": "Conservazione",
+    "body": "Per quanto tempo ARK Shoulder tiene registrazioni e trascrizioni prima di toglierle. La riunione, con titolo e riassunto, resta, a meno che tu non scelga di eliminarla tutta."
+  },
+  "proxy": {
+    "term": "Proxy",
+    "body": "Un server che la tua rete usa per arrivare a internet. Impostalo solo se la rete del lavoro o della scuola lo richiede."
+  },
+  "icsFeed": {
+    "term": "Feed ICS",
+    "body": "Un indirizzo web privato con gli eventi del tuo calendario. ARK Shoulder lo legge per mostrarti la prossima riunione e non può cambiare il calendario."
+  },
+  "hideFromScreenShare": {
+    "term": "Nascondi dalla condivisione",
+    "body": "Tiene le finestre di ARK Shoulder fuori dalla condivisione dello schermo e dalle registrazioni. Tu continui a vederle."
+  },
+  "splitRecording": {
+    "term": "Registrazione separata",
+    "body": "Salva la tua voce e quella dell'altra parte su canali separati, così restano distinte quando la riascolti o la trascrivi di nuovo."
+  },
+  "librispeechFleurs": {
+    "term": "LibriSpeech e FLEURS",
+    "body": "Raccolte pubbliche di registrazioni di prova su cui si danno i voti ai motori. LibriSpeech sono audiolibri in inglese; FLEURS copre molte lingue."
+  },
+  "tokens": {
+    "term": "Token",
+    "body": "I piccoli pezzi di testo che un modello AI legge e scrive, circa tre quarti di parola l'uno. I fornitori li contano e li fanno pagare."
+  }
+}

@@ -67,8 +67,8 @@ describe("languages come from the language.json files", () => {
     }
     expect(isKnownLanguage("en-XA")).toBe(true);
     expect(isKnownLanguage("xx")).toBe(false);
-    expect(normalizeUiLanguage("xx")).toBe("en");
-    expect(normalizeUiLanguage(undefined)).toBe("en");
+    expect(normalizeUiLanguage("xx")).toBe("it");
+    expect(normalizeUiLanguage(undefined)).toBe("it");
   });
 
   it("sorts English first whatever the input order", () => {

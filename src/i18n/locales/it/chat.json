@@ -1,0 +1,336 @@
+{
+  "pane": {
+    "region": "Chat dello spazio di lavoro",
+    "chatsLoadFailed": "Non riesco a caricare le chat: {{error}}",
+    "chatOpenFailed": "Non riesco ad aprire questa chat: {{error}}",
+    "tryAgain": "Riprova"
+  },
+  "start": {
+    "decided": "Cosa abbiamo deciso in \"{{title}}\"?",
+    "promised": "Cosa ho promesso a {{name}}?",
+    "stillOpen": "Cosa resta in sospeso su {{title}}?",
+    "summarize": "Riassumi \"{{title}}\" in cinque righe.",
+    "lastAsked": "Cosa mi ha chiesto {{name}} l'ultima volta?",
+    "cameUp": "Cosa è venuto fuori in \"{{title}}\" a cui non ho dato seguito?",
+    "workspaceFallback": "Spazio di lavoro",
+    "tryAsking": "Prova a chiedere"
+  },
+  "announcer": {
+    "answering": "Sto rispondendo",
+    "stopping": "Mi fermo",
+    "ready": "Risposta pronta.",
+    "readyWithTools_one": "Risposta pronta. Ha usato {{count}} strumento.",
+    "readyWithTools_other": "Risposta pronta. Ha usato {{count}} strumenti.",
+    "toolNeedsAnswer": "Uno strumento aspetta la tua risposta: {{tool}} su {{server}}. Permetti una volta o rifiuta."
+  },
+  "notices": {
+    "label": "Note su questa risposta"
+  },
+  "capabilities": {
+    "oneOff": "{{tool}} è spento",
+    "manyOff": "{{count}} strumenti sono spenti",
+    "listLabel": "Strumenti spenti"
+  },
+  "removedItem": "Elemento tolto",
+  "depth": {
+    "label": {
+      "lean": "Leggera",
+      "balanced": "Equilibrata",
+      "deep": "Approfondita"
+    },
+    "text": {
+      "lean": {
+        "withLimit": "Veloce ed economica. Guarda fino a {{n}} token del tuo materiale.",
+        "noLimit": "Veloce ed economica. Guarda una piccola parte del tuo materiale."
+      },
+      "balanced": {
+        "withLimit": "Per la maggior parte delle domande. Fino a {{n}} token, e si ferma quando non c'è altro di utile.",
+        "noLimit": "Per la maggior parte delle domande. Si ferma quando non c'è altro di utile."
+      },
+      "deep": {
+        "withLimit": "Cerca a fondo, fino a {{n}} token. Più lenta e costa di più.",
+        "noLimit": "Cerca a fondo. Più lenta e costa di più."
+      }
+    }
+  },
+  "citation": {
+    "at": "{{title}} alle {{time}}",
+    "kind": {
+      "meeting": "Riunione",
+      "document": "Documento",
+      "folder": "File della cartella",
+      "talkingPoint": "Punto da toccare"
+    }
+  },
+  "errors": {
+    "noDetails": "Nessun dettaglio fornito.",
+    "title": {
+      "auth": "Il fornitore non ha accettato il tuo accesso",
+      "model": "Questo modello non è disponibile",
+      "limit": "Il fornitore sta limitando le richieste",
+      "window": "La domanda e il suo materiale non entrano in questo modello",
+      "offline": "Non riesco a raggiungere il modello",
+      "busy": "C'è ancora un'altra risposta in corso",
+      "preempted": "Una risposta in diretta ha avuto la precedenza",
+      "other": "La risposta non è riuscita"
+    }
+  },
+  "removed": {
+    "hiddenCharacters_one": "{{count}} carattere nascosto",
+    "hiddenCharacters_other": "{{count}} caratteri nascosti",
+    "sourceTags_one": "{{count}} riferimento alle fonti",
+    "sourceTags_other": "{{count}} riferimenti alle fonti",
+    "htmlComments_one": "{{count}} commento HTML",
+    "htmlComments_other": "{{count}} commenti HTML",
+    "htmlTags_one": "{{count}} tag HTML",
+    "htmlTags_other": "{{count}} tag HTML",
+    "linkReferenceLines_one": "{{count}} riga di riferimento a link",
+    "linkReferenceLines_other": "{{count}} righe di riferimento a link",
+    "linkReferences_one": "{{count}} riferimento a link",
+    "linkReferences_other": "{{count}} riferimenti a link",
+    "imageAddress": "l'indirizzo dell'immagine {{address}}",
+    "linkAddress": "l'indirizzo del link {{address}}",
+    "moreAddresses_one": "{{count}} altro indirizzo",
+    "moreAddresses_other": "altri {{count}} indirizzi",
+    "afterCap": "tutto quello che viene dopo {{cap}} caratteri"
+  },
+  "transcript": {
+    "condensed": "Messaggi precedenti riassunti",
+    "hideOriginals": "Nascondi gli originali",
+    "showOriginals_one": "Mostra {{count}} originale",
+    "showOriginals_other": "Mostra {{count}} originali",
+    "condensedNote": "Il modello ne legge un riassunto. Non è stato cancellato niente.",
+    "region": "Conversazione",
+    "keys": "Alt e la freccia su o giù passano da una risposta all'altra.",
+    "jumpLatest": "Vai all'ultima"
+  },
+  "list": {
+    "separator": ", "
+  },
+  "options": {
+    "name": "Opzioni della risposta",
+    "triggerLabel": "Opzioni della risposta: {{summary}}",
+    "summary": "{{depth}}, {{scope}}",
+    "howMuch": "Quanto materiale guardare"
+  },
+  "composer": {
+    "depth": "Profondità",
+    "effort": "Impegno",
+    "effortColon": "Impegno:",
+    "model": "Modello",
+    "defaultModel": "Predefinito",
+    "estimate": "Circa {{used}} token su {{budget}}",
+    "estimating": "Sto stimando",
+    "noEstimate": "Nessuna stima",
+    "stop": "Ferma",
+    "stopping": "Mi fermo",
+    "ask": "Chiedi",
+    "label": "Chiedi su questo spazio di lavoro",
+    "placeholder": "Chiedi delle tue riunioni, documenti e note",
+    "placeholderFollowUp": "Fai un'altra domanda",
+    "hint": "Invio manda. Shift e Invio va a capo.",
+    "meetingRunning": "C'è una riunione in corso. Qui le risposte arrivano una alla volta, così quelle in diretta restano veloci.",
+    "waitingForOther": "Si sta ancora scrivendo un'altra risposta. La tua parte quando quella finisce.",
+    "noAskBeforeTool": "{{provider}} non sa ancora chiedere prima di usare uno strumento. {{tools}}; legge comunque le cartelle e risponde dalle tue riunioni.",
+    "passagesOnly": "{{provider}} non può aprire cartelle, usare strumenti o chiedere altro. Risponde dai passaggi trovati nelle tue riunioni e nei documenti, cercati con le parole della tua domanda e con parole simili.",
+    "askMore": "{{provider}} parte da una selezione delle tue riunioni e dei tuoi file e può chiedere altro mentre risponde: può cercare, leggere trascrizioni intere e aprire file. Non può aprire cartelle né usare strumenti (server MCP).",
+    "smallWindow": "La finestra di questo modello è piccola ({{window}} token), quindi le risposte vedono meno del tuo materiale.",
+    "depthHint": "{{depth}}: {{text}}"
+  },
+  "approval": {
+    "needsAnswer": "Aspetta la tua risposta",
+    "toolRequest": "Richiesta di uno strumento",
+    "wantsToRun": "Il modello vuole usare <b>{{tool}}</b> su <b>{{server}}</b>.",
+    "hideArguments": "Nascondi i parametri",
+    "showArguments": "Mostra i parametri",
+    "truncated": "Non si vede tutto: questi parametri sono stati tagliati. Rifiuta, a meno che tu non sia sicuro.",
+    "redacted": "In questi parametri i dati segreti sono nascosti, quindi non è esattamente quello che viene eseguito.",
+    "exactArguments": "Parametri esatti",
+    "allowOnce": "Permetti una volta",
+    "deny": "Rifiuta",
+    "secondsLeft_one": "Manca {{count}} secondo",
+    "secondsLeft_other": "Mancano {{count}} secondi",
+    "sending": "Invio",
+    "deniedIn": "Rifiutato da solo tra {{seconds}} s",
+    "result": {
+      "allowed": "Permesso una volta.",
+      "denied": "Rifiutato.",
+      "expired": "Nessuna risposta in {{seconds}} secondi, quindi è stato rifiutato.",
+      "failed": "La tua risposta non è arrivata in tempo. Lo strumento è stato rifiutato.",
+      "sending": "Mando la tua risposta."
+    },
+    "closed": {
+      "answered": "Hai già risposto da un'altra parte.",
+      "timed_out": "Nessuna risposta in {{seconds}} secondi, quindi è stato rifiutato.",
+      "cancelled": "La risposta è stata fermata, quindi non è stato eseguito.",
+      "other": "Questa richiesta è chiusa."
+    }
+  },
+  "switcher": {
+    "newChat": "Nuova chat",
+    "chatName": "nome della chat",
+    "chats": "Chat",
+    "chatsWithCount": "Chat ({{total}})",
+    "search": "Cerca nelle chat",
+    "rename": "Rinomina {{title}}",
+    "delete": "Elimina {{title}}",
+    "renameName": "Rinomina la chat",
+    "deleteName": "Elimina la chat",
+    "writing": "Sto scrivendo una risposta",
+    "noMatch": "Nessuna chat corrisponde.",
+    "none": "Ancora nessuna chat.",
+    "deleteTitle": "Eliminare questa chat?",
+    "deleteBody": "\"{{title}}\" e le sue risposte vengono eliminate. Non si può annullare.",
+    "deleteConfirm": "Elimina la chat"
+  },
+  "dialog": {
+    "cancel": "Annulla"
+  },
+  "answer": {
+    "defaultTitle": "Risposta della chat",
+    "copyFailed": "Non riesco a copiare. Seleziona il testo e copialo a mano.",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "askAgain": "Chiedi di nuovo con un altro modello",
+    "askAnother": "Chiedi a un altro modello",
+    "saveToLibrary": "Salva nella libreria",
+    "addToInstructions": "Aggiungi alle istruzioni"
+  },
+  "save": {
+    "removedHidden_one": "Tolto {{count}} carattere nascosto. Rileggilo, poi salva.",
+    "removedHidden_other": "Tolti {{count}} caratteri nascosti. Rileggilo, poi salva.",
+    "removedHiddenAndCut_one": "Tolto {{count}} carattere nascosto e tutto quello che viene dopo {{cap}} caratteri. Rileggilo, poi salva.",
+    "removedHiddenAndCut_other": "Tolti {{count}} caratteri nascosti e tutto quello che viene dopo {{cap}} caratteri. Rileggilo, poi salva.",
+    "cutAt": "Tagliato a {{cap}} caratteri. Rileggilo, poi salva.",
+    "saved": "Salvato nella libreria come documento.",
+    "title": "Salva questa risposta nella libreria",
+    "description": "Diventa un documento di questo spazio di lavoro, così le risposte future possono usarlo. Quello che vedi qui sotto è quello che viene salvato, così com'è: codice, link e HTML restano, e vengono tolti solo i caratteri nascosti.",
+    "saving": "Salvataggio",
+    "save": "Salva",
+    "documentName": "Nome del documento",
+    "textToSave": "Testo da salvare",
+    "length": "{{length}} caratteri."
+  },
+  "instructions": {
+    "removed": "Tolto: {{what}}. Rileggilo, poi aggiungilo.",
+    "extraSpaces": "spazi in più",
+    "undone": "Tolto di nuovo dalle istruzioni.",
+    "title": "Aggiungere questo alle istruzioni?",
+    "titleDone": "Aggiunto alle istruzioni",
+    "description": "Queste parole diventano istruzioni che l'IA segue in ogni domanda di questo spazio di lavoro. Modificale e tieni solo quello a cui vuoi che obbedisca.",
+    "undo": "Annulla",
+    "done": "Fatto",
+    "adding": "Aggiungo",
+    "textToAdd": "Testo da aggiungere",
+    "length": "{{length}} di {{cap}} caratteri. Solo testo semplice: link, immagini e HTML non vengono tenuti."
+  },
+  "turn": {
+    "openPersonalSources": "Apri le fonti personali",
+    "sources_one": "{{count}} fonte",
+    "sources_other": "{{count}} fonti",
+    "whatItLookedAt": "Cosa ha guardato",
+    "sourcesLabel": "Fonti",
+    "whatItDid": "Cosa ha fatto",
+    "tokensIn": "{{amount}} in entrata",
+    "tokensOut": "{{amount}} in uscita",
+    "toolRequests": "Richieste di strumenti",
+    "didntFit_one": "{{count}} cosa non ci stava.",
+    "didntFit_other": "{{count}} cose non ci stavano.",
+    "searchDeeper": "Cerca più a fondo",
+    "openProviderSettings": "Apri le impostazioni del fornitore",
+    "pickAnotherModel": "Scegli un altro modello",
+    "askAgain": "Chiedi di nuovo",
+    "dismiss": "Chiudi",
+    "status": {
+      "stopping": "Mi fermo",
+      "stopped": "Fermata. Quello che è stato scritto resta qui, ma non è salvato.",
+      "writing": "Sto scrivendo",
+      "reading_one": "Sto leggendo {{count}} elemento",
+      "reading_other": "Sto leggendo {{count}} elementi",
+      "starting": "Sto iniziando"
+    },
+    "removed": {
+      "deleted": "Una cosa che questa risposta usava è stata eliminata, quindi si è fermata.",
+      "moved": "Una cosa che questa risposta usava è stata spostata fuori da questo spazio di lavoro, quindi si è fermata.",
+      "gone": "Una cosa che questa risposta usava qui non c'è più, quindi si è fermata."
+    }
+  },
+  "steps": {
+    "title_one": "{{count}} passaggio",
+    "title_other": "{{count}} passaggi",
+    "total": "{{amount}} token",
+    "tokens": "{{amount}} token",
+    "listLabel": "Passaggi di questa risposta",
+    "failed": "Non ha funzionato",
+    "limit": "Limite raggiunto",
+    "helpLabel": "i passaggi di questa risposta",
+    "help": "Cosa ha fatto questa risposta da sola per cercare oltre: le ricerche fatte, le riunioni e i file aperti e gli strumenti usati, con quanto spazio del modello ha preso ognuno. Un agente in abbonamento legge da solo le tue riunioni e cartelle. Un modello via API o locale che può usare strumenti chiede altro ad ARK Shoulder. Gli altri modelli ricevono un pacchetto preparato con la ricerca, con parole di ricerca in più.",
+    "results_one": "{{count}} risultato",
+    "results_other": "{{count}} risultati",
+    "meetings_one": "{{count}} riunione",
+    "meetings_other": "{{count}} riunioni",
+    "words_one": "{{count}} parola",
+    "words_other": "{{count}} parole",
+    "search": "Ha cercato “{{target}}”",
+    "searchAny": "Ha cercato nelle tue riunioni e nei file",
+    "searching": "Cerco “{{target}}”",
+    "searchingAny": "Cerco nelle tue riunioni e nei file",
+    "list": "Ha elencato le riunioni",
+    "listFiltered": "Ha elencato le riunioni che corrispondono a “{{target}}”",
+    "listing": "Elenco le riunioni",
+    "listingFiltered": "Elenco le riunioni che corrispondono a “{{target}}”",
+    "transcript": "Ha letto la trascrizione di {{target}}",
+    "transcriptAny": "Ha letto una trascrizione",
+    "readingTranscript": "Leggo la trascrizione di {{target}}",
+    "readingTranscriptAny": "Leggo una trascrizione",
+    "summary": "Ha letto il riassunto di {{target}}",
+    "summaryAny": "Ha letto un riassunto",
+    "readingSummary": "Leggo il riassunto di {{target}}",
+    "readingSummaryAny": "Leggo un riassunto",
+    "extract": "Ha letto l'estratto di {{target}}",
+    "readingExtract": "Leggo l'estratto di {{target}}",
+    "file": "Ha aperto {{target}}",
+    "fileAny": "Ha aperto un file",
+    "opening": "Apro {{target}}",
+    "openingAny": "Apro un file",
+    "rewrite": "Parole di ricerca aggiunte: {{target}}",
+    "rewriteAny": "Ha aggiunto parole di ricerca",
+    "rewriting": "Penso a parole di ricerca: {{target}}",
+    "rewritingAny": "Penso a parole di ricerca",
+    "tool": "Ha usato {{target}}",
+    "toolAny": "Ha usato uno strumento",
+    "calling": "Uso {{target}}",
+    "callingAny": "Uso uno strumento"
+  },
+  "prose": {
+    "source": "Fonte {{tag}}",
+    "sourceWhere": "Fonte {{tag}}: {{where}}"
+  },
+  "help": {
+    "options": "Scegli quanto del tuo materiale guardano le risposte, quanto ragiona il modello e quali riunioni può usare.",
+    "stop": "Ferma la risposta che si sta scrivendo. Quello che è stato scritto resta qui e non viene salvato.",
+    "ask": "Manda la tua domanda. La risposta viene scritta dalle riunioni, dai documenti e dalle note di questo spazio di lavoro. Shift e Invio invece va a capo.",
+    "approvalAllow": "Permette al modello di usare questo strumento una volta. Controlla prima i parametri: stai permettendo esattamente quello che vedi.",
+    "approvalDeny": "Rifiuta questa richiesta. Il modello va avanti senza usare lo strumento.",
+    "chatList": "Apre l'elenco delle chat di questo spazio di lavoro, con ricerca, rinomina ed eliminazione.",
+    "newChat": "Apre una chat vuota in questo spazio di lavoro. Le altre chat restano.",
+    "renameChat": "Cambia il nome di questa chat. Le sue risposte restano come sono.",
+    "deleteChat": "Elimina questa chat e le sue risposte. Prima ti viene chiesto di confermare.",
+    "copy": "Copia la risposta come testo semplice, senza i riferimenti alle fonti.",
+    "askAnother": "Fa di nuovo la stessa domanda con un modello che scegli tu. Questa risposta resta dov'è.",
+    "saveToLibrary": "Salva questa risposta come documento dello spazio di lavoro, così le risposte future possono usarla. Puoi modificarla prima di salvarla.",
+    "addToInstructions": "Aggiunge questa risposta alle istruzioni che l'IA segue in ogni domanda di questo spazio di lavoro. Prima rivedi il testo, e puoi annullare."
+  },
+  "store": {
+    "startFailed": "Non riesco ad aprire una chat: {{error}}",
+    "renameFailed": "Non riesco a rinominare la chat: {{error}}",
+    "deleteFailed": "Non riesco a eliminare la chat: {{error}}",
+    "changeFailed": "Non riesco a cambiare la chat: {{error}}",
+    "settingNotSaved": "Un'impostazione non è stata salvata, quindi la domanda non è partita. Controllala e chiedi di nuovo.",
+    "stopFailed": "Non riesco a fermare la risposta: {{error}}",
+    "itemFailed": "Non riesco a cambiare quell'elemento: {{error}}",
+    "meetingUseFailed": "Non riesco a usare quella riunione: {{error}}",
+    "meetingLeaveOutFailed": "Non riesco a lasciare fuori quella riunione: {{error}}",
+    "toolNotRun": "{{server}}: {{tool}} non è stato eseguito: {{reason}}"
+  }
+}

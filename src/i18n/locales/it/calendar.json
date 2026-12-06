@@ -1,0 +1,47 @@
+{
+  "title": "Calendario",
+  "intro": "Incolla il link segreto di un calendario. Quando inizia una riunione, ARK Shoulder le dà il nome dell'evento e si ricorda chi era invitato, e la schermata iniziale mostra la tua prossima riunione con un pulsante Partecipa. ARK Shoulder legge il link ogni 15 minuti usando le tue impostazioni di rete. Niente accesso, niente promemoria, e nient'altro esce dal tuo computer. Il link è conservato {{store}}, non nelle impostazioni.",
+  "list": "Calendari",
+  "remove": "Togli",
+  "removeNamed": "Togli il calendario {{name}}",
+  "removeHelpLabel": "togliere un calendario",
+  "removeHelp": "Dimentica questo calendario e cancella il suo link {{storeFrom}}. Le riunioni che hanno già preso il nome da lì lo tengono.",
+  "link": {
+    "label": "Link del calendario",
+    "description": "L'indirizzo ICS segreto del tuo calendario.",
+    "full": "Puoi aggiungere al massimo {{max}} calendari. Togline uno per aggiungerne un altro.",
+    "help": "L'indirizzo segreto (un link ICS) di un calendario. ARK Shoulder lo legge per dare il nome alle riunioni e mostrarti la prossima. Chi ha il link può leggere quel calendario, perciò ARK Shoulder lo conserva {{store}} e non lo mostra più, se non in forma breve e nascosta.",
+    "default": "Nessun calendario"
+  },
+  "add": "Aggiungi",
+  "adding": "Aggiunta in corso…",
+  "refresh": {
+    "label": "Cerca nuovi eventi",
+    "description": "ARK Shoulder rilegge comunque ogni link da solo ogni 15 minuti.",
+    "button": "Aggiorna ora",
+    "updating": "Aggiornamento…",
+    "help": "Rilegge subito tutti i link dei calendari, per esempio dopo che hai aggiunto un evento. Usa le tue impostazioni di rete e non manda niente su di te."
+  },
+  "where": {
+    "summary": "Dove trovo il link?",
+    "googleName": "Google Calendar.",
+    "google": "Apri Google Calendar sul web. Impostazioni, poi il calendario sotto Impostazioni dei miei calendari, poi Integra calendario. Copia l'Indirizzo segreto in formato iCal.",
+    "outlookName": "Outlook.",
+    "outlook": "Apri Outlook sul web. Impostazioni, Calendario, Calendari condivisi, Pubblica un calendario. Scegli il calendario e Può visualizzare tutti i dettagli, premi Pubblica, poi copia il link ICS. Alcune aziende hanno disattivato la pubblicazione.",
+    "secret": "Chi ha il link può leggere quel calendario, quindi tienilo per te. Se finisce in giro, reimpostalo nelle impostazioni del calendario e incolla qui quello nuovo."
+  },
+  "status": {
+    "updated": "Ultimo aggiornamento {{time}}",
+    "reading": "Lettura del calendario…",
+    "withError": "{{error}}. {{updated}}"
+  },
+  "next": {
+    "now": "Adesso",
+    "next": "Prossima",
+    "untitled": "Evento senza titolo",
+    "until": "fino alle {{time}}",
+    "at": "alle {{time}}",
+    "tomorrowAt": "domani alle {{time}}",
+    "dayAt": "{{day}} alle {{time}}"
+  }
+}

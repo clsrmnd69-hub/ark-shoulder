@@ -1,0 +1,483 @@
+{
+  "app": {
+    "starting": "Avvio di ARK Shoulder…",
+    "couldntEndMeeting": "Non riesco a chiudere la riunione",
+    "errorApp": "ARK Shoulder ha avuto un errore",
+    "errorOverlay": "Non riesco a caricare il pannello",
+    "errorLauncher": "Non riesco a caricare la finestra principale",
+    "errorWizard": "Non riesco a caricare la configurazione guidata",
+    "errorSettings": "Non riesco a caricare le Impostazioni",
+    "transcriptLinesUnsaved_one": "{{count}} riga della trascrizione non è stata salvata. La riunione è ancora aperta. Premi di nuovo Chiudi.",
+    "transcriptLinesUnsaved_other": "{{count}} righe della trascrizione non sono state salvate. La riunione è ancora aperta. Premi di nuovo Chiudi."
+  },
+  "common": {
+    "close": "Chiudi",
+    "copy": "Copia"
+  },
+  "audioPlayer": {
+    "play": "Riproduci",
+    "pause": "Pausa",
+    "volume": "Volume",
+    "volumeValue": "Volume: {{percent}}%",
+    "cycleSpeed": "Cambia velocità di riproduzione",
+    "download": "Scarica la registrazione",
+    "processing": "Elaboro l'audio…",
+    "help": {
+      "play": "Riproduce la registrazione.",
+      "pause": "Mette in pausa la registrazione.",
+      "speed": "Fai clic per aumentare la velocità",
+      "download": "Scarica la registrazione. Salva una copia del file audio dove scegli tu."
+    },
+    "fileFilter": "Audio"
+  },
+  "colorPicker": {
+    "pick": "Scegli il colore",
+    "custom": "personalizzato",
+    "colors": {
+      "White": "Bianco",
+      "Warm": "Caldo",
+      "Snow": "Neve",
+      "Cyan": "Ciano",
+      "Sky": "Cielo",
+      "Amber": "Ambra",
+      "Orange": "Arancione",
+      "Emerald": "Smeraldo",
+      "Lime": "Lime",
+      "Rose": "Rosa antico",
+      "Pink": "Rosa",
+      "Lavender": "Lavanda",
+      "Indigo": "Indaco",
+      "Peach": "Pesca",
+      "Teal": "Verde acqua"
+    }
+  },
+  "databaseDamage": {
+    "title": "Il file delle tue riunioni è un po' danneggiato",
+    "keepsWorking": "ARK Shoulder continua a usarlo e non ha cambiato niente.",
+    "copies_one": "C'è una copia delle tue riunioni nella cartella dei dati dell'app: {{folder}}",
+    "copies_other": "Ci sono {{count}} copie delle tue riunioni nella cartella dei dati dell'app: {{folder}}",
+    "noCopy": "Non è stata ancora trovata nessuna copia delle tue riunioni. Il file è nella cartella dei dati dell'app: {{folder}}"
+  },
+  "devLog": {
+    "windowTitle": "Registro tecnico di ARK Shoulder",
+    "resize": "Ridimensiona il pannello del registro tecnico",
+    "title": "Registro tecnico",
+    "filterAll": "tutti",
+    "copyAll": "Copia tutto",
+    "clear": "Svuota",
+    "openSeparate": "Apri in una finestra separata",
+    "closeEsc": "Chiudi (Esc)",
+    "closeLabel": "Chiudi il registro tecnico",
+    "waiting": "Aspetto eventi della voce…",
+    "noEntries": "Nessuna voce {{category}}"
+  },
+  "errorBoundary": {
+    "title": "Qualcosa è andato storto",
+    "unexpected": "Si è verificato un errore imprevisto.",
+    "retry": "Riprova"
+  },
+  "noticeStack": {
+    "label": "Avvisi"
+  },
+  "starPrompt": {
+    "title": "ARK Shoulder ti è utile?",
+    "body": "È gratuito e open source. Una stella su GitHub aiuta altre persone a trovarlo.",
+    "thanks": "Grazie. GitHub è aperto nel tuo browser.",
+    "openFailed": "Non riesco ad aprire il browser.",
+    "dontShowAgain": "Non mostrare più",
+    "sendFeedback": "Manda un commento",
+    "star": "Stella su GitHub"
+  },
+  "storeRecovery": {
+    "holds": {
+      "settings": "le tue impostazioni",
+      "updatePreferences": "le tue preferenze sugli aggiornamenti",
+      "translationSettings": "le tue impostazioni di traduzione"
+    },
+    "restored": "Il file con {{what}} era danneggiato. ARK Shoulder ha rimesso l'ultima copia buona.",
+    "reset": "Il file con {{what}} era danneggiato e non c'era una copia buona, quindi si riparte dai valori predefiniti.",
+    "kept": "Il file danneggiato è tenuto nella cartella dei dati dell'app come {{files}}.",
+    "titleRestored": "Impostazioni ripristinate",
+    "titleReset": "Alcune impostazioni sono state azzerate"
+  },
+  "streamLatency": {
+    "thinking": "Ragiona da {{seconds}} s",
+    "writing": "Scrive da {{seconds}} s",
+    "answering": "Sto rispondendo…"
+  },
+  "toast": {
+    "dismiss": "Chiudi l'avviso",
+    "notifications": "Avvisi"
+  },
+  "selectionToolbar": {
+    "translate": "Traduci",
+    "copy": "Copia",
+    "translateHelp": "Traduce il testo selezionato con il servizio di traduzione scelto nelle Impostazioni. Se il testo viene da una riunione tenuta fuori dall'IA e il servizio è online, ARK Shoulder prima te lo chiede."
+  },
+  "updateToast": {
+    "ready": "ARK Shoulder v{{version}} è pronto",
+    "installOrQuit": "Installalo dalla barra in basso, oppure si installa quando esci.",
+    "install": "Installalo dalla barra in basso.",
+    "whatsNew": "Novità",
+    "dismiss": "Chiudi"
+  },
+  "updateDialog": {
+    "loadingNotes": "Carico le note della versione",
+    "notesFailed": "Non riesco a caricare le note di questo aggiornamento. Puoi installarlo comunque, o leggerle su GitHub.",
+    "nothingToCallOut": "Piccoli miglioramenti, niente di nuovo da segnalare.",
+    "showOlder_one": "Mostra {{count}} versione precedente",
+    "showOlder_other": "Mostra {{count}} versioni precedenti",
+    "youreOn": "Hai la versione {{version}}",
+    "releasesSince_one": "{{count}} versione dopo la tua",
+    "releasesSince_other": "{{count}} versioni dopo la tua",
+    "released": "Uscita il {{date}}",
+    "installAndRestart": "Installa e riavvia",
+    "restarting": "Riavvio…",
+    "checkingNewer": "Cerco versioni più nuove…",
+    "gettingVersionPct": "Scarico {{version}} · {{percent}}%",
+    "gettingVersion": "Scarico {{version}}…",
+    "gettingLatestPct": "Scarico l'ultima versione · {{percent}}%",
+    "gettingLatest": "Scarico l'ultima versione…",
+    "ready": "Aggiornamento pronto",
+    "fullNotes": "Note complete della versione",
+    "later": "Più tardi",
+    "laterHelp": "Si installa da solo quando esci da ARK Shoulder"
+  },
+  "select": {
+    "choose": "Scegli",
+    "nothingMatches": "Nessun risultato",
+    "filter": "Filtra",
+    "filterLabel": "Filtra {{label}}"
+  },
+  "answerLink": {
+    "title": "Aprire questo link nel browser?",
+    "cancel": "Annulla",
+    "open": "Apri il link"
+  },
+  "answerImage": {
+    "withAlt": "[Immagine: {{alt}}]",
+    "plain": "[Immagine]"
+  },
+  "models": {
+    "customServer": "Server personalizzato",
+    "provider": "Fornitore",
+    "capability": {
+      "tools": "Legge da solo le tue riunioni e cartelle",
+      "ask": "Può chiedere altro del tuo materiale",
+      "passages": "Usa i passaggi trovati con la ricerca"
+    },
+    "toolsOff": "Con questa versione gli strumenti che cambiano le cose sono spenti",
+    "group": {
+      "subscription": "Abbonamenti",
+      "cloud": "Cloud",
+      "local": "Su questo computer"
+    },
+    "listFailed": "Non è stato possibile leggere l'elenco dei modelli.",
+    "defaultModel": "Predefinito",
+    "automaticLookupFailed": "Non riesco a trovare il modello automatico."
+  },
+  "modelField": {
+    "model": "Modello",
+    "automatic": "Automatico",
+    "automaticWith": "Automatico: {{label}}",
+    "defaultModelOf": "{{provider}}, il suo modello predefinito",
+    "chooseAutomatically": "Scegli il modello in automatico",
+    "effort": "Impegno",
+    "defaultEffort": "Impegno predefinito"
+  },
+  "modelPicker": {
+    "filterModels": "Filtra i modelli",
+    "noProvider": "Non c'è ancora nessun fornitore impostato. Aggiungi una chiave o fai l'accesso in Fornitori IA nelle Impostazioni.",
+    "capabilityToolsOff": "{{capability}}. {{toolsOff}}",
+    "loading": "Carico i modelli",
+    "listFailed": "Non riesco a elencare i modelli.",
+    "openSettings": "Apri le impostazioni del fornitore"
+  },
+  "cli": {
+    "effort": {
+      "low": "Basso",
+      "medium": "Medio",
+      "high": "Alto",
+      "xhigh": "Molto alto",
+      "max": "Massimo",
+      "ultra": "Ultra"
+    },
+    "noModelPicked": "Nessun modello scelto",
+    "defaultModel": "Predefinito",
+    "outdated": {
+      "line": "{{product}} {{version}} è troppo vecchio",
+      "lineNoVersion": "{{product}} è troppo vecchio",
+      "needsRelease": "Serve OpenCode {{line}}",
+      "noteRelease": "ARK Shoulder è provato con OpenCode {{line}}. Installalo con `{{command}}`, poi controlla la connessione.",
+      "noteMinimum": "ARK Shoulder ha bisogno di Claude Code {{version}} o più recente. Aggiornalo, poi controlla la connessione.",
+      "noteNewer": "ARK Shoulder ha bisogno di un Claude Code più recente. Aggiornalo, poi controlla la connessione."
+    },
+    "codexApiKey": "Questo accesso a Codex usa una chiave API. ARK Shoulder ha bisogno di Codex con l'accesso fatto con il tuo account ChatGPT: esegui `codex login` e scegli Sign in with ChatGPT."
+  },
+  "actionItems": {
+    "none": "Nessuna cosa da fare trovata in questa riunione",
+    "found_one": "Trovata {{count}} cosa da fare",
+    "found_other": "Trovate {{count}} cose da fare",
+    "parseFailed": "Non riesco a leggere le cose da fare dalla risposta dell'IA. Riprova."
+  },
+  "bookmarks": {
+    "notEnoughContent": "Questa riunione non ha abbastanza contenuto per suggerire segnalibri. Puoi aggiungerli a mano dalla scheda Trascrizione.",
+    "parseFailed": "Non riesco a leggere i segnalibri suggeriti. Riprova."
+  },
+  "detected": {
+    "tooLateToUndo": "È troppo tardi per annullare. Puoi invece chiudere la riunione.",
+    "undoFailed": "Non riesco ad annullare la riunione"
+  },
+  "shortcuts": {
+    "saveFailed": "Non riesco a finire di salvare la riunione",
+    "stealthOn": "Nascosto dalla condivisione",
+    "stealthOff": "Visibile nella condivisione dello schermo",
+    "stealthFailed": "Non riesco a cambiare la visibilità nella condivisione dello schermo: {{error}}",
+    "captureKeyTaken": "{{key}} è usato da un'altra app, quindi Cattura lo schermo in Chiedi è spento. Scegli un altro tasto in Impostazioni > Generali."
+  },
+  "modelDownload": {
+    "unknownError": "Errore sconosciuto",
+    "failed": "Download non riuscito: {{error}}"
+  },
+  "sttStatus": {
+    "error": "Trascrizione ({{party}}): {{message}}",
+    "connected": "Trascrizione: {{provider}} collegato ({{party}})"
+  },
+  "transcriptEdit": {
+    "saveFailed": "Non riesco a salvare la modifica. La riga è rimasta com'era.",
+    "restoreFailed": "Non riesco a ripristinare la trascrizione originale."
+  },
+  "updater": {
+    "unknownError": "Errore sconosciuto",
+    "endMeetingBody": "La riunione verrà salvata, poi ARK Shoulder si riavvia con la nuova versione.",
+    "endMeetingTitle": "Chiudere la riunione e aggiornare?",
+    "endMeetingOk": "Chiudi e aggiorna",
+    "saveFailed": "Non riesco a finire di salvare la riunione. Aggiornamento rimandato.",
+    "notInstalled": "Aggiornamento non installato: {{error}}"
+  },
+  "screenshot": {
+    "notAttached": "Non riesco ad allegare la schermata. Apri Chiedi e riprova.",
+    "captureFailed": "Non riesco a catturare lo schermo"
+  },
+  "vocabulary": {
+    "dropped": "Deepgram non ha accettato il tuo vocabolario; questa riunione va avanti senza"
+  },
+  "export": {
+    "done": "Esportazione riuscita",
+    "failed": "Esportazione non riuscita: controlla lo spazio sul disco",
+    "privateSkipped": "Questa riunione è tenuta fuori dall'IA, e le tue chat con l'IA leggono questa cartella. Scegli un'altra cartella per l'esportazione."
+  },
+  "selection": {
+    "stillTranscribing": "Quelle righe sono ancora in trascrizione. Riprova tra un momento.",
+    "generateFailed": "Non riesco ad avere una risposta dall'IA",
+    "notOnScreen": "Quelle righe non sono sullo schermo. Apri la trascrizione per vederle.",
+    "tooManyLines": "Puoi scegliere al massimo {{max}} righe della trascrizione alla volta. Togline qualcuna per aggiungerne altre.",
+    "tooMuchText": "È più testo di quanto ne possa portare una richiesta. Scegli meno righe.",
+    "selectedLines_one": "{{count}} riga selezionata",
+    "selectedLines_other": "{{count}} righe selezionate"
+  },
+  "postMeeting": {
+    "unknownError": "errore sconosciuto",
+    "exportFailed": "Non riesco a salvare '{{title}}' in {{folder}}: {{reason}}",
+    "chooseFolder": "Scegli la cartella",
+    "summaryFailed": "Non è stato possibile scrivere il riassunto",
+    "tryAgain": "Riprova"
+  },
+  "jobs": {
+    "retranscribed": "Una nuova trascrizione di \"{{title}}\" è pronta. Apri Versioni nella riunione per confrontarla o usarla.",
+    "imported": "\"{{title}}\" aggiunta come riunione",
+    "speakersFound": "Trovate le persone che parlano in \"{{title}}\". La trascrizione di prima resta in Versioni.",
+    "speakersFoundKept": "Trovate le persone che parlano in \"{{title}}\". La nuova trascrizione è in Versioni nella riunione.",
+    "recognized_one": "Riconosciuta {{count}} persona in \"{{title}}\"",
+    "recognized_other": "Riconosciute {{count}} persone in \"{{title}}\"",
+    "recognizedMaybe": "Nessun riconoscimento sicuro in \"{{title}}\", ma alcune voci potrebbero essere persone a cui hai dato un nome. Controlla la scheda Persone.",
+    "recognizedNone": "In \"{{title}}\" non è stato riconosciuto nessuno a cui hai dato un nome",
+    "viewPeople": "Vedi le persone"
+  },
+  "callLog": {
+    "stalled": "Ancora nessuna risposta"
+  },
+  "meeting": {
+    "extraWorkspacesFailed": "Avviata senza gli spazi di lavoro aggiuntivi: {{error}}",
+    "openSttSettings": "Apri le impostazioni della trascrizione",
+    "captureFailed": "Cattura dell'audio non riuscita: {{error}}",
+    "drainFailed": "Azure MAI Streaming non è riuscito a finire di mandare la trascrizione. La riunione è ancora aperta. Premi di nuovo Chiudi.",
+    "closeFailed": "Non è stato possibile chiudere la riunione nel database. È ancora aperta. Premi di nuovo Chiudi."
+  },
+  "rag": {
+    "ollamaConnected_one": "Ollama collegato: {{count}} modello disponibile",
+    "ollamaConnected_other": "Ollama collegato: {{count}} modelli disponibili",
+    "ollamaUnreachable": "Ollama non è raggiungibile",
+    "ollamaConnectFailed": "Non riesco a collegarmi a Ollama",
+    "indexRebuilt": "Indice ricostruito",
+    "indexCleared": "Indice svuotato",
+    "pulling": "Scarico il modello \"{{model}}\"…",
+    "pulled": "Modello \"{{model}}\" scaricato",
+    "pullFailed": "Non riesco a scaricare il modello: {{error}}"
+  },
+  "config": {
+    "cliNotApplied": "Impostazioni di {{agent}} non applicate: {{error}}",
+    "aiSettingNotApplied": "Non riesco ad applicare l'impostazione dell'IA: {{error}}",
+    "exportFolderUnusable": "Quella cartella non si può usare per le esportazioni"
+  },
+  "liveBriefStore": {
+    "noMeeting": "Non c'è nessuna riunione in corso, quindi non c'è niente da cambiare.",
+    "unreadable": "Non riesco a leggere la scheda. Riprova.",
+    "offUnconfirmed": "Non riesco a confermare se la scheda è spenta. Controlla di nuovo prima di fidarti.",
+    "mayStillRun": "La scheda potrebbe essere ancora attiva. Prova di nuovo a spegnerla.",
+    "notRunning": "La scheda non è attiva. {{reason}}"
+  },
+  "capture": {
+    "reconnecting": {
+      "you": "Ricollego il tuo microfono…",
+      "them": "Ricollego l'audio dell'altra parte…"
+    },
+    "back": {
+      "you": "Il tuo microfono è tornato.",
+      "them": "L'audio dell'altra parte è tornato."
+    },
+    "keepsSetup": "La riunione tiene le impostazioni attuali.",
+    "switchFailed": "Non riesco a cambiare la trascrizione: {{error}}",
+    "side": {
+      "you": "Tu",
+      "them": "Altri",
+      "room": "Sala"
+    },
+    "webSpeechAdvice": "Scegli una lingua (vale subito) oppure un altro fornitore per {{side}}.",
+    "webSpeechStopped": "Trascrizione fermata per {{side}}: Web Speech non riesce a riconoscere la lingua. {{advice}}",
+    "webSpeechNotStarted": "{{side}} non verrà trascritto: Web Speech non riesce a riconoscere la lingua. {{advice}}"
+  },
+  "scope": {
+    "chip": {
+      "default": "Predefinito dell'azione",
+      "sinceLastAny": "Dall'ultima risposta",
+      "sinceLastSame": "Dall'ultima uguale",
+      "minutes": "Ultimi {{minutes}} min",
+      "all": "Tutta la riunione"
+    },
+    "hint": {
+      "sinceLastAny": "dall'ultima risposta",
+      "sinceLastSame": "dall'ultimo {{action}}",
+      "minutes": "ultimi {{minutes}} min",
+      "all": "tutta la riunione"
+    },
+    "wholeFirstAnswer": "Tutta la riunione (prima risposta)",
+    "sinceLastAction": "Dall'ultimo {{action}}",
+    "wholeFirstAction": "Tutta la riunione (primo {{action}})"
+  },
+  "postMeetingNotice": {
+    "customServer": "il tuo server IA personalizzato",
+    "yourProvider": "il tuo fornitore IA",
+    "both": {
+      "after": "Riassunto automatico e titoli dall'IA ora partono dopo ogni riunione con {{provider}}.",
+      "live": "Riassunto automatico e titoli dall'IA ora partono durante e dopo ogni riunione con {{provider}}."
+    },
+    "summary": {
+      "after": "Il riassunto automatico ora parte dopo ogni riunione con {{provider}}."
+    },
+    "titles": {
+      "after": "I titoli dall'IA ora partono dopo ogni riunione con {{provider}}.",
+      "live": "I titoli dall'IA ora partono durante e dopo ogni riunione con {{provider}}."
+    },
+    "settings": "Impostazioni"
+  },
+  "pills": {
+    "documents_one": "{{count}} documento",
+    "documents_other": "{{count}} documenti",
+    "notes_one": "{{count}} nota",
+    "notes_other": "{{count}} note",
+    "folders_one": "{{count}} cartella ({{labels}})",
+    "folders_other": "{{count}} cartelle ({{labels}})",
+    "serverTools": "{{label}} ({{allowed}} di {{total}} strumenti)",
+    "knowledge": {
+      "title": "Conoscenze",
+      "includesOff": "{{includes}}. Spenti nelle Impostazioni: {{labels}}",
+      "on": "La prossima risposta può usarli.",
+      "off": "Con la prossima risposta non viene mandato niente da qui."
+    },
+    "tools": {
+      "title": "Strumenti",
+      "on": "La prossima risposta può usare gli strumenti permessi.",
+      "off": "Per la prossima risposta non parte nessun server di strumenti."
+    },
+    "limit": {
+      "knowledgeCli": "{{agent}} legge da solo i file delle cartelle.",
+      "knowledgeSearch": "Con questo fornitore ARK Shoulder cerca nelle cartelle e manda con la tua domanda i passaggi più adatti.",
+      "tools": "Gli strumenti funzionano con un abbonamento Claude, Codex o Antigravity. Cambia fornitore nelle Impostazioni per usarli."
+    }
+  },
+  "reservedShortcuts": {
+    "startEnd": "Avvia / chiudi la riunione",
+    "switchView": "Passa tra pannello e finestra principale",
+    "openSettings": "Apri le Impostazioni",
+    "devLog": "Registro tecnico",
+    "demoMode": "Modo prova"
+  },
+  "requestJson": {
+    "notValid": "JSON non valido: {{reason}}",
+    "notObject": "Deve essere un oggetto JSON, come {\"top_p\": 0.9}"
+  },
+  "hotkeys": {
+    "keyCantBeUsed": "Quel tasto non si può usare",
+    "keyOf": "Tasto per {{action}}",
+    "names": {
+      "mode_assist": "Aiuto",
+      "mode_say": "Cosa dire",
+      "mode_shorten": "Accorcia",
+      "mode_followup": "Domande di seguito",
+      "mode_recap": "Riepilogo",
+      "mode_ask": "Fai una domanda",
+      "bookmark": "Aggiungi segnalibro",
+      "stats": "Statistiche di chi parla",
+      "bookmarks": "Pannello dei segnalibri",
+      "mute": "Disattiva microfono",
+      "notes": "Aggiorna le note ora",
+      "closePanels": "Chiudi i pannelli aperti"
+    },
+    "where": {
+      "bookmark": "pannello, durante una riunione",
+      "stats": "pannello, durante una riunione",
+      "bookmarks": "pannello, durante una riunione",
+      "mute": "pannello, durante una riunione",
+      "notes": "finestra della riunione",
+      "closePanels": "pannello"
+    },
+    "editing": {
+      "copy": "Copia",
+      "paste": "Incolla",
+      "cut": "Taglia",
+      "selectAll": "Seleziona tutto",
+      "undo": "Annulla",
+      "redo": "Ripeti"
+    }
+  },
+  "scenarios": {
+    "builtin": {
+      "team_meeting": {
+        "name": "Riunione di gruppo",
+        "description": "Segue decisioni, cose da fare e chi ha detto cosa"
+      },
+      "lecture": {
+        "name": "Lezione",
+        "description": "Concetti chiave, definizioni, domande e risposte"
+      },
+      "interview": {
+        "name": "Colloquio",
+        "description": "Domande, risposte, domande di seguito"
+      },
+      "webinar": {
+        "name": "Webinar",
+        "description": "Punti della presentazione, domande del pubblico"
+      },
+      "oral_exam": {
+        "name": "Prova di esame orale",
+        "description": "Esame orale simulato: domande di prova, commenti sulle tue risposte, lacune da colmare"
+      }
+    }
+  },
+  "agentFallback": {
+    "limit": "Raggiunto il limite d'uso di {{agent}}",
+    "limitUsing": "Raggiunto il limite d'uso di {{agent}}: uso {{provider}}",
+    "unavailableUsing": "{{agent}} non disponibile ({{reason}}): uso {{provider}}"
+  }
+}

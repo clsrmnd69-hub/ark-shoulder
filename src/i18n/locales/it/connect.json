@@ -1,0 +1,70 @@
+{
+  "subtitle": "Fai leggere le tue riunioni a Claude, Cursor, Codex e altri",
+  "intro": "Claude, Cursor, Codex e OpenCode possono cercare nelle tue riunioni e leggerne riassunti e trascrizioni, anche quando ARK Shoulder è chiuso. Possono solo leggere; ARK Shoulder non cambia niente.",
+  "dataFlow": "Le app che colleghi mandano quello che leggono al loro servizio di AI.",
+  "loading": "Caricamento…",
+  "access": {
+    "section": "Fai leggere le tue riunioni ad altre app di AI",
+    "label": "Fai leggere le tue riunioni ad altre app di AI",
+    "description": "Resta spento finché non lo accendi tu. Quando è spento, quelle app ricevono un errore che spiega come accenderlo.",
+    "help": "Permette a Claude, Cursor, Codex e OpenCode di cercare e leggere le tue riunioni attraverso il server delle riunioni di ARK Shoulder. Possono solo leggere.",
+    "workspaces": "Spazi di lavoro che possono leggere",
+    "workspacesGroup": "Spazi di lavoro leggibili dalle altre app",
+    "workspacesHelp": "Scegli tutti gli spazi di lavoro, o solo alcuni. Le riunioni degli altri spazi di lavoro per queste app non esistono proprio.",
+    "all": "Tutti gli spazi di lavoro",
+    "only": "Solo questi",
+    "lastPicked": "Scegline prima un altro, oppure scegli Tutti gli spazi di lavoro",
+    "chipHelp": "Uno spazio di lavoro scelto può essere letto dalle altre app. L'ultimo non si può togliere, perché un elenco vuoto vorrebbe dire tutti gli spazi di lavoro.",
+    "noteOnly": "Si possono leggere solo gli spazi di lavoro scelti. Le altre riunioni non compaiono proprio. Per bloccare tutto, spegni l'interruttore.",
+    "noteAll": "Si possono leggere tutti gli spazi di lavoro."
+  },
+  "apps": {
+    "heading": "Aggiungi ARK Shoulder a un'app",
+    "intro": "Ogni pulsante ti mostra prima il file e non cambia niente finché non confermi. Le altre voci restano come sono, e prima della modifica viene salvata accanto una copia del file con la data.",
+    "restart": "Dopo aver aggiunto ARK Shoulder, riavvia l'app perché veda la modifica.",
+    "state": {
+      "installed": "Aggiunto",
+      "different": "Punta a un altro ARK Shoulder",
+      "not_installed": "Non aggiunto"
+    },
+    "rowHelp": "Aggiunge il server delle riunioni di ARK Shoulder al file di configurazione di questa app, o lo toglie. Prima ti mostra il file e ne salva accanto una copia con la data.",
+    "add": "Aggiungi",
+    "update": "Aggiorna",
+    "remove": "Togli",
+    "addTo": "Aggiungi a {{app}}",
+    "updateIn": "Aggiorna {{app}}",
+    "removeFrom": "Togli da {{app}}",
+    "copyConfigFor": "Copia la configurazione per {{app}}",
+    "copyConfig": "Copia la configurazione",
+    "copyHelp": "Copia il JSON da incollare tu in questa app. Non viene scritto niente al posto tuo.",
+    "copyAnyHelp": "Copia il JSON da incollare in qualsiasi app che legge i server MCP da un file. Non viene scritto niente al posto tuo.",
+    "confirmFor": "Conferma per {{app}}",
+    "willAdd": "ARK Shoulder si aggiungerà a <path>{{path}}</path>{{via}}. {{fileNote}}",
+    "willRemove": "ARK Shoulder si toglierà da <path>{{path}}</path>{{via}}. {{fileNote}}",
+    "viaCli": " con il comando di {{app}}",
+    "fileExists": "Prima viene fatta una copia del file com'è adesso.",
+    "fileNew": "Il file non esiste ancora e verrà creato.",
+    "quitClaude": "Chiudi Claude Desktop (anche dall'area di notifica), poi riaprilo.",
+    "confirmAdd": "Aggiungi ARK Shoulder",
+    "confirmRemove": "Togli ARK Shoulder",
+    "confirmAddHelp": "Scrive la voce di ARK Shoulder nel file mostrato sopra, dopo averne salvato una copia con la data.",
+    "confirmRemoveHelp": "Toglie la voce di ARK Shoulder dal file mostrato sopra, dopo averne salvato una copia con la data.",
+    "cancel": "Annulla",
+    "cancelHelp": "Chiude senza cambiare niente.",
+    "copyFallback": "Puoi copiare la configurazione qui sotto e aggiungerla tu."
+  },
+  "change": {
+    "alreadyHas": "{{app}} ha già ARK Shoulder.",
+    "didNotHave": "{{app}} non aveva ARK Shoulder.",
+    "added": "ARK Shoulder aggiunto a {{app}}.",
+    "removed": "ARK Shoulder tolto da {{app}}.",
+    "backup": "Il file com'era è salvato accanto con il nome {{backup}}."
+  },
+  "any": {
+    "heading": "Qualsiasi altra app",
+    "intro": "Per un'app che legge i server MCP da un file JSON, copia questo. Avvia <code>{{exe}}</code> con <code>--mcp</code>."
+  },
+  "copied": "{{what}} copiato",
+  "copiedConfig": "Configurazione",
+  "copyFailed": "Non è stato possibile copiare. Seleziona il testo e copialo tu."
+}

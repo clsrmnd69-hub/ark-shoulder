@@ -668,7 +668,8 @@ pub fn restore_on_startup(app: &AppHandle) {
         .app_data_dir()
         .ok()
         .and_then(|dir| std::fs::read_to_string(dir.join(FRONTEND_STORE)).ok())
-        .is_some_and(|text| saved_stealth(&text));
+        // ARK Shoulder: no saved settings yet (new install) means hidden from screen share.
+        .is_none_or(|text| saved_stealth(&text));
     if !saved_on || !support().supported {
         return;
     }
@@ -705,7 +706,7 @@ fn saved_stealth(store_json: &str) -> bool {
     serde_json::from_str::<serde_json::Value>(store_json)
         .ok()
         .and_then(|v| v.get("stealthMode").and_then(|b| b.as_bool()))
-        .unwrap_or(false)
+        .unwrap_or(true)
 }
 
 #[cfg(target_os = "windows")]
@@ -798,8 +799,9 @@ mod tests {
     fn saved_setting_is_read_from_the_frontend_store() {
         assert!(saved_stealth(r#"{"stealthMode":true,"theme":"dark"}"#));
         assert!(!saved_stealth(r#"{"stealthMode":false}"#));
-        assert!(!saved_stealth("{}"));
-        assert!(!saved_stealth("not json"));
+        // ARK Shoulder: a missing key (or an unreadable file) means hidden, the safe side.
+        assert!(saved_stealth("{}"));
+        assert!(saved_stealth("not json"));
     }
 
     #[test]

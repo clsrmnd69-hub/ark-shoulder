@@ -1,0 +1,153 @@
+{
+  "intro": "Nomi, termini tecnici e parole dell'azienda. Il riconoscimento vocale li preferisce e l'IA li scrive come li scrivi tu. Le modifiche valgono dalla prossima riunione.",
+  "loading": "Caricamento",
+  "terms_one": "{{count}} termine",
+  "terms_other": "{{count}} termini",
+  "usedNow": {
+    "heading": "Usato ora",
+    "help": "Cosa fa ogni lato della riunione con questo elenco, con i motori che hai scelto. Cambia motore in Fornitori di trascrizione.",
+    "sides": {
+      "you": "Tu",
+      "them": "Altri",
+      "room": "Sala",
+      "ai": "IA"
+    },
+    "aiDetail": "Un breve riferimento per l'ortografia: i primi {{n}} di {{total}}, circa 800 caratteri.",
+    "aiDetailLoading": "Un breve riferimento per l'ortografia, circa 800 caratteri."
+  },
+  "used": {
+    "deepgram_one": "{{engine}}: {{count}} parola chiave (prime {{max}}).",
+    "deepgram_other": "{{engine}}: {{count}} parole chiave (prime {{max}}).",
+    "deepgramNoList": "{{engine}} non ha parole chiave. Scegli Nova-3 o Flux in Fornitori di trascrizione.",
+    "whisper": "{{engine}}: mandato come prompt, {{n}} termini su {{total}} (circa {{tokens}} token).",
+    "noList": "{{engine}} non può usare un elenco di parole.",
+    "notTranscribed": "Non trascritto in una riunione di persona."
+  },
+  "providers": {
+    "heading": "Tutti i fornitori",
+    "intro": "Cosa prende ogni fornitore dall'elenco (i primi termini dell'elenco vengono usati per primi).",
+    "deepgramName": "Deepgram (Nova-3 e Flux)",
+    "deepgramDetail": "Usa i primi {{max}}.",
+    "deepgramDetailCount": "Usa i primi {{max}}: {{n}} dei tuoi {{total}}.",
+    "deepgramNoList": "Il tuo modello Deepgram non ha parole chiave. Scegli Nova-3 o Flux in Fornitori di trascrizione.",
+    "groqName": "Groq Whisper e Whisper compatibile con OpenAI",
+    "groqDetail": "Mandato come prompt, circa {{tokens}} token. Prima viene il tuo testo aggiuntivo, poi l'elenco.",
+    "groqDetailCount": "Mandato come prompt, circa {{tokens}} token: {{n}} di {{total}}. Prima viene il tuo testo aggiuntivo, poi l'elenco.",
+    "whisperName": "Whisper locale (whisper.cpp)",
+    "whisperDetail": "Mandato come prompt iniziale, circa {{tokens}} token.",
+    "whisperDetailCount": "Mandato come prompt iniziale, circa {{tokens}} token: {{n}} di {{total}}.",
+    "aiName": "Risposte dell'IA, riassunti e chat",
+    "unsupported": "Non supportato",
+    "azure": "Azure Speech",
+    "azureWhy": "la sua API web di trascrizione non ha un elenco di frasi",
+    "mai": "Azure MAI Transcribe",
+    "maiWhy": "non accetta un elenco di frasi",
+    "cartesia": "Cartesia",
+    "cartesiaWhy": "non accetta un elenco di parole",
+    "local": "Modelli locali in diretta (Zipformer, Nemotron, Parakeet, Sherpa)",
+    "localWhy": "non si possono indicare parole da preferire",
+    "webSpeech": "Web Speech",
+    "webSpeechWhy": "il riconoscimento vocale del browser qui non accetta un elenco",
+    "windows": "Windows Speech",
+    "windowsWhy": "il motore di Windows qui non accetta un elenco"
+  },
+  "scope": {
+    "label": "Elenco",
+    "select": "Elenco del vocabolario",
+    "help": "Uno spazio di lavoro può avere termini suoi. Vengono prima di quelli per tutte le riunioni, così i motori li preferiscono per primi.",
+    "every": "Tutte le riunioni",
+    "everyDescription": "Usati ovunque, dopo i termini propri di uno spazio di lavoro",
+    "workspaceDescription": "Usati per primi nelle riunioni di questo spazio di lavoro",
+    "hintGlobal": "Questi termini vengono usati in tutte le riunioni. Uno spazio di lavoro può aggiungere termini suoi, che vengono prima.",
+    "hintWorkspace": "Termini per le riunioni di questo spazio di lavoro. Vengono prima di quelli per tutte le riunioni."
+  },
+  "add": {
+    "label": "Aggiungi un termine",
+    "help": "Un nome, un prodotto o una frase che viene capita male. Premi Invio per aggiungerlo, oppure incolla più righe per aggiungere più termini.",
+    "placeholder": "Un nome, un prodotto o una frase",
+    "button": "Aggiungi",
+    "buttonHelp": "Aggiunge a questo elenco quello che hai scritto. I doppioni vengono saltati, con o senza maiuscole.",
+    "hint": "Premi Invio per aggiungere. Incolla più righe per aggiungere più termini. Al massimo {{max}} caratteri ciascuno."
+  },
+  "list": {
+    "label": "Termini",
+    "help": "Tutti i termini di questo elenco. Seleziona la crocetta su un termine per toglierlo. Quando un motore ne prende solo una parte, i primi dell'elenco vengono usati per primi.",
+    "empty": "Ancora nessun termine. Aggiungi i nomi e le parole che vengono capite male: persone, prodotti, sigle.",
+    "remove": "Togli {{term}}",
+    "importCsv": "Importa CSV",
+    "importHelp": "Legge un CSV con un termine per riga e prima mostra un'anteprima. Non viene aggiunto niente finché non confermi.",
+    "exportCsv": "Esporta CSV",
+    "exportHelp": "Salva questo elenco come file CSV con una colonna dei termini. Excel lo apre correttamente.",
+    "removeAll": "Togli tutti",
+    "removeAllHelp": "Svuota questo elenco, dopo che confermi. Puoi importare di nuovo un CSV più tardi.",
+    "chooseFile": "Scegli un file CSV da importare"
+  },
+  "preview": {
+    "label": "Anteprima dell'importazione",
+    "toAdd": "da aggiungere",
+    "duplicate": "doppione",
+    "invalid": "non valido",
+    "overLimit": "oltre il limite di {{max}}",
+    "rules": "I doppioni non tengono conto delle maiuscole. I termini vuoti e quelli oltre {{max}} caratteri non sono validi.",
+    "nothing": "Niente da aggiungere",
+    "confirm_one": "Aggiungi {{count}} termine",
+    "confirm_other": "Aggiungi {{count}} termini",
+    "confirmHelp": "Aggiunge a questo elenco i termini qui sopra.",
+    "cancel": "Annulla",
+    "cancelHelp": "Chiude l'anteprima senza aggiungere niente."
+  },
+  "notes": {
+    "added_one": "Aggiunto {{count}} termine",
+    "added_other": "Aggiunti {{count}} termini",
+    "duplicates_one": "{{count}} doppione saltato",
+    "duplicates_other": "{{count}} doppioni saltati",
+    "invalid_one": "{{count}} termine non valido (vuoto o oltre {{max}} caratteri)",
+    "invalid_other": "{{count}} termini non validi (vuoti o oltre {{max}} caratteri)",
+    "overLimit_one": "{{count}} termine non ci stava (un elenco ne contiene {{max}})",
+    "overLimit_other": "{{count}} termini non ci stavano (un elenco ne contiene {{max}})",
+    "tooLong": "Un termine può avere al massimo {{max}} caratteri.",
+    "unreadable": "Quel termine contiene caratteri che non si possono usare.",
+    "importDone_one": "Aggiunto {{count}} termine da {{file}}.",
+    "importDone_other": "Aggiunti {{count}} termini da {{file}}.",
+    "readFailed": "Non riesco a leggere {{file}}: {{why}}",
+    "loadFailed": "Non riesco a leggere il tuo vocabolario: {{why}}",
+    "notChanged": "Non è stato possibile leggere il tuo vocabolario, quindi non è stato cambiato. Chiudi questa pagina e riaprila.",
+    "saveFailed": "Non riesco a salvare il tuo vocabolario: {{why}}"
+  },
+  "clear": {
+    "title": "Togliere tutti i termini?",
+    "bodyGlobal": "Così si svuota l'elenco per tutte le riunioni. Puoi importare di nuovo un CSV più tardi.",
+    "bodyWorkspace": "Così si svuota l'elenco di questo spazio di lavoro. Puoi importare di nuovo un CSV più tardi.",
+    "confirm": "Togli tutti"
+  },
+  "overflow": {
+    "title": "Alcune parole chiave di Deepgram non ci stavano",
+    "movedTitle_one": "{{count}} parola chiave di Deepgram spostata nel tuo Vocabolario",
+    "movedTitle_other": "{{count}} parole chiave di Deepgram spostate nel tuo Vocabolario",
+    "movedBody": "Ora le usano anche l'IA e i motori che accettano un elenco di parole.",
+    "body_one": "Le parole chiave di Deepgram ora stanno nel tuo Vocabolario, e un elenco contiene {{max}} termini. {{count}} parola chiave non ci stava ed è stata lasciata fuori: {{terms}}",
+    "body_other": "Le parole chiave di Deepgram ora stanno nel tuo Vocabolario, e un elenco contiene {{max}} termini. {{count}} parole chiave non ci stavano e sono state lasciate fuori: {{terms}}",
+    "andMore": "e altre {{count}}",
+    "copy": "Copiale",
+    "copyHelp": "Copia i termini lasciati fuori, uno per riga, così puoi aggiungerli all'elenco di uno spazio di lavoro.",
+    "copied": "Copiato",
+    "copyFailed": "Non riesco a copiare. Seleziona il testo e copialo tu.",
+    "dismiss": "Ho capito",
+    "dismissHelp": "Nasconde questo avviso per sempre. I termini lasciati fuori restano fuori."
+  },
+  "keytermsRow": {
+    "label": "Parole chiave",
+    "help": "Deepgram preferisce queste parole e frasi. Vengono dal tuo Vocabolario, così un solo elenco serve a tutti i motori e all'IA.",
+    "from_one": "Le parole chiave vengono dal tuo Vocabolario: {{count}} mandata (prime {{max}}).",
+    "from_other": "Le parole chiave vengono dal tuo Vocabolario: {{count}} mandate (prime {{max}}).",
+    "fromLoading": "Le parole chiave vengono dal tuo Vocabolario (prime {{max}}).",
+    "noModel": "Questo modello Deepgram non accetta parole chiave. Nova-3 e Flux sì. Vengono dal tuo Vocabolario.",
+    "edit": "Modifica il vocabolario",
+    "editHelp": "Apre Impostazioni, Vocabolario, dove si trova l'elenco."
+  },
+  "engine": {
+    "whisperLocal": "Whisper su questo PC",
+    "zipformerLocal": "Zipformer su questo PC",
+    "nemotronLocal": "Nemotron su questo PC"
+  }
+}

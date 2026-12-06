@@ -1,4 +1,4 @@
-; NexQ's installer screens, drawn with plain Win32 controls so no extra plugin
+﻿; NexQ's installer screens, drawn with plain Win32 controls so no extra plugin
 ; ships in the installer. installer.nsi includes this after its Var declarations.
 ;
 ; One layout carries through every screen: the version number, the release's
@@ -46,25 +46,27 @@
 !define NQ_FOLDER_Y 495
 !define NQ_WAVE_BARS 72
 
-; Colors from the app's dark theme (src/index.css), as RRGGBB for SetCtlColors
-!define NQ_BG 0A0F1A
-!define NQ_TEXT EEF1F6
-!define NQ_TEXT2 A3AEBF
-!define NQ_TEXT3 667286
-!define NQ_ACCENT_TEXT 6AA1F9
+; ARK Shoulder colors (ARK style: black, light text, red only as light), as RRGGBB for SetCtlColors
+!define NQ_BG 000000
+!define NQ_TEXT ECE6E7
+!define NQ_TEXT2 A89FA1
+!define NQ_TEXT3 77706F
+!define NQ_ACCENT_TEXT FF6B76
 !define NQ_SUCCESS 34D399
 !define NQ_WARNING F5A524
 !define NQ_DANGER_TEXT F0777B
 ; The same colors as COLORREF (0xBBGGRR), for the Win32 calls
-!define NQ_BG_REF 0x1A0F0A
-!define NQ_LINE_REF 0x33261E
-!define NQ_TEXT2_REF 0xBFAEA3
-!define NQ_ACCENT_REF 0xF6823B
-!define NQ_ACCENT_HOVER_REF 0xF8975C
-!define NQ_SLATE_REF 0x86726A
+!define NQ_BG_REF 0x000000
+!define NQ_LINE_REF 0x242424
+!define NQ_TEXT2_REF 0xA19FA8
+!define NQ_ACCENT_REF 0x1D1943
+; The lit red: button edge and the progress wave (0xBBGGRR of E8243A)
+!define NQ_GLOW_REF 0x3A24E8
+!define NQ_ACCENT_HOVER_REF 0x272254
+!define NQ_SLATE_REF 0x77706F
 !define NQ_DANGER_REF 0x413CDC
 !define NQ_DANGER_HOVER_REF 0x5F5AEC
-!define NQ_WAVE_EMPTY_REF 0x37291F
+!define NQ_WAVE_EMPTY_REF 0x1C1C1C
 
 ; Win32 values the NSIS headers don't all define
 !define /ifndef NQ_PBM_SETPOS 0x0402
@@ -311,7 +313,7 @@ Function ${UN}NqPaintBrand
   SetCtlColors $3 "" ${NQ_BG}
   !insertmacro NqText "${UN}" $0 80 ${NQ_BRAND_Y} 200 30 "${PRODUCTNAME}" $NqFontBrand ${NQ_TEXT}
   System::Call 'user32::SetWindowLongW(p r0, i -16, i 0x50000380)'
-  !insertmacro NqLabel "${UN}" $0 STATIC ${NQ_STATIC_RIGHT} 400 ${NQ_BRAND_Y} 320 30 "AI meeting assistant and interview copilot" $NqFontSmall ${NQ_TEXT3} ${NQ_BG}
+  !insertmacro NqLabel "${UN}" $0 STATIC ${NQ_STATIC_RIGHT} 400 ${NQ_BRAND_Y} 320 30 "Assistente per le videochiamate" $NqFontSmall ${NQ_TEXT3} ${NQ_BG}
   System::Call 'user32::SetWindowLongW(p r0, i -16, i 0x50000382)'
   !insertmacro NqText "${UN}" $0 ${NQ_LEFT} ${NQ_HERO_Y} ${NQ_WIDTH} ${NQ_HERO_H} "${VERSION}" $NqFontHero ${NQ_TEXT}
 FunctionEnd
@@ -352,7 +354,7 @@ Function ${UN}NqDrawButton
   System::Free $R2
   System::Call 'gdi32::DeleteObject(p R1)'
   System::Call 'gdi32::CreateSolidBrush(i R0) p .R1'
-  System::Call 'gdi32::CreatePen(i 0, i 1, i R0) p .R2'
+  System::Call 'gdi32::CreatePen(i 0, i 4, i ${NQ_GLOW_REF}) p .R2'
   System::Call 'gdi32::SelectObject(p r7, p R1) p .R3'
   System::Call 'gdi32::SelectObject(p r7, p R2) p .R4'
   System::Call 'gdi32::RoundRect(p r7, i 0, i 0, i r3, i r4, i r5, i r5)'
@@ -449,7 +451,7 @@ Function ${UN}NqBeginPage
   SetCtlColors $NqPage "" ${NQ_BG}
   Call ${UN}NqPaintBrand
   !insertmacro NqLabel "${UN}" $0 msctls_progress32 0x50000001 ${NQ_LEFT} ${NQ_WAVE_Y} ${NQ_WIDTH} ${NQ_WAVE_H} "" $NqFontBody FFFFFF ${NQ_BG}
-  StrCpy $1 ${NQ_ACCENT_REF}
+  StrCpy $1 ${NQ_GLOW_REF}
   Call ${UN}NqShapeWave
 FunctionEnd
 
@@ -567,15 +569,15 @@ Function NqPaintNote
 FunctionEnd
 
 Function NqPaintNotes
-  !insertmacro NqText "" $0 ${NQ_LEFT} ${NQ_INFO_Y} 400 18 "What's new" $NqFontSmall ${NQ_TEXT3}
+  !insertmacro NqText "" $0 ${NQ_LEFT} ${NQ_INFO_Y} 400 18 "Novità" $NqFontSmall ${NQ_TEXT3}
   IntOp $NqNoteY ${NQ_INFO_Y} + 26
   !if ${NQ_NOTES_TOTAL} = 0
-    !insertmacro NqLabel "" $0 STATIC ${NQ_STATIC} ${NQ_LEFT} $NqNoteY 420 38 "Small improvements, with nothing new to call out." $NqFontBody ${NQ_TEXT2} ${NQ_BG}
+    !insertmacro NqLabel "" $0 STATIC ${NQ_STATIC} ${NQ_LEFT} $NqNoteY 420 38 "Piccoli miglioramenti, niente di nuovo da segnalare." $NqFontBody ${NQ_TEXT2} ${NQ_BG}
   !else
     !insertmacro NQ_RELEASE_NOTES
   !endif
   !if ${NQ_NOTES_MORE} > 0
-    !insertmacro NqText "" $0 ${NQ_TEXT_X} $NqNoteY ${NQ_TEXT_W} 18 "and ${NQ_NOTES_MORE} more" $NqFontSmall ${NQ_TEXT3}
+    !insertmacro NqText "" $0 ${NQ_TEXT_X} $NqNoteY ${NQ_TEXT_W} 18 "e altre ${NQ_NOTES_MORE}" $NqFontSmall ${NQ_TEXT3}
   !endif
 FunctionEnd
 
@@ -587,11 +589,11 @@ FunctionEnd
 ; For someone who has never used NexQ, "what's new" means nothing yet: tell them what
 ; it does. The wording comes from the README's own description.
 Function NqPaintIntro
-  !insertmacro NqText "" $0 ${NQ_LEFT} ${NQ_INFO_Y} 400 18 "What ${PRODUCTNAME} does" $NqFontSmall ${NQ_TEXT3}
+  !insertmacro NqText "" $0 ${NQ_LEFT} ${NQ_INFO_Y} 400 18 "Cosa fa ${PRODUCTNAME}" $NqFontSmall ${NQ_TEXT3}
   IntOp $NqNoteY ${NQ_INFO_Y} + 26
-  !insertmacro NqNote "Listen" "A live transcript of both sides of the conversation" 1
-  !insertmacro NqNote "Answer" "Instant AI answers, grounded in your own documents" 1
-  !insertmacro NqNote "Private" "An overlay only you can see" 1
+  !insertmacro NqNote "Ascolta" "Trascrive in diretta, sul tuo PC, te e gli altri" 1
+  !insertmacro NqNote "Suggerisce" "Risposte pronte in pochi secondi" 1
+  !insertmacro NqNote "Riservato" "Un pannello che vedi solo tu" 1
 FunctionEnd
 
 ; What's under the version: what it does for a first install, what changed otherwise.
@@ -611,13 +613,13 @@ Function NqPaintPlate
   !define /math NQ_PLATE_ROW3 ${NQ_INFO_Y} + 48
   !define /math NQ_PLATE_ROW4 ${NQ_INFO_Y} + 72
   !define /math NQ_PLATE_ROW5 ${NQ_INFO_Y} + 96
-  !insertmacro NqPlateRow ${NQ_INFO_Y} "Released" "${NQ_RELEASED}"
+  !insertmacro NqPlateRow ${NQ_INFO_Y} "Uscita" "${NQ_RELEASED}"
   !insertmacro NqPlateRow ${NQ_PLATE_ROW2} "Build" "${NQ_BUILD}"
-  !insertmacro NqPlateRow ${NQ_PLATE_ROW3} "Size" "$R9"
-  !insertmacro NqPlateRow ${NQ_PLATE_ROW4} "For" "Windows ${ARCH}"
+  !insertmacro NqPlateRow ${NQ_PLATE_ROW3} "Spazio" "$R9"
+  !insertmacro NqPlateRow ${NQ_PLATE_ROW4} "Per" "Windows ${ARCH}"
   ${If} $NqPrevious != ""
   ${AndIf} $NqCompare != 0
-    !insertmacro NqPlateRow ${NQ_PLATE_ROW5} "Replaces" "$NqPrevious"
+    !insertmacro NqPlateRow ${NQ_PLATE_ROW5} "Sostituisce" "$NqPrevious"
   ${EndIf}
 FunctionEnd
 
@@ -644,7 +646,7 @@ FunctionEnd
 
 Function NqChooseFolder
   Pop $0
-  nsDialogs::SelectFolderDialog "Install NexQ in" "$INSTDIR"
+  nsDialogs::SelectFolderDialog "Installa ${PRODUCTNAME} in" "$INSTDIR"
   Pop $0
   ${If} $0 != error
   ${AndIf} $0 != ""
@@ -678,25 +680,25 @@ Function NqHomeShow
   Call NqBeginPage
 
   ${If} $NqCompare == ""
-    StrCpy $NqKicker "Ready to install"
+    StrCpy $NqKicker "Pronto da installare"
     Call NqKickerAccent
-    StrCpy $R5 "Install ${PRODUCTNAME}"
+    StrCpy $R5 "Installa ${PRODUCTNAME}"
   ${ElseIf} $NqCompare = 1
     ${If} $NqPrevious == ""
-      StrCpy $NqKicker "Ready to update"
+      StrCpy $NqKicker "Pronto da aggiornare"
     ${Else}
-      StrCpy $NqKicker "Update from $NqPrevious"
+      StrCpy $NqKicker "Aggiornamento dalla $NqPrevious"
     ${EndIf}
     Call NqKickerAccent
-    StrCpy $R5 "Update ${PRODUCTNAME}"
+    StrCpy $R5 "Aggiorna ${PRODUCTNAME}"
   ${ElseIf} $NqCompare = 0
-    StrCpy $NqKicker "Already installed"
+    StrCpy $NqKicker "Già installato"
     Call NqKickerAccent
-    StrCpy $R5 "Reinstall"
+    StrCpy $R5 "Reinstalla"
   ${Else}
-    StrCpy $NqKicker "Older than your $NqPrevious"
+    StrCpy $NqKicker "Più vecchia della tua $NqPrevious"
     Call NqKickerWarning
-    StrCpy $R5 "Install older version"
+    StrCpy $R5 "Installa la versione vecchia"
   ${EndIf}
   Call NqPaintPrimary
   ${NSD_OnClick} $NqPrimary NqGoNext
@@ -705,20 +707,20 @@ Function NqHomeShow
   Call NqPaintPlate
 
   ; Where it goes. The folder only changes on a first install.
-  !insertmacro NqText "" $0 ${NQ_LEFT} ${NQ_FOLDER_Y} 50 18 "Folder" $NqFontSmall ${NQ_TEXT3}
+  !insertmacro NqText "" $0 ${NQ_LEFT} ${NQ_FOLDER_Y} 50 18 "Cartella" $NqFontSmall ${NQ_TEXT3}
   ${If} $NqCompare == ""
     !insertmacro NqLabel "" $NqFolderLabel STATIC ${NQ_STATIC_PATH} ${NQ_TEXT_X} ${NQ_FOLDER_Y} 222 18 "$INSTDIR" $NqFontSmall ${NQ_TEXT2} ${NQ_BG}
-    !insertmacro NqText "" $0 340 ${NQ_FOLDER_Y} 56 18 "Change" $NqFontBold ${NQ_ACCENT_TEXT}
+    !insertmacro NqText "" $0 340 ${NQ_FOLDER_Y} 56 18 "Cambia" $NqFontBold ${NQ_ACCENT_TEXT}
     ${NSD_OnClick} $0 NqChooseFolder
   ${ElseIf} $NqCompare = 0
     !insertmacro NqLabel "" $NqFolderLabel STATIC ${NQ_STATIC_PATH} ${NQ_TEXT_X} ${NQ_FOLDER_Y} 168 18 "$INSTDIR" $NqFontSmall ${NQ_TEXT2} ${NQ_BG}
-    !insertmacro NqText "" $0 280 ${NQ_FOLDER_Y} 116 18 "Uninstall instead" $NqFontBold ${NQ_TEXT2}
+    !insertmacro NqText "" $0 280 ${NQ_FOLDER_Y} 116 18 "Disinstalla" $NqFontBold ${NQ_TEXT2}
     ${NSD_OnClick} $0 NqUninstallClicked
   ${Else}
     !insertmacro NqLabel "" $NqFolderLabel STATIC ${NQ_STATIC_PATH} ${NQ_TEXT_X} ${NQ_FOLDER_Y} 288 18 "$INSTDIR" $NqFontSmall ${NQ_TEXT2} ${NQ_BG}
   ${EndIf}
 
-  !insertmacro NqLabel "" $0 STATIC ${NQ_STATIC_BUTTON} 400 ${NQ_ACTION_Y} 88 ${NQ_ACTION_H} "Cancel" $NqFontButton ${NQ_TEXT2} ${NQ_BG}
+  !insertmacro NqLabel "" $0 STATIC ${NQ_STATIC_BUTTON} 400 ${NQ_ACTION_Y} 88 ${NQ_ACTION_H} "Annulla" $NqFontButton ${NQ_TEXT2} ${NQ_BG}
   ${NSD_OnClick} $0 NqQuit
 
   Call NqStartReveal
@@ -804,20 +806,20 @@ FunctionEnd
 
 Function NqProgressShow
   Call NqPaintProgress
-  StrCpy $1 ${NQ_ACCENT_REF}
+  StrCpy $1 ${NQ_GLOW_REF}
   Call NqShapeWave
   ${If} $NqCompare == ""
-    StrCpy $NqKicker "Installing"
+    StrCpy $NqKicker "Installazione in corso"
   ${ElseIf} $NqCompare = 1
     ${If} $NqPrevious == ""
-      StrCpy $NqKicker "Updating"
+      StrCpy $NqKicker "Aggiornamento in corso"
     ${Else}
-      StrCpy $NqKicker "Updating from $NqPrevious"
+      StrCpy $NqKicker "Aggiornamento dalla $NqPrevious"
     ${EndIf}
   ${ElseIf} $NqCompare = 0
-    StrCpy $NqKicker "Reinstalling"
+    StrCpy $NqKicker "Reinstallazione in corso"
   ${Else}
-    StrCpy $NqKicker "Installing the older version"
+    StrCpy $NqKicker "Installazione della versione vecchia"
   ${EndIf}
   Call NqKickerAccent
   Call NqPaintInfo
@@ -840,17 +842,17 @@ Function NqDoneShow
   StrCpy $NqRunOnClose 1
   StrCpy $NqPrimaryDanger 0
   Call NqBeginPage
-  StrCpy $NqKicker "Installed"
+  StrCpy $NqKicker "Installato"
   Call NqKickerSuccess
-  StrCpy $R5 "Open ${PRODUCTNAME}"
+  StrCpy $R5 "Apri ${PRODUCTNAME}"
   Call NqPaintPrimary
   ${NSD_OnClick} $NqPrimary NqGoNext
 
   ${If} $NqCompare == ""
     ; What comes next, for someone opening NexQ for the first time
-    !insertmacro NqText "" $0 ${NQ_LEFT} ${NQ_INFO_Y} 400 18 "What happens next" $NqFontSmall ${NQ_TEXT3}
+    !insertmacro NqText "" $0 ${NQ_LEFT} ${NQ_INFO_Y} 400 18 "Cosa succede adesso" $NqFontSmall ${NQ_TEXT3}
     !define /math NQ_NEXT_Y ${NQ_INFO_Y} + 26
-    !insertmacro NqLabel "" $0 STATIC ${NQ_STATIC} ${NQ_LEFT} ${NQ_NEXT_Y} 420 76 "${PRODUCTNAME} opens with a short setup: your microphone and call audio, then the speech and AI services you'd like to use. They can run on this PC or in the cloud." $NqFontBody ${NQ_TEXT} ${NQ_BG}
+    !insertmacro NqLabel "" $0 STATIC ${NQ_STATIC} ${NQ_LEFT} ${NQ_NEXT_Y} 420 76 "${PRODUCTNAME} si apre con una breve preparazione: il microfono e l'audio delle chiamate, poi il collegamento a ChatGPT o a un altro servizio. La voce viene trascritta solo su questo PC." $NqFontBody ${NQ_TEXT} ${NQ_BG}
   ${Else}
     Call NqPaintNotes
   ${EndIf}
@@ -871,7 +873,7 @@ Function NqDoneShow
     ${NSD_OnClick} $0 NqToggleShortcut
   ${EndIf}
 
-  !insertmacro NqLabel "" $0 STATIC ${NQ_STATIC_BUTTON} 400 ${NQ_ACTION_Y} 88 ${NQ_ACTION_H} "Close" $NqFontButton ${NQ_TEXT2} ${NQ_BG}
+  !insertmacro NqLabel "" $0 STATIC ${NQ_STATIC_BUTTON} 400 ${NQ_ACTION_Y} 88 ${NQ_ACTION_H} "Chiudi" $NqFontButton ${NQ_TEXT2} ${NQ_BG}
   ${NSD_OnClick} $0 NqJustClose
 
   ; The wave is already full: this is the same bar the progress screen just filled.
@@ -925,14 +927,14 @@ Function un.NqConfirmShow
   StrCpy $NqPrimaryDanger 1
   Call un.NqBeginPage
   SendMessage $NqWave ${NQ_PBM_SETBARCOLOR} 0 ${NQ_SLATE_REF}
-  StrCpy $NqKicker "Uninstall"
+  StrCpy $NqKicker "Disinstalla"
   Call un.NqKickerDanger
-  StrCpy $R5 "Uninstall ${PRODUCTNAME}"
+  StrCpy $R5 "Disinstalla ${PRODUCTNAME}"
   Call un.NqPaintPrimary
   ${NSD_OnClick} $NqPrimary un.NqGoNext
 
-  !insertmacro NqLabel "un." $0 STATIC ${NQ_STATIC} ${NQ_LEFT} ${NQ_INFO_Y} 620 44 "This removes ${PRODUCTNAME} from this PC. Your meetings, recordings and settings stay, so reinstalling picks up where you left off." $NqFontBody ${NQ_TEXT} ${NQ_BG}
-  !insertmacro NqText "un." $0 ${NQ_LEFT} 344 60 18 "Folder" $NqFontSmall ${NQ_TEXT3}
+  !insertmacro NqLabel "un." $0 STATIC ${NQ_STATIC} ${NQ_LEFT} ${NQ_INFO_Y} 620 44 "Toglie ${PRODUCTNAME} da questo PC. Riunioni e impostazioni restano: se lo reinstalli riparti da dove eri." $NqFontBody ${NQ_TEXT} ${NQ_BG}
+  !insertmacro NqText "un." $0 ${NQ_LEFT} 344 60 18 "Cartella" $NqFontSmall ${NQ_TEXT3}
   !insertmacro NqLabel "un." $0 STATIC ${NQ_STATIC_PATH} ${NQ_TEXT_X} 344 500 18 "$INSTDIR" $NqFontSmall ${NQ_TEXT2} ${NQ_BG}
 
   !insertmacro NqPx $1 ${NQ_LEFT}
@@ -943,10 +945,10 @@ Function un.NqConfirmShow
   Pop $DeleteAppDataCheckbox
   System::Call 'uxtheme::SetWindowTheme(p $DeleteAppDataCheckbox, w "DarkMode_Explorer", p 0)'
   SetCtlColors $DeleteAppDataCheckbox "" ${NQ_BG}
-  !insertmacro NqText "un." $0 62 391 520 18 "Also delete my meetings, recordings and settings" $NqFontBody ${NQ_TEXT2}
+  !insertmacro NqText "un." $0 62 391 520 18 "Cancella anche riunioni, registrazioni e impostazioni" $NqFontBody ${NQ_TEXT2}
   ${NSD_OnClick} $0 un.NqToggleDeleteData
 
-  !insertmacro NqLabel "un." $0 STATIC ${NQ_STATIC_BUTTON} 400 ${NQ_ACTION_Y} 88 ${NQ_ACTION_H} "Cancel" $NqFontButton ${NQ_TEXT2} ${NQ_BG}
+  !insertmacro NqLabel "un." $0 STATIC ${NQ_STATIC_BUTTON} 400 ${NQ_ACTION_Y} 88 ${NQ_ACTION_H} "Annulla" $NqFontButton ${NQ_TEXT2} ${NQ_BG}
   ${NSD_OnClick} $0 un.NqQuit
 
   Call un.NqStartReveal
@@ -963,7 +965,7 @@ Function un.NqProgressShow
   Call un.NqPaintProgress
   StrCpy $1 ${NQ_SLATE_REF}
   Call un.NqShapeWave
-  StrCpy $NqKicker "Removing ${PRODUCTNAME}"
+  StrCpy $NqKicker "Rimozione di ${PRODUCTNAME}"
   Call un.NqKickerDanger
 FunctionEnd
 
@@ -977,18 +979,18 @@ Function un.NqDoneShow
 
   StrCpy $NqPrimaryDanger 0
   Call un.NqBeginPage
-  StrCpy $NqKicker "Uninstalled"
+  StrCpy $NqKicker "Disinstallato"
   Call un.NqKickerSuccess
   ; A spent wave: the version is gone from this PC.
   SendMessage $NqWave ${NQ_PBM_SETPOS} 0 0
   StrCpy $NqFill 100
-  StrCpy $R5 "Close"
+  StrCpy $R5 "Chiudi"
   Call un.NqPaintPrimary
   ${NSD_OnClick} $NqPrimary un.NqGoNext
   ${If} $DeleteAppDataCheckboxState = 1
-    !insertmacro NqLabel "un." $0 STATIC ${NQ_STATIC} ${NQ_LEFT} ${NQ_INFO_Y} 620 44 "${PRODUCTNAME} and its data are gone from this PC." $NqFontBody ${NQ_TEXT} ${NQ_BG}
+    !insertmacro NqLabel "un." $0 STATIC ${NQ_STATIC} ${NQ_LEFT} ${NQ_INFO_Y} 620 44 "${PRODUCTNAME} e i suoi dati sono stati tolti da questo PC." $NqFontBody ${NQ_TEXT} ${NQ_BG}
   ${Else}
-    !insertmacro NqLabel "un." $0 STATIC ${NQ_STATIC} ${NQ_LEFT} ${NQ_INFO_Y} 620 44 "${PRODUCTNAME} is gone from this PC. Your meetings, recordings and settings are still here if you come back." $NqFontBody ${NQ_TEXT} ${NQ_BG}
+    !insertmacro NqLabel "un." $0 STATIC ${NQ_STATIC} ${NQ_LEFT} ${NQ_INFO_Y} 620 44 "${PRODUCTNAME} è stato tolto da questo PC. Riunioni e impostazioni restano qui, se torni." $NqFontBody ${NQ_TEXT} ${NQ_BG}
   ${EndIf}
   ${NSD_CreateTimer} un.NqTick 16
   nsDialogs::Show

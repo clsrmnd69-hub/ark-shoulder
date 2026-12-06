@@ -167,7 +167,7 @@ export function MeetingPrompt({
         <div
           role="dialog"
           aria-label={t("prompt.detected", { app: meeting.app_name })}
-          className="dark meeting-prompt-enter relative w-full overflow-hidden rounded-[18px] border border-white/10 bg-[hsl(228_22%_9%/0.96)] text-foreground shadow-[0_10px_30px_-8px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+          className="dark meeting-prompt-enter relative w-full overflow-hidden rounded-[18px] border border-white/10 bg-black/95 ark-lit-edge text-foreground shadow-[0_10px_30px_-8px_rgba(0,0,0,0.6)] backdrop-blur-xl"
         >
           <Tooltip content={t("prompt.dismiss")}>
             <button
@@ -181,7 +181,7 @@ export function MeetingPrompt({
           </Tooltip>
 
           <div className="flex items-center gap-3 py-3 pl-8 pr-3">
-            <img src="/nexq-icon.png" alt="" className="h-9 w-9 shrink-0 rounded-xl" />
+            <img src="/ark-shoulder-logo.png" alt="" className="ark-logo-breath h-9 w-9 shrink-0" />
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-[11px] font-medium text-muted-foreground">
                 <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
@@ -264,7 +264,7 @@ export function MeetingPrompt({
           <div
             role="listbox"
             aria-label={menu === "workspace" ? t("prompt.workspace") : t("prompt.meetingType")}
-            className="dark scope-pop-enter absolute right-0 top-full z-10 mt-1.5 max-h-[288px] w-64 overflow-y-auto rounded-2xl border border-white/10 bg-[hsl(228_22%_9%/0.97)] p-1.5 shadow-[0_14px_36px_-10px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+            className="dark scope-pop-enter absolute right-0 top-full z-10 mt-1.5 max-h-[288px] w-64 overflow-y-auto rounded-2xl border border-white/10 bg-black/95 p-1.5 shadow-[0_14px_36px_-10px_rgba(0,0,0,0.7)] backdrop-blur-xl"
           >
             <p className="px-2.5 pb-1 pt-1 text-[11px] font-medium text-muted-foreground/60">
               {menu === "workspace" ? t("prompt.fileIn") : t("prompt.startAs")}

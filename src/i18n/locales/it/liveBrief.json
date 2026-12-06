@@ -1,0 +1,125 @@
+{
+  "title": "Scheda in diretta",
+  "emptyBeforeMeeting": "La scheda compare qui quando inizia una riunione.",
+  "actions": {
+    "refresh": "Aggiorna",
+    "resume": "Riprendi",
+    "resumeLabel": "Riprendi la scheda",
+    "startAgain": "Ricomincia",
+    "startAgainSr": "Ricomincia la scheda",
+    "turnOn": "Accendi la scheda",
+    "keepGoing": "Continua",
+    "stop": "Ferma",
+    "changeModel": "Cambia modello",
+    "tryAgain": "Riprova",
+    "dismiss": "Chiudi",
+    "done": "Fatto"
+  },
+  "menu": {
+    "label": "Opzioni della scheda",
+    "pause": "Metti in pausa la scheda",
+    "settings": "Modello e limite",
+    "off": "Spegni la scheda"
+  },
+  "help": {
+    "refresh": "Prepara una scheda nuova con quello che è stato detto e quello che lo spazio di lavoro sa sull'argomento.",
+    "briefOptions": "Opzioni della scheda. Metti in pausa la scheda, cambia modello e limite, oppure spegnila.",
+    "age": "Quando è stata fatta questa scheda.",
+    "resume": "Riprende la scheda da dove si era fermata.",
+    "startAgain": "Ricomincia la scheda per questa riunione.",
+    "turnOn": "Accende la scheda per questo spazio di lavoro.",
+    "keepGoing": "Permette alla scheda di usare più token e di andare avanti.",
+    "stop": "Mette in pausa la scheda. Puoi riprenderla dopo.",
+    "changeModel": "Apre le impostazioni di modello e limite della scheda.",
+    "tryAgain": "Chiede di nuovo la scheda al modello.",
+    "dismiss": "Nasconde questo messaggio.",
+    "done": "Chiude le impostazioni.",
+    "pin": "Tiene questo argomento in alto e aperto, anche quando il discorso va avanti.",
+    "unpin": "Lascia che questo argomento si richiuda quando il discorso va avanti.",
+    "ask": "Chiede all'assistente di questo argomento. Riceve l'argomento, il punto chiave e questi fatti.",
+    "askBusy": "Sta scrivendo una risposta. Chiedi di nuovo quando ha finito.",
+    "fold": "Riduce questo argomento a una riga.",
+    "unfold": "Mostra il punto chiave e i fatti di questo argomento."
+  },
+  "card": {
+    "pin": "Fissa",
+    "unpin": "Sblocca",
+    "ask": "Chiedi su questo",
+    "askLabel": "Chiedi su questo argomento: {{topic}}",
+    "pinLabel": "Fissa questo argomento: {{topic}}",
+    "unpinLabel": "Sblocca questo argomento: {{topic}}"
+  },
+  "ask": {
+    "failed": "Non è stato possibile inviare la domanda su questo argomento.",
+    "question": "Dimmi di più su questo argomento della riunione: {{topic}}.",
+    "questionPoint": "Dimmi di più su questo argomento della riunione: {{topic}}. Punto chiave: {{point}}",
+    "questionFacts": "Dimmi di più su questo argomento della riunione: {{topic}}. Cosa dice lo spazio di lavoro: {{facts}}",
+    "questionPointFacts": "Dimmi di più su questo argomento della riunione: {{topic}}. Punto chiave: {{point}} Cosa dice lo spazio di lavoro: {{facts}}"
+  },
+  "capped": {
+    "title": "Continuare la scheda?",
+    "body": "Ha usato {{used}} token, il limite che hai scelto. Continua ne aggiunge altri {{more}}."
+  },
+  "failed": {
+    "stopped": "La scheda si è fermata",
+    "paused": "La scheda è in pausa",
+    "noAnswer": "Il modello non è riuscito a rispondere."
+  },
+  "notice": {
+    "title": "Non aggiornata"
+  },
+  "error": {
+    "title": "Non ha funzionato"
+  },
+  "intro": {
+    "body": "Mentre parli, ARK Shoulder cerca in questo spazio di lavoro quello che si sa sull'argomento e tiene una breve scheda. Le risposte in diretta la usano. Manda la trascrizione e i passaggi che corrispondono al modello che hai scelto."
+  },
+  "sheet": {
+    "finding": "Cerco quello che si sa sul nuovo argomento",
+    "listening": "Ancora niente da mostrare",
+    "hidden": "La scheda vecchia è nascosta, così le risposte non la usano.",
+    "findingLate": "Ancora niente sul nuovo argomento",
+    "findingLateBody": "Ci vuole più del previsto. Premi Aggiorna per cercare di nuovo.",
+    "first": "La scheda si riempie man mano che la riunione va avanti. Ogni argomento ha la sua scheda.",
+    "noFacts": "Nello spazio di lavoro non c'è niente su questo argomento.",
+    "facts": "Fatti su questo argomento",
+    "stale": "Troppo vecchia per le risposte. Aggiorna per usarla di nuovo.",
+    "fresh": "Le risposte usano questa scheda finché è recente.",
+    "openSource": "Apri la fonte: {{title}}",
+    "cut": "Accorciato perché è molto lungo. Apri la fonte per leggere il resto.",
+    "cutLabel": "Accorciato",
+    "nowDiscussing": "Se ne parla ora",
+    "topics": "Argomenti di questa riunione",
+    "earlierTopics": "Argomenti precedenti"
+  },
+  "dialog": {
+    "title": "Impostazioni della scheda"
+  },
+  "age": {
+    "justNow": "proprio ora",
+    "seconds": "{{n}} s fa",
+    "minutes": "{{n}} min fa",
+    "hours": "{{n}} h fa"
+  },
+  "source": {
+    "kind": {
+      "meeting": "Riunione",
+      "document": "Documento",
+      "folder": "File della cartella",
+      "talkingPoint": "Punto da toccare"
+    },
+    "kindAt": "{{kind}} alle {{time}}",
+    "opens": {
+      "meetingAt": "Apre questa riunione nella finestra principale, alle {{time}}.",
+      "meeting": "Apre questa riunione nella finestra principale.",
+      "document": "Apre questo documento nella Libreria.",
+      "file": "Mostra questo file della tua cartella nella finestra principale.",
+      "folder": "Apre questa cartella nella Libreria.",
+      "talkingPoint": "Apre questo punto da toccare nella finestra principale."
+    },
+    "opensStealth": "Nascondi dalla condivisione è attivo, quindi la finestra principale resta nascosta. Lì viene preparato per dopo.",
+    "noTarget": "Questa fonte non si può aprire. ARK Shoulder non ha tenuto da dove veniva.",
+    "label": "Fonte: {{title}}",
+    "readyToast": "Pronto nella finestra principale. Nascondi dalla condivisione è attivo, quindi quella finestra resta nascosta."
+  }
+}

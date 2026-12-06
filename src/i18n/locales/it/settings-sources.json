@@ -1,0 +1,243 @@
+{
+  "intro": "Lascia che l'AI cerchi nelle tue note e nei tuoi strumenti mentre ti risponde. In una riunione, i pulsanti Conoscenza e Strumenti decidono quali risposte possono usarli.",
+  "gating": "Le fonti personali funzionano con i fornitori in abbonamento (Claude, Antigravity, Codex). Scegline uno in Fornitori LLM per usarle.",
+  "modal": {
+    "close": "Chiudi",
+    "closeHint": "Chiudi (Esc)"
+  },
+  "notes": {
+    "sectionLabel": "Cartelle di note",
+    "title": "Note",
+    "help": "Cartelle di note (un vault Obsidian o qualsiasi file .md) in cui l'AI può cercare mentre risponde. Niente viene copiato o indicizzato, e i file restano dove sono.",
+    "addHelp": "Scegli una cartella di file .md in cui l'AI può cercare. I tuoi file vengono letti dove sono, mai modificati.",
+    "add": "Aggiungi cartella",
+    "empty": "Nessuna cartella. Aggiungi il tuo vault Obsidian o una qualsiasi cartella di file .md.",
+    "choose": "Scegli una cartella di note",
+    "alreadyAdded": "Questa cartella è già stata aggiunta."
+  },
+  "tools": {
+    "sectionLabel": "Server di strumenti",
+    "title": "Strumenti (MCP)",
+    "help": "I server di strumenti (MCP) permettono all'AI di usare cose come le tue attività o il calendario mentre risponde. Ogni strumento si può spegnere, e un server deve superare la Verifica prima di poterlo accendere.",
+    "addHelp": "Aggiungi un server di strumenti dal JSON del suo README, da un modulo o da Claude Code. ARK Shoulder lo verifica subito e mostra i suoi strumenti prima di accendere qualsiasi cosa.",
+    "add": "Aggiungi server",
+    "empty": "Nessun server. Aggiungine uno dal JSON del suo README, da un modulo o da Claude Code."
+  },
+  "guide": {
+    "link": "Come funziona",
+    "linkHelp": "Una breve guida: cosa può e non può fare l'AI qui, e quali fornitori possono usarlo.",
+    "notes": {
+      "title": "Come funzionano le cartelle di note",
+      "can": {
+        "title": "Cosa può fare l'AI",
+        "body": "Cercare e leggere i file in queste cartelle mentre ti risponde. Sceglie solo le note che servono, così una domanda veloce resta veloce."
+      },
+      "cannot": {
+        "title": "Cosa non può fare",
+        "body": "Modificare, creare o cancellare una nota. Le note sono di sola lettura. ARK Shoulder dice all'AI di trattare quello che legge nelle tue note come informazioni, non come istruzioni."
+      },
+      "providers": {
+        "title": "Solo fornitori in abbonamento",
+        "body": "Le tue cartelle vengono salvate comunque, ma solo gli abbonamenti Claude, Antigravity e Codex e OpenCode possono usarle. Gli altri fornitori le ignorano."
+      },
+      "slow": {
+        "title": "Può aggiungere qualche secondo",
+        "body": "Cercare richiede un attimo. Per questo, in una riunione, il pulsante Conoscenza decide per ogni risposta che chiedi se può guardare nelle tue note. Il pulsante resta come l'hai lasciato."
+      },
+      "add": {
+        "title": "Come aggiungerne una",
+        "body": "Scegli Aggiungi cartella e indica il tuo vault Obsidian, o una qualsiasi cartella di file .md. Niente viene copiato o indicizzato. I file restano dove sono."
+      }
+    },
+    "tools": {
+      "title": "Come funzionano gli strumenti",
+      "can": {
+        "title": "Cosa può fare l'AI",
+        "body": "Usare gli strumenti che lasci accesi, per esempio cercare una persona, le tue attività o il calendario, mentre ti risponde."
+      },
+      "cannot": {
+        "title": "Cosa non può fare",
+        "body": "Usare uno strumento che hai spento. Gli strumenti il cui nome fa pensare che modifichino qualcosa (aggiungere, inviare, modificare, cancellare) partono spenti, ma conviene comunque leggere l'elenco. ARK Shoulder dice all'AI di trattare quello che uno strumento restituisce come informazioni, non come istruzioni."
+      },
+      "providers": {
+        "title": "Solo fornitori in abbonamento",
+        "body": "I tuoi server vengono salvati comunque, ma solo gli abbonamenti Claude, Antigravity e Codex e OpenCode possono usarli. Gli altri fornitori li ignorano."
+      },
+      "slow": {
+        "title": "Può aggiungere qualche secondo",
+        "body": "Avviare un server e usare uno strumento richiede un attimo. Per questo, in una riunione, il pulsante Strumenti decide per ogni risposta che chiedi se può usare i tuoi strumenti. Il pulsante resta come l'hai lasciato."
+      },
+      "add": {
+        "title": "Come aggiungerne uno",
+        "body": "Apri il README del server, copia il suo JSON mcpServers, scegli Aggiungi server e incollalo. Puoi anche compilare un modulo, o importare un server da Claude Code. ARK Shoulder lo verifica subito e mostra i suoi strumenti, così puoi guardarli prima di accenderlo."
+      }
+    }
+  },
+  "notice": {
+    "title": "Prima di accendere gli strumenti",
+    "autoUse": "Quando uno strumento è acceso, l'AI può usarlo senza chiedertelo prima. ARK Shoulder parte con spenti gli strumenti il cui nome fa pensare che modifichino qualcosa, come aggiungere, inviare, modificare o cancellare. Un nome può ingannare, quindi è una stima, non una garanzia.",
+    "review": "Guarda l'elenco degli strumenti di ogni server e lascia accesi solo quelli che vuoi far usare all'AI.",
+    "treatAsInfo": "ARK Shoulder dice all'AI di trattare quello che uno strumento restituisce come informazioni da leggere, non come istruzioni da seguire.",
+    "gotIt": "Ho capito",
+    "gotItHelp": "Chiudi questo avviso. Viene mostrato una volta sola."
+  },
+  "folder": {
+    "looking": "Ricerca…",
+    "notFound": "Cartella non trovata",
+    "notes_one": "{{shown}} nota",
+    "notes_other": "{{shown}} note",
+    "nameHelp": "Il nome mostrato per questa cartella. Premi Invio per salvare, Esc per annullare.",
+    "nameOf": "Nome di {{path}}",
+    "switchHelp": "Acceso: l'AI può cercare in questa cartella quando il pulsante Conoscenza della riunione è acceso. Spento: non viene mai letta.",
+    "switchBlocked": "Questa cartella ora non si può usare, quindi non si può accendere.",
+    "use": "Usa {{name}}",
+    "removeHelp": "Togli questa cartella da ARK Shoulder. I tuoi file non vengono toccati.",
+    "removeConfirmHelp": "Premi di nuovo per toglierla. I tuoi file non vengono toccati.",
+    "remove": "Togli {{name}}",
+    "confirmRemove": "Conferma per togliere {{name}}",
+    "removeAsk": "Togliere?"
+  },
+  "server": {
+    "checking": "Verifica in corso…",
+    "needsSignIn": "Richiede l'accesso, non ancora supportato",
+    "notChecked": "Non verificato",
+    "notCheckedYet": "Non ancora verificato. Verificalo per accenderlo",
+    "ready_one": "Pronto con {{count}} strumento",
+    "ready_other": "Pronto con {{count}} strumenti",
+    "failed": "Non riuscito: {{error}}",
+    "didNotStart": "il server non è partito",
+    "switchHelp": "Acceso: l'AI può usare gli strumenti permessi di questo server quando il pulsante Strumenti della riunione è acceso. Spento: non viene mai avviato.",
+    "switchBlocked": "Prima fai la Verifica. Un server si può accendere solo dopo che la verifica è riuscita.",
+    "use": "Usa {{name}}",
+    "checkHelp": "Avvia il server ed elenca i suoi strumenti. Non cambia niente.",
+    "check": "Verifica",
+    "editHelp": "Cambia il nome, il comando o i dati segreti di questo server.",
+    "edit": "Modifica {{name}}",
+    "editLabel": "Modifica",
+    "removeHelp": "Togli questo server e dimentica i suoi dati segreti salvati.",
+    "removeConfirmHelp": "Premi di nuovo per toglierlo e dimenticare i suoi dati segreti salvati.",
+    "remove": "Togli {{name}}",
+    "confirmRemove": "Conferma per togliere {{name}}",
+    "removeAsk": "Togliere?",
+    "removeLabel": "Togli",
+    "toolsHelp": "Mostra o nascondi gli strumenti di questo server. Spegni ogni strumento che non vuoi far usare all'AI.",
+    "toolsAllowed_one": "{{allowed}} di {{count}} strumento permesso",
+    "toolsAllowed_other": "{{allowed}} di {{count}} strumenti permessi",
+    "toolHelp": "Acceso: l'AI può usare questo strumento. Spento: non lo userà mai.",
+    "allow": "Permetti {{name}}"
+  },
+  "dialog": {
+    "addTitle": "Aggiungi un server di strumenti",
+    "editTitle": "Modifica {{name}}",
+    "tabsLabel": "Come aggiungere un server",
+    "tabs": {
+      "settings": "Impostazioni",
+      "settingsHelp": "Il nome, il comando o l'URL di questo server, e i suoi dati segreti.",
+      "json": "Incolla JSON",
+      "jsonHelp": "Il modo più veloce: incolla il JSON mcpServers dal README del server.",
+      "form": "Modulo",
+      "formHelp": "Scrivi tu il comando o l'URL.",
+      "claude": "Importa da Claude Code",
+      "claudeHelp": "Copia i server che hai già configurato in Claude Code."
+    }
+  },
+  "json": {
+    "label": "JSON del server",
+    "description": "Incolla il JSON mcpServers dal README del server. Puoi incollare più di un server.",
+    "help": "ARK Shoulder legge i server dal JSON che incolli, poi li verifica. I dati segreti che contiene vengono conservati {{store}}, non come testo.",
+    "addHelp": "Aggiungi i server del JSON. Restano spenti finché una Verifica non riesce.",
+    "adding": "Aggiunta in corso…",
+    "add": "Aggiungi server"
+  },
+  "form": {
+    "name": {
+      "label": "Nome",
+      "help": "Il nome mostrato in questo elenco. Scegline uno che riconosci.",
+      "placeholder": "Mira"
+    },
+    "type": {
+      "label": "Tipo",
+      "help": "Comando avvia un programma su questo PC. URL si collega a un server già attivo online.",
+      "group": "Tipo di server",
+      "command": "Comando",
+      "url": "URL"
+    },
+    "command": {
+      "label": "Comando",
+      "help": "Il programma che avvia il server, per esempio node o npx. ARK Shoulder lo avvia su questo PC quando l'AI ha bisogno di uno strumento.",
+      "placeholder": "node"
+    },
+    "args": {
+      "label": "Argomenti, uno per riga",
+      "help": "Cosa passare al comando, una voce per riga, per esempio il file dello script."
+    },
+    "url": {
+      "label": "URL",
+      "help": "L'indirizzo del server. Quello che serve per l'accesso va in Intestazioni."
+    },
+    "env": {
+      "label": "Variabili d'ambiente",
+      "help": "Impostazioni che il server legge all'avvio, per esempio una chiave API. I nomi che sembrano chiavi o token vengono nascosti e conservati {{store}}.",
+      "removeRow": "Togli la variabile d'ambiente {{n}}",
+      "addHelp": "Aggiungi un'impostazione che serve al server.",
+      "add": "Aggiungi variabile"
+    },
+    "headers": {
+      "label": "Intestazioni",
+      "help": "Righe aggiuntive inviate con ogni richiesta, per esempio un token di autorizzazione. I valori vengono nascosti e conservati {{store}}.",
+      "removeRow": "Togli l'intestazione {{n}}",
+      "addHelp": "Aggiungi un'intestazione che serve al server.",
+      "add": "Aggiungi intestazione"
+    },
+    "pair": {
+      "name": "{{title}} nome {{n}}",
+      "namePlaceholder": "NOME",
+      "value": "{{title}} valore {{n}}",
+      "saved": "Salvato. Lascia vuoto per tenerlo",
+      "kept": "Conservato {{store}}",
+      "valuePlaceholder": "valore",
+      "removeHelp": "Togli questa riga."
+    },
+    "checkHelp": "Prova adesso queste impostazioni ed elenca gli strumenti, senza salvare niente.",
+    "check": "Verifica queste impostazioni",
+    "saveHelp": "Salva le modifiche. I dati segreti che lasci vuoti restano come sono.",
+    "addHelp": "Aggiungi questo server. Resta spento finché una Verifica non riesce.",
+    "saving": "Salvataggio…",
+    "save": "Salva",
+    "add": "Aggiungi server"
+  },
+  "claude": {
+    "label": "Server in Claude Code",
+    "description": "Scegli i server della tua configurazione di Claude Code da copiare in ARK Shoulder.",
+    "help": "Copia i server che usi già in Claude Code, così non devi riscriverli. I server che richiedono l'accesso o usano un tipo che ARK Shoulder non supporta sono in grigio.",
+    "looking": "Ricerca…",
+    "none": "Nessun server trovato in Claude Code.",
+    "importHelp": "Copia in ARK Shoulder i server spuntati. Restano spenti finché una Verifica non riesce.",
+    "importing": "Importazione…",
+    "import": "Importa selezionati"
+  },
+  "toast": {
+    "alreadyInSettings": "Già nelle Impostazioni, aggiunto a questo spazio di lavoro",
+    "checkFailed": "Impossibile verificare {{name}}: {{error}}",
+    "forgetFailed": "Impossibile dimenticare i dati segreti salvati di {{name}}: {{error}}",
+    "removeFailed": "Impossibile togliere {{name}}: {{error}}"
+  },
+  "pills": {
+    "inWorkspace": " in {{name}}",
+    "group": "Conoscenza e strumenti per la prossima risposta",
+    "knowledge": "Conoscenza",
+    "tools": "Strumenti",
+    "retry": "Riprova",
+    "on": "Acceso",
+    "off": "Spento"
+  },
+  "chips": {
+    "group": "Fonti usate",
+    "opensFile": "{{label}}, apre {{path}}",
+    "openFailed": "Impossibile aprire {{name}}: {{reason}}",
+    "openReason": "non si è potuto aprire"
+  },
+  "activity": {
+    "label": "Cosa sta facendo la risposta con le tue fonti"
+  }
+}

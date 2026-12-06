@@ -765,7 +765,7 @@ function followFallback(provider: string): void {
 export const useConfigStore = create<ConfigState>((set, get) => ({
   theme: "dark",
   sttProvider: "windows_native",
-  sttLanguage: "en-US",
+  sttLanguage: "it-IT",
   llmProvider: "ollama",
   llmModel: "",
   lastModelByProvider: {},
@@ -840,7 +840,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
   trayStartMinimized: true,
   trayAutoDetectMeeting: false,
   trayStealthEnabled: true,
-  stealthMode: false,
+  stealthMode: true,
   stealthShortcut: DEFAULT_STEALTH_SHORTCUT,
   globalShortcutsOff: [],
   assistShortcut: DEFAULT_ASSIST_SHORTCUT,
@@ -875,9 +875,10 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
     set({ contextStrategy: strategy });
     persistValue("contextStrategy", strategy);
   },
-  setTheme: (theme) => {
-    set({ theme });
-    persistValue("theme", theme);
+  // ARK Shoulder has one look: black (ARK style). Any requested theme stays dark.
+  setTheme: (_theme) => {
+    set({ theme: "dark" });
+    persistValue("theme", "dark");
   },
   setSTTProvider: (provider) => {
     set({ sttProvider: provider });
@@ -1500,7 +1501,6 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       const alreadyLoaded = useConfigStore.getState()._loaded;
       const store = await getStore();
 
-      const theme = await store.get<ThemeMode>("theme");
       const sttProvider = await store.get<STTProviderType>("sttProvider");
       const sttLanguage = await store.get<string>("sttLanguage");
       const llmProvider = await store.get<LLMProviderType>("llmProvider");
@@ -1580,7 +1580,8 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       const globalShortcutsOff = await store.get<string[]>("globalShortcutsOff");
       const assistShortcut = await store.get<string>("assistShortcut");
       const captureShortcut = await store.get<string>("captureShortcut");
-      const stealthMode = await store.get<boolean>("stealthMode");
+      // ARK Shoulder: a new install (no saved key) starts hidden from screen share.
+      const stealthMode = (await store.get<boolean>("stealthMode")) ?? true;
       // A config saved by v3.1.0 has one boolean per app and none of the newer keys.
       const meetingDetection = normalizeMeetingDetection(await store.get<unknown>("meetingDetection"));
       // A config saved before per-app audio has no key: that means all system audio.
@@ -1717,7 +1718,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       set((state) => ({
         ...state,
         _loaded: true,
-        ...(theme != null && { theme }),
+        theme: "dark", // ARK Shoulder: always dark, whatever an older config saved
         ...(resolvedSttProvider != null && { sttProvider: resolvedSttProvider }),
         ...(sttLanguage != null && { sttLanguage }),
         ...(llmProvider != null && { llmProvider }),
@@ -1790,7 +1791,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
         overlaySetups: sanitizeSetups(overlaySetups),
         contextScope: normalizeContextScope(contextScope),
         contextScopeSticky: contextScopeSticky ?? true,
-        sttLanguage: sttLanguage ?? "en-US",
+        sttLanguage: sttLanguage ?? "it-IT",
         showPostMeetingTranslation: showPostMeetingTranslation ?? true,
         ...(trayNotifications != null && { trayNotifications }),
         ...(trayAutoStart != null && { trayAutoStart }),
@@ -1801,7 +1802,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
         ...(Array.isArray(globalShortcutsOff) && { globalShortcutsOff }),
         ...(assistShortcut != null && { assistShortcut }),
         ...(captureShortcut != null && { captureShortcut }),
-        ...(stealthMode != null && { stealthMode }),
+        stealthMode,
         meetingDetection,
         themAudioSource,
         proxy,
@@ -1924,7 +1925,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       });
       // The theme chosen in one window reaches the others at once (the meeting window stays mounted).
       store.onKeyChange<ThemeMode>("theme", (val) => {
-        if (val === "dark" || val === "light" || val === "system") set({ theme: val });
+        if (val === "dark" || val === "light" || val === "system") set({ theme: "dark" });
       });
       store.onKeyChange<number>("overlayOpacity", (val) => {
         if (val != null) set({ overlayOpacity: val });
@@ -2000,7 +2001,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       }
 
       // Sync persisted STT language to Rust backend on startup.
-      const loadedSttLanguage = sttLanguage ?? "en-US";
+      const loadedSttLanguage = sttLanguage ?? "it-IT";
       import("../lib/ipc").then(({ setSTTLanguage: setBackendSTTLanguage }) =>
         setBackendSTTLanguage(loadedSttLanguage)
           .catch((e) => console.warn("[configStore] Failed to sync STT language on load:", e))

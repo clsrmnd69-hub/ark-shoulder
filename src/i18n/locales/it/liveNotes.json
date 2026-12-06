@@ -1,0 +1,206 @@
+{
+  "panel": {
+    "title": "Note in diretta",
+    "emptyBeforeMeeting": "Le note compaiono qui quando inizia una riunione.",
+    "dismiss": "Chiudi",
+    "done": "Fatto",
+    "settingsTitle": "Impostazioni delle note in diretta"
+  },
+  "header": {
+    "status": "{{title}}: {{word}}"
+  },
+  "run": {
+    "takingNotes": "Prendo appunti",
+    "checking": "Controllo lo spazio di lavoro",
+    "paused": "In pausa",
+    "stopped": "Fermate",
+    "waitingForYou": "Aspetto te",
+    "pressUpdateNow": "premi Aggiorna ora",
+    "on": "Attive",
+    "waitingForSpeech": "Aspetto che qualcuno parli"
+  },
+  "countdown": {
+    "soon": "si aggiorna tra poco",
+    "seconds": "prossimo aggiornamento tra {{n}} s",
+    "minutes": "prossimo aggiornamento tra {{n}} min"
+  },
+  "notCovered": "Non coperto: da {{from}} a {{to}}",
+  "ended": {
+    "heading": {
+      "covered": "Finite",
+      "limit": "Fermate al limite",
+      "error": "Fermate da un errore",
+      "plan_limit": "Fermate da un limite d'uso",
+      "paused": "In pausa",
+      "manual": "Non aggiornate da sole",
+      "out_of_time": "Fermate prima",
+      "stopped": "Fermate",
+      "interrupted": "Interrotte",
+      "other_meeting": "Fermate per un'altra riunione",
+      "nothing_to_note": "Niente da annotare"
+    },
+    "sentence": {
+      "covered": "Le note coprono tutta la chiamata.",
+      "limit": "Le note si sono fermate al limite che hai scelto.",
+      "error": "Le note si sono fermate per un errore.",
+      "plan_limit": "Le note si sono fermate perché hai raggiunto il limite d'uso del tuo piano.",
+      "paused": "Le note erano in pausa quando la riunione è finita.",
+      "manual": "Le note erano su manuale, quindi non si sono aggiornate da sole.",
+      "out_of_time": "L'ultimo aggiornamento non ha fatto in tempo.",
+      "stopped": "Hai fermato tu le note.",
+      "interrupted": "ARK Shoulder è stato chiuso prima che le note fossero finite.",
+      "other_meeting": "Le note si sono fermate perché è iniziata un'altra riunione.",
+      "nothing_to_note": "Le note hanno letto tutta la chiamata e non hanno trovato niente da scrivere."
+    },
+    "pausedAtEnd": "In pausa quando la riunione è finita",
+    "howEnded": "Come sono finite le note"
+  },
+  "modelLine": {
+    "uses": "Usa {{label}}",
+    "automaticUses": "Automatico, usa {{label}}",
+    "automaticChoosing": "Automatico, sto scegliendo un modello"
+  },
+  "movedOnline": {
+    "notes": "Le note ora usano {{provider}} (online).",
+    "brief": "La scheda ora usa {{provider}} (online).",
+    "dismiss": "Chiudi"
+  },
+  "tokens": {
+    "footer": "{{used}} di {{cap}} token",
+    "footerTotal": "{{used}} di {{cap}} token, {{total}} visti in tutto",
+    "meter": "Token usati dalle note"
+  },
+  "actions": {
+    "updateNow": "Aggiorna ora",
+    "resume": "Riprendi",
+    "startAgain": "Ricomincia",
+    "startAgainSr": "Ricomincia le note",
+    "turnOn": "Accendi le note",
+    "stop": "Ferma",
+    "keepGoing": "Continua",
+    "changeModel": "Cambia modello",
+    "tryAgain": "Riprova",
+    "updating": "Aggiorno",
+    "updateNotes": "Aggiorna le note"
+  },
+  "menu": {
+    "label": "Opzioni delle note",
+    "pause": "Metti in pausa le note",
+    "copyAll": "Copia tutto come Markdown",
+    "copied": "Note copiate",
+    "updateAutomatically": "Aggiorna da solo",
+    "updateOnAsk": "Aggiorna solo quando lo chiedo",
+    "colours": "Colora persone e luoghi",
+    "settings": "Modello, dettaglio e limite",
+    "stop": "Ferma le note per questa riunione"
+  },
+  "help": {
+    "updateNow": "Scrive le note di quello che è stato detto dall'ultimo aggiornamento. Puoi anche premere N nella finestra della riunione.",
+    "notesOptions": "Opzioni delle note. Mettile in pausa, copiale, cambia come si aggiornano o apri le impostazioni di modello e limite.",
+    "lineOptionsLabel": "Opzioni per questo elemento ({{type}})",
+    "lineOptions": "Opzioni per questo elemento ({{type}}). Modificalo, fissalo, copialo o eliminalo, oppure vai al suo punto nella trascrizione.",
+    "undo": "Rimette le note com'erano prima della tua ultima modifica."
+  },
+  "capped": {
+    "title": "Continuare a prendere appunti?",
+    "body": "Le note hanno usato {{used}} token, il limite che hai scelto. Continua ne aggiunge altri {{more}}."
+  },
+  "failed": {
+    "stopped": "Note fermate",
+    "paused": "Note in pausa",
+    "noAnswer": "Il modello non è riuscito a rispondere."
+  },
+  "missed": {
+    "body": "Quella parte della chiamata non è ancora nelle note."
+  },
+  "notice": {
+    "title": "Non aggiornate"
+  },
+  "error": {
+    "title": "Non ha funzionato"
+  },
+  "intro": {
+    "body": "Mentre parli trasforma la conversazione in una pagina ordinata di argomenti, decisioni, compiti e domande. Manda solo la trascrizione al modello che hai scelto, niente del tuo spazio di lavoro.",
+    "turnOnFor": "Accendi per"
+  },
+  "scope": {
+    "meeting": "Questa riunione",
+    "every": "Tutte le riunioni"
+  },
+  "empty": {
+    "nothingToNote": "Niente da annotare",
+    "noNotesTitle": "Nessuna nota per questa riunione",
+    "noNotesBody": "Durante la riunione non sono state prese note in diretta.",
+    "nothingYet": "Ancora niente",
+    "firstNotes": "Le prime note arrivano dopo circa un minuto di conversazione."
+  },
+  "undo": {
+    "edit": "Annulla modifica",
+    "add": "Annulla aggiunta",
+    "delete": "Annulla eliminazione",
+    "change": "Annulla cambiamento",
+    "pin": "Annulla fissaggio",
+    "unpin": "Annulla sblocco"
+  },
+  "type": {
+    "topic": "Argomento",
+    "summary": "Riassunto",
+    "bullet": "Nota",
+    "decision": "Decisione",
+    "task": "Compito",
+    "question": "Domanda"
+  },
+  "typeLower": {
+    "topic": "argomento",
+    "summary": "riassunto",
+    "bullet": "nota",
+    "decision": "decisione",
+    "task": "compito",
+    "question": "domanda"
+  },
+  "row": {
+    "edit": "Modifica",
+    "pin": "Fissa",
+    "unpin": "Sblocca",
+    "addBelow": "Aggiungi una riga sotto",
+    "copyMarkdown": "Copia come Markdown",
+    "jumpTo": "Vai a {{clock}} nella trascrizione",
+    "deleteTopic": "Elimina l'argomento e le sue righe",
+    "delete": "Elimina",
+    "pinned": "(fissata)",
+    "editedBadge": "Modificata da te",
+    "editedSr": "(modificata da te)",
+    "typePrefix": "{{type}}: ",
+    "lineOptions": "Opzioni della riga"
+  },
+  "editor": {
+    "editLine": "Modifica riga",
+    "newLine": "Nuova riga",
+    "kindOfLine": "Tipo di riga",
+    "save": "Salva",
+    "add": "Aggiungi",
+    "cancel": "Annulla",
+    "enterToSave": "Invio per salvare"
+  },
+  "page": {
+    "label": "Note",
+    "earlierLines": "Righe precedenti",
+    "lines": "Righe",
+    "addOwn": "Aggiungi una tua riga",
+    "newLines_one": "{{count}} riga nuova",
+    "newLines_other": "{{count}} righe nuove",
+    "showEarlier_one": "Mostra {{count}} riga precedente ({{hidden}} chiuse)",
+    "showEarlier_other": "Mostra {{count}} righe precedenti ({{hidden}} chiuse)"
+  },
+  "clipboard": {
+    "copied": "Copiato",
+    "failed": "Non riesco a copiare. Seleziona il testo e copialo a mano."
+  },
+  "store": {
+    "noMeeting": "Non c'è nessuna riunione in corso, quindi non c'è niente da cambiare.",
+    "unreadable": "Non riesco a leggere le note in diretta. Riprova.",
+    "stopFailed": "Non riesco a fermare le note. Riprova.",
+    "offUnconfirmed": "Non riesco a confermare se le note sono spente. Controlla di nuovo prima di fidarti.",
+    "mayStillRun": "Le note potrebbero essere ancora attive. Prova di nuovo a spegnerle."
+  }
+}

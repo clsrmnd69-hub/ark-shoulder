@@ -1,0 +1,166 @@
+{
+  "banner": {
+    "active": "Attivo: {{provider}} · {{language}}",
+    "usedFor": "Questo fornitore verrà usato per tradurre la trascrizione",
+    "connected": "Collegato"
+  },
+  "provider": {
+    "title": "Fornitore di traduzione",
+    "local": {
+      "title": "Su questo PC, senza internet",
+      "tag": "Gratis · Senza chiave API · Privato",
+      "help": "Questi traducono su questo PC, quindi il testo della trascrizione non esce mai. Scegline uno, poi premi Rendi attivo."
+    },
+    "cloud": {
+      "title": "Fornitori online",
+      "tag": "Serve la chiave API",
+      "help": "Questi mandano il testo della trascrizione all'azienda indicata per tradurlo. Ti serve una tua chiave API, e la parte gratuita ha un limite mensile."
+    },
+    "activeDot": "Fornitore attivo, {{status}}",
+    "opusMt": {
+      "help": "Traduce su questo PC con piccoli modelli da scaricare, uno per ogni coppia di lingue. Gratis e privato, ma devi scaricare un modello per ogni coppia che ti serve.",
+      "offlinePrivate": "Senza internet · Privato",
+      "withCounts": "{{models}} modelli · {{languages}} lingue · Senza internet · Privato"
+    },
+    "llm": {
+      "label": "Traduzione con l'AI",
+      "description": "Usa il tuo fornitore AI attivo",
+      "help": "Chiede al tuo fornitore AI attivo di tradurre, quindi non serve un'altra chiave. Consuma i token di quel fornitore, e il testo va dove gira quell'AI."
+    },
+    "microsoft": {
+      "description": "179 lingue · 2M gratis/mese",
+      "help": "Manda il testo della trascrizione a Microsoft Translator. Servono una chiave API e una regione Azure; la parte gratuita copre circa 2 milioni di caratteri al mese."
+    },
+    "google": {
+      "description": "133 lingue · 20 $ gratis/mese",
+      "help": "Manda il testo della trascrizione a Google Translate. Serve una chiave API; Google dà un piccolo credito gratuito ogni mese."
+    },
+    "deepl": {
+      "description": "31 lingue · 500K gratis/mese",
+      "help": "Manda il testo della trascrizione a DeepL. Serve una chiave API; la parte gratuita copre 500.000 caratteri al mese."
+    }
+  },
+  "badge": {
+    "available": "Disponibile",
+    "ready": "Pronto",
+    "models_one": "{{count}} modello",
+    "models_other": "{{count}} modelli",
+    "noModels": "Nessun modello",
+    "notReady": "Non pronto",
+    "hasKey": "Chiave presente",
+    "noKey": "Nessuna chiave"
+  },
+  "apiKey": {
+    "title": "Chiave API",
+    "label": "Chiave API",
+    "help": "La chiave che permette ad ARK Shoulder di usare questo servizio. È conservata {{store}}, non nel file delle impostazioni di ARK Shoulder.",
+    "stored": "Chiave salvata, scrivi per sostituirla",
+    "enter": "Inserisci la chiave API di {{provider}}",
+    "show": "Mostra la chiave API",
+    "hide": "Nascondi la chiave API",
+    "showHelp": "Mostra o nasconde la chiave che hai scritto.",
+    "saveTest": "Salva e prova",
+    "test": "Prova la connessione",
+    "testHelp": "Salva la chiave e manda una piccola richiesta di prova al servizio. Non cambia il fornitore attivo.",
+    "clear": "Cancella",
+    "clearHelp": "Elimina la chiave salvata {{storeFrom}}.",
+    "getKey": "Ottieni una chiave API gratuita",
+    "storedSecurely": "Chiave API conservata al sicuro",
+    "enterThenTest": "Inserisci la chiave e premi Salva e prova"
+  },
+  "region": {
+    "label": "Regione Azure",
+    "description": "Regione della tua risorsa Azure Translator",
+    "help": "Deve essere la stessa regione della tua risorsa Azure Translator, altrimenti le richieste vengono rifiutate. Usa global se la risorsa non ha una regione fissa."
+  },
+  "connection": {
+    "title": "Connessione",
+    "label": "Prova la connessione",
+    "help": "Controlla che il tuo fornitore AI attivo riesca a tradurre. Non salva niente.",
+    "testHelp": "Manda una piccola traduzione di prova tramite il tuo fornitore AI attivo.",
+    "makeActive": "Rendi attivo",
+    "makeActiveHelp": "Usa questo fornitore per tutte le nuove traduzioni. Quelle già fatte restano come sono.",
+    "setActive": "Imposta {{provider}} come fornitore di traduzione attivo"
+  },
+  "status": {
+    "testing": "Prova in corso…",
+    "testingConnection": "Prova della connessione…",
+    "connectedAvailable": "Collegato, {{languages}} lingue disponibili ({{ms}} ms)",
+    "connectedLanguages": "Collegato, {{languages}} lingue ({{ms}} ms)",
+    "connectionFailed": "Connessione non riuscita",
+    "testFailed": "Prova non riuscita"
+  },
+  "language": {
+    "title": "Lingua",
+    "activateHint": "Attiva {{provider}} per vedere le lingue che supporta",
+    "target": {
+      "label": "Lingua di arrivo",
+      "description": "Traduci le trascrizioni in questa lingua",
+      "help": "La lingua in cui viene tradotta la trascrizione. Con OPUS-MT segue il modello che attivi."
+    },
+    "source": {
+      "label": "Lingua di partenza",
+      "description": "Riconosci la lingua da solo o sceglila tu",
+      "help": "La lingua che si parla. Il riconoscimento automatico va bene per quasi tutte le riunioni; sceglila tu se le frasi corte o in più lingue vengono riconosciute male.",
+      "auto": "Riconoscimento automatico (consigliato)"
+    }
+  },
+  "behavior": {
+    "title": "Comportamento",
+    "selection": {
+      "label": "Barra di traduzione sulla selezione",
+      "description": "Mostra un pulsante Traduci quando selezioni testo nella trascrizione",
+      "help": "Quando selezioni del testo nella trascrizione compare un piccolo pulsante, così traduci solo quella parte. Spento: traduci solo dai menu della riunione."
+    },
+    "postMeeting": {
+      "label": "Mostra le traduzioni quando rivedi una riunione",
+      "description": "Mostra la barra di traduzione e le traduzioni salvate quando riapri le riunioni passate",
+      "help": "Mostra la barra di traduzione e le traduzioni salvate quando apri una riunione passata. Spento: le riunioni passate mostrano solo il testo originale."
+    },
+    "cache": {
+      "label": "Conserva le traduzioni",
+      "description": "Salva il testo tradotto su questo PC per non ritradurre le stesse cose",
+      "help": "Tiene il testo tradotto su questo PC così la stessa riga non viene tradotta di nuovo. Risparmi tempo e quota, ma se cambi fornitore vengono riusate le traduzioni vecchie."
+    }
+  },
+  "lang": {
+    "af": "Afrikaans",
+    "ar": "Arabo",
+    "bn": "Bengalese",
+    "bg": "Bulgaro",
+    "zh": "Cinese (semplificato)",
+    "zh_TW": "Cinese (tradizionale)",
+    "cs": "Ceco",
+    "da": "Danese",
+    "nl": "Olandese",
+    "en": "Inglese",
+    "et": "Estone",
+    "fa": "Persiano (farsi)",
+    "fi": "Finlandese",
+    "fr": "Francese",
+    "de": "Tedesco",
+    "el": "Greco",
+    "he": "Ebraico",
+    "hi": "Hindi",
+    "hu": "Ungherese",
+    "id": "Indonesiano",
+    "it": "Italiano",
+    "ja": "Giapponese",
+    "ko": "Coreano",
+    "ms": "Malese",
+    "no": "Norvegese",
+    "pl": "Polacco",
+    "pt": "Portoghese",
+    "ro": "Rumeno",
+    "ru": "Russo",
+    "sk": "Slovacco",
+    "sl": "Sloveno",
+    "es": "Spagnolo",
+    "sv": "Svedese",
+    "th": "Thailandese",
+    "tr": "Turco",
+    "uk": "Ucraino",
+    "ur": "Urdu",
+    "vi": "Vietnamita"
+  }
+}

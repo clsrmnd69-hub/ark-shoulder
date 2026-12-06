@@ -329,7 +329,7 @@ export function OverlayView() {
     showLauncherWindow().catch(() => {});
   }, [stealthHide]);
 
-  const meetingTitle = activeMeeting?.title || "NexQ";
+  const meetingTitle = activeMeeting?.title || "ARK Shoulder";
 
   // A narrow window gives the header two rows, not three: the view toggles move into one menu
   // (every one still reachable, with its key and state).
@@ -427,7 +427,7 @@ export function OverlayView() {
   );
 
   return (
-    <div className="overlay-bg flex h-full flex-col rounded-xl border border-border/20 shadow-xl" style={{ background: `hsl(var(--background) / ${windowAlpha.toFixed(3)})`, backdropFilter: overlayOpacity > 0.9 ? "blur(12px) saturate(1.1)" : "none", ...transparencyStyle }}>
+    <div className="overlay-bg ark-lit-edge flex h-full flex-col rounded-xl border border-border/20 shadow-xl" style={{ background: `hsl(var(--background) / ${windowAlpha.toFixed(3)})`, backdropFilter: overlayOpacity > 0.9 ? "blur(12px) saturate(1.1)" : "none", ...transparencyStyle }}>
 
       <style>{OVERLAY_MOTION_CSS}</style>
       {/* ═══ HEADER ═══ */}

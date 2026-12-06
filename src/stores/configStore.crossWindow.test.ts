@@ -213,6 +213,8 @@ describe("configStore: stealth mode and the custom endpoint across windows", () 
   });
 
   it("a refused stealth change leaves the setting as it was", async () => {
+    // ARK Shoulder starts hidden by default: begin from a saved "off" to test turning it on.
+    saved.set("stealthMode", false);
     const launcher = await openWindow();
     invoke.mockImplementation(async (cmd: string) => {
       if (cmd === "set_stealth_mode") throw new Error("not supported");
@@ -220,7 +222,7 @@ describe("configStore: stealth mode and the custom endpoint across windows", () 
     });
     await expect(launcher.getState().setStealthMode(true)).rejects.toThrow("not supported");
     expect(launcher.getState().stealthMode).toBe(false);
-    expect(saved.has("stealthMode")).toBe(false);
+    expect(saved.get("stealthMode")).toBe(false);
   });
 
   it("activating the custom provider sends the saved endpoint and token", async () => {

@@ -69,29 +69,32 @@
     --rose-text: 342 60% 34%;
   }
 
+  /* ARK Shoulder: ARK style. Pure black page, light text #ece6e7, near-black surfaces, thin dark edges.
+     Red is light, not ink: only the focus ring, the lit edges and the active control (see --glow). */
   .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 20% 96%;
-    --card: 222 40% 8%;
-    --card-foreground: 210 20% 96%;
-    --popover: 222 40% 8%;
-    --popover-foreground: 210 20% 96%;
-    --primary: 217 91% 52%;
-    --primary-foreground: 0 0% 100%;
-    --primary-text: 217 91% 77%;
-    --primary-text-hover: 217 91% 88%;
-    --secondary: 220 26% 14%;
-    --secondary-foreground: 210 20% 92%;
-    --muted: 220 20% 16%;
-    --muted-foreground: 215 14% 64%;
-    --accent: 220 26% 14%;
-    --accent-foreground: 210 20% 92%;
+    --background: 0 0% 0%;
+    --foreground: 350 14% 91%;
+    --card: 0 0% 4%;
+    --card-foreground: 350 14% 91%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 350 14% 91%;
+    --primary: 355 45% 16%;
+    --primary-foreground: 350 14% 91%;
+    --primary-text: 355 80% 76%;
+    --primary-text-hover: 355 85% 86%;
+    --secondary: 0 0% 9%;
+    --secondary-foreground: 350 10% 88%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 350 6% 64%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 350 10% 88%;
     --destructive: 0 72% 46%;
     --destructive-foreground: 0 0% 100%;
     --destructive-text: 0 90% 78%;
-    --border: 220 20% 18%;
-    --input: 220 12% 40%;
-    --ring: 217 91% 60%;
+    --border: 0 0% 14%;
+    --input: 0 0% 42%;
+    --ring: 355 90% 55%;
+    --glow: 355 90% 55%;
     --success: 160 84% 45%;
     --success-foreground: 0 0% 9%;
     --success-text: 160 70% 50%;
@@ -104,13 +107,29 @@
     --highlight: 48 96% 60%;
     --highlight-foreground: 0 0% 9%;
     --highlight-text: 48 96% 62%;
-    --speaker-user: 217 91% 60%;
-    --speaker-user-text: 217 91% 77%;
+    --speaker-user: 215 25% 62%;
+    --speaker-user-text: 215 30% 78%;
     --speaker-interviewer: 25 95% 53%;
     --speaker-interviewer-text: 25 95% 64%;
     --violet-text: 262 80% 80%;
     --rose-text: 342 78% 78%;
   }
+}
+
+/* Geist (SIL Open Font License 1.1, Vercel): bundled, nothing is fetched (public/fonts/GEIST-LICENSE.txt). */
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-sans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 @layer base {
@@ -119,12 +138,12 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Geist', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1, "liga" 1;
     font-variant-numeric: tabular-nums;
   }
   code, pre, kbd, .font-mono {
-    font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', 'SF Mono', ui-monospace, monospace;
+    font-family: 'Geist Mono', 'Cascadia Code', 'Consolas', ui-monospace, monospace;
   }
 }
 
@@ -136,7 +155,7 @@
 
 /* Selected text keeps its colour and gets a visible wash. */
 ::selection {
-  background: hsl(var(--primary) / 0.28);
+  background: hsl(var(--ring) / 0.28);
   color: inherit;
 }
 
@@ -195,17 +214,17 @@ html[data-stealth-cursor="true"] * {
 
 /* Subtle glow on primary elements */
 .glow-primary {
-  box-shadow: 0 0 12px -4px hsl(var(--primary) / 0.1),
-    0 0 4px -2px hsl(var(--primary) / 0.06);
+  box-shadow: 0 0 12px -4px hsl(var(--ring) / 0.1),
+    0 0 4px -2px hsl(var(--ring) / 0.06);
 }
 
 /* Pulsing indicator animation */
 @keyframes question-pulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.15);
+    box-shadow: 0 0 0 0 hsl(var(--ring) / 0.15);
   }
   50% {
-    box-shadow: 0 0 0 6px hsl(var(--primary) / 0);
+    box-shadow: 0 0 0 6px hsl(var(--ring) / 0);
   }
 }
 
@@ -497,8 +516,8 @@ html[data-stealth-cursor="true"] * {
 }
 
 @keyframes start-btn-glow {
-  0%, 100% { box-shadow: 0 4px 15px -3px hsl(var(--primary) / 0.2), 0 0 0 0 hsl(var(--primary) / 0); }
-  50% { box-shadow: 0 4px 20px -2px hsl(var(--primary) / 0.3), 0 0 0 6px hsl(var(--primary) / 0.04); }
+  0%, 100% { box-shadow: 0 4px 15px -3px hsl(var(--ring) / 0.2), 0 0 0 0 hsl(var(--ring) / 0); }
+  50% { box-shadow: 0 4px 20px -2px hsl(var(--ring) / 0.3), 0 0 0 6px hsl(var(--ring) / 0.04); }
 }
 
 .start-btn-glow {
@@ -764,10 +783,10 @@ select option {
   --ui-raised: 0 0% 100%;
 }
 .dark {
-  --control-edge: 215 14% 52%;
-  --ui-field: 222 30% 11%;
-  --ui-field-hover: 222 28% 15%;
-  --ui-raised: 222 26% 22%;
+  --control-edge: 0 0% 50%;
+  --ui-field: 0 0% 6%;
+  --ui-field-hover: 0 0% 10%;
+  --ui-raised: 0 0% 14%;
 }
 .ui-field {
   background: hsl(var(--ui-field));
@@ -875,14 +894,14 @@ select option {
 .ui-r-xl { --ui-r: 12px; }
 .ui-r-sm { --ui-r: 6px; }
 
-/* The filled primary action of the UI kit. Same blue family as --primary, one step deeper so
-   its white label reaches 4.5:1 (--primary itself is 3.6:1 and stays for old screens). */
+/* The primary action of the UI kit. ARK style: a dark ember fill with a lit red edge (the red is
+   light, never a big fill); its white label reaches 4.5:1. */
 :root, .dark {
-  --primary-solid: 217 91% 45%;
-  --primary-solid-hover: 217 91% 40%;
-  --primary-solid-active: 217 91% 36%;
+  --primary-solid: 355 45% 18%;
+  --primary-solid-hover: 355 50% 22%;
+  --primary-solid-active: 355 55% 26%;
 }
-.ui-solid { background: hsl(var(--primary-solid)); color: #fff; }
+.ui-solid { background: hsl(var(--primary-solid)); color: #fff; box-shadow: inset 0 0 0 1px hsl(355 90% 55% / 0.55), 0 0 12px -2px hsl(355 90% 55% / 0.45); }
 .ui-solid:hover:not(:disabled) { background: hsl(var(--primary-solid-hover)); }
 .ui-solid:active:not(:disabled) { background: hsl(var(--primary-solid-active)); }
 
@@ -978,12 +997,72 @@ fieldset:disabled { opacity: 0.65; }
 
 /* A line the answer's "about" chip scrolled back to: one soft pulse of the selection tint. */
 @keyframes transcript-line-flash {
-  0% { box-shadow: inset 0 0 0 2px hsl(var(--primary) / 0.7); }
-  100% { box-shadow: inset 0 0 0 2px hsl(var(--primary) / 0); }
+  0% { box-shadow: inset 0 0 0 2px hsl(var(--ring) / 0.7); }
+  100% { box-shadow: inset 0 0 0 2px hsl(var(--ring) / 0); }
 }
 .transcript-line-flash {
   animation: transcript-line-flash 1100ms ease-out both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .transcript-line-flash { animation: none; box-shadow: inset 0 0 0 2px hsl(var(--primary) / 0.7); }
+  .transcript-line-flash { animation: none; box-shadow: inset 0 0 0 2px hsl(var(--ring) / 0.7); }
+}
+
+/* ============================================================================
+   ARK Shoulder: ARK style (01 - AREE/ARK/Knowledge/Stile-Logo.md).
+   Red is light, not ink: lit edges, a lit line beside the answer, the active control, the logo's glow.
+   ============================================================================ */
+
+/* The logo alone, no box: a slow breath of its own red light. */
+.ark-logo-breath {
+  filter: drop-shadow(0 0 4px hsl(var(--glow, 355 90% 55%) / 0.45));
+  animation: ark-breath 5.5s ease-in-out infinite;
+}
+@keyframes ark-breath {
+  0%, 100% { filter: drop-shadow(0 0 3px hsl(var(--glow, 355 90% 55%) / 0.30)); }
+  50% { filter: drop-shadow(0 0 9px hsl(var(--glow, 355 90% 55%) / 0.70)); }
+}
+
+/* A panel's lit edge: a thin red line with a soft glow inside the window (the window has no room outside). */
+.ark-lit-edge {
+  border-color: hsl(var(--glow, 355 90% 55%) / 0.40) !important;
+  box-shadow:
+    inset 0 0 0 1px hsl(var(--glow, 355 90% 55%) / 0.18),
+    inset 0 0 22px -8px hsl(var(--glow, 355 90% 55%) / 0.45),
+    0 10px 30px -8px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* The suggestion or answer: a thin lit line on its left side. */
+.ark-answer {
+  position: relative;
+  padding-left: 0.75rem;
+}
+.ark-answer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  width: 2px;
+  border-radius: 2px;
+  background: hsl(var(--glow, 355 90% 55%));
+  box-shadow: 0 0 6px hsl(var(--glow, 355 90% 55%) / 0.75), 0 0 14px hsl(var(--glow, 355 90% 55%) / 0.35);
+}
+
+/* The streaming caret is lit too. */
+.ark-caret { background: hsl(var(--glow, 355 90% 55%) / 0.85); }
+
+/* The pressed/active control: its edge lights up (the fill stays dark). */
+[aria-pressed="true"].ui-focus,
+[aria-selected="true"][role="tab"] {
+  box-shadow: inset 0 0 0 1px hsl(var(--glow, 355 90% 55%) / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ark-logo-breath { animation: none; filter: drop-shadow(0 0 5px hsl(var(--glow, 355 90% 55%) / 0.5)); }
+}
+
+/* A switch that is on: dark fill, lit red edge. */
+.toggle-switch[data-checked="true"],
+[role="switch"][aria-checked="true"]:not([data-chip]) {
+  box-shadow: inset 0 0 0 1px hsl(var(--ring) / 0.65), 0 0 8px -2px hsl(var(--ring) / 0.5);
 }

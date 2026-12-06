@@ -1,0 +1,226 @@
+{
+  "banner": {
+    "inUse": "In uso: {{provider}}",
+    "fastDeep": "Veloce: {{fast}} · Approfondito: {{deep}}",
+    "noModel": "nessun modello scelto",
+    "setupHint": "Scegli un fornitore, prova la connessione e carica i modelli qui sotto",
+    "usingThis": "ARK Shoulder risponde con questo fornitore"
+  },
+  "providerCard": {
+    "inUse": "In uso",
+    "aria": "{{name}}, {{status}}, {{use}}",
+    "ariaInUse": "in uso",
+    "ariaNotInUse": "non in uso"
+  },
+  "status": {
+    "checking": "Controllo…",
+    "ready": "Pronto",
+    "notRunning": "Non avviato",
+    "noKey": "Manca la chiave",
+    "notSetUp": "Non configurato"
+  },
+  "providers": {
+    "title": "Fornitori API e sul PC",
+    "description": "Scegli un fornitore per vederne i dettagli. Clicca \"Usa\" per farlo diventare quello con cui risponde ARK Shoulder.",
+    "ollama": {
+      "description": "Modelli sul PC con Ollama",
+      "help": "Fa girare i modelli su questo PC con Ollama, così niente esce dal tuo computer. Ollama deve essere avviato."
+    },
+    "lm_studio": {
+      "description": "Modelli sul PC con LM Studio",
+      "help": "Fa girare i modelli su questo PC con LM Studio, così niente esce dal tuo computer. Prima avvia il server locale di LM Studio."
+    },
+    "openai": {
+      "description": "GPT-4o, GPT-4 e altri",
+      "help": "Manda le tue richieste a OpenAI con la tua chiave API. Risposte valide, ma il testo esce da questo PC e paghi a consumo."
+    },
+    "anthropic": {
+      "description": "Claude Sonnet, Opus, Haiku",
+      "help": "Manda le tue richieste ad Anthropic con la tua chiave API. Questa è l'API a pagamento; la scheda dell'abbonamento Claude qui sopra usa invece il tuo accesso."
+    },
+    "groq": {
+      "description": "Risposte velocissime",
+      "help": "Manda le tue richieste a Groq con la tua chiave API. Risposte molto rapide, adatte alle riunioni in diretta; il testo esce da questo PC."
+    },
+    "gemini": {
+      "description": "Gemini Pro, Flash",
+      "help": "Manda le tue richieste a Google Gemini con la tua chiave API. Il testo esce da questo PC e paghi a consumo."
+    },
+    "openrouter": {
+      "description": "Accesso a più fornitori",
+      "help": "Una sola chiave per arrivare ai modelli di tante aziende. I prezzi cambiano da modello a modello, e il testo passa da OpenRouter a chi ha fatto il modello."
+    },
+    "custom": {
+      "description": "Il tuo indirizzo",
+      "help": "Qualsiasi server che parla il formato chat di OpenAI, per esempio uno che gestisci tu. Indichi l'indirizzo e, se serve, un token."
+    }
+  },
+  "viewing": {
+    "line": "Stai guardando {{viewing}}. ARK Shoulder sta usando {{inUse}}.",
+    "use": "Usa {{provider}}"
+  },
+  "use": {
+    "button": "Usa {{provider}} per le risposte dell'AI",
+    "help": "Fa di {{provider}} il fornitore con cui risponde ARK Shoulder, da ora e nelle prossime riunioni. Cambia anche l'etichetta in fondo."
+  },
+  "apiKey": {
+    "title": "Chiave API",
+    "label": "Chiave API",
+    "description": "Conservata al sicuro nel portachiavi di sistema",
+    "help": "La chiave è conservata {{store}}, mai in un file di impostazioni, e viene mandata solo a {{provider}}. Si salva quando esci dalla casella.",
+    "default": "Vuota",
+    "placeholder": "Inserisci la chiave API di {{provider}}",
+    "show": "Mostra la chiave API",
+    "hide": "Nascondi la chiave API"
+  },
+  "custom": {
+    "title": "Fornitore personalizzato",
+    "baseUrl": {
+      "label": "Indirizzo di base",
+      "help": "L'indirizzo del tuo server, di solito finisce con /v1. ARK Shoulder aggiunge da solo il percorso della chat.",
+      "default": "Vuoto"
+    },
+    "authType": {
+      "label": "Tipo di accesso",
+      "help": "Come il tuo server vuole sapere chi sei. Scegli Nessuno per un server locale che non chiede chiavi.",
+      "none": "Nessuno",
+      "bearer": "Token Bearer",
+      "apiKey": "Chiave API nell'intestazione"
+    },
+    "token": {
+      "bearerLabel": "Token",
+      "apiKeyLabel": "Chiave API",
+      "help": "Conservato nel portachiavi di sistema e mandato solo all'indirizzo qui sopra. Gli spazi intorno vengono tolti.",
+      "bearerPlaceholder": "Token Bearer…",
+      "apiKeyPlaceholder": "Chiave API…"
+    }
+  },
+  "local": {
+    "ollama": "Serve Ollama avviato su localhost:11434",
+    "lmStudio": "Serve LM Studio avviato su localhost:1234"
+  },
+  "connection": {
+    "title": "Connessione",
+    "success": "Collegato",
+    "failed": "Connessione non riuscita",
+    "test": {
+      "label": "Prova la connessione",
+      "description": "Controlla indirizzo e chiave prima di contarci",
+      "button": "Prova la connessione",
+      "help": "Manda una piccola richiesta a {{provider}} per vedere se risponde. Non viene mandato nessun testo delle tue riunioni."
+    },
+    "load": {
+      "label": "Modelli disponibili",
+      "description": "Chiedi al fornitore cosa offre",
+      "button": "Carica i modelli",
+      "help": "Scarica l'elenco dei modelli che {{provider}} ti offre, così puoi sceglierne uno qui sotto. Non cambia niente finché non scegli."
+    }
+  },
+  "model": {
+    "title": "Modello",
+    "label": "Modello",
+    "help": "Il modello che scrive le risposte. I modelli più grandi rispondono meglio ma sono più lenti e costano di più.",
+    "default": "L'ultimo usato con questo fornitore",
+    "placeholder": "Scegli un modello…",
+    "filterEmpty": "Nessun modello corrisponde",
+    "loading": "Carico i modelli…",
+    "loadHint": "Clicca \"Carica i modelli\" per scaricare i modelli disponibili",
+    "noTextModels": "Nessun modello di testo trovato",
+    "noChatModels": "Nessun modello di chat trovato (esclusi quelli solo per embedding)",
+    "noModels": "Nessun modello trovato",
+    "loadFailed": "Caricamento dei modelli non riuscito",
+    "optionWithContext": "{{name}} ({{k}}K ctx)"
+  },
+  "toast": {
+    "customApplyFailed": "Non sono riuscito ad applicare l'indirizzo personalizzato: {{error}}",
+    "keySaveFailed": "Salvataggio della chiave API non riuscito",
+    "switchFailed": "Non sono riuscito a cambiare il fornitore AI: {{error}}"
+  },
+  "openrouter": {
+    "legend": {
+      "before": "I prezzi sono per milione di",
+      "tokens": "token",
+      "after": ". \"ctx\" è quanto testo un modello può leggere in una volta, \"max\" quanto ne può scrivere in una risposta."
+    },
+    "filters": {
+      "search": {
+        "label": "Cerca",
+        "help": "Trova i modelli per nome, produttore o descrizione mentre scrivi.",
+        "placeholder": "Cerca modelli…"
+      },
+      "sort": {
+        "label": "Ordina per",
+        "help": "L'ordine dell'elenco qui sotto. Prima i più nuovi mette in cima le ultime uscite.",
+        "newest": "Prima i più nuovi",
+        "priceAsc": "Prezzo: dal più basso",
+        "priceDesc": "Prezzo: dal più alto",
+        "contextDesc": "Contesto: dal più ampio"
+      },
+      "show": {
+        "label": "Mostra solo",
+        "help": "Nasconde i modelli che non hanno le funzioni che accendi. Accendine più di una per volerle tutte.",
+        "none": "Nessun filtro"
+      },
+      "free": {
+        "label": "Solo gratuiti",
+        "help": "Solo i modelli che non costano niente. Spesso sono più lenti e possono avere limiti di richieste."
+      },
+      "tools": {
+        "label": "Strumenti",
+        "help": "Solo i modelli che sanno usare strumenti, che servono ad ARK Shoulder per cercare nei tuoi documenti e nelle fonti mentre risponde."
+      },
+      "reasoning": {
+        "label": "Ragionamento",
+        "help": "Solo i modelli che ragionano passo passo prima di rispondere. Meglio sulle domande difficili, più lenti a partire."
+      },
+      "web": {
+        "label": "Ricerca sul web",
+        "help": "Solo i modelli che possono cercare sul web mentre rispondono."
+      }
+    },
+    "activeFilters": {
+      "free": "gratuiti",
+      "tools": "strumenti",
+      "reasoning": "ragionamento",
+      "web": "ricerca sul web"
+    },
+    "all": "Tutti i modelli",
+    "count_one": "{{count}} modello",
+    "count_other": "{{count}} modelli",
+    "filteredBy": "filtri: {{filters}}",
+    "noMatch": "Nessun modello corrisponde ai filtri",
+    "reset": "Azzera i filtri",
+    "resetHelp": "Cancella la ricerca, i filtri e l'ordinamento.",
+    "showMore": "Mostra altri ({{remaining}} rimanenti)",
+    "showMoreHelp": "Aggiunge all'elenco i prossimi {{count}} modelli.",
+    "favorites": "★ Preferiti",
+    "recent": {
+      "title": "Usati di recente",
+      "clear": "Svuota",
+      "clearHelp": "Svuota questo elenco. Non cambia il modello in uso.",
+      "useHelp": "Usa di nuovo {{name}}.",
+      "remove": "Togli {{name}} dagli usati di recente",
+      "removeHelp": "Toglie {{name}} da questo elenco."
+    },
+    "card": {
+      "free": "Gratis",
+      "freeBadge": "GRATIS",
+      "new": "NUOVO",
+      "goodForMeetings": "Adatto alle riunioni",
+      "tools": "strumenti",
+      "reasoning": "ragionamento",
+      "web": "web",
+      "perMillionIn": "/M in entrata",
+      "perMillionOut": "/M in uscita",
+      "ctx": " ctx",
+      "max": " max",
+      "freePerMeeting": "Gratis / riunione",
+      "costPerMeeting": "~${{cost}} / riunione",
+      "useHelp": "Usa {{name}} come modello per le risposte.",
+      "favorite": "Aggiungi {{name}} ai preferiti",
+      "unfavorite": "Togli {{name}} dai preferiti",
+      "favoriteHelp": "Fissa questo modello nell'elenco Preferiti in cima.",
+      "unfavoriteHelp": "Toglie questo modello dall'elenco Preferiti."
+    }
+  }
+}

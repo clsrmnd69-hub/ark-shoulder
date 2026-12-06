@@ -1,0 +1,244 @@
+{
+  "stt": {
+    "speakers": {
+      "label": "Distingui le voci dell'altra parte",
+      "description": "Un'unica impostazione per tutti i motori, nella pagina Voci e persone.",
+      "help": "Etichetta ogni persona dell'altra parte come Voce 1, 2 e così via. Si imposta una volta per tutti i motori, nella pagina Voci e persone.",
+      "open": "Apri Voci e persone"
+    },
+    "groqPrompt": {
+      "label": "Istruzioni aggiuntive (facoltative)",
+      "description": "Suggerimenti di scrittura o di stile, fino a circa {{tokens}} token. Il tuo Vocabolario viene aggiunto dopo.",
+      "help": "Suggerimenti inviati a Groq con ogni richiesta, per esempio come si scrivono certe parole o l'argomento, nella lingua dell'audio. Il tuo Vocabolario viene aggiunto dopo questo testo, dentro lo stesso limite di {{tokens}} token.",
+      "default": "Vuoto",
+      "placeholder": "es. ARK Shoulder, Tauri, WASAPI, trascrizione…",
+      "count": "~{{n}} token (max {{max}})"
+    }
+  },
+  "accuracy": {
+    "heading": "Precisione dichiarata",
+    "notPublished": "non dichiarata",
+    "note": "({{note}})"
+  },
+  "details": {
+    "live": "In diretta",
+    "filesOnly": "Solo file",
+    "filesOnlyMostPcs": "Solo file sulla maggior parte dei PC",
+    "filesOnlyMostPcsHelp": "{{reason}}. Legge bene una registrazione finita; un modello più veloce segue meglio una riunione.",
+    "memoryPerSide": "{{size}} di memoria per lato",
+    "languagesUnknown": "Lingue: sconosciute",
+    "languageCount": "{{count}} lingue",
+    "englishOnly": "Solo inglese",
+    "languages": "Lingue",
+    "licenseHelp": "Le condizioni che accetti usando questo modello. Apri il link per leggerle.",
+    "licenseLabel": "Licenza"
+  },
+  "manager": {
+    "loading": "Caricamento dei modelli locali…",
+    "addFile": "Aggiungi file del modello…",
+    "addFileHelp": "Aggiunge un file di modello whisper.cpp (.bin). ARK Shoulder lo prova su un breve audio di esempio, poi ne tiene una copia.",
+    "addFolder": "Aggiungi cartella del modello…",
+    "addFolderHelp": "Aggiunge una cartella di modello ONNX: uno zipformer in streaming, NeMo CTC o TDT, o un'esportazione Nemotron. ARK Shoulder prima lo prova su un breve audio di esempio.",
+    "notInMeeting": "Non durante una riunione: il modello viene prima provato su un breve audio di esempio.",
+    "testing": "Prova del modello su un audio di esempio, può richiedere un minuto…",
+    "dismiss": "Chiudi",
+    "dismissHelp": "Nasconde questo messaggio.",
+    "download": "Scarica",
+    "downloadHelp": "Scarica questo modello sul tuo PC così funziona senza internet. Occupa lo spazio su disco indicato.",
+    "cancel": "Annulla download",
+    "cancelHelp": "Ferma il download e non tiene niente.",
+    "activate": "Attiva",
+    "activateHelp": "Usa questo modello per questo motore nella prossima riunione.",
+    "delete": "Elimina modello",
+    "deleteHelp": "Elimina il modello scaricato dal disco. Puoi scaricarlo di nuovo più tardi.",
+    "removeCustom": "Togli modello",
+    "removeCustomHelp": "Elimina la copia fatta da ARK Shoulder, non il tuo file originale.",
+    "active": "Attivo",
+    "yours": "Tuo",
+    "idle": {
+      "label": "Libera i modelli in memoria dopo",
+      "description": "Tempo di inattività tra una riunione e l'altra. I modelli della riunione vengono sempre liberati quando la riunione finisce.",
+      "help": "Un modello resta caricato dopo una riunione così la successiva parte subito. Più tempo usa più memoria; Mai lo tiene finché non chiudi l'app."
+    },
+    "ratingAccuracy": "Precisione",
+    "ratingAccuracyHelp": "Quanto è preciso questo modello, da 1 a 5 stelle. Più stelle vogliono dire meno errori nel testo.",
+    "ratingSpeed": "Velocità",
+    "ratingSpeedHelp": "Quanto è veloce questo modello, da 1 a 5 stelle. Più stelle vogliono dire che sta al passo più facilmente.",
+    "toast": {
+      "activatedModel": "Modello \"{{name}}\" attivato per {{engine}}",
+      "addedLive": "Aggiunto \"{{name}}\" (In diretta). Attivalo per usarlo nelle riunioni.",
+      "addedFilesOnly": "Aggiunto \"{{name}}\" (Solo file). Legge le registrazioni; non si può usare in diretta.",
+      "deleted": "Eliminato {{name}}",
+      "deleteFailed": "Eliminazione non riuscita: {{error}}",
+      "activated": "Attivato \"{{name}}\" per {{engine}}"
+    },
+    "pickFolderTitle": "Scegli la cartella con il modello ONNX",
+    "pickFileTitle": "Scegli un file di modello whisper.cpp",
+    "whisperFileFilter": "Modello whisper.cpp (ggml .bin)"
+  },
+  "toolbar": {
+    "group": "Ordina e filtra i modelli",
+    "sort": "Ordina",
+    "sortHelp": "Ordina l'elenco. Consigliati mette prima le scelte migliori per l'uso di tutti i giorni.",
+    "language": "Lingua",
+    "languageHelp": "Mostra solo i modelli che sanno trascrivere questa lingua.",
+    "use": "Uso",
+    "useHelp": "I modelli In diretta seguono una riunione mentre si svolge. I modelli Solo file leggono una registrazione finita.",
+    "any": "Qualsiasi",
+    "multilingual": "Multilingue",
+    "all": "In diretta e Solo file",
+    "live": "In diretta",
+    "files": "Solo file",
+    "downloadedOnly": "Solo scaricati",
+    "downloadedOnlyHelp": "Nasconde i modelli che non sono ancora sul tuo PC.",
+    "noMatch": "Nessun modello corrisponde",
+    "shown": "{{count}} mostrati",
+    "clear": "Togli i filtri",
+    "clearHelp": "Mostra di nuovo tutti i modelli."
+  },
+  "speed": {
+    "check": "Verifica la velocità su questo PC",
+    "again": "Verifica di nuovo",
+    "checking": "Verifica in corso…",
+    "help": "Fa girare il modello su un audio di esempio di 24 secondi (LibriSpeech, CC BY 4.0) e misura il tempo, così sai se qui sta al passo con una riunione in diretta.",
+    "inMeeting": "Non durante una riunione: la verifica usa il processore al massimo.",
+    "busy": "Si sta già verificando un altro modello."
+  },
+  "opus": {
+    "cancel": "Annulla download",
+    "cancelHelp": "Ferma il download e non tiene niente.",
+    "setActive": "Imposta come modello attivo",
+    "setActiveHelp": "Usa questo modello di traduzione nella prossima riunione.",
+    "download": "Scarica modello",
+    "downloadHelp": "Scarica questo modello di traduzione sul tuo PC così funziona senza internet.",
+    "delete": "Elimina modello",
+    "deleteHelp": "Elimina il modello scaricato dal disco. Puoi scaricarlo di nuovo più tardi.",
+    "title": "Modelli OPUS-MT",
+    "count": "{{downloaded}} scaricati · {{total}} disponibili",
+    "allLanguages": "Tutte le lingue",
+    "fromLanguage": "{{language}} →",
+    "filter": "Filtra per lingua di partenza",
+    "filterHelp": "Mostra solo i modelli di traduzione che partono da questa lingua.",
+    "none": "Nessun modello trovato con questo filtro.",
+    "loading": "Caricamento dei modelli…",
+    "activeBanner": "Attivo: {{name}}",
+    "size": "~{{size}} MB",
+    "downloadFailedFor": "Download non riuscito per {{model}}",
+    "downloadFailed": "Download non riuscito: {{message}}",
+    "unknownError": "Errore sconosciuto",
+    "deleted": "Modello eliminato",
+    "deleteFailed": "Eliminazione non riuscita: {{error}}",
+    "activated": "Modello attivato. La traduzione si caricherà al primo uso.",
+    "activationFailed": "Attivazione non riuscita: {{error}}"
+  },
+  "picker": {
+    "sort": {
+      "recommended": "Consigliati",
+      "accuracy": "Precisione",
+      "speed": "Velocità",
+      "size": "Dimensione",
+      "name": "Nome"
+    },
+    "idle": {
+      "minutes5": "5 minuti",
+      "minutes10": "10 minuti",
+      "minutes30": "30 minuti",
+      "never": "Mai"
+    },
+    "filesOnlyReason": "Solo file: legge una registrazione finita e non può seguire una riunione mentre si svolge.",
+    "speedResult": {
+      "keepsUp": "Sta al passo in diretta",
+      "tooSlow": "Troppo lento qui per la diretta",
+      "filesOnly": "Solo file",
+      "rtf": "RTF {{rtf}} ({{measured}})",
+      "measured": "{{decode}} s per {{audio}} s di audio",
+      "filesFaster": "Legge una registrazione {{factor}}× più veloce del tempo reale (RTF {{rtf}})",
+      "filesSlower": "Legge una registrazione {{factor}}× più lento del tempo reale (RTF {{rtf}})"
+    }
+  },
+  "agentChip": {
+    "aria": "Fornitore AI: {{name}}",
+    "ariaWithState": "Fornitore AI: {{name}}, {{state}}",
+    "sessionState": {
+      "starting": "in avvio",
+      "ready": "pronto",
+      "busy": "sta rispondendo",
+      "error": "errore",
+      "closed": "chiuso"
+    },
+    "label": {
+      "usageLimit": "Limite di utilizzo",
+      "sessionError": "Errore di sessione",
+      "thinking": "Sto pensando…",
+      "starting": "Avvio…",
+      "sessionReady": "Sessione pronta",
+      "checking": "Verifica in corso…",
+      "needsNativeInstall": "Serve l'installazione nativa",
+      "notInstalled": "Non installato",
+      "needsUpdate": "Da aggiornare",
+      "notLoggedIn": "Accesso non fatto",
+      "apiAccount": "Account API",
+      "pickModel": "Scegli un modello",
+      "ready": "Pronto"
+    },
+    "note": {
+      "notInstalled": "{{product}} non è installato su questo PC",
+      "outdated": "{{line}}. {{note}}",
+      "signIn": "Accesso non fatto: accedi dalle Impostazioni",
+      "pickModel": "Scegli un modello per ogni livello in Impostazioni > Fornitori LLM",
+      "npmOnly": "Trovata un'installazione npm di Claude Code. ARK Shoulder ha bisogno dell'installazione nativa."
+    },
+    "login": {
+      "notLoggedIn": "Accesso non fatto",
+      "signedIn": "Accesso fatto",
+      "signedInPlan": "Accesso fatto · piano {{plan}}"
+    },
+    "tier": {
+      "fast": "Veloce",
+      "deep": "Approfondito"
+    },
+    "thinkingOn": "ragionamento acceso",
+    "thinkingOff": "ragionamento spento",
+    "cardTitleApi": "{{name}} (account API)",
+    "cardTitleSubscription": "{{name}} (abbonamento)",
+    "row": {
+      "requests": "Richieste in questa riunione",
+      "lastRequest": "Ultima richiesta",
+      "avgResponse": "Risposta media",
+      "firstWords": "prime parole {{duration}}",
+      "tokens": "Token"
+    },
+    "apiBilled": "Questo accesso a {{name}} addebita un account API, non il tuo abbonamento."
+  },
+  "usage": {
+    "neutralAgent": "AI in abbonamento",
+    "costTiny": "<{{amount}}",
+    "duration": {
+      "ms": "{{value}} ms",
+      "seconds": "{{value}} s",
+      "minutes": "{{min}} min",
+      "minutesSeconds": "{{min}} min {{sec}} s"
+    },
+    "lastAnswer": "Ultima risposta: {{total}} in tutto",
+    "lastAnswerFirst": "Ultima risposta: {{total}} in tutto, prime parole dopo {{first}}",
+    "ago": {
+      "now": "proprio ora",
+      "seconds": "{{value}} s fa",
+      "minutes": "{{value}} min fa",
+      "hours": "{{value}} h fa"
+    },
+    "promptIn": "{{tokens}} in entrata",
+    "promptInCached": "{{tokens}} in entrata ({{cached}} in cache)",
+    "tokensIn": "entrata {{tokens}}",
+    "tokensInCached": "entrata {{tokens}} ({{cached}} in cache)",
+    "tokensOut": "uscita {{tokens}}",
+    "tokensOutThinking": "uscita {{tokens}} (ragionamento {{thinking}})",
+    "requests_one": "{{count}} richiesta",
+    "requests_other": "{{count}} richieste",
+    "promptOut": "{{prompt}} / {{out}} in uscita",
+    "avg": "media {{duration}}",
+    "costEstimate": "≈ {{cost}} stimati",
+    "costEstimateApi": "≈ {{cost}} stimati, addebitati sul tuo account API",
+    "costEstimateSubscription": "≈ {{cost}} stimati, inclusi nel tuo abbonamento"
+  }
+}

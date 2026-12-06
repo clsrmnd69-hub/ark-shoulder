@@ -1,0 +1,387 @@
+{
+  "context": {
+    "units": {
+      "thousand": "{{value}}k",
+      "million": "{{value}}M",
+      "bytes": "{{value}} B",
+      "kilobytes": "{{value}} KB",
+      "megabytes": "{{value}} MB",
+      "ms": "{{value}} ms"
+    },
+    "chunks_one": "{{count}} pezzo",
+    "chunks_other": "{{count}} pezzi",
+    "tokens_one": "{{count}} token",
+    "tokens_other": "{{count}} token",
+    "panel": {
+      "title": "Contesto della riunione",
+      "smartSearchActive": "Ricerca intelligente attiva",
+      "loaded_one": "Contesto caricato ({{count}} file)",
+      "loaded_other": "Contesto caricato ({{count}} file)"
+    },
+    "instructions": {
+      "label": "Istruzioni personali",
+      "chars_one": "{{count}} carattere",
+      "chars_other": "{{count}} caratteri",
+      "approxTokens_one": "~{{count}} token",
+      "approxTokens_other": "~{{count}} token",
+      "placeholder": "Aggiungi istruzioni personali per le risposte dell'AI…"
+    },
+    "upload": {
+      "choose": "Scegli i file",
+      "adding": "Aggiunta dei file",
+      "hint": "PDF, testo, Markdown o Word. Puoi anche trascinarli su questa finestra.",
+      "aboutAdding": "aggiunta dei file",
+      "filterName": "File di contesto",
+      "failed_one": "{{count}} non si è potuto leggere",
+      "failed_other": "{{count}} non si sono potuti leggere",
+      "skipped_one": "{{count}} non è un file PDF, di testo, Markdown o Word",
+      "skipped_other": "{{count}} non sono file PDF, di testo, Markdown o Word",
+      "pair": "{{first}}, {{second}}",
+      "sentence": "{{text}}.",
+      "nothingAdded": "Non è stato aggiunto niente.",
+      "withHint": "{{summary}} {{hint}}",
+      "restartHint": "La raccolta va riavviata. Esci da ARK Shoulder dal menu nell'area di notifica, poi riaprilo.",
+      "pdfHint": "Il lettore PDF si è fermato su questo file. Esporta di nuovo il PDF o usa un file di testo."
+    },
+    "rag": {
+      "approxTokensPerQuery": "~{{k}}k token/domanda",
+      "rebuild": "Ricostruisci",
+      "test": "Prova",
+      "help": {
+        "rebuild": "Ricostruisci tutto. Rilegge tutti i file caricati e ricostruisce l'indice di ricerca: può richiedere un po' di tempo.",
+        "test": "Prova la ricerca. Fai una domanda e guarda quali pezzi dei tuoi documenti trova la ricerca e come risponde l'AI partendo da quelli."
+      }
+    },
+    "resource": {
+      "approxTokens": "~{{amount}} token",
+      "badge": {
+        "new": "Nuovo",
+        "indexed": "Indicizzato",
+        "notIndexed": "Non indicizzato"
+      },
+      "reindex": "Indicizza di nuovo",
+      "reindexed": "\"{{name}}\" indicizzato di nuovo",
+      "reindexFailed": "Non sono riuscito a indicizzare di nuovo il file. Prova a toglierlo e aggiungerlo di nuovo",
+      "remove": "Togli il file",
+      "confirmRemove": "Fai di nuovo clic per confermare",
+      "help": {
+        "reindex": "Indicizza di nuovo. Rilegge questo file e ricostruisce la sua parte dell'indice di ricerca.",
+        "remove": "Togli il file. Toglie questo file dal contesto della riunione. Fai clic due volte per confermare."
+      }
+    },
+    "budget": {
+      "title": "Limite di token",
+      "used": "{{used}} / {{limit}} token usati ({{percent}}%)",
+      "meter": "Uso del limite di token",
+      "segment": "{{label}}: ~{{tokens}} token",
+      "legend": "{{label}}: ~{{tokens}}"
+    },
+    "test": {
+      "title": "Prova la raccolta di documenti",
+      "subtitle": "Cerca nei documenti e ricevi una risposta dell'AI basata sui tuoi documenti",
+      "close": "Chiudi (Esc)",
+      "searchModel": "Modello di ricerca",
+      "llmModel": "Modello AI",
+      "noModel": "nessun modello",
+      "topK": "primi {{count}}",
+      "try": "Prova:",
+      "templates": {
+        "background": {
+          "label": "Formazione",
+          "query": "Qual è il percorso di studi del candidato?"
+        },
+        "experience": {
+          "label": "Esperienza",
+          "query": "Che esperienze di lavoro utili ha?"
+        },
+        "skills": {
+          "label": "Competenze",
+          "query": "Quali sono le sue principali competenze tecniche?"
+        },
+        "strengths": {
+          "label": "Punti di forza",
+          "query": "Quali sono i suoi principali punti di forza?"
+        },
+        "summary": {
+          "label": "Riassunto",
+          "query": "Fai un breve riassunto dei documenti caricati"
+        }
+      },
+      "placeholder": "Fai una domanda sui tuoi documenti…",
+      "ask": "Chiedi",
+      "searching": "Ricerca in corso…",
+      "generating": "Sto scrivendo…",
+      "help": {
+        "ask": "Chiedi. Cerca nei tuoi documenti i pezzi più adatti, poi fa rispondere l'AI partendo da quelli. Questa prova non salva niente."
+      },
+      "errorTitle": "Errore",
+      "emptyHint": "Fai una domanda per cercare nei tuoi documenti e ricevere una risposta dell'AI",
+      "searchingKnowledgeBase": "Ricerca nei documenti…",
+      "aiAnswer": "Risposta dell'AI",
+      "copyResponse": "Copia la risposta",
+      "thinking": "Sto pensando…",
+      "noResults": "Nessun risultato",
+      "noResultsHint": "Prova un'altra domanda o controlla che i documenti siano indicizzati",
+      "retrieved_one": "{{count}} pezzo trovato",
+      "retrieved_other": "{{count}} pezzi trovati",
+      "approxTokensTotal_one": "~{{count}} token",
+      "approxTokensTotal_other": "~{{count}} token",
+      "chunkNumber": "#{{index}}",
+      "chunkTokens": "~{{count}}t",
+      "copyChunk": "Copia il pezzo"
+    }
+  },
+  "memory": {
+    "kinds": {
+      "person": {
+        "singular": "Persona",
+        "plural": "Persone"
+      },
+      "decision": {
+        "singular": "Decisione",
+        "plural": "Decisioni"
+      },
+      "open_item": {
+        "singular": "Questione aperta",
+        "plural": "Questioni aperte"
+      },
+      "fact": {
+        "singular": "Fatto",
+        "plural": "Fatti"
+      },
+      "preference": {
+        "singular": "Preferenza",
+        "plural": "Preferenze"
+      }
+    },
+    "unsupported": "Non trovato nella trascrizione",
+    "forgottenMeanwhile": "Nel frattempo è stato dimenticato, quindi non è stato salvato di nuovo.",
+    "form": {
+      "kind": "Tipo",
+      "title": "Titolo",
+      "titlePlaceholder": "Un nome breve, come Mario Rossi o Tetto di spesa",
+      "text": "Cosa ricordare",
+      "cancel": "Annulla",
+      "saving": "Salvataggio",
+      "save": "Salva",
+      "add": "Aggiungi"
+    },
+    "provenance": {
+      "addedByYou": "Aggiunto da te",
+      "theMeeting": "la riunione",
+      "from": "Da {{title}}",
+      "fromAt": "Da {{title}} · {{time}}"
+    },
+    "dialog": {
+      "addTitle": "Aggiungi alla memoria",
+      "editTitle": "Modifica il ricordo",
+      "forget": "Dimentica",
+      "edit": "Modifica"
+    },
+    "suggestion": {
+      "reviewed": "Controllato",
+      "reviewedFor": "Controllato: {{title}}",
+      "dismiss": "Ignora",
+      "edit": "Modifica",
+      "save": "Salva",
+      "couldntDismiss": "Non sono riuscito a ignorarlo: {{error}}",
+      "couldntSave": "Non sono riuscito a salvarlo: {{error}}",
+      "couldntSaveNamed": "Non sono riuscito a salvare {{title}}: {{error}}"
+    },
+    "row": {
+      "edit": "Modifica",
+      "forget": "Dimentica",
+      "open": "{{title}}, {{kind}}",
+      "actions": "Azioni per {{title}}"
+    },
+    "section": {
+      "title": "Memoria",
+      "info": "Cosa deve ricordare l'AI qui: persone, decisioni, fatti e preferenze. Si usa nelle risposte di questo spazio di lavoro e da nessun'altra parte. Dopo una riunione può proporre delle voci; non si tiene niente finché non lo salvi. Dimenticare una voce la cancella.",
+      "infoLabel": "memoria",
+      "add": "Aggiungi alla memoria",
+      "reading": "Sto leggendo la riunione per trovare cose da ricordare",
+      "suggestFailed": "Non sono riuscito ad avere proposte: {{error}}",
+      "suggestFailedHint": "Controlla il modello AI nelle Impostazioni, poi riprova dalla riunione.",
+      "autoFailed": "Le proposte automatiche dopo {{meeting}} non hanno funzionato",
+      "autoSkipped": "Le proposte automatiche sono state saltate per {{meeting}}",
+      "autoNothingNew": "Le proposte automatiche hanno letto {{meeting}}: niente di nuovo",
+      "autoNoteAbout": "l'ultimo giro di proposte automatiche",
+      "autoNoteInfo": "ARK Shoulder propone da solo cose da ricordare dopo una riunione, quando le proposte dopo le riunioni sono attive. Questa nota dice com'è finito l'ultimo tentativo automatico quando non ha aggiunto niente: non ha funzionato, è stato saltato per il motivo indicato, oppure ha letto la riunione e non ha trovato niente di nuovo. Puoi sempre chiedere tu le proposte dalla riunione. La nota sparisce quando un tentativo automatico successivo aggiunge delle proposte.",
+      "autoNoteDismissHelp": "Nasconde questa nota. Torna solo dopo un altro tentativo automatico che non aggiunge niente.",
+      "dismiss": "Ignora",
+      "none": "In quella riunione non c'era niente di nuovo da ricordare.",
+      "suggestions": "Proposte",
+      "suggestionCount_one": "{{count}} proposta",
+      "suggestionCount_other": "{{count}} proposte",
+      "suggestionCountFrom_one": "{{count}} proposta da {{meeting}}",
+      "suggestionCountFrom_other": "{{count}} proposte da {{meeting}}",
+      "saveAllReviewed": "Salva tutte le controllate",
+      "saveAllReviewedCount": "Salva tutte le controllate ({{count}})",
+      "loadFailed": "Non sono riuscito a caricare la memoria: {{error}}",
+      "empty": "Ancora niente da ricordare.",
+      "listLabel": "Voci della memoria",
+      "listNoun": "voci della memoria",
+      "suggestAfterMeetings": "Proponi dopo le riunioni",
+      "aboutSuggesting": "proposte dopo le riunioni",
+      "suggestingInfo": "Dopo una riunione qui, la sua trascrizione va a {{model}} in massimo 4 richieste (di una riunione molto lunga si tengono l'inizio e la fine). Propone fino a 8 voci. Non si tiene niente finché non lo salvi.",
+      "model": "Modello",
+      "modelFor": "Modello per le proposte: {{model}}",
+      "changeFailed": "Non sono riuscito a cambiarlo: {{error}}",
+      "forgetFailed": "Non sono riuscito a dimenticarlo: {{error}}",
+      "forgetTitle": "Dimenticare {{title}}?",
+      "forgetBody": "Viene cancellato dalla memoria di questo spazio di lavoro e l'AI smette di usarlo.",
+      "forgetConfirm": "Dimentica",
+      "forgetKeep": "Tieni",
+      "showAllTitle": "Memoria",
+      "showAllNoun": "memoria"
+    },
+    "model": {
+      "dialogTitle": "Modello per le proposte di memoria",
+      "dialogDescription": "Si usa per questa e per tutte le proposte successive.",
+      "readFailed": "Non sono riuscito a leggere il modello per le proposte di memoria.",
+      "saveFailed": "Non sono riuscito a salvare il modello. Riprova."
+    },
+    "suggestFromMeeting": {
+      "button": "Proponi da questa riunione",
+      "reading": "Sto leggendo la riunione",
+      "fileFirst": "Prima metti questa riunione in uno spazio di lavoro.",
+      "model": "Modello",
+      "modelFor": "Modello per le proposte: {{model}}",
+      "waiting_one": "{{count}} proposta in attesa nella memoria di questo spazio di lavoro",
+      "waiting_other": "{{count}} proposte in attesa nella memoria di questo spazio di lavoro",
+      "nothingNew": "In questa riunione non c'era niente di nuovo da ricordare",
+      "failed": "Non sono riuscito ad avere proposte: {{error}}",
+      "busy": "In questo spazio di lavoro c'è già un'altra proposta di memoria in corso. Aspetta che finisca.",
+      "started": "Sto leggendo la riunione per trovare cose da ricordare",
+      "help": "Legge questa riunione con il tuo modello AI e propone fatti da ricordare in questo spazio di lavoro. Restano in attesa nella sua Memoria finché non li salvi o li ignori. Se la riunione è tenuta fuori dall'AI, ARK Shoulder prima te lo chiede.",
+      "modelHelp": "Scegli il modello AI che legge le riunioni per proporre cose da ricordare."
+    }
+  },
+  "voiceprint": {
+    "units": {
+      "thousand": "{{value}}k",
+      "million": "{{value}}M"
+    },
+    "layers": {
+      "instructions": "Istruzioni e memoria",
+      "meetings": "Riunioni",
+      "documents": "Documenti",
+      "folders": "Cartelle",
+      "conversation": "Conversazione",
+      "tools": "Strumenti",
+      "transcripts": "Trascrizioni delle riunioni",
+      "meetingSummary": "Riassunto della riunione",
+      "summaries": "Riassunti delle riunioni",
+      "list": "Elenco delle riunioni"
+    },
+    "legend": {
+      "none": "nessuno",
+      "searchedAll": "cercato quando chiedi · {{available}} in tutto",
+      "searchedIndexed": "{{available}} indicizzati",
+      "readIndexed": "{{available}} indicizzati · letti dall'agente",
+      "sentSearchedAll": "{{sent}} inviati · cercato quando chiedi · {{available}} in tutto",
+      "sentSearchedIndexed": "{{sent}} inviati · {{available}} indicizzati",
+      "groupSent": "Inviato sempre",
+      "groupSearched": "Cercato quando chiedi",
+      "groupSentHelp": "Va all'AI con ogni domanda: le istruzioni, la memoria salvata, le voci fissate, le note e i file piccoli, la conversazione fin qui e, quando lo spazio di lavoro non entra tutto, il riassunto di ognuna delle 10 riunioni più recenti e delle riunioni più vecchie che c'entrano con la domanda (una riunione senza riassunto manda un breve estratto della sua trascrizione). Quando tutto sta nel limite di token, si manda tutto per intero, trascrizioni comprese. Tutto questo conta nel limite di token.",
+      "groupSentHelp_agent": "Va all'agente con ogni domanda: le istruzioni, la memoria salvata, le voci fissate, le note e i file piccoli, la conversazione fin qui e l'elenco delle tue riunioni. Quando tutto sta nel limite di token, si manda tutto per intero, trascrizioni comprese. Tutto questo conta nel limite di token.",
+      "groupSearchedHelp": "Quando lo spazio di lavoro non entra tutto, per ogni domanda si cercano i brani adatti (parti brevi) delle trascrizioni, delle cartelle e delle note e dei file più grandi, e si mandano solo quelli. I riquadri tratteggiati mostrano cosa c'è da trovare; non usano il limite di token finché non si trova qualcosa. Uno strumento si usa solo quando serve all'AI.",
+      "groupSearchedHelp_agent": "L'agente li trova da solo. Legge le trascrizioni complete e i file delle tue cartelle quando la domanda lo richiede, e usa uno strumento solo quando gli serve. I riquadri tratteggiati mostrano cosa c'è da leggere; non usano il limite di token.",
+      "groupSearchedHelp_tools": "Quando lo spazio di lavoro non entra tutto, per ogni domanda si cercano i brani adatti (parti brevi) delle trascrizioni, delle cartelle e delle note e dei file più grandi. Mentre risponde, il modello può anche chiedere altro: cercare, elencare le riunioni, leggere trascrizioni e file interi. Quello che legge si aggiunge dentro il limite di token e compare sotto la risposta. Uno strumento si usa solo quando serve all'AI.",
+      "transcriptsHelp": "Dopo i riassunti, nelle trascrizioni si cercano le parole della tua domanda (una ricerca per parole su questo PC, senza AI), e si mandano solo i brani che corrispondono, cioè parti brevi. Finché niente corrisponde, non occupano spazio. Quando tutto entra, si mandano invece le trascrizioni intere. Il numero indica quanto testo è indicizzato.",
+      "transcriptsHelp_agent": "L'agente legge da solo le trascrizioni intere, da file che ARK Shoulder prepara per questa chat, e solo quando la domanda lo richiede. Fino ad allora non occupano spazio. Il numero indica quanto testo è indicizzato.",
+      "transcriptsHelp_tools": "Dopo i riassunti, nelle trascrizioni si cercano le parole della tua domanda (una ricerca per parole su questo PC, senza AI), e si mandano solo i brani che corrispondono. Mentre risponde, il modello può anche chiedere una ricerca o una trascrizione intera; quello che legge si aggiunge sotto la risposta, dentro il limite di token. Il numero indica quanto testo è indicizzato.",
+      "poolMeetings_one": "{{count}} riunione",
+      "poolMeetings_other": "{{count}} riunioni",
+      "poolFolders_one": "{{count}} cartella",
+      "poolFolders_other": "{{count}} cartelle",
+      "poolTools_one": "{{count}} strumento",
+      "poolTools_other": "{{count}} strumenti",
+      "summariesSize": "{{count}} · {{tokens}}",
+      "summariesHelp": "Quando tutto entra, si manda tutto per intero. Quando non entra, ogni domanda porta le istruzioni, la memoria, le voci fissate, le note piccole e il riassunto di ognuna delle tue 10 riunioni più recenti, più il riassunto di ogni riunione più vecchia la cui trascrizione contiene parole della tua domanda (una ricerca per parole su questo PC, senza AI). Una riunione senza riassunto manda invece un breve estratto della trascrizione: titolo, data, parole chiave e qualche riga. I riassunti occupano al massimo il 30% dello spazio rimasto. Fissa una riunione per mandare la trascrizione intera, escludila per saltarla in questa chat, oppure segnala come privata così non viene mai mandata all'AI da sola.",
+      "listHelp": "L'agente dell'abbonamento parte da questo elenco: ogni riunione con il suo file, la data, la durata e una riga del riassunto. Apre da solo le trascrizioni complete quando la domanda lo richiede, quindi fino ad allora non usano il limite di token. Fissa una riunione per mandare la trascrizione intera, escludila per saltarla in questa chat, oppure segnala come privata così non viene mai mandata all'AI da sola."
+    },
+    "context": {
+      "label": "Cosa ha visto la risposta",
+      "describeGroup": "{{what}}, {{tokens}} token",
+      "describeItem": "{{layer}}: {{title}}, {{tokens}} token, pertinenza {{percent}} per cento",
+      "describeItemPinned": "{{layer}}: {{title}}, {{tokens}} token, pertinenza {{percent}} per cento, fissato",
+      "summary": "In uso {{used}} di {{budget}} token",
+      "summaryEstimate": "Circa {{used}} di {{budget}} token (stima)",
+      "estimateLabel": "Stima",
+      "estimateHelp": "Una prima stima in base a cosa contiene lo spazio di lavoro, mostrata finché non arrivano i numeri veri. Non conta i riassunti e le trascrizioni delle riunioni né la domanda stessa, quindi il conto vero può essere più alto.",
+      "windowOnly": "Finestra del modello {{window}}",
+      "windowCut_one": "Finestra del modello {{window}}, {{count}} trovato ma tagliato",
+      "windowCut_other": "Finestra del modello {{window}}, {{count}} trovati ma tagliati",
+      "viewAsGraph": "Mostra come grafico",
+      "viewAsList": "Mostra come elenco",
+      "graphLabel": "Grafico del contesto, una barra per voce. Usa le frecce sinistra e destra.",
+      "hintTip": "{{layer}}: cercato quando chiedi, {{tokens}} token disponibili",
+      "hintTip_agent": "{{layer}}: letto dall'agente da solo, {{tokens}} token disponibili",
+      "nothingYet": "Ancora niente nel contesto",
+      "nothingYetDot": "Ancora niente nel contesto.",
+      "listCaption": "Tutte le voci che la risposta ha visto o lasciato fuori",
+      "colItem": "Voce",
+      "colLayer": "Livello",
+      "colTokens": "Token",
+      "colRelevance": "Pertinenza",
+      "colState": "Stato",
+      "included": "Incluso",
+      "cut": "Tagliato",
+      "includedPinned": "Incluso, fissato",
+      "cutPinned": "Tagliato, fissato",
+      "searchedLabel": "Cercato quando chiedi",
+      "searchedAll": "{{layer}}: cercato quando chiedi, {{tokens}} token in tutto",
+      "searchedIndexed": "{{layer}}: cercato quando chiedi, {{tokens}} token indicizzati",
+      "searchedIndexed_agent": "{{layer}}: letto dall'agente da solo, {{tokens}} token indicizzati",
+      "hintTipPool": "{{layer}}: cercato quando chiedi, {{pool}}",
+      "hintTipPool_agent": "{{layer}}: letto dall'agente da solo, {{pool}}",
+      "searchedPool": "{{layer}}: cercato quando chiedi, {{pool}}",
+      "searchedPool_agent": "{{layer}}: letto dall'agente da solo, {{pool}}",
+      "viewAsListHelp": "Mostra tutte le voci come elenco al posto del grafico.",
+      "viewAsGraphHelp": "Torna al grafico.",
+      "nouns": {
+        "meetings_one": "{{count}} riunione",
+        "meetings_other": "{{count}} riunioni",
+        "documents_one": "{{count}} documento",
+        "documents_other": "{{count}} documenti",
+        "files_one": "{{count}} file di cartella",
+        "files_other": "{{count}} file di cartelle",
+        "instructionItems_one": "{{count}} istruzione o ricordo",
+        "instructionItems_other": "{{count}} istruzioni e ricordi",
+        "items_one": "{{count}} voce",
+        "items_other": "{{count}} voci",
+        "meetingSummaries_one": "{{count}} riassunto di riunione",
+        "meetingSummaries_other": "{{count}} riassunti di riunioni"
+      },
+      "privateLine_one": "{{count}} riunione tenuta fuori dall'AI",
+      "privateLine_other": "{{count}} riunioni tenute fuori dall'AI",
+      "privateHelp": "Una riunione segnata come privata non viene mai mandata all'AI da sola. Se avvii qualcosa che ha bisogno dell'AI, ARK Shoulder prima te lo chiede. Le chat degli spazi di lavoro e i riassunti automatici non la usano mai. Puoi comunque trovarla con la ricerca su questo PC. La disattivi nella pagina della riunione.",
+      "whyMatched": "c'entra con la tua domanda",
+      "whyRecent": "una delle 10 più recenti"
+    },
+    "meetings": {
+      "groupLabel_one": "{{count}} riunione, dalla più vecchia alla più recente. Usa le frecce sinistra e destra.",
+      "groupLabel_other": "{{count}} riunioni, dalla più vecchia alla più recente. Usa le frecce sinistra e destra.",
+      "barLabel": "{{title}}, {{date}}, {{length}}",
+      "barTip": "{{date}}, {{length}}",
+      "lengthUnknown": "durata sconosciuta",
+      "underMinute": "meno di un minuto",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h",
+      "hoursMinutes": "{{hours}} h {{minutes}} min"
+    },
+    "layerHelp": {
+      "instructions": "Le istruzioni dello spazio di lavoro e la memoria che ARK Shoulder ha salvato per lui. Inviate con ogni domanda.",
+      "documents": "Note che hai scritto o incollato e file che hai allegato. Quelli piccoli si mandano interi con ogni domanda; in quelli più grandi si cerca, come nelle cartelle.",
+      "conversation": "I messaggi di questa chat. Vuota finché non fai la prima domanda; poi i messaggi recenti si mandano così come sono e quelli più vecchi vengono riassunti.",
+      "meetings": "Le riunioni di questo spazio di lavoro. Quando tutto entra, si mandano le trascrizioni intere. Altrimenti ogni domanda porta il riassunto delle 10 riunioni più recenti e di quelle più vecchie che c'entrano (un breve estratto della trascrizione per una riunione senza riassunto), e si aggiungono i brani adatti delle trascrizioni. Le riunioni segnate come private non vengono mai mandate.",
+      "meetings_agent": "Le riunioni di questo spazio di lavoro. L'agente parte da un loro elenco con date e una riga di riassunto, e apre da solo le trascrizioni complete quando la domanda lo richiede. Le riunioni segnate come private non vengono mai mandate.",
+      "meetings_tools": "Le riunioni di questo spazio di lavoro. Quando tutto entra, si mandano le trascrizioni intere. Altrimenti ogni domanda porta il riassunto delle 10 riunioni più recenti e di quelle più vecchie che c'entrano, con i brani adatti delle trascrizioni, e mentre risponde il modello può chiedere altro. Le riunioni segnate come private non vengono mai mandate.",
+      "folders": "Cartelle del tuo PC, indicizzate per poterci cercare. Quando tutto entra si mandano intere; altrimenti si cerca dentro per ogni domanda e si mandano solo i brani adatti.",
+      "folders_agent": "Cartelle del tuo PC. L'agente cerca e legge da solo i loro file quando la domanda lo richiede.",
+      "folders_tools": "Cartelle del tuo PC, indicizzate per poterci cercare. Quando tutto entra si mandano intere; altrimenti si mandano i brani adatti e, mentre risponde, il modello può chiedere di aprire un file.",
+      "tools": "Strumenti collegati, come i server MCP. L'AI ne usa uno solo quando una domanda lo richiede; fino ad allora uno strumento non aggiunge niente al contesto."
+    }
+  }
+}

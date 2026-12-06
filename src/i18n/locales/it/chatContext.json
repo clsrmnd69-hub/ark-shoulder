@@ -1,0 +1,113 @@
+{
+  "section": "Contesto",
+  "nothingYet": "ancora niente",
+  "strip": {
+    "label": "{{heading}}: {{numbers}}. Mostra i dettagli.",
+    "tokens": "{{used}} / {{budget}}",
+    "help": "Quanta parte del budget di token userebbe la prossima risposta. Fai clic per vedere i dettagli nella sezione Contesto del pannello della libreria.",
+    "helpEstimate": "Una stima di quanta parte del budget di token userebbe la prossima risposta. Il conto vero può essere più alto. Fai clic per vedere i dettagli nella sezione Contesto del pannello della libreria."
+  },
+  "heading": {
+    "estimate": "Cosa vedrà la prossima risposta",
+    "answer": "Cosa ha visto l'ultima risposta",
+    "live": "Cosa sta vedendo questa risposta"
+  },
+  "numbers": "{{used}} di {{budget}}",
+  "numbersEstimate": "Circa {{used}} di {{budget}} (stima)",
+  "estimating": "Sto stimando",
+  "noEstimate": "Nessuna stima",
+  "strategy": {
+    "full": "Tutto lo spazio di lavoro ci sta, quindi viene mandato tutto.",
+    "ladder": "Le cose piccole vanno intere. Ognuna delle 10 riunioni più recenti, e quelle più vecchie che corrispondono, manda il suo riassunto, o un breve estratto della trascrizione se non ce l'ha. Nel resto si cerca la tua domanda e le parole simili che suggerisce il modello.",
+    "ladder_agent": "Un agente in abbonamento parte dalle tue istruzioni, dagli elementi fissati e da un elenco delle tue riunioni con data e una riga di riassunto. Poi cerca e legge da solo le trascrizioni complete e le tue cartelle prima di rispondere.",
+    "ladder_tools": "Questo modello parte dai riassunti delle 10 riunioni più recenti e da quello che corrisponde alla tua domanda. Mentre risponde può chiedere altro: cercare, elencare le riunioni e leggere trascrizioni e file interi. Ogni passaggio è mostrato sotto la risposta.",
+    "ladder_plain": "Le cose piccole vanno intere. Ognuna delle 10 riunioni più recenti, e quelle più vecchie che corrispondono, manda il suo riassunto, o un breve estratto della trascrizione se non ce l'ha. Nel resto si cercano le parole della tua domanda."
+  },
+  "omitted_one": "{{count}} elemento più piccolo è stato lasciato fuori.",
+  "omitted_other": "{{count}} elementi più piccoli sono stati lasciati fuori.",
+  "empty": {
+    "failed": "La stima ora non è disponibile.",
+    "estimating": "Sto stimando cosa verrebbe mandato.",
+    "idle": "Inizia a scrivere per vedere cosa verrebbe mandato."
+  },
+  "inspector": {
+    "label": "Elementi: {{layer}}",
+    "why": {
+      "newest": "più recente",
+      "matches": "corrisponde alla tua domanda"
+    },
+    "close": "Chiudi",
+    "open": "Apri",
+    "pin": "Fissa",
+    "unpin": "Sblocca",
+    "useInChat": "Usa in questa chat",
+    "leaveOut": "Lascia fuori da questa chat",
+    "tokens": "{{tokens}} token",
+    "tokensPinned": "{{tokens}} token, fissato",
+    "tokensLeftOut": "{{tokens}} token, lasciato fuori",
+    "tokensPinnedLeftOut": "{{tokens}} token, fissato, lasciato fuori",
+    "tokensDidntFit": "{{tokens}} token, non ci stava",
+    "tokensPinnedDidntFit": "{{tokens}} token, fissato, non ci stava",
+    "more_one": "Altri {{count}}.",
+    "more_other": "Altri {{count}}.",
+    "keptOutOfAi": "Tenuta fuori dall'IA",
+    "keptOutOfAiHelp": "Questa riunione è privata, quindi le chat dello spazio di lavoro non la usano mai. Puoi cambiarlo nella pagina della riunione.",
+    "summariesTitle": "Riassunti delle riunioni mandati con questa domanda",
+    "summariesTitle_agent": "Elenco delle riunioni mandato con questa domanda",
+    "summariesLabel": "Riassunti delle riunioni mandati con questa domanda",
+    "summariesLabel_agent": "Elenco delle riunioni mandato con questa domanda",
+    "summariesHelp": "Ogni riunione manda il suo riassunto, o un breve estratto della trascrizione (titolo, data, parole chiave e qualche riga) se non ha un riassunto. Le 10 riunioni più recenti lo mandano sempre; una riunione più vecchia lo manda quando la sua trascrizione contiene parole della tua domanda. Fissa una riunione per mandare tutta la trascrizione, lasciala fuori per saltarla in questa chat, oppure segnala come privata perché non venga mai mandata all'IA da sola.",
+    "summariesHelp_agent": "Ogni riunione è elencata con data, durata e una riga del riassunto. La trascrizione completa è un file che l'agente apre da solo quando serve alla tua domanda. Fissa una riunione per mandare subito tutta la trascrizione, lasciala fuori per saltarla in questa chat, oppure segnala come privata perché non venga mai mandata all'IA da sola.",
+    "kind": {
+      "summary": "riassunto",
+      "extract": "estratto"
+    },
+    "kindHelp": {
+      "summary": "Questa riunione ha un riassunto, quindi viene mandato il riassunto.",
+      "extract": "Questa riunione non ha un riassunto, quindi ARK Shoulder manda un breve estratto della trascrizione: titolo, data, parole chiave e qualche riga. Fai il riassunto della riunione per mandare invece quello."
+    }
+  },
+  "prefs": {
+    "label": "Fissati e lasciati fuori",
+    "pinned": "Fissati",
+    "leftOut": "Lasciati fuori",
+    "unpin": "Sblocca",
+    "useAgain": "Usa di nuovo"
+  },
+  "scope": {
+    "meetingsOff": "Riunioni spente",
+    "allMeetings": "Tutte le riunioni",
+    "meetingsLeftOut": "Riunioni, {{count}} lasciate fuori",
+    "dialog": "Riunioni che questa chat può usare",
+    "useMeetings": "Usa le riunioni passate",
+    "useMeetingsDescription": "Le risposte possono attingere alle riunioni di questo spazio di lavoro. Le riunioni di altri spazi di lavoro non vengono mai usate.",
+    "search": "Cerca riunioni",
+    "list": "Riunioni",
+    "untitled": "Riunione senza titolo",
+    "loading": "Carico le riunioni",
+    "loadFailed": "Non riesco a caricare le riunioni.",
+    "noMatch": "Nessuna riunione corrisponde.",
+    "noMeetings": "Ancora nessuna riunione in questo spazio di lavoro.",
+    "leftOut": "{{count}} lasciate fuori",
+    "allUsed": "Tutte le {{count}} usate",
+    "showMore": "Mostra altre",
+    "useAll": "Usa di nuovo tutte"
+  },
+  "help": {
+    "open": "Apre questo elemento così puoi leggerlo. Non cambia quello che vede il modello.",
+    "pin": "Manda sempre questo elemento con le tue domande in questa chat, anche quando non è il più adatto. Un elemento fissato usa una parte del budget di token.",
+    "unpin": "Torna a mandare questo elemento solo quando serve alla domanda.",
+    "useInChat": "Permette di nuovo a questa chat di usare questo elemento.",
+    "leaveOutMeeting": "Questa chat smette di usare questa riunione. Le altre chat possono ancora usarla.",
+    "leaveOutItem": "Questa chat smette di mandare questo elemento al modello. Le altre chat possono ancora usarlo.",
+    "useAgain": "Rimette questo elemento com'era, così viene usato di nuovo quando serve alla domanda.",
+    "scope": "Scegli quali riunioni passate può usare questa chat. Più riunioni possono dare risposte migliori ma usano più budget di token.",
+    "useMeetings": "Se attivo, le risposte in questa chat possono attingere alle riunioni di questo spazio di lavoro. Se spento, al modello non viene mandato nessun testo delle riunioni.",
+    "search": "Filtra l'elenco per titolo della riunione. Restringe solo l'elenco, non cambia cosa viene usato.",
+    "meeting": "Spunta per permettere a questa chat di usare questa riunione. Togli la spunta per lasciarla fuori dalle risposte solo in questa chat.",
+    "showMore": "Carica altre riunioni nell'elenco.",
+    "useAll": "Rimette in questa chat tutte le riunioni che avevi lasciato fuori.",
+    "estimate": "Una stima basata su quello che contiene lo spazio di lavoro, finché non fai la prima domanda. Non conta la dimensione di riassunti, estratti e trascrizioni né la domanda stessa, quindi il conto vero può essere più alto.",
+    "estimatePreview": "Un'anteprima di quello da cui parte la prossima risposta, basata su quello che contiene questa chat e su quello che hai scritto finora. Il conto vero può essere diverso: segue la tua domanda finale, e si aggiunge quello che il modello cerca mentre risponde."
+  }
+}

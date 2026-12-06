@@ -1,0 +1,201 @@
+{
+  "badge": {
+    "rebuild": "da ricreare"
+  },
+  "strategy": {
+    "label": "Come usare i documenti",
+    "description": "Come i tuoi documenti arrivano all'AI durante una riunione.",
+    "help": "La ricerca locale (RAG) cerca nei tuoi documenti su questo PC e manda solo le parti migliori; la cache di Gemini li carica su Google una volta sola. Se non scegli nessuna delle due, ARK Shoulder manda i documenti interi.",
+    "localRag": {
+      "title": "Ricerca locale (RAG)",
+      "description": "Prepara i documenti sul PC con Ollama, ricerca per significato e per parole"
+    },
+    "geminiCache": {
+      "title": "Cache di Gemini",
+      "description": "Carica i documenti su Gemini una volta, senza nessuna preparazione sul PC"
+    }
+  },
+  "presets": {
+    "title": "Scelte rapide",
+    "subtitle": "Tempo di ricerca previsto per ogni domanda",
+    "label": "Tipo di ricerca",
+    "help": "Imposta in un colpo modo di ricerca, numero di risultati, dimensione dei pezzi e modello di embedding. Le scelte più veloci rispondono prima, quelle più precise trovano di più ma possono richiedere di ricreare l'indice.",
+    "note": "Tempo = embedding della domanda + ricerca nei pezzi. La più veloce usa solo le parole (nessun embedding). Le scelte precise creano pezzi più piccoli e ne recuperano di più, e per questo serve ricreare l'indice.",
+    "fastest": {
+      "label": "La più veloce",
+      "description": "Ricerca solo per parole, nessun embedding al momento della domanda"
+    },
+    "faster": {
+      "label": "Veloce",
+      "description": "Ricerca mista con un modello di embedding piccolo"
+    },
+    "default": {
+      "label": "Normale",
+      "description": "Il miglior equilibrio tra velocità e precisione"
+    },
+    "accurate": {
+      "label": "Precisa",
+      "description": "Più risultati, pezzi più piccoli, copertura migliore"
+    },
+    "most_accurate": {
+      "label": "La più precisa",
+      "description": "Modello grande, pezzi piccoli, il massimo del contesto"
+    }
+  },
+  "connection": {
+    "title": "Collegamento",
+    "connected": "Ollama collegato",
+    "models_one": "({{count}} modello)",
+    "models_other": "({{count}} modelli)",
+    "disconnected": "Ollama non collegato",
+    "startOllama": "Avvia Ollama per usare l'embedding",
+    "modelAvailable": "{{model}} disponibile",
+    "modelMissing": "{{model}} non trovato, scaricalo qui sotto",
+    "embeddingModel": {
+      "label": "Modello di embedding",
+      "help": "Trasforma i tuoi documenti e ogni domanda in codici numerici, così ARK Shoulder può confrontarli, usando Ollama su questo PC. Se lo cambi devi ricreare l'indice."
+    },
+    "test": {
+      "label": "Collegamento a Ollama",
+      "description": "Controlla che Ollama sia acceso e raggiungibile.",
+      "button": "Prova il collegamento",
+      "help": "Controlla che Ollama sia acceso e risponda. Gli embedding li crea Ollama su questo PC, quindi niente viene mandato online."
+    },
+    "pull": {
+      "label": "Download del modello di embedding",
+      "description": "Scarica in Ollama il modello scelto.",
+      "button": "Scarica il modello",
+      "pulling": "Download in corso…",
+      "connecting": "Collegamento…",
+      "help": "Scarica in Ollama il modello di embedding scelto. Serve internet una volta sola e un po' di spazio sul disco."
+    }
+  },
+  "search": {
+    "title": "Impostazioni di ricerca",
+    "topK": {
+      "label": "Risultati da recuperare (top-K)",
+      "option_one": "{{count}} pezzo",
+      "option_other": "{{count}} pezzi",
+      "help": "Quanti brani adatti vanno all'AI insieme alla tua domanda. Più brani coprono di più ma costano più token e la risposta arriva un po' più tardi."
+    },
+    "mode": {
+      "label": "Modo di ricerca",
+      "hybrid": "Misto (consigliato)",
+      "semantic": "Solo per significato",
+      "keyword": "Solo per parole (il più veloce)",
+      "help": "Il misto unisce la ricerca per significato e per parole esatte e va bene per quasi tutti i documenti. Solo per parole è il più veloce ma perde le domande scritte in altro modo; solo per significato può perdere i nomi esatti."
+    }
+  },
+  "index": {
+    "title": "Stato dell'indice",
+    "stale": "Impostazioni cambiate: serve ricreare l'indice",
+    "files": "File letti",
+    "chunks": "Pezzi totali",
+    "tokens": "Token totali",
+    "tokensValue": "~{{k}}k",
+    "lastIndexed": "Ultima lettura",
+    "never": "Mai",
+    "progress": "{{done}}/{{total}} file",
+    "build": {
+      "label": "Prepara i tuoi documenti",
+      "description": "Legge i documenti e li prepara per la ricerca.",
+      "confirm": "Conferma",
+      "required": "Da ricreare",
+      "rebuild": "Ricrea l'indice",
+      "build": "Crea l'indice",
+      "help": "Rilegge i tuoi documenti e aggiorna l'indice di ricerca. Serve dopo aver cambiato il modello di embedding, la dimensione dei pezzi o la sovrapposizione."
+    },
+    "clear": {
+      "label": "Svuota l'indice",
+      "description": "Toglie tutto quello che è stato letto. I tuoi file restano come sono.",
+      "button": "Svuota l'indice",
+      "confirm": "Conferma",
+      "help": "Cancella l'indice di ricerca, così nei documenti non si cerca finché non lo ricrei. I tuoi file originali non vengono toccati."
+    }
+  },
+  "advanced": {
+    "title": "Impostazioni avanzate",
+    "help": "Dimensione dei pezzi, sovrapposizione, soglie e dimensione dei gruppi. I valori normali vanno bene per quasi tutti i documenti.",
+    "tokens_one": "{{count}} token",
+    "tokens_other": "{{count}} token",
+    "chunkSize": {
+      "label": "Dimensione dei pezzi",
+      "low": "128 · preciso",
+      "high": "2048 · ampio",
+      "help": "Quanti token contiene ogni pezzo dell'indice. I pezzi piccoli sono più precisi, quelli grandi tengono più contesto; se lo cambi devi ricreare l'indice."
+    },
+    "overlap": {
+      "label": "Sovrapposizione dei pezzi",
+      "low": "0 · nessuna",
+      "high": "512 · massima continuità",
+      "help": "Token ripetuti tra pezzi vicini, così un'idea non viene tagliata a metà. Più sovrapposizione fa un indice più grande; se la cambi devi ricreare l'indice."
+    },
+    "threshold": {
+      "label": "Soglia di somiglianza",
+      "only": "solo per significato",
+      "low": "0.0 · tutto",
+      "high": "0.9 · severa",
+      "help": "Il punteggio minimo che un brano deve avere per essere usato. Vale solo per la ricerca Solo per significato; nel Misto tienila bassa."
+    },
+    "weight": {
+      "label": "Peso del significato",
+      "only": "solo misto",
+      "readout": "{{semantic}}% significato / {{keyword}}% parole",
+      "low": "0.0 · parole",
+      "high": "1.0 · significato",
+      "help": "L'equilibrio tra significato e parole esatte nella ricerca mista. Più alto favorisce il significato, più basso favorisce nomi e codici."
+    },
+    "url": {
+      "label": "Indirizzo di Ollama",
+      "help": "Dove gira Ollama. Cambialo solo se Ollama usa un'altra porta o gira su un altro computer."
+    },
+    "batch": {
+      "label": "Dimensione dei gruppi",
+      "option_one": "{{count}} pezzo/richiesta",
+      "option_other": "{{count}} pezzi/richiesta",
+      "help": "Quanti pezzi vanno a Ollama per ogni richiesta durante la lettura. Gruppi più grandi leggono più in fretta ma usano più memoria; la velocità di ricerca non cambia."
+    },
+    "reset": {
+      "label": "Valori normali di ricerca",
+      "description": "Rimette ogni impostazione di ricerca al valore normale.",
+      "button": "Ripristina i valori normali",
+      "help": "Rimette ai valori normali le impostazioni dei pezzi, della ricerca e di Ollama. Documenti e indice restano, ma potresti dover ricreare l'indice."
+    }
+  },
+  "meetingNote": {
+    "lead": "Durante le riunioni:",
+    "body": "La trascrizione in diretta viene mandata come finestra di contesto che scorre (si imposta in Impostazioni → Azioni AI), e non viene salvata nell'indice RAG. Il RAG recupera i {{count}} pezzi più adatti dai documenti già preparati. Le due cose vengono messe insieme nel prompt dell'LLM."
+  },
+  "gemini": {
+    "title": "Cache di Gemini",
+    "description": "Carica i tuoi documenti di contesto sui server di Gemini una volta sola. Ogni domanda salta la preparazione sul PC, circa 3-5 s più veloce per risposta sui computer senza scheda grafica.",
+    "active": "Attiva · scade {{time}}",
+    "created": "Cache creata, {{tokens}} token salvati",
+    "cleared": "Cache di Gemini svuotata",
+    "model": {
+      "label": "Modello",
+      "help": "Il modello Gemini che terrà i tuoi documenti. Per approfittarne, le domande devono usare lo stesso modello."
+    },
+    "ttl": {
+      "label": "Durata",
+      "min30": "30 min",
+      "hour1": "1 ora",
+      "hour2": "2 ore",
+      "hour24": "24 ore",
+      "help": "Per quanto tempo Google tiene la cache. Dopo devi crearla di nuovo."
+    },
+    "create": {
+      "label": "Metti in cache i documenti di contesto",
+      "description": "Caricali una volta, così ogni domanda salta la ricerca sul PC.",
+      "button": "Crea la cache dai documenti",
+      "help": "Carica i tuoi documenti di contesto sui server di Google una volta sola. Escono da questo PC, quindi usalo solo per documenti che puoi mandare tranquillamente."
+    },
+    "cached": {
+      "label": "Contesto in cache",
+      "model": "Modello:",
+      "tokens": "Token salvati:",
+      "clear": "Svuota",
+      "help": "I documenti che Google sta tenendo per te adesso. Svuotando cancelli la cache presso Google; puoi ricrearla quando vuoi."
+    }
+  }
+}

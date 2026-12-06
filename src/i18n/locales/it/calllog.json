@@ -1,0 +1,138 @@
+{
+  "panel": {
+    "title": "Registro delle richieste all'AI",
+    "close": "Chiudi",
+    "closeEsc": "Chiudi (Esc)",
+    "closeLabel": "Chiudi il registro delle richieste all'AI",
+    "clearAll": "Svuota tutto",
+    "export": "Esporta",
+    "exportTranscript": "Esporta la trascrizione",
+    "exportTranslatedTxt": "Trascrizione tradotta (.txt)",
+    "exportBilingualTxt": "Trascrizione in due lingue (.txt)",
+    "exportBilingualMd": "Trascrizione in due lingue (.md)",
+    "copyToClipboard": "Copia negli appunti",
+    "copied": "Copiato negli appunti",
+    "exportDownloaded": "File esportato",
+    "exportFailed": "Esportazione non riuscita: {{error}}",
+    "translating": "Traduzione in {{lang}}…",
+    "empty": "Ancora nessuna richiesta all'AI",
+    "noMatch": "Nessuna richiesta corrisponde al filtro",
+    "pickEntry": "Fai clic su una voce per vedere i dettagli"
+  },
+  "help": {
+    "export": "Salva come file la trascrizione tradotta o in due lingue di questa riunione, oppure copiala negli appunti.",
+    "clearAll": "Svuota tutto. Toglie tutte le richieste da questo registro; le risposte nella riunione restano."
+  },
+  "filter": {
+    "all": "Tutte",
+    "assist": "Aiuto",
+    "say": "Cosa dire",
+    "short": "Accorcia",
+    "followUp": "Domande",
+    "recap": "Riepilogo",
+    "ask": "Chiedi",
+    "errors": "Errori"
+  },
+  "stats": {
+    "calls": "Richieste",
+    "avg": "Media",
+    "avgResponse": "Risposta media",
+    "firstWord": "Prima parola",
+    "tokens": "Token",
+    "errors": "Errori"
+  },
+  "source": {
+    "transcript": {
+      "letter": "T",
+      "name": "Trascrizione"
+    },
+    "rag": {
+      "letter": "D",
+      "name": "Brani dai documenti"
+    },
+    "instructions": {
+      "letter": "I",
+      "name": "Istruzioni"
+    },
+    "question": {
+      "letter": "D",
+      "name": "Domanda"
+    }
+  },
+  "entry": {
+    "answeredIn": "Risposta in {{total}}",
+    "answeredInFirst": "Risposta in {{total}} (prime parole dopo {{first}})",
+    "temperature": "Temperatura: {{value}}"
+  },
+  "usage": {
+    "cached": "{{tokens}} dalla cache",
+    "written": "{{tokens}} scritti",
+    "in": "{{tokens}} in entrata",
+    "inCached": "{{tokens}} in entrata ({{cache}})",
+    "out": "{{tokens}} in uscita",
+    "outThinking": "{{tokens}} in uscita ({{thinking}} di ragionamento)"
+  },
+  "prompt": {
+    "view": {
+      "structured": "Ordinata",
+      "raw": "Testo grezzo"
+    },
+    "budget": {
+      "actual": "Effettivi:",
+      "scope": "Ambito:",
+      "sessionPrompt": "Istruzioni di sessione",
+      "sessionPromptNote": "(mandate una volta sola all'inizio della sessione)",
+      "sentThisRequest": "Mandato con questa richiesta",
+      "approx": "≈ {{n}}",
+      "tokens": "Token:",
+      "system": "Sistema",
+      "transcript": "Trascrizione",
+      "rag": "RAG",
+      "estimate": "≈ stima"
+    },
+    "rag": {
+      "chunkCount_one": "{{count}} pezzo",
+      "chunkCount_other": "{{count}} pezzi",
+      "noneRelevant": "0 utili",
+      "title": "PEZZI DAI DOCUMENTI (RAG)",
+      "query": "Ricerca:",
+      "chunkOf": "{{source}} (pezzo {{index}})",
+      "filtered_one": "{{count}} pezzo scartato (sotto la soglia)",
+      "filtered_other": "{{count}} pezzi scartati (sotto la soglia)",
+      "noneFound": "Nessun pezzo utile trovato",
+      "belowThreshold_one": "({{count}} candidato sotto la soglia)",
+      "belowThreshold_other": "({{count}} candidati sotto la soglia)"
+    },
+    "section": {
+      "systemPrompt": "ISTRUZIONI DI SISTEMA",
+      "userMessage": "MESSAGGIO DELL'UTENTE",
+      "response": "RISPOSTA",
+      "responseStreaming": "RISPOSTA (in arrivo…)"
+    },
+    "badge": {
+      "system": "Sistema",
+      "response": "Risposta",
+      "instruction": "Istruzione",
+      "modeInstruction": "Istruzione della modalità",
+      "context": "Contesto",
+      "documentContext": "Contesto dai documenti",
+      "segments_one": "{{count}} parte",
+      "segments_other": "{{count}} parti",
+      "transcript": "Trascrizione",
+      "question": "Domanda",
+      "confidence": "Sicurezza {{percent}}%",
+      "detected": "Riconosciuta",
+      "toShorten": "Da accorciare",
+      "section": "Sezione"
+    },
+    "raw": {
+      "system": "Messaggio di sistema",
+      "user": "Messaggio dell'utente",
+      "response": "Risposta",
+      "streaming": "in arrivo…"
+    },
+    "empty": "(vuoto)",
+    "copySection": "Copia la sezione",
+    "copyFailed": "Non è stato possibile copiare. Prova a selezionare il testo a mano"
+  }
+}

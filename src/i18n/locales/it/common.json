@@ -1,0 +1,92 @@
+{
+  "help": {
+    "about": "Informazioni su {{label}}",
+    "default": "Predefinito: {{value}}",
+    "learnMore": "Scopri di più",
+    "learnMoreAbout": "Scopri di più su {{label}}"
+  },
+  "on": "Acceso",
+  "off": "Spento",
+  "actionNames": {
+    "Assist": "Aiuto",
+    "WhatToSay": "Cosa dire",
+    "Shorten": "Accorcia",
+    "FollowUp": "Domande",
+    "Recap": "Riepilogo",
+    "AskQuestion": "Chiedi",
+    "MeetingSummary": "Riassunto",
+    "ActionItemsExtraction": "Cose da fare",
+    "BookmarkSuggestions": "Segnalibri",
+    "MeetingAsk": "Chiedi sulla riunione",
+    "custom": "Azione personalizzata"
+  },
+  "cancel": "Annulla",
+  "untitled": "Senza titolo",
+  "nameNeeded": "Serve un nome",
+  "renameLabel": "Rinomina {{label}}",
+  "genericError": "Qualcosa è andato storto. Riprova.",
+  "retention": {
+    "keepTooltip": "Mai tolto dalla pulizia automatica",
+    "trash": {
+      "mac": "Cestino",
+      "other": "Cestino"
+    },
+    "count": {
+      "recording_one": "{{n}} registrazione",
+      "recording_other": "{{n}} registrazioni",
+      "transcript_one": "{{n}} trascrizione",
+      "transcript_other": "{{n}} trascrizioni",
+      "line_one": "{{n}} riga",
+      "line_other": "{{n}} righe",
+      "meeting_one": "{{n}} riunione",
+      "meeting_other": "{{n}} riunioni"
+    },
+    "willGo": "Registrazioni da spostare nel {{trash}}: {{recordings}} ({{size}}).",
+    "willDeleteTranscripts": "Trascrizioni da eliminare: {{transcripts}} ({{lines}}). Le riunioni restano, con riassunto, note e cose da fare.",
+    "willDeleteMeetings": "Riunioni da eliminare: {{meetings}}, con trascrizioni e registrazioni ({{size}}). Le registrazioni vanno nel {{trash}}.",
+    "run": {
+      "recordings": "Spostate nel {{trash}}: {{recordings}}",
+      "transcripts": "Eliminate: {{transcripts}}",
+      "meetings": "Eliminate: {{meetings}}",
+      "done": "{{parts}}, come impostato nelle Impostazioni."
+    }
+  },
+  "hues": {
+    "group": "Colore dello spazio di lavoro",
+    "none": "Nessun colore",
+    "violet": "Viola",
+    "orchid": "Orchidea",
+    "magenta": "Magenta",
+    "rose": "Rosa",
+    "clay": "Terracotta",
+    "teal": "Verde acqua",
+    "moss": "Muschio",
+    "stone": "Pietra"
+  },
+  "language": {
+    "autoDetect": "Riconosci da solo",
+    "autoShort": "Auto"
+  },
+  "llm": {
+    "custom": "Personalizzato"
+  },
+  "contextMenu": {
+    "label": "Menu",
+    "cut": "Taglia",
+    "copy": "Copia",
+    "paste": "Incolla",
+    "selectAll": "Seleziona tutto"
+  },
+  "secretStore": {
+    "in": {
+      "windows": "in Gestione credenziali di Windows",
+      "mac": "nel Portachiavi di macOS",
+      "linux": "nel portachiavi del sistema (Secret Service)"
+    },
+    "from": {
+      "windows": "da Gestione credenziali di Windows",
+      "mac": "dal Portachiavi di macOS",
+      "linux": "dal portachiavi del sistema (Secret Service)"
+    }
+  }
+}

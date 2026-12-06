@@ -1,0 +1,348 @@
+{
+  "container": {
+    "loading": "Carico la riunione…",
+    "notFound": "Riunione non trovata",
+    "demoNotFound": "Riunione di prova non trovata",
+    "loadFailed": "Non riesco a caricare la riunione",
+    "goBack": "Torna indietro",
+    "removedByCleanup": "Questa riunione è stata tolta dalla pulizia che hai impostato nelle Impostazioni",
+    "speakerSaveFailed": "Non riesco a salvare il nome di chi parla",
+    "noTranscriptToAsk": "Questa riunione non ha una trascrizione su cui fare domande",
+    "regenerate": {
+      "title": "Rifare il riassunto?",
+      "body": "Sei passato a \"{{label}}\". Il riassunto era stato scritto dalla trascrizione che avevi prima.",
+      "confirm": "Rifai il riassunto",
+      "cancel": "Non ora"
+    },
+    "privateAsk": {
+      "cancel": "Annulla",
+      "ai": {
+        "title": "Mandare questa riunione privata all'IA?",
+        "body": "Questa riunione è tenuta fuori dall'IA. Se continui, il suo testo viene mandato a {{service}} solo questa volta. La riunione resta privata.",
+        "confirm": "Manda solo questa volta"
+      },
+      "translate": {
+        "title": "Tradurre questa riunione privata?",
+        "body": "Questa riunione è tenuta fuori dall'IA. Se continui, il suo testo viene mandato a {{service}} per essere tradotto. La riunione resta privata.",
+        "confirm": "Traduci"
+      },
+      "speech": {
+        "title": "Mandare questa registrazione privata a un servizio cloud?",
+        "body": "Questa riunione è tenuta fuori dall'IA. Se continui, la sua registrazione viene caricata su {{service}} per essere trasformata in testo. La riunione resta privata.",
+        "confirm": "Carica e trascrivi"
+      },
+      "export": {
+        "title": "Salvare questa riunione privata dove l'IA può leggerla?",
+        "body": "Questa riunione è tenuta fuori dall'IA, ma la stai salvando nella cartella della libreria \"{{service}}\", che le tue chat con l'IA leggono. Tutto quello che c'è nel file può essere mandato a un modello IA.",
+        "confirm": "Salva qui"
+      }
+    }
+  },
+  "units": {
+    "ms": "{{ms}}ms",
+    "perMinute": "{{value}}/min"
+  },
+  "header": {
+    "back": "Torna indietro",
+    "saveTitle": "Salva il titolo",
+    "cancelEditing": "Annulla la modifica",
+    "segments_one": "{{count}} parte",
+    "segments_other": "{{count}} parti",
+    "inProgress": "In corso",
+    "keep": "Tieni",
+    "kept": "Tenuta",
+    "keepFailed": "Non riesco a tenere questa riunione. Riprova.",
+    "unpinFailed": "Non riesco a sbloccare questa riunione. Riprova.",
+    "stats": {
+      "duration": "Durata",
+      "words": "Parole",
+      "pace": "Ritmo",
+      "you": "Tu",
+      "them": "Altri",
+      "ai": "IA",
+      "latency": "Ritardo"
+    },
+    "aiPrivate": "Tieni fuori dall'IA",
+    "aiPrivateHelp": "Non viene mai mandata all'IA da sola. Se avvii qualcosa che ha bisogno dell'IA, ARK Shoulder prima te lo chiede. Vale per le domande sulla riunione, il riassunto, le cose da fare, i suggerimenti di segnalibri e di memoria, l'aggiornamento delle note, la traduzione e la trascrizione della registrazione con un servizio cloud. Te lo chiede anche se la salvi in una cartella della libreria che le tue chat con l'IA leggono. Le chat dello spazio di lavoro, i riassunti automatici, i suggerimenti automatici di memoria e le altre app di IA non la usano mai. Puoi comunque cercarla su questo PC.",
+    "aiPrivateFailed": "Non riesco a cambiare Tieni fuori dall'IA: {{error}}",
+    "aiPrivateLiveTip": "Puoi tenere una riunione fuori dall'IA quando è finita."
+  },
+  "tabs": {
+    "sections": "Sezioni della riunione",
+    "transcript": "Trascrizione",
+    "summary": "Riassunto",
+    "notes": "Note",
+    "ask": "Chiedi",
+    "aiLog": "Registro IA",
+    "speakers": "Persone",
+    "actions": "Cose da fare",
+    "bookmarks": "Segnalibri",
+    "aiActions": "Azioni IA",
+    "ai": "IA",
+    "menu": {
+      "writingSummary": "Sto scrivendo il riassunto",
+      "regenerateSummary": "Rifai il riassunto",
+      "generateSummary": "Scrivi il riassunto",
+      "findingActions": "Cerco le cose da fare",
+      "extractActions": "Trova le cose da fare",
+      "findingBookmarks": "Cerco i segnalibri",
+      "suggestBookmarks": "Suggerisci segnalibri",
+      "help": {
+        "summary": "Scrive il riassunto di questa riunione con il tuo modello IA. Manda la trascrizione a quel modello.",
+        "actions": "Trova le cose da fare di questa riunione con il tuo modello IA. Manda la trascrizione a quel modello.",
+        "bookmarks": "Suggerisce segnalibri per i momenti importanti di questa riunione con il tuo modello IA. Manda la trascrizione a quel modello."
+      }
+    }
+  },
+  "export": {
+    "button": "Esporta",
+    "meeting": "Esporta la riunione",
+    "options": "Opzioni di esportazione",
+    "exportAs": "Esporta come",
+    "formattedFor": "Formattato per {{scenario}}",
+    "formats": {
+      "markdown": {
+        "label": "Markdown",
+        "description": "Trascrizione completa + riassunto"
+      },
+      "srt": {
+        "label": "Sottotitoli SRT",
+        "description": "File di sottotitoli con i tempi"
+      },
+      "vtt": {
+        "label": "Sottotitoli WebVTT",
+        "description": "Sottotitoli con i tempi per i lettori web"
+      },
+      "json": {
+        "label": "JSON",
+        "description": "Esportazione di dati strutturati"
+      }
+    },
+    "scenarioFormats": {
+      "studyNotes": "Appunti di studio",
+      "meetingMinutes": "Verbale della riunione"
+    }
+  },
+  "summary": {
+    "generating": "Sto scrivendo il riassunto…",
+    "cancel": "Annulla",
+    "aiGenerated": "Scritto dall'IA",
+    "copy": "Copia",
+    "export": "Esporta",
+    "none": "Ancora nessun riassunto",
+    "noneHint": "ARK Shoulder scrive un riassunto dalla trascrizione con il tuo modello IA",
+    "copied": "Copiato negli appunti",
+    "copyFailed": "Non riesco a copiare negli appunti",
+    "summarize": "Riassumi",
+    "tryAgain": "Riprova",
+    "autoFailed": "Non è stato possibile scrivere il riassunto: {{reason}}"
+  },
+  "notes": {
+    "title": "Note",
+    "copyAsMarkdown": "Copia come Markdown",
+    "copied": "Note copiate",
+    "saveAsFile": "Salva come file",
+    "fileName": "Note di {{title}}",
+    "fileNameFallback": "riunione",
+    "markdownFilter": "Markdown",
+    "state": "Stato delle note",
+    "updating": "Aggiorno",
+    "update": "Aggiorna le note",
+    "keepGoing": "Continua",
+    "notUpdated": "Non aggiornate",
+    "failed": "Non ha funzionato",
+    "loading": "Carico le note",
+    "nothingTitle": "Niente da annotare",
+    "noneTitle": "Nessuna nota per questa riunione",
+    "noneBody": "Accendi le note in diretta nella finestra della riunione: vengono salvate qui, pronte da modificare ed esportare."
+  },
+  "ask": {
+    "placeholder": "Chiedi qualcosa su questa riunione…",
+    "label": "Chiedi su questa riunione",
+    "stopAnswer": "Ferma la risposta",
+    "stop": "Ferma",
+    "send": "Manda la domanda",
+    "waitForTask": "Aspetta che finisca il lavoro dell'IA in corso",
+    "hint": "Invio per mandare · Shift+Invio per andare a capo",
+    "emptyTitle": "Chiedi quello che vuoi su questa riunione",
+    "emptyBody": "Domande e risposte vengono salvate con la riunione.",
+    "suggestions": {
+      "decided": "Cosa si è deciso?",
+      "openQuestions": "Quali domande restano aperte?",
+      "whoDoesWhat": "Chi si è impegnato a fare cosa?"
+    },
+    "loading": "Carico la conversazione…",
+    "loadError": "Non riesco a caricare le domande precedenti: {{error}}",
+    "loadingSources": "Carico le tue fonti…",
+    "thinking": "Ci penso…",
+    "stopped": "Fermata · non salvata",
+    "session": {
+      "starting": "Avvio la sessione…",
+      "ready": "Pronto",
+      "error": "Sessione non disponibile"
+    }
+  },
+  "aiLog": {
+    "none": "Nessuna richiesta all'IA",
+    "askThisMeeting": "Chiedi a questa riunione"
+  },
+  "bookmarks": {
+    "none": "Ancora nessun segnalibro",
+    "noneHint": "Puoi aggiungere segnalibri dalla scheda Trascrizione",
+    "analyzing": "Sto analizzando…",
+    "suggestAll": "Suggerisci segnalibri",
+    "suggest": "Suggerisci",
+    "count_one": "{{count}} segnalibro",
+    "count_other": "{{count}} segnalibri",
+    "aiSuggestions": "Suggerimenti dell'IA",
+    "acceptAll": "Accetta tutti",
+    "accept": "Accetta il suggerimento",
+    "dismiss": "Scarta il suggerimento",
+    "goTo": "Vai a questo momento nella trascrizione",
+    "notePlaceholder": "Aggiungi una nota…",
+    "clickToEdit": "Fai clic per modificare la nota",
+    "noNote": "Nessuna nota. Fai clic per aggiungerla",
+    "editNote": "Modifica la nota",
+    "delete": "Elimina il segnalibro",
+    "updateFailed": "Non riesco ad aggiornare la nota del segnalibro",
+    "deleteFailed": "Non riesco a eliminare il segnalibro"
+  },
+  "actions": {
+    "doubleClickEdit": "Doppio clic per modificare",
+    "seek": "Vai a questo momento",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "saveEdit": "Salva la modifica",
+    "cancelEdit": "Annulla la modifica",
+    "markIncomplete": "Segna come da fare",
+    "markComplete": "Segna come fatta",
+    "saveFailed": "Non riesco a salvare la modifica",
+    "deleteFailed": "Non riesco a eliminare",
+    "reorderFailed": "Non riesco a riordinare",
+    "copiedToast": "Cose da fare copiate negli appunti",
+    "exportHeading": "# Cose da fare: {{title}}",
+    "confirmReplace_one": "Questo sostituirà {{count}} cosa da fare già presente. Continuare?",
+    "confirmReplace_other": "Questo sostituirà {{count}} cose da fare già presenti. Continuare?",
+    "replaceTitle": "Sostituire le cose da fare?",
+    "replaceConfirm": "Sostituisci",
+    "analyzing": "Sto analizzando la trascrizione…",
+    "extractingHint": "Cerco cose da fare, incarichi e cose da riprendere",
+    "cancel": "Annulla",
+    "tryAgain": "Riprova",
+    "completed": "{{done}} fatte su {{total}}",
+    "copy": "Copia",
+    "copyTip": "Copia le cose da fare negli appunti",
+    "reextract": "Cerca di nuovo",
+    "reextractTip": "Cerca di nuovo le cose da fare",
+    "emptyTitle": "Trova le cose da fare",
+    "emptyBody": "L'IA legge tutta la trascrizione per trovare cose da fare, incarichi e cose da riprendere",
+    "extractTip": {
+      "noTranscript": "Nessuna trascrizione",
+      "configureLlm": "Imposta il modello IA",
+      "waitForAi": "Aspetta l'IA",
+      "ready": "Trova le cose da fare"
+    }
+  },
+  "translations": {
+    "title": "Traduzioni",
+    "coverage": "{{done}} / {{total}}",
+    "inline": "Nel testo",
+    "hover": "Al passaggio",
+    "retranslate": "Traduci di nuovo {{n}} non corrispondenti",
+    "hide": "Nascondi le traduzioni",
+    "show": "Mostra le traduzioni"
+  },
+  "help": {
+    "export": "Salva questa riunione come file Markdown, di sottotitoli o JSON.",
+    "generateSummary": "Scrive un riassunto di questa riunione con il tuo modello IA.",
+    "aiActions": "Scrive un riassunto, trova le cose da fare o suggerisce segnalibri, tutto dalla trascrizione.",
+    "ask": "Manda la tua domanda su questa riunione al tuo modello IA. La risposta viene salvata con la riunione.",
+    "stop": "Ferma la risposta. Quello che è stato scritto finora non viene salvato.",
+    "bookmarkSuggest": "Chiede al tuo modello IA di scegliere i momenti da segnare. Scegli tu quali tenere.",
+    "bookmarkAccept": "Aggiunge questo momento ai tuoi segnalibri.",
+    "bookmarkDismiss": "Toglie questo suggerimento. Non viene aggiunto niente.",
+    "bookmarkDelete": "Toglie questo segnalibro. La riga della trascrizione resta.",
+    "tryAgainSummary": "Scrive di nuovo il riassunto dalla trascrizione. Non riprova niente da solo."
+  },
+  "speakersTab": {
+    "saveName": "Salva il nome",
+    "cancel": "Annulla",
+    "rename": "Rinomina {{name}}",
+    "originally": "In origine {{id}}",
+    "talkTime": "{{time}} di parlato",
+    "segments_one": "{{formatted}} parte",
+    "segments_other": "{{formatted}} parti",
+    "words_one": "{{formatted}} parola",
+    "words_other": "{{formatted}} parole",
+    "microphone": "Microfono",
+    "systemAudio": "Suono del PC",
+    "emptyTitle": "Nessun dato sulle persone",
+    "emptyBody": "I dati su chi parla compaiono dopo le riunioni in cui si distinguono le voci",
+    "header_one": "{{count}} persona",
+    "header_other": "{{count}} persone",
+    "people": {
+      "maybe": "{{name}}?",
+      "maybeHelp": "Questa voce somiglia a {{name}}, ma non abbastanza per esserne sicuri.",
+      "yes": "Sì, è {{name}}",
+      "no": "No, non è {{name}}",
+      "recognized": "Nome dato da una voce che ARK Shoulder ricorda. Rinominala se è sbagliato.",
+      "same": "È lo stesso {{name}} di {{meeting}}?",
+      "sameBefore": "È lo stesso {{name}} di prima?",
+      "candidateHelp": "Collega questa persona a {{name}}. La sua voce aiuterà a riconoscerla la prossima volta.",
+      "candidateMeta": "{{meeting}}, {{date}}",
+      "newPerson": "Persona nuova",
+      "newPersonHelp": "È un altro {{name}}. Viene aggiunta una persona nuova.",
+      "which": "Quale {{name}}?",
+      "dismiss": "Annulla il cambio di nome",
+      "remember": "Ricordare la voce di {{name}}?",
+      "rememberHelp": "Salva su questo PC una breve impronta della voce di {{name}}, così le altre riunioni possono riconoscerla. Non viene mai mandata da nessuna parte.",
+      "rememberYes": "Ricorda",
+      "update": "Aggiornare la voce di {{name}} con questa riunione?",
+      "updateHelp": "Aggiunge la voce di questa riunione a quello che ARK Shoulder sa di {{name}}. Si tengono fino a 8 voci per persona.",
+      "updateYes": "Aggiorna",
+      "notNow": "Non ora",
+      "notNowHelp": "Tiene il nome e non impara niente.",
+      "noPrint": "ARK Shoulder non ha ancora una voce per questa persona in questa riunione.",
+      "findVoice": "Trova questa voce",
+      "findVoiceHelp": "Ascolta la registrazione su questo PC e riconosce le voci di questa riunione. Niente esce da questo PC.",
+      "finding": "Cerco questa voce",
+      "notFound": "ARK Shoulder non ha trovato questa voce nella registrazione."
+    }
+  },
+  "findSpeakers": {
+    "title": "Distingui chi parla",
+    "description": "Ascolta la registrazione su questo PC e dà a ogni voce una persona.",
+    "descriptionVoices": "Questa riunione ha già le persone. ARK Shoulder può imparare le loro voci su questo PC per abbinarle alle persone a cui hai dato un nome.",
+    "action": "Trova chi parla",
+    "actionVoices": "Abbina le voci",
+    "tip": "Distingue le voci della registrazione su questo PC. Il risultato è una nuova trascrizione in Versioni, così puoi tornare indietro.",
+    "tipVoices": "Impara la voce di ogni persona su questo PC e la abbina alle persone a cui hai dato un nome. La trascrizione non cambia.",
+    "help": "Funziona su questo PC con il modello delle voci, quindi la registrazione non esce mai da qui. Le righe delle altre persone ricevono chi parla. Le tue righe, le persone a cui hai dato un nome e le righe che hai cambiato restano come sono. Il risultato viene salvato come nuova trascrizione in Versioni.",
+    "helpVoices": "Funziona su questo PC. La trascrizione tiene le sue persone. Vengono solo riconosciute le loro voci, così si possono abbinare alle persone a cui hai dato un nome.",
+    "working": "Cerco chi parla",
+    "stopped": "La ricerca di chi parla si è fermata",
+    "cancel": "Annulla",
+    "cancelTip": "Si ferma subito. Non viene salvato niente.",
+    "retry": "Riprova",
+    "retryTip": "Riprova dall'inizio.",
+    "remove": "Togli",
+    "removeTip": "Lo toglie dall'elenco.",
+    "resultNew": "Persone trovate. La nuova trascrizione è in uso, e quella di prima resta in Versioni.",
+    "resultNewKept": "Persone trovate. La nuova trascrizione è salvata in Versioni. Passa a quella per usarla.",
+    "resultVoices": "Voci riconosciute. Sono abbinate alle persone a cui hai dato un nome.",
+    "resultSingle": "In questa registrazione è stata trovata una sola voce, quindi non è cambiato niente.",
+    "resultNothing": "Non c'era niente da cambiare."
+  },
+  "recognize": {
+    "title": "Riconosci le persone",
+    "description": "Riconosce la voce di ogni persona su questo PC e la abbina alle persone a cui hai dato un nome.",
+    "action": "Riconosci le persone",
+    "tip": "Abbina le voci di questa riunione alle persone a cui hai dato un nome. Le persone che hai già nominato tengono il loro nome.",
+    "help": "Funziona su questo PC con il modello delle voci, quindi la registrazione non esce mai da qui. Le voci di questa riunione vengono abbinate alle persone a cui hai dato un nome prima. Le persone che hai già nominato tengono il loro nome. Se la riunione non ha ancora le persone, ARK Shoulder le distingue e salva il risultato come nuova trascrizione in Versioni.",
+    "offReason": "Per usarlo accendi \"Riconosci le persone a cui ho dato un nome\" nelle Impostazioni.",
+    "openSettings": "Apri le Impostazioni",
+    "openSettingsTip": "Apre le Impostazioni, dove puoi accendere \"Riconosci le persone a cui ho dato un nome\".",
+    "working": "Riconosco le persone",
+    "stopped": "Il riconoscimento delle persone si è fermato"
+  }
+}
