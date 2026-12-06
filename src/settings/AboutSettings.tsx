@@ -165,7 +165,7 @@ export function AboutSettings() {
     { id: "github", icon: <GithubMark className="h-4 w-4 text-muted-foreground" />, url: GITHUB_URL },
     { id: "changelog", icon: <FileText className="h-4 w-4 text-muted-foreground" aria-hidden />, url: `${GITHUB_URL}/blob/main/CHANGELOG.md` },
     { id: "issue", icon: <AlertCircle className="h-4 w-4 text-muted-foreground" aria-hidden />, url: `${GITHUB_URL}/issues/new/choose` },
-    { id: "docs", icon: <HelpCircle className="h-4 w-4 text-muted-foreground" aria-hidden />, url: `${GITHUB_URL}/tree/main/docs/user-guide` },
+    { id: "docs", icon: <HelpCircle className="h-4 w-4 text-muted-foreground" aria-hidden />, url: `${GITHUB_URL}#readme` },
   ];
 
   return (

@@ -33,6 +33,7 @@ pub mod meeting_detect;
 pub mod meeting_title;
 pub mod retention;
 pub mod export_file;
+pub mod extension;
 pub mod idle_unload;
 pub mod login_item;
 pub mod net;

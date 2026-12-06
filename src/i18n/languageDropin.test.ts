@@ -375,25 +375,5 @@ describe("npm run i18n:status", () => {
   });
 });
 
-describe("the contributor guide", () => {
-  const guide = fs.readFileSync(path.join(REPO, "docs", "contributing-translations.md"), "utf8");
-  const scripts = JSON.parse(fs.readFileSync(path.join(REPO, "package.json"), "utf8")).scripts as Record<string, string>;
-
-  it("uses no em or en dashes", () => {
-    expect(guide).not.toMatch(/[–—]/);
-  });
-
-  it("only names npm scripts that exist", () => {
-    const named = [...guide.matchAll(/npm run ([a-z0-9:-]+)/g)].map((m) => m[1]);
-    expect(named.length).toBeGreaterThan(3);
-    for (const n of named) expect(scripts[n], `npm run ${n}`).toBeTruthy();
-  });
-
-  it("is linked from the README and CONTRIBUTING.md, and its own links resolve", () => {
-    expect(fs.readFileSync(path.join(REPO, "README.md"), "utf8")).toContain("docs/contributing-translations.md");
-    expect(fs.readFileSync(path.join(REPO, "CONTRIBUTING.md"), "utf8")).toContain("docs/contributing-translations.md");
-    for (const m of guide.matchAll(/\]\((?!https?:)([^)#]+)(#[^)]*)?\)/g)) {
-      expect(fs.existsSync(path.join(REPO, "docs", m[1])), m[1]).toBe(true);
-    }
-  });
-});
+// ARK Shoulder: the upstream contributor guide (docs/contributing-translations.md) was
+// removed with the other NexQ community docs, so its checks are gone too.
