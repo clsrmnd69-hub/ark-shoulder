@@ -31,7 +31,7 @@
         "large": {
           "name": "Parakeet TDT 0.6B v3",
           "detail": "465 MB, 25 Sprachen, am genauesten",
-          "help": "Die beste Genauigkeit, die NexQ auf diesem PC bietet. Es braucht etwa 750 MB Arbeitsspeicher für jede Seite, solange ein Meeting läuft."
+          "help": "Die beste Genauigkeit, die ARK Shoulder auf diesem PC bietet. Es braucht etwa 750 MB Arbeitsspeicher für jede Seite, solange ein Meeting läuft."
         },
         "small": {
           "name": "Kleiner: Parakeet 110M",
@@ -113,7 +113,7 @@
   },
   "ready": {
     "title": "Alles bereit!",
-    "subtitle": "NexQ ist bereit, Ihr KI-Meeting-Assistent zu sein.",
+    "subtitle": "ARK Shoulder ist bereit, Ihr KI-Meeting-Assistent zu sein.",
     "consent": "Prüfen Sie, ob es in Ihrem Gespräch erlaubt ist, und informieren Sie die Beteiligten, wenn Sie sie transkribieren oder aufnehmen.",
     "audioHeading": "Audiokonfiguration",
     "you": "Ich:",
@@ -157,7 +157,7 @@
   },
   "audio": {
     "title": "Audioeinrichtung",
-    "intro": "Wählen Sie, wo NexQ auf Sie und auf die andere Seite hört.",
+    "intro": "Wählen Sie, wo ARK Shoulder auf Sie und auf die andere Seite hört.",
     "smartDetect": "Quellen intelligent erkennen",
     "smartDetectHelp": "Hört kurz auf jedes Gerät und wählt die mit Ton. Es hört nur auf diesem PC zu und behält nichts.",
     "scanning": "Geräte werden gesucht…",
@@ -196,14 +196,14 @@
     "help": {
       "ollama": "Führt das Modell über Ollama auf diesem PC aus. Ihre Fragen und der Meeting-Text verlassen diesen PC nie.",
       "lm_studio": "Führt das Modell über LM Studio auf diesem PC aus. Ihre Fragen und der Meeting-Text verlassen diesen PC nie.",
-      "agent": "Nutzt das bereits auf diesem PC vorhandene {{name}} mit dem Konto, mit dem Sie sich dort angemeldet haben. NexQ sieht Ihre Anmeldung nie.",
+      "agent": "Nutzt das bereits auf diesem PC vorhandene {{name}} mit dem Konto, mit dem Sie sich dort angemeldet haben. ARK Shoulder sieht Ihre Anmeldung nie.",
       "anthropic": "Sendet Ihre Fragen und den Meeting-Text für eine Antwort an die Server von Anthropic. Braucht Ihren eigenen Anthropic-API-Schlüssel.",
       "openai": "Sendet Ihre Fragen und den Meeting-Text für eine Antwort an die Server von OpenAI. Braucht Ihren eigenen OpenAI-API-Schlüssel.",
       "groq": "Sendet Ihre Fragen und den Meeting-Text für eine Antwort an die Server von Groq. Braucht Ihren eigenen Groq-API-Schlüssel.",
       "grok": "Sends your questions and the meeting text to xAI's servers for an answer. You need your own xAI API key."
     },
     "apiKey": "API-Schlüssel",
-    "apiKeyHelp": "Ihr Schlüssel für diesen Anbieter. NexQ bewahrt ihn {{store}} auf diesem PC auf und sendet ihn nur an diesen Anbieter.",
+    "apiKeyHelp": "Ihr Schlüssel für diesen Anbieter. ARK Shoulder bewahrt ihn {{store}} auf diesem PC auf und sendet ihn nur an diesen Anbieter.",
     "showKey": "API-Schlüssel anzeigen",
     "hideKey": "API-Schlüssel ausblenden",
     "keyStored": "Gespeichert {{store}} auf diesem PC",
@@ -217,13 +217,13 @@
     "useAgent": "{{name}} verwenden",
     "useAgentHelp": "Macht {{name}} zu Ihrer KI. Es nutzt die Anmeldung, die Sie dafür bereits auf diesem PC haben.",
     "openTerminal": "Terminal zum Anmelden öffnen",
-    "openTerminalHelp": "Öffnet ein Terminal, in dem Sie sich bei {{name}} anmelden. NexQ sieht nicht, was Sie dort eingeben.",
+    "openTerminalHelp": "Öffnet ein Terminal, in dem Sie sich bei {{name}} anmelden. ARK Shoulder sieht nicht, was Sie dort eingeben.",
     "checkAgain": "Erneut prüfen",
     "checkAgainHelp": "Sucht erneut nach {{name}} und Ihrer Anmeldung, zum Beispiel nachdem Sie sich angemeldet haben.",
     "fastModel": "Schnelles Modell",
-    "fastModelHelp": "Das Modell für schnelle Antworten, während das Meeting läuft. Sie wählen es aus, NexQ wählt nie selbst eines.",
+    "fastModelHelp": "Das Modell für schnelle Antworten, während das Meeting läuft. Sie wählen es aus, ARK Shoulder wählt nie selbst eines.",
     "deepModel": "Gründliches Modell",
-    "deepModelHelp": "Das Modell für längere, langsamere Antworten wie Zusammenfassungen. Sie wählen es aus, NexQ wählt nie selbst eines.",
+    "deepModelHelp": "Das Modell für längere, langsamere Antworten wie Zusammenfassungen. Sie wählen es aus, ARK Shoulder wählt nie selbst eines.",
     "pickModel": "Modell auswählen",
     "localDetected": "Lokales LLM erkannt",
     "ollamaRunning_one": "Ollama läuft mit {{count}} Modell.",
@@ -249,9 +249,9 @@
       "loggedIn": "Ihre Anmeldung bei {{name}}",
       "loggedInEmail": "Ihre Anmeldung bei {{name}} ({{email}})",
       "foundLogIn": "{{name}} gefunden. Melden Sie sich an, um es zu nutzen.",
-      "note": "Nutzt Ihre eigene Anmeldung bei {{name}} auf diesem PC. NexQ sieht Ihre Zugangsdaten nie.",
-      "noteOpencode": "Nutzt die Anbieterkonten oder Schlüssel, die Sie OpenCode auf diesem PC gegeben haben. NexQ sieht Ihre Zugangsdaten nie.",
-      "pickTiers": "Angemeldet, aber nicht bereit: Wählen Sie für jede Stufe ein Modell. NexQ wählt nie selbst eines.",
+      "note": "Nutzt Ihre eigene Anmeldung bei {{name}} auf diesem PC. ARK Shoulder sieht Ihre Zugangsdaten nie.",
+      "noteOpencode": "Nutzt die Anbieterkonten oder Schlüssel, die Sie OpenCode auf diesem PC gegeben haben. ARK Shoulder sieht Ihre Zugangsdaten nie.",
+      "pickTiers": "Angemeldet, aber nicht bereit: Wählen Sie für jede Stufe ein Modell. ARK Shoulder wählt nie selbst eines.",
       "loadingModels": "Modelle werden geladen…",
       "noModels": "OpenCode hat keine Modelle aufgelistet. {{hint}}",
       "isYourProvider": "{{name}} ist Ihr KI-Anbieter",
@@ -264,10 +264,10 @@
     "contextSize": "({{size}}K ctx)",
     "tip": "Tipp:",
     "tipLocal": "Für Datenschutz und Geschwindigkeit empfehlen wir Ollama mit llama3.2. Ihre Gespräche verlassen Ihren Rechner nie.",
-    "tipCloud": "Für die besten Ergebnisse empfehlen wir Anthropic Claude. Für lokalen Datenschutz installieren Sie Ollama und starten Sie es vor NexQ."
+    "tipCloud": "Für die besten Ergebnisse empfehlen wir Anthropic Claude. Für lokalen Datenschutz installieren Sie Ollama und starten Sie es vor ARK Shoulder."
   },
   "welcome": {
-    "title": "Willkommen bei NexQ",
+    "title": "Willkommen bei ARK Shoulder",
     "intro": "Richten wir Ihren KI-Meeting-Assistenten ein. Das dauert nur eine Minute.",
     "audioDevices": "Audiogeräte",
     "microphones_one": "{{count}} Mikrofon",

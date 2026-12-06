@@ -31,7 +31,7 @@
         "large": {
           "name": "Parakeet TDT 0.6B v3",
           "detail": "465 MB、25言語、最高精度",
-          "help": "このPCでNexQが提供する最高の精度です。会議の実行中は、各側で約750 MBのメモリーが必要です。"
+          "help": "このPCでARK Shoulderが提供する最高の精度です。会議の実行中は、各側で約750 MBのメモリーが必要です。"
         },
         "small": {
           "name": "小：Parakeet 110M",
@@ -113,7 +113,7 @@
   },
   "ready": {
     "title": "準備が整いました",
-    "subtitle": "NexQを、AI会議アシスタントとして使う準備ができました。",
+    "subtitle": "ARK Shoulderを、AI会議アシスタントとして使う準備ができました。",
     "consent": "通話で許可されているかを確認し、文字起こしや録音をするときは、参加者に伝えてください。",
     "audioHeading": "音声の構成",
     "you": "自分：",
@@ -157,7 +157,7 @@
   },
   "audio": {
     "title": "音声のセットアップ",
-    "intro": "NexQが、自分と相手側の音声をどこで聞き取るかを選びます。",
+    "intro": "ARK Shoulderが、自分と相手側の音声をどこで聞き取るかを選びます。",
     "smartDetect": "ソースをスマート検出",
     "smartDetectHelp": "各デバイスを少しの間聞き取り、音のあるものを選びます。聞き取りはこのPC上だけで行われ、何も保持されません。",
     "scanning": "デバイスをスキャンしています…",
@@ -196,14 +196,14 @@
     "help": {
       "ollama": "Ollamaを通じて、このPC上でモデルを実行します。質問と会議のテキストが、このPCの外に出ることはありません。",
       "lm_studio": "LM Studioを通じて、このPC上でモデルを実行します。質問と会議のテキストが、このPCの外に出ることはありません。",
-      "agent": "このPCにすでにある{{name}}を、そこでログインしたアカウントで使用します。NexQがログイン情報を見ることはありません。",
+      "agent": "このPCにすでにある{{name}}を、そこでログインしたアカウントで使用します。ARK Shoulderがログイン情報を見ることはありません。",
       "anthropic": "質問と会議のテキストを、Anthropicのサーバーに送信して、回答を得ます。ご自身のAnthropic APIキーが必要です。",
       "openai": "質問と会議のテキストを、OpenAIのサーバーに送信して、回答を得ます。ご自身のOpenAI APIキーが必要です。",
       "groq": "質問と会議のテキストを、Groqのサーバーに送信して、回答を得ます。ご自身のGroq APIキーが必要です。",
       "grok": "Sends your questions and the meeting text to xAI's servers for an answer. You need your own xAI API key."
     },
     "apiKey": "APIキー",
-    "apiKeyHelp": "このプロバイダー用のキーです。NexQはこのPCの{{store}}に保存し、そのプロバイダーにのみ送信します。",
+    "apiKeyHelp": "このプロバイダー用のキーです。ARK ShoulderはこのPCの{{store}}に保存し、そのプロバイダーにのみ送信します。",
     "showKey": "APIキーを表示",
     "hideKey": "APIキーを非表示",
     "keyStored": "このPCの{{store}}に保存済み",
@@ -217,13 +217,13 @@
     "useAgent": "{{name}}を使用",
     "useAgentHelp": "{{name}}をAIにします。このPCにある既存のログインを使用します。",
     "openTerminal": "ターミナルを開いてログイン",
-    "openTerminalHelp": "{{name}}にログインするターミナルを開きます。NexQは、そこで入力した内容を見ることはありません。",
+    "openTerminalHelp": "{{name}}にログインするターミナルを開きます。ARK Shoulderは、そこで入力した内容を見ることはありません。",
     "checkAgain": "もう一度確認",
     "checkAgainHelp": "{{name}}とログインをもう一度探します。たとえば、ログインした後に使います。",
     "fastModel": "高速モデル",
-    "fastModelHelp": "会議中にすばやく回答するためのモデルです。自分で選択します。NexQが勝手に選ぶことはありません。",
+    "fastModelHelp": "会議中にすばやく回答するためのモデルです。自分で選択します。ARK Shoulderが勝手に選ぶことはありません。",
     "deepModel": "高精度モデル",
-    "deepModelHelp": "要約など、時間をかけた長い回答のためのモデルです。自分で選択します。NexQが勝手に選ぶことはありません。",
+    "deepModelHelp": "要約など、時間をかけた長い回答のためのモデルです。自分で選択します。ARK Shoulderが勝手に選ぶことはありません。",
     "pickModel": "モデルを選択",
     "localDetected": "ローカルLLMを検出しました",
     "ollamaRunning_other": "Ollamaが実行中です（モデル{{count}}個）。",
@@ -246,9 +246,9 @@
       "loggedIn": "{{name}}のログイン",
       "loggedInEmail": "{{name}}のログイン（{{email}}）",
       "foundLogIn": "{{name}}が見つかりました。使うにはログインしてください。",
-      "note": "このPCにある、ご自身の{{name}}のログインを使用します。NexQが認証情報を見ることはありません。",
-      "noteOpencode": "このPCでOpenCodeに渡した、プロバイダーのアカウントまたはキーを使用します。NexQが認証情報を見ることはありません。",
-      "pickTiers": "ログイン済みですが、準備ができていません。各レベルのモデルを選択してください。NexQが勝手に選ぶことはありません。",
+      "note": "このPCにある、ご自身の{{name}}のログインを使用します。ARK Shoulderが認証情報を見ることはありません。",
+      "noteOpencode": "このPCでOpenCodeに渡した、プロバイダーのアカウントまたはキーを使用します。ARK Shoulderが認証情報を見ることはありません。",
+      "pickTiers": "ログイン済みですが、準備ができていません。各レベルのモデルを選択してください。ARK Shoulderが勝手に選ぶことはありません。",
       "loadingModels": "モデルを読み込んでいます…",
       "noModels": "OpenCodeにモデルが一覧表示されませんでした。{{hint}}",
       "isYourProvider": "{{name}}がAIプロバイダーです",
@@ -261,10 +261,10 @@
     "contextSize": "（コンテキスト{{size}}K）",
     "tip": "ヒント：",
     "tipLocal": "プライバシーと速度のために、Ollamaとllama3.2の使用をおすすめします。会話がマシンの外に出ることはありません。",
-    "tipCloud": "最良の体験には、Anthropic Claudeをおすすめします。ローカルでプライバシーを守るには、Ollamaをインストールして、NexQを起動する前に実行してください。"
+    "tipCloud": "最良の体験には、Anthropic Claudeをおすすめします。ローカルでプライバシーを守るには、Ollamaをインストールして、ARK Shoulderを起動する前に実行してください。"
   },
   "welcome": {
-    "title": "NexQへようこそ",
+    "title": "ARK Shoulderへようこそ",
     "intro": "AI会議アシスタントをセットアップしましょう。1分ほどで終わります。",
     "audioDevices": "音声デバイス",
     "microphones_other": "マイク{{count}}個",

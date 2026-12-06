@@ -120,10 +120,13 @@ fn translated(lang: &str, msg: Msg) -> Option<&'static str> {
 
 static LANGUAGE: RwLock<String> = RwLock::new(String::new());
 
-/// Set the UI language. An unknown code means English. Returns the code now in effect.
+/// ARK Shoulder: the language used when the setting is missing or unknown, as in the window.
+pub const DEFAULT_LANGUAGE: &str = "it";
+
+/// Set the UI language. An unknown code means the default (Italian). Returns the code now in effect.
 pub fn set_language(code: &str) -> String {
     let code = code.trim();
-    let next = if KNOWN_LANGUAGES.contains(&code) { code } else { "en" };
+    let next = if KNOWN_LANGUAGES.contains(&code) { code } else { DEFAULT_LANGUAGE };
     if let Ok(mut lang) = LANGUAGE.write() {
         *lang = next.to_string();
     }
@@ -133,17 +136,17 @@ pub fn set_language(code: &str) -> String {
 /// Sets the language from the saved `uiLanguage` setting (`config.json`) when the app starts, so the tray, the
 /// window titles and the dialogs are in the right language before any window has loaded and called
 /// `set_ui_language`. A config saved before the setting existed has no such key, and a missing, unknown or
-/// non-text value is English, as it is in the window.
+/// non-text value is the default (Italian), as it is in the window.
 pub fn seed_language(saved: Option<&serde_json::Value>) -> String {
     set_language(saved.and_then(|v| v.as_str()).unwrap_or(""))
 }
 
-/// The language in effect ("en" until the window says otherwise).
+/// The language in effect (Italian until the window says otherwise).
 pub fn language() -> String {
     LANGUAGE
         .read()
-        .map(|l| if l.is_empty() { "en".to_string() } else { l.clone() })
-        .unwrap_or_else(|_| "en".to_string())
+        .map(|l| if l.is_empty() { DEFAULT_LANGUAGE.to_string() } else { l.clone() })
+        .unwrap_or_else(|_| DEFAULT_LANGUAGE.to_string())
 }
 
 /// The text of `msg` in the current language (English when it has no translation).
@@ -207,21 +210,21 @@ mod tests {
     const SHIPPED_COMPLETE: &[&str] = &["de", "es", "fr", "pt-BR", "zh-CN", "ja", "ru"];
 
     #[test]
-    fn the_saved_language_is_used_at_startup_and_an_old_config_means_english() {
+    fn the_saved_language_is_used_at_startup_and_an_old_config_means_italian() {
         let _g = LOCK.lock().unwrap();
         // A config saved by an older version: no `uiLanguage` key at all.
         let old: serde_json::Value = serde_json::from_str(r#"{"theme":"dark","modelIdleMinutes":10}"#).unwrap();
-        assert_eq!(seed_language(old.get("uiLanguage")), "en");
-        assert_eq!(text(Msg::Settings), "Settings");
-        assert_eq!(text(Msg::WindowMeetingDetected), "NexQ: meeting detected");
+        assert_eq!(seed_language(old.get("uiLanguage")), "it");
+        assert_eq!(text(Msg::Settings), "Impostazioni");
+        assert_eq!(text(Msg::WindowMeetingDetected), "ARK Shoulder: riunione rilevata");
         // A config saved with German.
         let german: serde_json::Value = serde_json::from_str(r#"{"theme":"dark","uiLanguage":"de"}"#).unwrap();
         assert_eq!(seed_language(german.get("uiLanguage")), "de");
         assert_eq!(text(Msg::Settings), "Einstellungen");
-        assert_eq!(text(Msg::WindowMeetingDetected), "NexQ: Meeting erkannt");
-        // A value that is not a language NexQ has, or not text, falls back to English.
-        assert_eq!(seed_language(Some(&serde_json::json!("xx"))), "en");
-        assert_eq!(seed_language(Some(&serde_json::json!(5))), "en");
+        assert_eq!(text(Msg::WindowMeetingDetected), "ARK Shoulder: Meeting erkannt");
+        // A value that is not a language ARK Shoulder has, or not text, falls back to Italian.
+        assert_eq!(seed_language(Some(&serde_json::json!("xx"))), "it");
+        assert_eq!(seed_language(Some(&serde_json::json!(5))), "it");
         set_language("en");
     }
 
@@ -230,11 +233,11 @@ mod tests {
         let _g = LOCK.lock().unwrap();
         set_language("en");
         assert_eq!(text(Msg::OpenDashboard), "Open Dashboard");
-        assert_eq!(text(Msg::Quit), "Quit NexQ");
-        assert_eq!(fmt(Msg::TipIdleWithText, &[("text", "3 meetings")]), "NexQ: Idle · 3 meetings");
+        assert_eq!(text(Msg::Quit), "Quit ARK Shoulder");
+        assert_eq!(fmt(Msg::TipIdleWithText, &[("text", "3 meetings")]), "ARK Shoulder: Idle · 3 meetings");
         assert_eq!(
             fmt(Msg::TipRecordingMicMuted, &[("elapsed", "01:02")]),
-            "NexQ: Recording (Mic Muted) · 01:02 elapsed"
+            "ARK Shoulder: Recording (Mic Muted) · 01:02 elapsed"
         );
     }
 
@@ -251,10 +254,10 @@ mod tests {
     }
 
     #[test]
-    fn an_unknown_language_means_english() {
+    fn an_unknown_language_means_italian() {
         let _g = LOCK.lock().unwrap();
-        assert_eq!(set_language("xx"), "en");
-        assert_eq!(text(Msg::Settings), "Settings");
+        assert_eq!(set_language("xx"), "it");
+        assert_eq!(text(Msg::Settings), "Impostazioni");
         assert_eq!(set_language("de"), "de");
         assert_eq!(text(Msg::Settings), "Einstellungen");
         // The pseudo language has no table here: English shows.
@@ -386,18 +389,18 @@ mod tests {
             for msg in ALL {
                 let t = translated(lang, *msg).unwrap_or_else(|| panic!("{lang} has no text for {msg:?}"));
                 assert!(!t.trim().is_empty(), "{lang} {msg:?} is empty");
-                // "NexQ: {{text}}" is the same in several languages by design.
+                // "ARK Shoulder: {{text}}" is the same in several languages by design.
                 if *msg != Msg::TipIndexingWithText {
                     assert_ne!(t, english(*msg), "{lang} {msg:?} is still the English text");
                 }
             }
         }
         // Whatever a language has uses a key that is a message, and missing ones fall back to English.
-        let partial: Tables = &[("en", &[("quit", "Quit NexQ"), ("settings", "Settings")]), ("xx", &[("quit", "Salir")])];
+        let partial: Tables = &[("en", &[("quit", "Quit ARK Shoulder"), ("settings", "Settings")]), ("xx", &[("quit", "Salir")])];
         assert_eq!(resolve(partial, "xx", Msg::Quit), "Salir");
         assert_eq!(resolve(partial, "xx", Msg::Settings), "Settings");
-        assert_eq!(resolve(partial, "yy", Msg::Quit), "Quit NexQ");
-        assert_eq!(resolve(partial, "en", Msg::Quit), "Quit NexQ");
+        assert_eq!(resolve(partial, "yy", Msg::Quit), "Quit ARK Shoulder");
+        assert_eq!(resolve(partial, "en", Msg::Quit), "Quit ARK Shoulder");
         let keys: Vec<&str> = ALL.iter().map(|m| m.key()).collect();
         for (code, table) in TRAY_TEXT {
             for (key, _) in table.iter() {
@@ -450,7 +453,7 @@ mod tests {
         for lang in other_languages() {
             for msg in [Msg::TipIdle, Msg::TipRecording, Msg::TipAiProcessing, Msg::TipIndexing] {
                 if let Some(t) = translated(lang, msg) {
-                    assert!(t.starts_with("NexQ"), "{lang} {msg:?}");
+                    assert!(t.starts_with("ARK Shoulder"), "{lang} {msg:?}");
                 }
             }
         }

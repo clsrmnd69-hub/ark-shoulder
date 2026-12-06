@@ -5,7 +5,7 @@
   "strategy": {
     "label": "Estratégia de contexto",
     "description": "Como seus documentos chegam à IA durante uma reunião.",
-    "help": "O RAG local pesquisa seus documentos neste PC e envia só as melhores correspondências; o Cache de contexto do Gemini os envia ao Google uma vez. Sem nenhum dos dois, o NexQ envia os documentos inteiros.",
+    "help": "O RAG local pesquisa seus documentos neste PC e envia só as melhores correspondências; o Cache de contexto do Gemini os envia ao Google uma vez. Sem nenhum dos dois, o ARK Shoulder envia os documentos inteiros.",
     "localRag": {
       "title": "RAG local",
       "description": "Gera embeddings dos documentos localmente via Ollama, com pesquisa híbrida semântica + palavras-chave"
@@ -54,7 +54,7 @@
     "modelMissing": "{{model}} não encontrado, baixe-o abaixo",
     "embeddingModel": {
       "label": "Modelo de embeddings",
-      "help": "Transforma seus documentos e cada pergunta em códigos numéricos para o NexQ poder compará-los, usando o Ollama neste PC. Alterá-lo exige recriar o índice."
+      "help": "Transforma seus documentos e cada pergunta em códigos numéricos para o ARK Shoulder poder compará-los, usando o Ollama neste PC. Alterá-lo exige recriar o índice."
     },
     "test": {
       "label": "Conexão com o Ollama",

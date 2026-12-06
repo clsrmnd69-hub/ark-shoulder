@@ -150,7 +150,7 @@ describe("outdated Claude Code", () => {
     expect(outdatedLine({ ...base, version: null })).toBe("Claude Code is too old");
   });
 
-  it("an OpenCode release NexQ is not tested with needs the 1.19.x line and says how to install it", () => {
+  it("an OpenCode release ARK Shoulder is not tested with needs the 1.19.x line and says how to install it", () => {
     const opencode = { ...base, version: "1.20.1", required_version: "1.19.x" };
     expect(isOutdated(opencode)).toBe(true);
     expect(needsReleaseLine(opencode)).toBe(true);
@@ -166,12 +166,12 @@ describe("outdated Claude Code", () => {
     expect(opencodeInstallCommand({ ...opencode, required_version: "1.21.x" })).toBe("npm i -g opencode-ai@1.21");
     expect(opencodeInstallCommand({ ...base, installed: false, required_version: null, tested_release: "1.22.x" })).toBe("npm i -g opencode-ai@1.22");
     expect(outdatedNote(opencode)).toBe(
-      "NexQ is tested with OpenCode 1.19.x. Install it with `npm i -g opencode-ai@1.19`, then check the connection.",
+      "ARK Shoulder is tested with OpenCode 1.19.x. Install it with `npm i -g opencode-ai@1.19`, then check the connection.",
     );
   });
 
   it("says what to do, with the required version", () => {
-    expect(outdatedNote(base)).toBe("NexQ needs Claude Code 2.1.259 or newer. Update it, then check the connection.");
+    expect(outdatedNote(base)).toBe("ARK Shoulder needs Claude Code 2.1.259 or newer. Update it, then check the connection.");
   });
 
   it("builds the update command for the platform of the path", () => {

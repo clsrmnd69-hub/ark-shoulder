@@ -4,7 +4,7 @@
     "fastDeep": "快速：{{fast}} · 深度：{{deep}}",
     "noModel": "未选择模型",
     "setupHint": "请在下方选择提供商、测试连接并加载模型",
-    "usingThis": "NexQ 使用此提供商回答"
+    "usingThis": "ARK Shoulder 使用此提供商回答"
   },
   "providerCard": {
     "inUse": "使用中",
@@ -22,7 +22,7 @@
   },
   "providers": {
     "title": "API 和本地提供商",
-    "description": "选择一个提供商以查看详情。点击“使用”即可让 NexQ 用它来回答。",
+    "description": "选择一个提供商以查看详情。点击“使用”即可让 ARK Shoulder 用它来回答。",
     "ollama": {
       "description": "通过 Ollama 使用本地模型",
       "help": "通过 Ollama 在此电脑上运行模型，所以不会有任何内容离开你的电脑。Ollama 必须处于运行状态。"
@@ -65,12 +65,12 @@
     }
   },
   "viewing": {
-    "line": "正在查看 {{viewing}}。NexQ 正在使用 {{inUse}}。",
+    "line": "正在查看 {{viewing}}。ARK Shoulder 正在使用 {{inUse}}。",
     "use": "使用 {{provider}}"
   },
   "use": {
     "button": "使用 {{provider}} 生成 AI 回答",
-    "help": "让 {{provider}} 成为 NexQ 用来回答的提供商，现在和之后的会议都适用。页脚的标签也会随之改变。"
+    "help": "让 {{provider}} 成为 ARK Shoulder 用来回答的提供商，现在和之后的会议都适用。页脚的标签也会随之改变。"
   },
   "apiKey": {
     "title": "API 密钥",
@@ -86,7 +86,7 @@
     "title": "自定义提供商",
     "baseUrl": {
       "label": "基础 URL",
-      "help": "你的服务器地址，通常以 /v1 结尾。聊天路径由 NexQ 自己添加。",
+      "help": "你的服务器地址，通常以 /v1 结尾。聊天路径由 ARK Shoulder 自己添加。",
       "default": "空"
     },
     "authType": {
@@ -176,7 +176,7 @@
       },
       "tools": {
         "label": "工具",
-        "help": "只显示能调用工具的模型，NexQ 需要它们在回答时搜索你的文档和来源。"
+        "help": "只显示能调用工具的模型，ARK Shoulder 需要它们在回答时搜索你的文档和来源。"
       },
       "reasoning": {
         "label": "推理",

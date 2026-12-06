@@ -141,7 +141,7 @@ describe("MeetingPill: Call ended", () => {
 describe("MeetingPill: Starting", () => {
   it("says it is starting and offers nothing yet", () => {
     render(<MeetingPill phase="starting" appName="Zoom" onDone={() => {}} />);
-    expect(screen.getByRole("status")).toHaveTextContent("Starting NexQ for Zoom");
+    expect(screen.getByRole("status")).toHaveTextContent("Starting ARK Shoulder for Zoom");
     expect(screen.queryAllByRole("button")).toHaveLength(0);
   });
 });

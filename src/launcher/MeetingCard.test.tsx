@@ -174,7 +174,7 @@ describe("MeetingCard status badges", () => {
     expect(screen.getByText("In person")).toBeInTheDocument();
     expect(screen.getByText("Live")).toBeInTheDocument();
     await userEvent.hover(screen.getByText("Private"));
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(/Never sent to AI on its own. If you start something that needs AI, NexQ asks first/);
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(/Never sent to AI on its own. If you start something that needs AI, ARK Shoulder asks first/);
   });
 
   it("puts the start time and the length in the meta line", () => {
@@ -229,7 +229,7 @@ describe("MeetingCard right-click menu", () => {
   it("explains Keep out of AI on hover, with the same rule the switch states", async () => {
     setupMenu();
     await userEvent.hover(screen.getByRole("menuitem", { name: "Keep out of AI" }));
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(/never sent to AI on its own, and NexQ asks first if you start something that needs AI/);
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(/never sent to AI on its own, and ARK Shoulder asks first if you start something that needs AI/);
   });
 
   it.each([

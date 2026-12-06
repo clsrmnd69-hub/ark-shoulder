@@ -143,13 +143,13 @@ describe("LLMSetupStep (first-run wizard)", () => {
     expect(screen.queryByRole("button", { name: "Open terminal to log in" })).not.toBeInTheDocument();
   });
 
-  it("an OpenCode release NexQ is not tested with says to install 1.19, not to update", async () => {
+  it("an OpenCode release ARK Shoulder is not tested with says to install 1.19, not to update", async () => {
     onlyOpenCode({ ...OPENCODE_SIGNED_IN, version: "1.20.1", required_version: "1.19.x" });
     render(<LLMSetupStep ollamaRunning={false} ollamaModels={[]} lmStudioRunning={false} lmStudioModels={[]} />);
     expect(await screen.findByText("Needs OpenCode 1.19.x: install 1.19 to use it")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^OpenCode/ }));
     // The detail names the release and the command once, not the title again.
-    const detail = await screen.findByText(/NexQ is tested with OpenCode 1\.19\.x\. Install it with `npm i -g opencode-ai@1\.19`/);
+    const detail = await screen.findByText(/ARK Shoulder is tested with OpenCode 1\.19\.x\. Install it with `npm i -g opencode-ai@1\.19`/);
     expect(detail).toBeInTheDocument();
     expect(detail.textContent).not.toMatch(/^Needs OpenCode/);
   });
@@ -164,7 +164,7 @@ describe("LLMSetupStep (first-run wizard)", () => {
     fireEvent.click(await screen.findByRole("button", { name: /^Claude/ }));
     expect(screen.getByText("Claude Code 2.1.206 is too old: update it to use it")).toBeInTheDocument();
     expect(
-      screen.getByText(/Claude Code 2\.1\.206 is too old\. NexQ needs Claude Code 2\.1\.259 or newer/),
+      screen.getByText(/Claude Code 2\.1\.206 is too old\. ARK Shoulder needs Claude Code 2\.1\.259 or newer/),
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Use Claude" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Open terminal to log in" })).not.toBeInTheDocument();

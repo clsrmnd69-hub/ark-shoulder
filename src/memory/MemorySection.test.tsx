@@ -309,7 +309,7 @@ describe("MemorySection", () => {
       get_memory_auto_run: () => ({
         meeting_id: "hp",
         kind: "skipped",
-        reason: "Nothing was read: this meeting is kept out of AI. You can still ask for suggestions from the meeting itself, and NexQ asks first.",
+        reason: "Nothing was read: this meeting is kept out of AI. You can still ask for suggestions from the meeting itself, and ARK Shoulder asks first.",
         reason_code: "live.memorySkippedPrivate",
         at: "2026-12-04T10:00:00Z",
       }),
@@ -363,7 +363,7 @@ describe("Suggest from this meeting", () => {
     mockBackend({ suggest_memory: [], list_memory: [] });
     render(<SuggestFromMeeting meetingId="hp" workspaceId="acme" />);
     await userEvent.hover(screen.getByRole("button", { name: "Suggest from this meeting" }));
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(/suggests facts to remember in this workspace.*NexQ asks first/);
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(/suggests facts to remember in this workspace.*ARK Shoulder asks first/);
     await userEvent.unhover(screen.getByRole("button", { name: "Suggest from this meeting" }));
     await userEvent.hover(screen.getByRole("button", { name: /Model for suggestions/ }));
     await waitFor(() => expect(screen.getByRole("tooltip")).toHaveTextContent(/Choose the AI model that reads meetings for memory suggestions/));

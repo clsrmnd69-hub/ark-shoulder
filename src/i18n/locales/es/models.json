@@ -11,7 +11,7 @@
       "description": "Pistas de ortografía o estilo, hasta unos {{tokens}} tokens. Tu Vocabulario se agrega después.",
       "help": "Pistas que se envían a Groq con cada solicitud, como grafías o el tema, en el idioma del audio. Tu Vocabulario se agrega después de este texto, dentro del mismo límite de {{tokens}} tokens.",
       "default": "Vacío",
-      "placeholder": "p. ej., NexQ, Tauri, WASAPI, transcripción…",
+      "placeholder": "p. ej., ARK Shoulder, Tauri, WASAPI, transcripción…",
       "count": "~{{n}} tokens (máx. {{max}})"
     }
   },
@@ -36,9 +36,9 @@
   "manager": {
     "loading": "Cargando modelos locales…",
     "addFile": "Agregar archivo de modelo…",
-    "addFileHelp": "Agrega un archivo de modelo de whisper.cpp (.bin). NexQ lo prueba con un clip de muestra y luego guarda una copia.",
+    "addFileHelp": "Agrega un archivo de modelo de whisper.cpp (.bin). ARK Shoulder lo prueba con un clip de muestra y luego guarda una copia.",
     "addFolder": "Agregar carpeta de modelo…",
-    "addFolderHelp": "Agrega una carpeta de modelo ONNX: un zipformer de streaming, NeMo CTC o TDT, o una exportación de Nemotron. NexQ lo prueba antes con un clip de muestra.",
+    "addFolderHelp": "Agrega una carpeta de modelo ONNX: un zipformer de streaming, NeMo CTC o TDT, o una exportación de Nemotron. ARK Shoulder lo prueba antes con un clip de muestra.",
     "notInMeeting": "No durante una reunión: el modelo se prueba antes con un clip de muestra.",
     "testing": "Probando el modelo con un clip de muestra, puede tardar un minuto…",
     "dismiss": "Descartar",
@@ -52,7 +52,7 @@
     "delete": "Eliminar modelo",
     "deleteHelp": "Elimina el modelo descargado de tu disco. Puedes descargarlo de nuevo más tarde.",
     "removeCustom": "Quitar modelo",
-    "removeCustomHelp": "Elimina la copia que hizo NexQ, no tu archivo original.",
+    "removeCustomHelp": "Elimina la copia que hizo ARK Shoulder, no tu archivo original.",
     "active": "Activo",
     "yours": "Tuyo",
     "idle": {
@@ -186,7 +186,7 @@
       "outdated": "{{line}}. {{note}}",
       "signIn": "Sin iniciar sesión: inicia sesión desde Configuración",
       "pickModel": "Elige un modelo para cada nivel en Configuración > Proveedores de LLM",
-      "npmOnly": "Se encontró una instalación de Claude Code con npm. NexQ necesita el instalador nativo."
+      "npmOnly": "Se encontró una instalación de Claude Code con npm. ARK Shoulder necesita el instalador nativo."
     },
     "login": {
       "notLoggedIn": "Sin iniciar sesión",

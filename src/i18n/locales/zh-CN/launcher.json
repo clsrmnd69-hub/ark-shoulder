@@ -28,14 +28,14 @@
       "live": "这场会议正在录制。选择它即可回到会议。",
       "summary": "这场会议已有摘要。打开会议即可阅读、复制或导出。",
       "inPerson": "在同一房间用一个麦克风录制，不是这台电脑上的通话。",
-      "private": "绝不会自动发送给 AI。如果你发起需要 AI 的操作，NexQ 会先询问。工作区聊天和自动摘要绝不会使用这场会议。右键点击可重新允许 AI 使用。",
+      "private": "绝不会自动发送给 AI。如果你发起需要 AI 的操作，ARK Shoulder 会先询问。工作区聊天和自动摘要绝不会使用这场会议。右键点击可重新允许 AI 使用。",
       "summarize": "用你的 AI 模型为这场会议生成摘要，无需打开会议。转录文本会发送给该模型。",
-      "suggestMemory": "用你的 AI 模型读取这场会议，并建议在其工作区中记住的事实。它们会在该工作区的记忆中等待，直到你保存或忽略。如果会议已设为不交给 AI，NexQ 会先询问。",
+      "suggestMemory": "用你的 AI 模型读取这场会议，并建议在其工作区中记住的事实。它们会在该工作区的记忆中等待，直到你保存或忽略。如果会议已设为不交给 AI，ARK Shoulder 会先询问。",
       "suggestMemoryLive": "记忆会在会议结束后建议。",
       "suggestMemoryUnfiled": "请先把这场会议归入一个工作区。",
       "suggestMemoryNoTranscript": "这场会议没有可读取的转录文本。",
       "suggestMemoryBusy": "此工作区正在运行另一项记忆建议。请等待它完成。",
-      "keepOutOfAi": "不让 AI 使用此会议。之后它绝不会自动发送给 AI；如果你发起需要 AI 的操作，NexQ 会先询问。",
+      "keepOutOfAi": "不让 AI 使用此会议。之后它绝不会自动发送给 AI；如果你发起需要 AI 的操作，ARK Shoulder 会先询问。",
       "allowAi": "让 AI 再次使用此会议：工作区聊天、摘要和其他 AI 应用都可以使用。",
       "open": "打开这场会议，查看转录文本、摘要和聊天。",
       "rename": "修改这场会议的标题。按 Enter 保存，按 Esc 取消。",
@@ -127,9 +127,9 @@
   "help": {
     "delete": "从此电脑上删除这场会议及其转录文本和摘要。删除前会先请你确认。",
     "import": "把录音变成一场带转录文本和摘要的过往会议。转录在后台运行，你可以继续工作。",
-    "promptStart": "开始一场以此通话命名的 NexQ 会议，NexQ 会立即开始收听和转录。",
-    "start": "按这些选择开始会议：NexQ 开始收听和转录，并打开会议窗口。",
-    "stealth": "让 NexQ 不出现在屏幕共享和录制中。它也会把窗口从任务栏中移除，所以请用这个按钮或快捷键把它们找回来。",
+    "promptStart": "开始一场以此通话命名的 ARK Shoulder 会议，ARK Shoulder 会立即开始收听和转录。",
+    "start": "按这些选择开始会议：ARK Shoulder 开始收听和转录，并打开会议窗口。",
+    "stealth": "让 ARK Shoulder 不出现在屏幕共享和录制中。它也会把窗口从任务栏中移除，所以请用这个按钮或快捷键把它们找回来。",
     "settings": "打开应用设置：音频、语音转文字、AI 模型等。"
   },
   "next": {
@@ -143,7 +143,7 @@
     "emptyHint": "开始一场会议，它就会保留在这里。"
   },
   "pill": {
-    "announceStarting": "正在为 {{app}} 启动 NexQ",
+    "announceStarting": "正在为 {{app}} 启动 ARK Shoulder",
     "announceEnding_other": "{{app}} 通话已结束。除非你选择继续，否则会议将在 {{count}} 秒后结束。",
     "announceStarted": "会议已在 {{app}} 中开始",
     "starting": "正在启动",
@@ -164,7 +164,7 @@
     "dismiss": "忽略",
     "namePlaceholder": "为这场会议命名（{{app}}）",
     "nameLabel": "会议名称",
-    "start": "启动 NexQ",
+    "start": "启动 ARK Shoulder",
     "meetingTypeIs": "会议类型：{{name}}",
     "workspaceIs": "工作区：{{name}}",
     "notice": "请告知所有人，会议正在被转录。",

@@ -39,7 +39,7 @@ describe("who tells the speakers apart", () => {
     expect(pick({ provider: "groq_whisper", modelReady: false })).toEqual({ kind: "needs_model" });
   });
 
-  it("an engine that listens outside NexQ cannot be told apart by anyone", () => {
+  it("an engine that listens outside ARK Shoulder cannot be told apart by anyone", () => {
     expect(pick({ provider: "web_speech" })).toEqual({ kind: "unavailable", reason: "engine_out_of_reach" });
     expect(pick({ provider: "windows_native", localOnly: true })).toEqual({ kind: "unavailable", reason: "engine_out_of_reach" });
   });

@@ -11,7 +11,7 @@
       "description": "拼写或风格提示，最多约 {{tokens}} 个 Token。你的词汇表会添加在它后面。",
       "help": "随每次请求发送给 Groq 的提示，例如拼写或主题，使用音频的语言书写。你的词汇表会添加在这段文字之后，两者共用同一个 {{tokens}} Token 的上限。",
       "default": "空",
-      "placeholder": "例如：NexQ、Tauri、WASAPI、转录…",
+      "placeholder": "例如：ARK Shoulder、Tauri、WASAPI、转录…",
       "count": "约 {{n}} 个 Token（最多 {{max}}）"
     }
   },
@@ -36,9 +36,9 @@
   "manager": {
     "loading": "正在加载本地模型…",
     "addFile": "添加模型文件…",
-    "addFileHelp": "添加 whisper.cpp 模型文件（.bin）。NexQ 会先用一段示例音频测试它，然后保留一份副本。",
+    "addFileHelp": "添加 whisper.cpp 模型文件（.bin）。ARK Shoulder 会先用一段示例音频测试它，然后保留一份副本。",
     "addFolder": "添加模型文件夹…",
-    "addFolderHelp": "添加 ONNX 模型文件夹：流式 zipformer、NeMo CTC 或 TDT，或 Nemotron 导出文件。NexQ 会先用一段示例音频测试它。",
+    "addFolderHelp": "添加 ONNX 模型文件夹：流式 zipformer、NeMo CTC 或 TDT，或 Nemotron 导出文件。ARK Shoulder 会先用一段示例音频测试它。",
     "notInMeeting": "会议期间不可用：模型要先用一段示例音频测试。",
     "testing": "正在用一段示例音频测试模型，这可能需要一分钟…",
     "dismiss": "忽略",
@@ -52,7 +52,7 @@
     "delete": "删除模型",
     "deleteHelp": "从你的磁盘中删除已下载的模型。你以后可以再次下载。",
     "removeCustom": "移除模型",
-    "removeCustomHelp": "删除 NexQ 创建的副本，不会删除你的原始文件。",
+    "removeCustomHelp": "删除 ARK Shoulder 创建的副本，不会删除你的原始文件。",
     "active": "使用中",
     "yours": "你的",
     "idle": {
@@ -186,7 +186,7 @@
       "outdated": "{{line}}。{{note}}",
       "signIn": "未登录：请在“设置”中登录",
       "pickModel": "请在“设置 > LLM 提供商”中为每个档位选择模型",
-      "npmOnly": "检测到通过 npm 安装的 Claude Code。NexQ 需要原生安装程序。"
+      "npmOnly": "检测到通过 npm 安装的 Claude Code。ARK Shoulder 需要原生安装程序。"
     },
     "login": {
       "notLoggedIn": "未登录",

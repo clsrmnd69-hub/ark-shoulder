@@ -64,7 +64,7 @@
     "label": "Meetings to count",
     "workspace": "This workspace: {{name}}",
     "all": "All workspaces",
-    "help": "Count the open workspace only, or every workspace. NexQ remembers your choice."
+    "help": "Count the open workspace only, or every workspace. ARK Shoulder remembers your choice."
   },
   "period": {
     "label": "Period",

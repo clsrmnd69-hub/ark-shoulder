@@ -100,7 +100,7 @@ describe("CLI_AGENTS", () => {
     const opencode = cliAgentInfo("opencode_cli");
     expect(copy.opencode_cli.loginHint).toContain("opencode auth login");
     // The release to install is not written here: the backend's status names it (`opencodeInstallCommand`).
-    expect(copy.opencode_cli.installHint).toContain("Install the release NexQ is tested with");
+    expect(copy.opencode_cli.installHint).toContain("Install the release ARK Shoulder is tested with");
     expect(copy.opencode_cli.installHint).not.toMatch(/1\.19/);
     expect(opencode.installUrl).toBe("https://opencode.ai");
     expect(`${copy.opencode_cli.loginHint} ${copy.opencode_cli.installHint} ${copy.opencode_cli.effortNote}`).not.toMatch(/subscription|ChatGPT|Claude|Google|Gemini/i);

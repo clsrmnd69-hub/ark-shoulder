@@ -48,7 +48,7 @@
       "manual": "As notas estavam no modo manual, então não foram atualizadas sozinhas.",
       "out_of_time": "A última atualização ficou sem tempo.",
       "stopped": "Você parou as notas.",
-      "interrupted": "O NexQ foi fechado antes de as notas terminarem.",
+      "interrupted": "O ARK Shoulder foi fechado antes de as notas terminarem.",
       "other_meeting": "As notas pararam porque outra reunião começou.",
       "nothing_to_note": "As notas leram a chamada inteira e não encontraram nada para anotar."
     },
@@ -120,7 +120,7 @@
     "title": "Isso não funcionou"
   },
   "intro": {
-    "body": "Transforma a conversa em uma página organizada de tópicos, decisões, tarefas e perguntas enquanto você fala. O NexQ envia só a transcrição ao modelo que você escolheu, nada do seu espaço de trabalho.",
+    "body": "Transforma a conversa em uma página organizada de tópicos, decisões, tarefas e perguntas enquanto você fala. O ARK Shoulder envia só a transcrição ao modelo que você escolheu, nada do seu espaço de trabalho.",
     "turnOnFor": "Ativar para"
   },
   "scope": {

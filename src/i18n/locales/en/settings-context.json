@@ -5,7 +5,7 @@
   "strategy": {
     "label": "Context strategy",
     "description": "How your documents reach the AI during a meeting.",
-    "help": "Local RAG searches your documents on this PC and sends only the best matches; Gemini Context Cache uploads them to Google once. With neither chosen, NexQ sends the documents whole.",
+    "help": "Local RAG searches your documents on this PC and sends only the best matches; Gemini Context Cache uploads them to Google once. With neither chosen, ARK Shoulder sends the documents whole.",
     "localRag": {
       "title": "Local RAG",
       "description": "Embed documents locally via Ollama, hybrid semantic+keyword search"
@@ -53,7 +53,7 @@
     "modelMissing": "{{model}} not found, pull it below",
     "embeddingModel": {
       "label": "Embedding Model",
-      "help": "Turns your documents and each question into number codes so NexQ can match them, using Ollama on this PC. Changing it means rebuilding the index."
+      "help": "Turns your documents and each question into number codes so ARK Shoulder can match them, using Ollama on this PC. Changing it means rebuilding the index."
     },
     "test": {
       "label": "Ollama connection",

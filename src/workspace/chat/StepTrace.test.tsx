@@ -86,7 +86,7 @@ describe("StepTrace", () => {
     await userEvent.setup().click(screen.getByRole("button", { name: "About the steps of this answer" }));
     const tip = await screen.findByRole("tooltip");
     expect(tip).toHaveTextContent(/subscription agent reads your meetings and folders itself/);
-    expect(tip).toHaveTextContent(/asks NexQ for more/);
+    expect(tip).toHaveTextContent(/asks ARK Shoulder for more/);
     expect(tip).toHaveTextContent(/package built by search/);
     expect(tip.textContent).not.toMatch(/Claude|Gemini|Codex/);
     expectHelpOnEveryControl(container, {});

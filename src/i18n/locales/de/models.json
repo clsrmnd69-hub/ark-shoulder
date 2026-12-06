@@ -11,7 +11,7 @@
       "description": "Hinweise zu Schreibweise oder Stil, bis zu etwa {{tokens}} Tokens. Ihr Vokabular wird danach angehängt.",
       "help": "Hinweise, die mit jeder Anfrage an Groq gesendet werden, etwa Schreibweisen oder das Thema, in der Sprache des Audios. Ihr Vokabular wird nach diesem Text angehängt, innerhalb desselben Limits von {{tokens}} Tokens.",
       "default": "Leer",
-      "placeholder": "z. B. NexQ, Tauri, WASAPI, Transkription…",
+      "placeholder": "z. B. ARK Shoulder, Tauri, WASAPI, Transkription…",
       "count": "~{{n}} Tokens (max. {{max}})"
     }
   },
@@ -36,9 +36,9 @@
   "manager": {
     "loading": "Lokale Modelle werden geladen…",
     "addFile": "Modelldatei hinzufügen…",
-    "addFileHelp": "Fügt eine whisper.cpp-Modelldatei (.bin) hinzu. NexQ testet sie an einem Beispielclip und behält dann eine Kopie.",
+    "addFileHelp": "Fügt eine whisper.cpp-Modelldatei (.bin) hinzu. ARK Shoulder testet sie an einem Beispielclip und behält dann eine Kopie.",
     "addFolder": "Modellordner hinzufügen…",
-    "addFolderHelp": "Fügt einen ONNX-Modellordner hinzu: ein Streaming-Zipformer, NeMo CTC oder TDT oder ein Nemotron-Export. NexQ testet ihn zuerst an einem Beispielclip.",
+    "addFolderHelp": "Fügt einen ONNX-Modellordner hinzu: ein Streaming-Zipformer, NeMo CTC oder TDT oder ein Nemotron-Export. ARK Shoulder testet ihn zuerst an einem Beispielclip.",
     "notInMeeting": "Nicht während eines Meetings: Das Modell wird zuerst an einem Beispielclip getestet.",
     "testing": "Das Modell wird an einem Beispielclip getestet, das kann eine Minute dauern…",
     "dismiss": "Ausblenden",
@@ -52,13 +52,13 @@
     "delete": "Modell löschen",
     "deleteHelp": "Löscht das heruntergeladene Modell von Ihrer Festplatte. Sie können es später erneut herunterladen.",
     "removeCustom": "Modell entfernen",
-    "removeCustomHelp": "Löscht die von NexQ erstellte Kopie, nicht Ihre Originaldatei.",
+    "removeCustomHelp": "Löscht die von ARK Shoulder erstellte Kopie, nicht Ihre Originaldatei.",
     "active": "Aktiv",
     "yours": "Eigenes",
     "idle": {
       "label": "Modelle im Arbeitsspeicher freigeben nach",
       "description": "Leerlaufzeit zwischen Meetings. Meeting-Modelle werden immer freigegeben, wenn das Meeting endet.",
-      "help": "Ein Modell bleibt nach einem Meeting geladen, damit das nächste schnell startet. Länger braucht mehr Arbeitsspeicher, und „Nie“ behält es, bis Sie NexQ beenden."
+      "help": "Ein Modell bleibt nach einem Meeting geladen, damit das nächste schnell startet. Länger braucht mehr Arbeitsspeicher, und „Nie“ behält es, bis Sie ARK Shoulder beenden."
     },
     "ratingAccuracy": "Genauigkeit",
     "ratingAccuracyHelp": "Wie genau dieses Modell ist, von 1 bis 5 Sternen. Mehr Sterne bedeuten weniger Fehler im Text.",
@@ -186,7 +186,7 @@
       "outdated": "{{line}}. {{note}}",
       "signIn": "Nicht angemeldet: Melden Sie sich in den Einstellungen an",
       "pickModel": "Wählen Sie unter Einstellungen > LLM-Anbieter für jede Stufe ein Modell aus",
-      "npmOnly": "Es wurde eine npm-Installation von Claude Code gefunden. NexQ benötigt das native Installationsprogramm."
+      "npmOnly": "Es wurde eine npm-Installation von Claude Code gefunden. ARK Shoulder benötigt das native Installationsprogramm."
     },
     "login": {
       "notLoggedIn": "Nicht angemeldet",

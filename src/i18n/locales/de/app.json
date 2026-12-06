@@ -1,8 +1,8 @@
 {
   "app": {
-    "starting": "NexQ wird gestartet…",
+    "starting": "ARK Shoulder wird gestartet…",
     "couldntEndMeeting": "Das Meeting konnte nicht beendet werden",
-    "errorApp": "In NexQ ist ein Fehler aufgetreten",
+    "errorApp": "In ARK Shoulder ist ein Fehler aufgetreten",
     "errorOverlay": "Das Overlay konnte nicht geladen werden",
     "errorLauncher": "Der Launcher konnte nicht geladen werden",
     "errorWizard": "Der Einrichtungsassistent konnte nicht geladen werden",
@@ -53,13 +53,13 @@
   },
   "databaseDamage": {
     "title": "Ihre Meeting-Datei ist teilweise beschädigt",
-    "keepsWorking": "NexQ arbeitet weiter damit und hat nichts verändert.",
+    "keepsWorking": "ARK Shoulder arbeitet weiter damit und hat nichts verändert.",
     "copies_one": "Im Ordner mit den App-Daten gibt es {{count}} Kopie Ihrer Meetings: {{folder}}",
     "copies_other": "Im Ordner mit den App-Daten gibt es {{count}} Kopien Ihrer Meetings: {{folder}}",
     "noCopy": "Es wurde noch keine Kopie Ihrer Meetings gefunden. Die Datei liegt im Ordner mit den App-Daten: {{folder}}"
   },
   "devLog": {
-    "windowTitle": "NexQ Dev-Protokoll",
+    "windowTitle": "ARK Shoulder Dev-Protokoll",
     "resize": "Größe des Dev-Protokolls ändern",
     "title": "Dev-Protokoll",
     "filterAll": "alle",
@@ -80,7 +80,7 @@
     "label": "Hinweise"
   },
   "starPrompt": {
-    "title": "Gefällt Ihnen NexQ?",
+    "title": "Gefällt Ihnen ARK Shoulder?",
     "body": "Es ist kostenlos und Open Source. Ein Stern auf GitHub hilft anderen, es zu finden.",
     "thanks": "Danke. GitHub ist in Ihrem Browser geöffnet.",
     "openFailed": "Der Browser konnte nicht geöffnet werden.",
@@ -94,7 +94,7 @@
       "updatePreferences": "Ihre Update-Einstellungen",
       "translationSettings": "Ihre Übersetzungseinstellungen"
     },
-    "restored": "Die Datei mit {{what}} war beschädigt. NexQ hat die letzte intakte Kopie wiederhergestellt.",
+    "restored": "Die Datei mit {{what}} war beschädigt. ARK Shoulder hat die letzte intakte Kopie wiederhergestellt.",
     "reset": "Die Datei mit {{what}} war beschädigt, und es gab keine intakte Kopie. Daher gelten jetzt die Standardwerte.",
     "kept": "Die beschädigte Datei bleibt im Ordner mit den App-Daten als {{files}} erhalten.",
     "titleRestored": "Einstellungen wiederhergestellt",
@@ -112,10 +112,10 @@
   "selectionToolbar": {
     "translate": "Übersetzen",
     "copy": "Kopieren",
-    "translateHelp": "Übersetzt den markierten Text mit dem in den Einstellungen gewählten Übersetzungsdienst. Stammt der Text aus einem von der KI ferngehaltenen Meeting und ist der Dienst online, fragt NexQ vorher nach."
+    "translateHelp": "Übersetzt den markierten Text mit dem in den Einstellungen gewählten Übersetzungsdienst. Stammt der Text aus einem von der KI ferngehaltenen Meeting und ist der Dienst online, fragt ARK Shoulder vorher nach."
   },
   "updateToast": {
-    "ready": "NexQ v{{version}} ist bereit",
+    "ready": "ARK Shoulder v{{version}} ist bereit",
     "installOrQuit": "Installieren Sie es über die Fußzeile, oder es wird beim Beenden installiert.",
     "install": "Installieren Sie es über die Fußzeile.",
     "whatsNew": "Neuigkeiten",
@@ -141,7 +141,7 @@
     "ready": "Update bereit",
     "fullNotes": "Alle Versionshinweise",
     "later": "Später",
-    "laterHelp": "Es wird automatisch installiert, wenn Sie NexQ beenden"
+    "laterHelp": "Es wird automatisch installiert, wenn Sie ARK Shoulder beenden"
   },
   "select": {
     "choose": "Auswählen",
@@ -208,11 +208,11 @@
       "line": "{{product}} {{version}} ist zu alt",
       "lineNoVersion": "{{product}} ist zu alt",
       "needsRelease": "Benötigt OpenCode {{line}}",
-      "noteRelease": "NexQ wird mit OpenCode {{line}} getestet. Installieren Sie es mit `{{command}}` und prüfen Sie dann die Verbindung.",
-      "noteMinimum": "NexQ benötigt Claude Code {{version}} oder neuer. Aktualisieren Sie es und prüfen Sie dann die Verbindung.",
-      "noteNewer": "NexQ benötigt ein neueres Claude Code. Aktualisieren Sie es und prüfen Sie dann die Verbindung."
+      "noteRelease": "ARK Shoulder wird mit OpenCode {{line}} getestet. Installieren Sie es mit `{{command}}` und prüfen Sie dann die Verbindung.",
+      "noteMinimum": "ARK Shoulder benötigt Claude Code {{version}} oder neuer. Aktualisieren Sie es und prüfen Sie dann die Verbindung.",
+      "noteNewer": "ARK Shoulder benötigt ein neueres Claude Code. Aktualisieren Sie es und prüfen Sie dann die Verbindung."
     },
-    "codexApiKey": "Diese Codex-Anmeldung verwendet einen API-Schlüssel. NexQ benötigt eine Codex-Anmeldung mit Ihrem ChatGPT-Konto: Führen Sie `codex login` aus und wählen Sie „Sign in with ChatGPT“."
+    "codexApiKey": "Diese Codex-Anmeldung verwendet einen API-Schlüssel. ARK Shoulder benötigt eine Codex-Anmeldung mit Ihrem ChatGPT-Konto: Führen Sie `codex login` aus und wählen Sie „Sign in with ChatGPT“."
   },
   "actionItems": {
     "none": "Im Meeting wurden keine Aufgaben gefunden",
@@ -249,7 +249,7 @@
   },
   "updater": {
     "unknownError": "Unbekannter Fehler",
-    "endMeetingBody": "Ihr Meeting wird gespeichert, danach startet NexQ mit der neuen Version neu.",
+    "endMeetingBody": "Ihr Meeting wird gespeichert, danach startet ARK Shoulder mit der neuen Version neu.",
     "endMeetingTitle": "Meeting beenden und aktualisieren?",
     "endMeetingOk": "Beenden und aktualisieren",
     "saveFailed": "Das Speichern des Meetings konnte nicht abgeschlossen werden. Das Update wurde verschoben.",
@@ -402,7 +402,7 @@
     },
     "limit": {
       "knowledgeCli": "{{agent}} liest die Dateien der Ordner selbst.",
-      "knowledgeSearch": "Bei diesem Anbieter durchsucht NexQ die Ordner und sendet die am besten passenden Textstellen mit Ihrer Frage.",
+      "knowledgeSearch": "Bei diesem Anbieter durchsucht ARK Shoulder die Ordner und sendet die am besten passenden Textstellen mit Ihrer Frage.",
       "tools": "Werkzeuge funktionieren mit einem Abonnement von Claude, Codex oder Antigravity. Wechseln Sie dafür in den Einstellungen den Anbieter."
     }
   },

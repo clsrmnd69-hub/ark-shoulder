@@ -4,7 +4,7 @@
     "label": "Bêta",
     "help": "Encore en cours de test. Cela fonctionne, mais attendez-vous à quelques imperfections."
   },
-  "intro": "Utilise votre propre connexion Claude, Antigravity, Codex ou OpenCode sur ce PC. NexQ ne voit jamais vos identifiants.",
+  "intro": "Utilise votre propre connexion Claude, Antigravity, Codex ou OpenCode sur ce PC. ARK Shoulder ne voit jamais vos identifiants.",
   "tile": {
     "help": "Affiche ci-dessous la connexion, les modèles et le secours de {{name}}."
   },
@@ -26,7 +26,7 @@
     "checking": "Recherche de {{product}}…",
     "failed": "Impossible de rechercher {{product}}",
     "notInstalled": "Non installé",
-    "npmOnly": "Installation npm de Claude Code détectée. NexQ nécessite le programme d'installation natif.",
+    "npmOnly": "Installation npm de Claude Code détectée. ARK Shoulder nécessite le programme d'installation natif.",
     "pickModel": "Connecté. Choisissez un modèle pour chaque niveau ci-dessous.",
     "unknown": "Installé. État de connexion indisponible.",
     "apiKeyLogin": "Connexion par clé d'API, ChatGPT requis",
@@ -42,9 +42,9 @@
     "line": "{{product}} {{version}} est trop ancien",
     "lineNoVersion": "{{product}} est trop ancien",
     "needsRelease": "OpenCode {{line}} requis",
-    "noteRelease": "NexQ est testé avec OpenCode {{line}}. Installez-le avec `{{command}}`, puis vérifiez la connexion.",
-    "noteMinimum": "NexQ nécessite Claude Code {{version}} ou une version plus récente. Mettez-le à jour, puis vérifiez la connexion.",
-    "noteNewer": "NexQ nécessite une version plus récente de Claude Code. Mettez-le à jour, puis vérifiez la connexion.",
+    "noteRelease": "ARK Shoulder est testé avec OpenCode {{line}}. Installez-le avec `{{command}}`, puis vérifiez la connexion.",
+    "noteMinimum": "ARK Shoulder nécessite Claude Code {{version}} ou une version plus récente. Mettez-le à jour, puis vérifiez la connexion.",
+    "noteNewer": "ARK Shoulder nécessite une version plus récente de Claude Code. Mettez-le à jour, puis vérifiez la connexion.",
     "in": "Dans {{where}} :",
     "terminal": "un terminal"
   },
@@ -55,7 +55,7 @@
     "notSubscription": "Hors de votre abonnement",
     "notLoggedIn": "Non connecté",
     "loginUnavailable": "État de connexion indisponible",
-    "npmOnly": "Installation npm détectée. NexQ nécessite le programme d'installation natif.",
+    "npmOnly": "Installation npm détectée. ARK Shoulder nécessite le programme d'installation natif.",
     "updateNeeded": "Mise à jour requise",
     "pickModel": "Choisir un modèle",
     "notInstalled": "Non installé",
@@ -69,13 +69,13 @@
   },
   "binary": {
     "version": "v{{version}}",
-    "help": "Où NexQ a trouvé le programme sur ce PC : {{path}}"
+    "help": "Où ARK Shoulder a trouvé le programme sur ce PC : {{path}}"
   },
   "viewing": {
-    "line": "Affichage de {{name}}. NexQ utilise {{inUse}}.",
+    "line": "Affichage de {{name}}. ARK Shoulder utilise {{inUse}}.",
     "anotherProvider": "un autre fournisseur",
     "use": "Utiliser {{name}}",
-    "useHelp": "Fait de {{name}} l'IA qui répond dans NexQ. Il reste désactivé tant que {{name}} n'est pas installé et connecté.",
+    "useHelp": "Fait de {{name}} l'IA qui répond dans ARK Shoulder. Il reste désactivé tant que {{name}} n'est pas installé et connecté.",
     "switchFailed": "Impossible de passer à {{name}} : {{message}}"
   },
   "check": {
@@ -84,14 +84,14 @@
     "help": "Recherche à nouveau {{name}} et votre connexion, et actualise sa liste de modèles."
   },
   "install": {
-    "npmNote": "NexQ exécute l'application native de Claude Code, pas le paquet npm. Installez-la avec le programme d'installation natif, connectez-vous une fois, puis vérifiez la connexion.",
+    "npmNote": "ARK Shoulder exécute l'application native de Claude Code, pas le paquet npm. Installez-la avec le programme d'installation natif, connectez-vous une fois, puis vérifiez la connexion.",
     "linkHelp": "Ouvre la page d'installation de {{name}} dans votre navigateur.",
     "linkDefault": "Installer {{name}}",
     "openFailed": "Impossible d'ouvrir le navigateur : {{message}}"
   },
   "login": {
     "open": "Ouvrir un terminal pour se connecter",
-    "help": "Ouvre un terminal où vous vous connectez à {{name}}. NexQ ne voit pas ce que vous y saisissez.",
+    "help": "Ouvre un terminal où vous vous connectez à {{name}}. ARK Shoulder ne voit pas ce que vous y saisissez.",
     "waiting": "En attente de la connexion…",
     "openFailed": "Impossible d'ouvrir un terminal : {{message}}"
   },
@@ -103,7 +103,7 @@
       "other": "Elle fonctionne quand même, aux tarifs de l'API. Pour utiliser votre abonnement, connectez-vous avec votre compte {{name}} dans un terminal."
     }
   },
-  "codexApiKey": "Cette connexion Codex utilise une clé d'API. NexQ nécessite Codex connecté avec votre compte ChatGPT : exécutez `codex login` et choisissez Sign in with ChatGPT.",
+  "codexApiKey": "Cette connexion Codex utilise une clé d'API. ARK Shoulder nécessite Codex connecté avec votre compte ChatGPT : exécutez `codex login` et choisissez Sign in with ChatGPT.",
   "agents": {
     "claude_cli": {
       "loginHint": "Connectez-vous une fois dans un terminal : Claude s'y ouvre et vous guide. Votre connexion reste entre vous et Claude.",
@@ -121,8 +121,8 @@
       "installHint": "Codex n'est pas installé sur ce PC. Installez-le avec `npm i -g @openai/codex`, connectez-vous une fois, puis vérifiez la connexion."
     },
     "opencode_cli": {
-      "loginHint": "Connectez-vous une fois dans un terminal : exécutez `opencode auth login` et choisissez un fournisseur. Vos identifiants restent chez OpenCode. NexQ n'utilise que les modèles des fournisseurs auxquels vous êtes connecté, et n'en choisit jamais un à votre place.",
-      "installHint": "OpenCode n'est pas installé sur ce PC. Installez la version avec laquelle NexQ est testé (`{{command}}`), exécutez `opencode auth login` une fois, puis vérifiez la connexion.",
+      "loginHint": "Connectez-vous une fois dans un terminal : exécutez `opencode auth login` et choisissez un fournisseur. Vos identifiants restent chez OpenCode. ARK Shoulder n'utilise que les modèles des fournisseurs auxquels vous êtes connecté, et n'en choisit jamais un à votre place.",
+      "installHint": "OpenCode n'est pas installé sur ce PC. Installez la version avec laquelle ARK Shoulder est testé (`{{command}}`), exécutez `opencode auth login` une fois, puis vérifiez la connexion.",
       "installLink": "Obtenir OpenCode",
       "effortNote": "OpenCode exécute chaque modèle à son propre niveau d'effort, il n'y a donc pas de réglage d'effort séparé."
     }
@@ -191,7 +191,7 @@
   "opencode": {
     "privacy": "OpenCode ne conserve rien de votre réunion : ses sessions n'existent qu'en mémoire.",
     "noProvider": "Aucun fournisseur connecté pour l'instant. Exécutez `opencode auth login`, puis vérifiez la connexion.",
-    "connected": "Connecté : {{providers}}. Choisissez un modèle pour chaque niveau ; NexQ n'en choisit jamais un à votre place.",
+    "connected": "Connecté : {{providers}}. Choisissez un modèle pour chaque niveau ; ARK Shoulder n'en choisit jamais un à votre place.",
     "perUseKey": "{{label}} (clé de ce PC, paiement à l'usage)"
   },
   "fallback": {

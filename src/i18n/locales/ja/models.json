@@ -11,7 +11,7 @@
       "description": "綴りや文体のヒントを、最大約{{tokens}}トークンまで入力できます。語彙は、この後ろに追加されます。",
       "help": "綴りやトピックなどのヒントを、音声と同じ言語で、リクエストのたびにGroqに送信します。語彙はこのテキストの後ろに、同じ{{tokens}}トークンの上限内で追加されます。",
       "default": "空",
-      "placeholder": "例：NexQ、Tauri、WASAPI、文字起こし…",
+      "placeholder": "例：ARK Shoulder、Tauri、WASAPI、文字起こし…",
       "count": "約{{n}}トークン（最大{{max}}）"
     }
   },
@@ -36,9 +36,9 @@
   "manager": {
     "loading": "ローカルモデルを読み込んでいます…",
     "addFile": "モデルファイルを追加…",
-    "addFileHelp": "whisper.cppのモデルファイル（.bin）を追加します。NexQはサンプルクリップでテストしてから、コピーを保持します。",
+    "addFileHelp": "whisper.cppのモデルファイル（.bin）を追加します。ARK Shoulderはサンプルクリップでテストしてから、コピーを保持します。",
     "addFolder": "モデルフォルダーを追加…",
-    "addFolderHelp": "ONNXのモデルフォルダー（ストリーミングzipformer、NeMo CTCまたはTDT、Nemotronのエクスポート）を追加します。NexQは、まずサンプルクリップでテストします。",
+    "addFolderHelp": "ONNXのモデルフォルダー（ストリーミングzipformer、NeMo CTCまたはTDT、Nemotronのエクスポート）を追加します。ARK Shoulderは、まずサンプルクリップでテストします。",
     "notInMeeting": "会議中は使用できません。モデルは、まずサンプルクリップでテストされます。",
     "testing": "サンプルクリップでモデルをテストしています。1分ほどかかることがあります…",
     "dismiss": "閉じる",
@@ -52,7 +52,7 @@
     "delete": "モデルを削除",
     "deleteHelp": "ダウンロードしたモデルをディスクから削除します。後でもう一度ダウンロードできます。",
     "removeCustom": "モデルを外す",
-    "removeCustomHelp": "NexQが作成したコピーを削除します。元のファイルは削除されません。",
+    "removeCustomHelp": "ARK Shoulderが作成したコピーを削除します。元のファイルは削除されません。",
     "active": "有効",
     "yours": "自分で追加",
     "idle": {
@@ -186,7 +186,7 @@
       "outdated": "{{line}}。{{note}}",
       "signIn": "未ログインです。設定からログインしてください",
       "pickModel": "設定の「LLMプロバイダー」で、各レベルのモデルを選択してください",
-      "npmOnly": "Claude Codeのnpm版が見つかりました。NexQにはネイティブ版のインストーラーが必要です。"
+      "npmOnly": "Claude Codeのnpm版が見つかりました。ARK Shoulderにはネイティブ版のインストーラーが必要です。"
     },
     "login": {
       "notLoggedIn": "未ログイン",

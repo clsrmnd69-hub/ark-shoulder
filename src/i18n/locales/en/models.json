@@ -11,7 +11,7 @@
       "description": "Spelling or style hints, up to about {{tokens}} tokens. Your Vocabulary is added after it.",
       "help": "Hints sent to Groq with every request, such as spellings or the topic, in the language of the audio. Your Vocabulary is added after this text, inside the same {{tokens}}-token limit.",
       "default": "Empty",
-      "placeholder": "e.g., NexQ, Tauri, WASAPI, transcription…",
+      "placeholder": "e.g., ARK Shoulder, Tauri, WASAPI, transcription…",
       "count": "~{{n}} tokens (max {{max}})"
     }
   },
@@ -36,9 +36,9 @@
   "manager": {
     "loading": "Loading local models…",
     "addFile": "Add model file…",
-    "addFileHelp": "Adds a whisper.cpp model file (.bin). NexQ tests it on a sample clip, then keeps a copy.",
+    "addFileHelp": "Adds a whisper.cpp model file (.bin). ARK Shoulder tests it on a sample clip, then keeps a copy.",
     "addFolder": "Add model folder…",
-    "addFolderHelp": "Adds an ONNX model folder: a streaming zipformer, NeMo CTC or TDT, or Nemotron export. NexQ tests it on a sample clip first.",
+    "addFolderHelp": "Adds an ONNX model folder: a streaming zipformer, NeMo CTC or TDT, or Nemotron export. ARK Shoulder tests it on a sample clip first.",
     "notInMeeting": "Not during a meeting: the model is tested on a sample clip first.",
     "testing": "Testing the model on a sample clip, this can take a minute…",
     "dismiss": "Dismiss",
@@ -52,7 +52,7 @@
     "delete": "Delete model",
     "deleteHelp": "Deletes the downloaded model from your disk. You can download it again later.",
     "removeCustom": "Remove model",
-    "removeCustomHelp": "Deletes the copy NexQ made, not your original file.",
+    "removeCustomHelp": "Deletes the copy ARK Shoulder made, not your original file.",
     "active": "Active",
     "yours": "Yours",
     "idle": {
@@ -186,7 +186,7 @@
       "outdated": "{{line}}. {{note}}",
       "signIn": "Not logged in: sign in from Settings",
       "pickModel": "Pick a model for each tier in Settings > LLM Providers",
-      "npmOnly": "Found an npm install of Claude Code. NexQ needs the native installer."
+      "npmOnly": "Found an npm install of Claude Code. ARK Shoulder needs the native installer."
     },
     "login": {
       "notLoggedIn": "Not logged in",

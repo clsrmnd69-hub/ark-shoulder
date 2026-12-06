@@ -72,7 +72,7 @@ const V310 = () =>
     ["llmModel", "gpt-4o"],
     ["firstRunCompleted", true],
     ["meetingAudioConfig", audio(side("You", "web_speech", true), side("Them", "deepgram", false))],
-    ["deepgramConfig", deepgram({ keyterms: ["NexQ", "Acme Corp", "Parakeet"] })],
+    ["deepgramConfig", deepgram({ keyterms: ["ARK Shoulder", "Acme Corp", "Parakeet"] })],
     ["diarizationEnabled", true],
     ["echoCancellation", true],
   ]);
@@ -272,7 +272,7 @@ describe("one vocabulary: the Deepgram keyterms move into the top of the global 
       const store = await freshStore();
       await store.getState().loadConfig();
       await vi.waitFor(() => expect(store.getState().vocabularyMerged).toBe(true));
-      expect(backend.writes).toEqual([["NexQ", "Acme Corp", "Parakeet", "Kubernetes", "Zed"]]);
+      expect(backend.writes).toEqual([["ARK Shoulder", "Acme Corp", "Parakeet", "Kubernetes", "Zed"]]);
       expect(store.getState().deepgramConfig.keyterms).toEqual([]);
       expect(saved.get("deepgramConfig")).toMatchObject({ keyterms: [], model: "nova-3" });
       expect(saved.get("vocabularyMerged")).toBe(true);
@@ -345,15 +345,15 @@ describe("one vocabulary: the Deepgram keyterms move into the top of the global 
     await store.getState().loadConfig();
     await new Promise((r) => setTimeout(r, 20));
     expect(store.getState().vocabularyMerged).toBe(false);
-    expect(store.getState().deepgramConfig.keyterms).toEqual(["NexQ", "Acme Corp", "Parakeet"]);
+    expect(store.getState().deepgramConfig.keyterms).toEqual(["ARK Shoulder", "Acme Corp", "Parakeet"]);
     expect(saved.has("vocabularyMerged")).toBe(false);
-    expect((saved.get("deepgramConfig") as { keyterms: string[] }).keyterms).toEqual(["NexQ", "Acme Corp", "Parakeet"]);
+    expect((saved.get("deepgramConfig") as { keyterms: string[] }).keyterms).toEqual(["ARK Shoulder", "Acme Corp", "Parakeet"]);
 
     const backend = vocabularyBackend(["Zed"]);
     const next = await freshStore();
     await next.getState().loadConfig();
     await vi.waitFor(() => expect(next.getState().vocabularyMerged).toBe(true));
-    expect(backend.writes).toEqual([["NexQ", "Acme Corp", "Parakeet", "Zed"]]);
+    expect(backend.writes).toEqual([["ARK Shoulder", "Acme Corp", "Parakeet", "Zed"]]);
   });
 
   it("an answer that is not a result leaves the keyterms where they were and the marker unset", async () => {
@@ -670,8 +670,8 @@ describe("the keyterm move cannot lose a keyterm and tells what it did", () => {
     await vi.waitFor(() => expect(armed).toBe(false));
     await new Promise((r) => setTimeout(r, 30));
     // the terms are in the vocabulary, but the config still holds them and the marker is unset: nothing is lost
-    expect(backend.terms).toEqual(["NexQ", "Acme Corp", "Parakeet", "Zed"]);
-    expect((saved.get("deepgramConfig") as { keyterms: string[] }).keyterms).toEqual(["NexQ", "Acme Corp", "Parakeet"]);
+    expect(backend.terms).toEqual(["ARK Shoulder", "Acme Corp", "Parakeet", "Zed"]);
+    expect((saved.get("deepgramConfig") as { keyterms: string[] }).keyterms).toEqual(["ARK Shoulder", "Acme Corp", "Parakeet"]);
     expect(saved.has("vocabularyMerged")).toBe(false);
     expect(failing.getState().vocabularyMerged).toBe(false);
 
@@ -679,7 +679,7 @@ describe("the keyterm move cannot lose a keyterm and tells what it did", () => {
     const retry = await freshStore();
     await retry.getState().loadConfig();
     await vi.waitFor(() => expect(retry.getState().vocabularyMerged).toBe(true));
-    expect(backend.terms).toEqual(["NexQ", "Acme Corp", "Parakeet", "Zed"]);
+    expect(backend.terms).toEqual(["ARK Shoulder", "Acme Corp", "Parakeet", "Zed"]);
     expect((saved.get("deepgramConfig") as { keyterms: string[] }).keyterms).toEqual([]);
     expect(saved.get("vocabularyMerged")).toBe(true);
   });
@@ -693,7 +693,7 @@ describe("the keyterm move cannot lose a keyterm and tells what it did", () => {
       await new Promise((r) => setTimeout(r, 20));
       expect(backend.moves).toBeGreaterThanOrEqual(1);
       expect(backend.terms).toEqual(["Mine"]);
-      expect((saved.get("deepgramConfig") as { keyterms: string[] }).keyterms).toEqual(["NexQ", "Acme Corp", "Parakeet"]);
+      expect((saved.get("deepgramConfig") as { keyterms: string[] }).keyterms).toEqual(["ARK Shoulder", "Acme Corp", "Parakeet"]);
       expect(saved.has("vocabularyMerged")).toBe(false);
       expect(saved.has("vocabularyOverflow")).toBe(false);
 
@@ -702,7 +702,7 @@ describe("the keyterm move cannot lose a keyterm and tells what it did", () => {
       const retry = await freshStore();
       await retry.getState().loadConfig();
       await vi.waitFor(() => expect(retry.getState().vocabularyMerged).toBe(true));
-      expect(backend.terms).toEqual(["NexQ", "Acme Corp", "Parakeet", "Mine"]);
+      expect(backend.terms).toEqual(["ARK Shoulder", "Acme Corp", "Parakeet", "Mine"]);
       expect((saved.get("deepgramConfig") as { keyterms: string[] }).keyterms).toEqual([]);
     }
   });
@@ -798,7 +798,7 @@ describe("two windows loading at once", () => {
         expect(b.getState().vocabularyMerged).toBe(true);
       });
       // the list is the single-window result, whichever window moved first (the second move is a no-op)
-      expect(backend.terms).toEqual(["NexQ", "Acme Corp", "Parakeet", "Kubernetes"]);
+      expect(backend.terms).toEqual(["ARK Shoulder", "Acme Corp", "Parakeet", "Kubernetes"]);
       expect((saved.get("deepgramConfig") as { keyterms: string[] }).keyterms).toEqual([]);
       expect(saved.get("speakers")).toEqual({ enabled: true, localOnly: false, recognizePeople: false });
       for (const s of [a, b]) {

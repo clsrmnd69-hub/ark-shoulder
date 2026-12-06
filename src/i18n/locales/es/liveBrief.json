@@ -72,7 +72,7 @@
     "title": "Eso no funcionó"
   },
   "intro": {
-    "body": "Mientras hablas, NexQ busca en este espacio de trabajo lo que se sabe del tema y mantiene una hoja breve. Las respuestas en vivo la usan. Envía la transcripción y los pasajes que coinciden al modelo que elegiste."
+    "body": "Mientras hablas, ARK Shoulder busca en este espacio de trabajo lo que se sabe del tema y mantiene una hoja breve. Las respuestas en vivo la usan. Envía la transcripción y los pasajes que coinciden al modelo que elegiste."
   },
   "sheet": {
     "finding": "Buscando lo que se sabe del nuevo tema",
@@ -118,7 +118,7 @@
       "talkingPoint": "Abre este punto a tratar en la ventana principal."
     },
     "opensStealth": "«Ocultar al compartir pantalla» está activado, así que la ventana principal sigue oculta. Se deja lista allí para después.",
-    "noTarget": "Esta fuente no se puede abrir. NexQ no guardó de dónde venía.",
+    "noTarget": "Esta fuente no se puede abrir. ARK Shoulder no guardó de dónde venía.",
     "label": "Fuente: {{title}}",
     "readyToast": "Listo en la ventana principal. «Ocultar al compartir pantalla» está activado, así que esa ventana sigue oculta."
   }

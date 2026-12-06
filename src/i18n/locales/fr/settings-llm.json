@@ -4,7 +4,7 @@
     "fastDeep": "Rapide : {{fast}} · Approfondi : {{deep}}",
     "noModel": "aucun modèle sélectionné",
     "setupHint": "Sélectionnez un fournisseur, testez la connexion et chargez les modèles ci-dessous",
-    "usingThis": "NexQ répond avec ce fournisseur"
+    "usingThis": "ARK Shoulder répond avec ce fournisseur"
   },
   "providerCard": {
     "inUse": "Utilisé",
@@ -22,7 +22,7 @@
   },
   "providers": {
     "title": "Fournisseurs d'API et locaux",
-    "description": "Choisissez un fournisseur pour voir ses détails. Cliquez sur « Utiliser » pour en faire celui avec lequel NexQ répond.",
+    "description": "Choisissez un fournisseur pour voir ses détails. Cliquez sur « Utiliser » pour en faire celui avec lequel ARK Shoulder répond.",
     "ollama": {
       "description": "Modèles locaux via Ollama",
       "help": "Exécute les modèles sur ce PC via Ollama, donc rien ne quitte votre ordinateur. Ollama doit être en cours d'exécution."
@@ -65,12 +65,12 @@
     }
   },
   "viewing": {
-    "line": "Affichage de {{viewing}}. NexQ utilise {{inUse}}.",
+    "line": "Affichage de {{viewing}}. ARK Shoulder utilise {{inUse}}.",
     "use": "Utiliser {{provider}}"
   },
   "use": {
     "button": "Utiliser {{provider}} pour les réponses de l'IA",
-    "help": "Fait de {{provider}} le fournisseur avec lequel NexQ répond, maintenant et dans vos prochaines réunions. La pastille du pied de page change aussi."
+    "help": "Fait de {{provider}} le fournisseur avec lequel ARK Shoulder répond, maintenant et dans vos prochaines réunions. La pastille du pied de page change aussi."
   },
   "apiKey": {
     "title": "Clé d'API",
@@ -86,7 +86,7 @@
     "title": "Fournisseur personnalisé",
     "baseUrl": {
       "label": "URL de base",
-      "help": "L'adresse de votre serveur, se terminant en général par /v1. NexQ ajoute lui-même le chemin du chat.",
+      "help": "L'adresse de votre serveur, se terminant en général par /v1. ARK Shoulder ajoute lui-même le chemin du chat.",
       "default": "Vide"
     },
     "authType": {
@@ -176,7 +176,7 @@
       },
       "tools": {
         "label": "Outils",
-        "help": "Uniquement les modèles qui peuvent appeler des outils, dont NexQ a besoin pour chercher dans vos documents et vos sources pendant sa réponse."
+        "help": "Uniquement les modèles qui peuvent appeler des outils, dont ARK Shoulder a besoin pour chercher dans vos documents et vos sources pendant sa réponse."
       },
       "reasoning": {
         "label": "Raisonnement",

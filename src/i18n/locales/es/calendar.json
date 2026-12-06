@@ -1,6 +1,6 @@
 {
   "title": "Calendario",
-  "intro": "Pega el enlace secreto de un calendario. Cuando empieza una reunión, NexQ le pone el nombre del evento y recuerda quién estaba invitado, y la pantalla de inicio muestra tu próxima reunión con un botón Unirse. NexQ lee el enlace cada 15 minutos con la configuración de red. Sin iniciar sesión, sin recordatorios y sin que salga nada más de tu PC. El enlace se guarda {{store}}, no en la configuración.",
+  "intro": "Pega el enlace secreto de un calendario. Cuando empieza una reunión, ARK Shoulder le pone el nombre del evento y recuerda quién estaba invitado, y la pantalla de inicio muestra tu próxima reunión con un botón Unirse. ARK Shoulder lee el enlace cada 15 minutos con la configuración de red. Sin iniciar sesión, sin recordatorios y sin que salga nada más de tu PC. El enlace se guarda {{store}}, no en la configuración.",
   "list": "Calendarios",
   "remove": "Quitar",
   "removeNamed": "Quitar el calendario {{name}}",
@@ -10,14 +10,14 @@
     "label": "Enlace del calendario",
     "description": "La dirección ICS secreta de tu calendario.",
     "full": "Puedes agregar hasta {{max}} calendarios. Quita uno para agregar otro.",
-    "help": "La dirección secreta (un enlace ICS) de un calendario. NexQ la lee para poner nombre a tus reuniones y mostrar la siguiente. Quien tenga el enlace puede leer ese calendario, así que NexQ lo guarda {{store}} y no lo vuelve a mostrar, solo una forma abreviada y oculta.",
+    "help": "La dirección secreta (un enlace ICS) de un calendario. ARK Shoulder la lee para poner nombre a tus reuniones y mostrar la siguiente. Quien tenga el enlace puede leer ese calendario, así que ARK Shoulder lo guarda {{store}} y no lo vuelve a mostrar, solo una forma abreviada y oculta.",
     "default": "Ningún calendario"
   },
   "add": "Agregar",
   "adding": "Agregando…",
   "refresh": {
     "label": "Buscar eventos nuevos",
-    "description": "NexQ también lee cada enlace por su cuenta cada 15 minutos.",
+    "description": "ARK Shoulder también lee cada enlace por su cuenta cada 15 minutos.",
     "button": "Actualizar ahora",
     "updating": "Actualizando…",
     "help": "Vuelve a leer ahora todos los enlaces de calendario, por ejemplo después de agregar un evento. Usa la configuración de red y no envía nada sobre ti."

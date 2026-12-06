@@ -278,8 +278,8 @@
       }
     },
     "flux": {
-      "main": "Flux indique à NexQ quand chaque intervenant a fini, la réponse automatique répond donc tout de suite au lieu d'attendre 1,5 s, et peut démarrer sur une fin probable.",
-      "caveat": "Il ne distingue pas les intervenants. NexQ lui envoie le silence en continu, les temps calmes comptent donc dans l'utilisation de Deepgram. Pas le temps en sourdine : couper le son ferme le flux."
+      "main": "Flux indique à ARK Shoulder quand chaque intervenant a fini, la réponse automatique répond donc tout de suite au lieu d'attendre 1,5 s, et peut démarrer sur une fin probable.",
+      "caveat": "Il ne distingue pas les intervenants. ARK Shoulder lui envoie le silence en continu, les temps calmes comptent donc dans l'utilisation de Deepgram. Pas le temps en sourdine : couper le son ferme le flux."
     },
     "smartFormat": {
       "label": "Mise en forme intelligente",
@@ -302,7 +302,7 @@
     "vad": {
       "label": "Événements VAD",
       "description": "Émet des événements au début et à la fin de la parole (améliore la détection de fin de phrase)",
-      "help": "Permet à Deepgram d'indiquer à NexQ quand la parole commence et s'arrête, ce qui l'aide à repérer la fin d'une phrase.",
+      "help": "Permet à Deepgram d'indiquer à ARK Shoulder quand la parole commence et s'arrête, ce qui l'aide à repérer la fin d'une phrase.",
       "default": "Activé"
     },
     "endpointing": {

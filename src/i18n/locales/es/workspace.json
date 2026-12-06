@@ -88,20 +88,20 @@
   "dbProblem": {
     "kind": {
       "unreadable": {
-        "title": "NexQ no pudo abrir tus reuniones",
+        "title": "ARK Shoulder no pudo abrir tus reuniones",
         "what": "No se pudo leer el archivo que las contiene."
       },
       "newer": {
-        "title": "Una versión más reciente de NexQ guardó tus reuniones",
+        "title": "Una versión más reciente de ARK Shoulder guardó tus reuniones",
         "what": "Esta versión es anterior a la que las usó por última vez, así que no las toca."
       },
       "upgrade_failed": {
-        "title": "NexQ no pudo terminar de actualizar tus datos",
+        "title": "ARK Shoulder no pudo terminar de actualizar tus datos",
         "what": "No se completó la actualización de tus reuniones a esta versión."
       },
       "locked": {
         "title": "Tus reuniones están en uso",
-        "what": "Otro NexQ u otro programa está usando el archivo ahora mismo."
+        "what": "Otro ARK Shoulder u otro programa está usando el archivo ahora mismo."
       }
     },
     "notCounted": "Reuniones sin contar",
@@ -112,24 +112,24 @@
     "restoreLabel": "Restaurar la copia del {{when}}, {{counted}}",
     "restore": "Restaurar",
     "reopened": "Tus reuniones se abrieron de nuevo",
-    "restartTitle": "NexQ debe reiniciarse",
+    "restartTitle": "ARK Shoulder debe reiniciarse",
     "restartCanOpen": "Ya se pueden abrir tus reuniones. Reinicia para abrirlas.",
     "restartCopyBack": "La copia volvió a su sitio. Reinicia para abrir tus reuniones.",
     "restartFreshReady": "Hay una base de datos nueva y vacía lista. Tu archivo dañado se conservó aparte. Reinicia para abrir tus reuniones.",
-    "restartNexq": "Reiniciar NexQ",
+    "restartNexq": "Reiniciar ARK Shoulder",
     "nothingDeleted": "No se eliminó nada. Tus reuniones siguen en este archivo:",
     "details": "Detalles: ",
     "restoreTitle": "Restaurar una copia",
     "copiesLabel": "Copias de tus reuniones",
     "noCopies": "No se encontró ninguna copia. Tu propio archivo está intacto y aún puedes abrir su carpeta.",
-    "installNewer": "Instalar la versión más reciente de NexQ",
+    "installNewer": "Instalar la versión más reciente de ARK Shoulder",
     "tryAgain": "Reintentar",
     "openFolder": "Abrir carpeta de datos",
     "startEmpty": "Empezar con una base de datos vacía",
     "stillInUse": "Todavía está en uso. Cierra el otro programa y vuelve a intentarlo.",
     "failed": "No funcionó: {{text}}",
     "emptyTitle": "¿Empezar con una base de datos vacía?",
-    "emptyBody": "NexQ creará una nueva y vacía. El archivo dañado, {{fileName}}, no se elimina: se conserva aparte con su nombre, en la misma carpeta, para que aún se pueda recuperar.",
+    "emptyBody": "ARK Shoulder creará una nueva y vacía. El archivo dañado, {{fileName}}, no se elimina: se conserva aparte con su nombre, en la misma carpeta, para que aún se pueda recuperar.",
     "emptyConfirm": "Empezar vacío",
     "shellLabel": "No se pudieron abrir tus reuniones",
     "working": {
@@ -521,7 +521,7 @@
     "expand": "Expandir el encabezado",
     "waveHelp": "Cada barra es una reunión y su longitud indica cuánto duró.",
     "noMeetings": "Todavía no hay reuniones. Cada una que tengas aquí se convierte en una barra.",
-    "unavailable": "Los espacios de trabajo no están disponibles ahora. Todo está en General y NexQ funciona como antes.",
+    "unavailable": "Los espacios de trabajo no están disponibles ahora. Todo está en General y ARK Shoulder funciona como antes.",
     "startHint": "{{mode}}, {{scenario}}",
     "customScenario": "escenario personalizado"
   },

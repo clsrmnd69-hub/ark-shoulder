@@ -280,7 +280,7 @@
     "failed": "No funcionó",
     "limit": "Límite alcanzado",
     "helpLabel": "los pasos de esta respuesta",
-    "help": "Lo que esta respuesta hizo por sí sola para buscar más: las búsquedas, las reuniones y archivos que abrió y las herramientas que usó, con cuánto del espacio del modelo ocupó cada paso. Un agente de suscripción lee tus reuniones y carpetas por sí mismo. Un modelo de API o local que puede usar herramientas le pide más a NexQ. Los demás modelos reciben un paquete armado con la búsqueda, con palabras de búsqueda adicionales.",
+    "help": "Lo que esta respuesta hizo por sí sola para buscar más: las búsquedas, las reuniones y archivos que abrió y las herramientas que usó, con cuánto del espacio del modelo ocupó cada paso. Un agente de suscripción lee tus reuniones y carpetas por sí mismo. Un modelo de API o local que puede usar herramientas le pide más a ARK Shoulder. Los demás modelos reciben un paquete armado con la búsqueda, con palabras de búsqueda adicionales.",
     "results_one": "{{count}} resultado",
     "results_many": "{{count}} de resultados",
     "results_other": "{{count}} resultados",

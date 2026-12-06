@@ -1,6 +1,6 @@
 {
   "title": "Calendrier",
-  "intro": "Collez le lien secret d'un calendrier. Quand une réunion démarre, NexQ la nomme d'après l'événement et mémorise qui était invité, et l'écran d'accueil affiche votre prochaine réunion avec un bouton Rejoindre. NexQ lit le lien toutes les 15 minutes, selon vos paramètres réseau. Pas de connexion, pas de rappels, et rien d'autre ne quitte votre ordinateur. Le lien est conservé {{store}}, pas dans les paramètres.",
+  "intro": "Collez le lien secret d'un calendrier. Quand une réunion démarre, ARK Shoulder la nomme d'après l'événement et mémorise qui était invité, et l'écran d'accueil affiche votre prochaine réunion avec un bouton Rejoindre. ARK Shoulder lit le lien toutes les 15 minutes, selon vos paramètres réseau. Pas de connexion, pas de rappels, et rien d'autre ne quitte votre ordinateur. Le lien est conservé {{store}}, pas dans les paramètres.",
   "list": "Calendriers",
   "remove": "Retirer",
   "removeNamed": "Retirer le calendrier {{name}}",
@@ -10,14 +10,14 @@
     "label": "Lien du calendrier",
     "description": "L'adresse ICS secrète de votre calendrier.",
     "full": "Vous pouvez ajouter jusqu'à {{max}} calendriers. Retirez-en un pour en ajouter un autre.",
-    "help": "L'adresse secrète (un lien ICS) d'un calendrier. NexQ la lit pour nommer vos réunions et afficher la prochaine. Toute personne qui a le lien peut lire ce calendrier : NexQ le conserve donc {{store}} et ne l'affiche plus jamais, seulement une courte forme masquée.",
+    "help": "L'adresse secrète (un lien ICS) d'un calendrier. ARK Shoulder la lit pour nommer vos réunions et afficher la prochaine. Toute personne qui a le lien peut lire ce calendrier : ARK Shoulder le conserve donc {{store}} et ne l'affiche plus jamais, seulement une courte forme masquée.",
     "default": "Aucun calendrier"
   },
   "add": "Ajouter",
   "adding": "Ajout…",
   "refresh": {
     "label": "Rechercher de nouveaux événements",
-    "description": "NexQ lit aussi chaque lien de lui-même toutes les 15 minutes.",
+    "description": "ARK Shoulder lit aussi chaque lien de lui-même toutes les 15 minutes.",
     "button": "Actualiser",
     "updating": "Mise à jour…",
     "help": "Relit tous les liens de calendrier tout de suite, par exemple après l'ajout d'un événement. Cela utilise vos paramètres réseau et n'envoie rien à votre sujet."

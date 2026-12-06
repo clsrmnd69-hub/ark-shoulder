@@ -41,7 +41,7 @@ describe("telling a refusal of Auto-detect", () => {
   it("goes by the code, not by the words", () => {
     expect(isAutoDetectRefusal(refusedYou)).toBe(true);
     expect(isAutoDetectRefusal(refusedBoth)).toBe(true);
-    expect(isAutoDetectRefusal(new BackendError({ code: "audio.alreadyCapturing", params: {}, message: "NexQ is already capturing audio." }))).toBe(false);
+    expect(isAutoDetectRefusal(new BackendError({ code: "audio.alreadyCapturing", params: {}, message: "ARK Shoulder is already capturing audio." }))).toBe(false);
     // The words alone are not enough.
     expect(isAutoDetectRefusal(new Error("Auto-detect doesn't work with Azure Speech, used for You."))).toBe(false);
     expect(isAutoDetectRefusal("Auto-detect doesn't work with Azure Speech, used for You.")).toBe(false);

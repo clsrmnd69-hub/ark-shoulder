@@ -158,7 +158,7 @@ describe("SpeakersCard: the one place that switches speakers", () => {
     await waitFor(() => expect(status()).toBe("Room: this PC"));
   });
 
-  it("an engine that listens outside NexQ is told why voices can't be told apart", async () => {
+  it("an engine that listens outside ARK Shoulder is told why voices can't be told apart", async () => {
     useConfigStore.setState({ meetingAudioConfig: config("web_speech"), speakers: { enabled: true, localOnly: false, recognizePeople: false } });
     render(<SpeakersCard />);
     await waitFor(() => expect(status()).toMatch(/can't be told apart/));
@@ -243,12 +243,12 @@ describe("SpeakersCard: Recognize people I've named", () => {
     expect(screen.getAllByRole("button", { name: "Download" }).length).toBeGreaterThan(0);
   });
 
-  it("is unavailable for an engine NexQ cannot listen to, and says why", async () => {
+  it("is unavailable for an engine ARK Shoulder cannot listen to, and says why", async () => {
     useConfigStore.setState({ meetingAudioConfig: config("web_speech"), speakers: on, speakerModelReady: true });
     render(<SpeakersCard />);
     const row = await screen.findByRole("switch", { name: switchName });
     expect(row).toBeDisabled();
-    expect(screen.getByText("This engine listens outside NexQ, so voices can't be remembered.")).toBeInTheDocument();
+    expect(screen.getByText("This engine listens outside ARK Shoulder, so voices can't be remembered.")).toBeInTheDocument();
   });
 
   it("switching it off asks whether to keep the remembered voices", async () => {

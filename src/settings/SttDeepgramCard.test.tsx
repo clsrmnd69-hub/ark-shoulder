@@ -73,14 +73,14 @@ describe("Deepgram model grid", () => {
   });
 
   it("keeps the other settings when the model changes", async () => {
-    useConfigStore.setState({ deepgramConfig: { ...DEEPGRAM_PRESETS[2].config, model: "nova-3", keyterms: ["NexQ"] } });
+    useConfigStore.setState({ deepgramConfig: { ...DEEPGRAM_PRESETS[2].config, model: "nova-3", keyterms: ["ARK Shoulder"] } });
     render(<DeepgramAdvancedSettings />);
     await userEvent.click(within(grid()).getByRole("radio", { name: /^Enhanced/ }));
     const next = useConfigStore.getState().deepgramConfig;
     expect(next.model).toBe("enhanced");
     expect(next.smart_format).toBe(true);
     expect(next.numerals).toBe(true);
-    expect(next.keyterms).toEqual(["NexQ"]);
+    expect(next.keyterms).toEqual(["ARK Shoulder"]);
   });
 
   it("has hover help on the Model row and on every card, and no accessibility violations", async () => {

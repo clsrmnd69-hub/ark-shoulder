@@ -11,7 +11,7 @@
       "description": "Indications d'orthographe ou de style, jusqu'à environ {{tokens}} jetons. Votre vocabulaire est ajouté après.",
       "help": "Indications envoyées à Groq avec chaque requête, comme des orthographes ou le sujet, dans la langue de l'audio. Votre vocabulaire est ajouté après ce texte, dans la même limite de {{tokens}} jetons.",
       "default": "Vide",
-      "placeholder": "p. ex. NexQ, Tauri, WASAPI, transcription…",
+      "placeholder": "p. ex. ARK Shoulder, Tauri, WASAPI, transcription…",
       "count": "~{{n}} jetons (max. {{max}})"
     }
   },
@@ -36,9 +36,9 @@
   "manager": {
     "loading": "Chargement des modèles locaux…",
     "addFile": "Ajouter un fichier de modèle…",
-    "addFileHelp": "Ajoute un fichier de modèle whisper.cpp (.bin). NexQ le teste sur un court extrait, puis en garde une copie.",
+    "addFileHelp": "Ajoute un fichier de modèle whisper.cpp (.bin). ARK Shoulder le teste sur un court extrait, puis en garde une copie.",
     "addFolder": "Ajouter un dossier de modèle…",
-    "addFolderHelp": "Ajoute un dossier de modèle ONNX : un zipformer en streaming, NeMo CTC ou TDT, ou un export Nemotron. NexQ le teste d'abord sur un court extrait.",
+    "addFolderHelp": "Ajoute un dossier de modèle ONNX : un zipformer en streaming, NeMo CTC ou TDT, ou un export Nemotron. ARK Shoulder le teste d'abord sur un court extrait.",
     "notInMeeting": "Impossible pendant une réunion : le modèle est d'abord testé sur un court extrait.",
     "testing": "Test du modèle sur un court extrait, cela peut prendre une minute…",
     "dismiss": "Ignorer",
@@ -52,7 +52,7 @@
     "delete": "Supprimer le modèle",
     "deleteHelp": "Supprime le modèle téléchargé de votre disque. Vous pourrez le télécharger de nouveau plus tard.",
     "removeCustom": "Retirer le modèle",
-    "removeCustomHelp": "Supprime la copie faite par NexQ, pas votre fichier d'origine.",
+    "removeCustomHelp": "Supprime la copie faite par ARK Shoulder, pas votre fichier d'origine.",
     "active": "Actif",
     "yours": "Personnel",
     "idle": {
@@ -186,7 +186,7 @@
       "outdated": "{{line}}. {{note}}",
       "signIn": "Non connecté : connectez-vous depuis les paramètres",
       "pickModel": "Choisissez un modèle pour chaque niveau dans Paramètres > Fournisseurs LLM",
-      "npmOnly": "Une installation npm de Claude Code a été trouvée. NexQ nécessite l'installateur natif."
+      "npmOnly": "Une installation npm de Claude Code a été trouvée. ARK Shoulder nécessite l'installateur natif."
     },
     "login": {
       "notLoggedIn": "Non connecté",

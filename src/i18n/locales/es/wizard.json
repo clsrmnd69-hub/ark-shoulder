@@ -31,7 +31,7 @@
         "large": {
           "name": "Parakeet TDT 0.6B v3",
           "detail": "465 MB, 25 idiomas, el más preciso",
-          "help": "La mejor precisión que ofrece NexQ en este PC. Necesita unos 750 MB de memoria por cada lado mientras dura una reunión."
+          "help": "La mejor precisión que ofrece ARK Shoulder en este PC. Necesita unos 750 MB de memoria por cada lado mientras dura una reunión."
         },
         "small": {
           "name": "Más pequeño: Parakeet 110M",
@@ -113,7 +113,7 @@
   },
   "ready": {
     "title": "¡Todo listo!",
-    "subtitle": "NexQ está listo para ser tu asistente de reuniones con IA.",
+    "subtitle": "ARK Shoulder está listo para ser tu asistente de reuniones con IA.",
     "consent": "Comprueba que esté permitido en tu llamada e informa a las personas cuando las transcribas o las grabes.",
     "audioHeading": "Configuración de audio",
     "you": "Tú:",
@@ -157,7 +157,7 @@
   },
   "audio": {
     "title": "Configuración de audio",
-    "intro": "Elige dónde escucha NexQ tu voz y la de la otra parte.",
+    "intro": "Elige dónde escucha ARK Shoulder tu voz y la de la otra parte.",
     "smartDetect": "Detectar fuentes",
     "smartDetectHelp": "Escucha cada dispositivo un momento y elige los que tienen sonido. Solo escucha en este PC y no conserva nada.",
     "scanning": "Examinando dispositivos…",
@@ -196,14 +196,14 @@
     "help": {
       "ollama": "Ejecuta el modelo en este PC con Ollama. Tus preguntas y el texto de la reunión nunca salen de este PC.",
       "lm_studio": "Ejecuta el modelo en este PC con LM Studio. Tus preguntas y el texto de la reunión nunca salen de este PC.",
-      "agent": "Usa el {{name}} que ya está en este PC, con la cuenta con la que iniciaste sesión allí. NexQ nunca ve tu inicio de sesión.",
+      "agent": "Usa el {{name}} que ya está en este PC, con la cuenta con la que iniciaste sesión allí. ARK Shoulder nunca ve tu inicio de sesión.",
       "anthropic": "Envía tus preguntas y el texto de la reunión a los servidores de Anthropic para obtener una respuesta. Necesita tu propia clave de API de Anthropic.",
       "openai": "Envía tus preguntas y el texto de la reunión a los servidores de OpenAI para obtener una respuesta. Necesita tu propia clave de API de OpenAI.",
       "groq": "Envía tus preguntas y el texto de la reunión a los servidores de Groq para obtener una respuesta. Necesita tu propia clave de API de Groq.",
       "grok": "Sends your questions and the meeting text to xAI's servers for an answer. You need your own xAI API key."
     },
     "apiKey": "Clave de API",
-    "apiKeyHelp": "Tu clave de este proveedor. NexQ la guarda {{store}} de este PC y solo la envía a ese proveedor.",
+    "apiKeyHelp": "Tu clave de este proveedor. ARK Shoulder la guarda {{store}} de este PC y solo la envía a ese proveedor.",
     "showKey": "Mostrar clave de API",
     "hideKey": "Ocultar clave de API",
     "keyStored": "Guardada {{store}} de este PC",
@@ -217,13 +217,13 @@
     "useAgent": "Usar {{name}}",
     "useAgentHelp": "Convierte a {{name}} en tu IA. Usa el inicio de sesión que ya tienes para él en este PC.",
     "openTerminal": "Abrir terminal para iniciar sesión",
-    "openTerminalHelp": "Abre una terminal donde inicias sesión en {{name}}. NexQ no ve lo que escribes allí.",
+    "openTerminalHelp": "Abre una terminal donde inicias sesión en {{name}}. ARK Shoulder no ve lo que escribes allí.",
     "checkAgain": "Comprobar de nuevo",
     "checkAgainHelp": "Vuelve a buscar {{name}} y tu inicio de sesión, por ejemplo después de iniciar sesión.",
     "fastModel": "Modelo rápido",
-    "fastModelHelp": "El modelo para respuestas rápidas mientras la reunión está en marcha. Lo eliges tú; NexQ nunca elige uno por ti.",
+    "fastModelHelp": "El modelo para respuestas rápidas mientras la reunión está en marcha. Lo eliges tú; ARK Shoulder nunca elige uno por ti.",
     "deepModel": "Modelo profundo",
-    "deepModelHelp": "El modelo para respuestas más largas y lentas, como los resúmenes. Lo eliges tú; NexQ nunca elige uno por ti.",
+    "deepModelHelp": "El modelo para respuestas más largas y lentas, como los resúmenes. Lo eliges tú; ARK Shoulder nunca elige uno por ti.",
     "pickModel": "Elige un modelo",
     "localDetected": "LLM local detectado",
     "ollamaRunning_one": "Ollama se está ejecutando con {{count}} modelo.",
@@ -252,9 +252,9 @@
       "loggedIn": "Tu inicio de sesión de {{name}}",
       "loggedInEmail": "Tu inicio de sesión de {{name}} ({{email}})",
       "foundLogIn": "Se encontró {{name}}. Inicia sesión para usarlo.",
-      "note": "Usa tu propio inicio de sesión de {{name}} en este PC. NexQ nunca ve tus credenciales.",
-      "noteOpencode": "Usa las cuentas de proveedor o las claves que diste a OpenCode en este PC. NexQ nunca ve tus credenciales.",
-      "pickTiers": "Sesión iniciada, pero no está listo: elige un modelo para cada nivel. NexQ nunca elige uno por ti.",
+      "note": "Usa tu propio inicio de sesión de {{name}} en este PC. ARK Shoulder nunca ve tus credenciales.",
+      "noteOpencode": "Usa las cuentas de proveedor o las claves que diste a OpenCode en este PC. ARK Shoulder nunca ve tus credenciales.",
+      "pickTiers": "Sesión iniciada, pero no está listo: elige un modelo para cada nivel. ARK Shoulder nunca elige uno por ti.",
       "loadingModels": "Cargando modelos…",
       "noModels": "OpenCode no enumeró ningún modelo. {{hint}}",
       "isYourProvider": "{{name}} es tu proveedor de IA",
@@ -267,10 +267,10 @@
     "contextSize": "({{size}}K ctx)",
     "tip": "Consejo:",
     "tipLocal": "Para privacidad y velocidad, recomendamos usar Ollama con llama3.2. Tus conversaciones nunca salen de tu equipo.",
-    "tipCloud": "Para la mejor experiencia, recomendamos Anthropic Claude. Para privacidad local, instala Ollama y ejecútalo antes de iniciar NexQ."
+    "tipCloud": "Para la mejor experiencia, recomendamos Anthropic Claude. Para privacidad local, instala Ollama y ejecútalo antes de iniciar ARK Shoulder."
   },
   "welcome": {
-    "title": "Te damos la bienvenida a NexQ",
+    "title": "Te damos la bienvenida a ARK Shoulder",
     "intro": "Vamos a configurar tu asistente de reuniones con IA. Solo llevará un minuto.",
     "audioDevices": "Dispositivos de audio",
     "microphones_one": "{{count}} micrófono",

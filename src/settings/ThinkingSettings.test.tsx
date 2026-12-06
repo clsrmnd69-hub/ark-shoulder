@@ -55,7 +55,7 @@ describe("ThinkingSettings", () => {
     await user.click(thinking());
     expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["Auto", "Off", "Low", "High"]);
     expect(
-      screen.getByText("Off answers faster. Not every model supports it; NexQ falls back automatically."),
+      screen.getByText("Off answers faster. Not every model supports it; ARK Shoulder falls back automatically."),
     ).toBeInTheDocument();
   });
 

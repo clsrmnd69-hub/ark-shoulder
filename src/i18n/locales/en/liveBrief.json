@@ -72,7 +72,7 @@
     "title": "That did not work"
   },
   "intro": {
-    "body": "While you talk, NexQ looks through this workspace for what is known about the topic and keeps a short sheet. Live answers use it. It sends the transcript and the matching passages to your chosen model."
+    "body": "While you talk, ARK Shoulder looks through this workspace for what is known about the topic and keeps a short sheet. Live answers use it. It sends the transcript and the matching passages to your chosen model."
   },
   "sheet": {
     "finding": "Finding what’s known about the new topic",
@@ -118,7 +118,7 @@
       "talkingPoint": "Opens this talking point in the main window."
     },
     "opensStealth": "Hide from screen share is on, so the main window stays hidden. It is made ready there for later.",
-    "noTarget": "This source cannot be opened. NexQ did not keep where it came from.",
+    "noTarget": "This source cannot be opened. ARK Shoulder did not keep where it came from.",
     "label": "Source: {{title}}",
     "readyToast": "Ready in the main window. Hide from screen share is on, so that window stays hidden."
   }

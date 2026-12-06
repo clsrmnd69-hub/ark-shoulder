@@ -52,7 +52,7 @@
   "apiKey": {
     "title": "API 密钥",
     "label": "API 密钥",
-    "help": "让 NexQ 使用此服务的密钥。它保存在 {{store}}中，而不是 NexQ 的设置文件里。",
+    "help": "让 ARK Shoulder 使用此服务的密钥。它保存在 {{store}}中，而不是 ARK Shoulder 的设置文件里。",
     "stored": "密钥已保存，输入新密钥可替换",
     "enter": "输入 {{provider}} API 密钥",
     "show": "显示 API 密钥",

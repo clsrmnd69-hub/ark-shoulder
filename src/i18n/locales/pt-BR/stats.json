@@ -69,7 +69,7 @@
     "label": "Reuniões a contar",
     "workspace": "Este espaço de trabalho: {{name}}",
     "all": "Todos os espaços de trabalho",
-    "help": "Conta só o espaço de trabalho aberto ou todos os espaços de trabalho. O NexQ lembra da sua escolha."
+    "help": "Conta só o espaço de trabalho aberto ou todos os espaços de trabalho. O ARK Shoulder lembra da sua escolha."
   },
   "period": {
     "label": "Período",

@@ -47,7 +47,7 @@
       "sentence": "{{text}}.",
       "nothingAdded": "Rien n'a été ajouté.",
       "withHint": "{{summary}} {{hint}}",
-      "restartHint": "La bibliothèque doit être redémarrée. Quittez NexQ depuis le menu de la zone de notification, puis rouvrez-le.",
+      "restartHint": "La bibliothèque doit être redémarrée. Quittez ARK Shoulder depuis le menu de la zone de notification, puis rouvrez-le.",
       "pdfHint": "Le lecteur de PDF s'est arrêté sur ce fichier. Exportez un nouveau PDF ou utilisez plutôt un fichier texte."
     },
     "rag": {
@@ -215,7 +215,7 @@
       "autoSkipped": "Les suggestions automatiques ont été ignorées pour {{meeting}}",
       "autoNothingNew": "Les suggestions automatiques ont lu {{meeting}} : rien de nouveau",
       "autoNoteAbout": "la dernière exécution des suggestions automatiques",
-      "autoNoteInfo": "NexQ propose lui-même des éléments de mémoire après une réunion lorsque les suggestions après les réunions sont activées. Cette note indique comment le dernier essai automatique s'est terminé lorsqu'il n'a rien ajouté : il n'a pas fonctionné, il a été ignoré pour la raison affichée, ou il a lu la réunion sans rien trouver de nouveau. Vous pouvez toujours demander des suggestions vous-même depuis la réunion. La note disparaît lorsqu'un essai automatique ultérieur ajoute des suggestions.",
+      "autoNoteInfo": "ARK Shoulder propose lui-même des éléments de mémoire après une réunion lorsque les suggestions après les réunions sont activées. Cette note indique comment le dernier essai automatique s'est terminé lorsqu'il n'a rien ajouté : il n'a pas fonctionné, il a été ignoré pour la raison affichée, ou il a lu la réunion sans rien trouver de nouveau. Vous pouvez toujours demander des suggestions vous-même depuis la réunion. La note disparaît lorsqu'un essai automatique ultérieur ajoute des suggestions.",
       "autoNoteDismissHelp": "Masque cette note. Elle ne revient qu'après un autre essai automatique qui n'ajoute rien.",
       "dismiss": "Ignorer",
       "none": "Rien de nouveau à retenir n'a été trouvé dans cette réunion.",
@@ -265,7 +265,7 @@
       "failed": "Impossible d'obtenir des suggestions : {{error}}",
       "busy": "Une autre suggestion de mémoire est en cours dans cet espace de travail. Attendez qu'elle se termine.",
       "started": "Lecture de la réunion à la recherche de ce qui mérite d'être retenu",
-      "help": "Lit cette réunion avec votre modèle d'IA et propose des faits à retenir dans cet espace de travail. Ils attendent dans sa Mémoire jusqu'à ce que vous les enregistriez ou les ignoriez. Si la réunion est tenue à l'écart de l'IA, NexQ demande d'abord.",
+      "help": "Lit cette réunion avec votre modèle d'IA et propose des faits à retenir dans cet espace de travail. Ils attendent dans sa Mémoire jusqu'à ce que vous les enregistriez ou les ignoriez. Si la réunion est tenue à l'écart de l'IA, ARK Shoulder demande d'abord.",
       "modelHelp": "Choisissez le modèle d'IA qui lit les réunions pour les suggestions de mémoire."
     }
   },
@@ -300,9 +300,9 @@
       "groupSearchedHelp": "Quand l'espace de travail ne tient pas en entier, les passages qui correspondent (de courts extraits) des transcriptions de réunions, des dossiers et des notes et fichiers plus volumineux sont recherchés à chaque question, et seuls ceux-là sont envoyés. Les cases en pointillés montrent ce qui peut être trouvé ; elles ne consomment pas de budget de jetons tant que rien n'est trouvé. Un outil n'est utilisé que lorsque l'IA en a besoin.",
       "groupSearchedHelp_agent": "L'agent trouve cela lui-même. Il lit les transcriptions complètes des réunions et les fichiers de vos dossiers quand votre question en a besoin, et n'utilise un outil que lorsqu'il en a besoin. Les cases en pointillés montrent ce qu'il y a à lire ; elles ne consomment pas de budget de jetons.",
       "groupSearchedHelp_tools": "Quand l'espace de travail ne tient pas en entier, les passages qui correspondent (de courts extraits) des transcriptions de réunions, des dossiers et des notes et fichiers plus volumineux sont recherchés à chaque question. Le modèle peut aussi demander plus pendant qu'il répond : chercher, lister les réunions, lire des transcriptions et des fichiers entiers. Ce qu'il lit s'ajoute dans le budget de jetons et s'affiche sous la réponse. Un outil n'est utilisé que lorsque l'IA en a besoin.",
-      "transcriptsHelp": "Après les résumés, NexQ cherche dans les transcriptions des mots de votre question (une recherche par mots-clés sur ce PC, sans IA), et seuls les passages qui correspondent, de courts extraits, sont envoyés. Tant que rien ne correspond, elles n'occupent aucune place. Quand tout tient, les transcriptions entières sont envoyées à la place. Le nombre indique la quantité de texte indexée.",
-      "transcriptsHelp_agent": "L'agent lit lui-même des transcriptions entières, à partir de fichiers que NexQ prépare pour ce chat, et seulement quand votre question en a besoin. D'ici là, elles n'occupent aucune place. Le nombre indique la quantité de texte indexée.",
-      "transcriptsHelp_tools": "Après les résumés, NexQ cherche dans les transcriptions des mots de votre question (une recherche par mots-clés sur ce PC, sans IA), et seuls les passages qui correspondent sont envoyés. Le modèle peut aussi demander une recherche ou une transcription entière pendant qu'il répond ; ce qu'il lit s'ajoute sous la réponse, dans le budget de jetons. Le nombre indique la quantité de texte indexée.",
+      "transcriptsHelp": "Après les résumés, ARK Shoulder cherche dans les transcriptions des mots de votre question (une recherche par mots-clés sur ce PC, sans IA), et seuls les passages qui correspondent, de courts extraits, sont envoyés. Tant que rien ne correspond, elles n'occupent aucune place. Quand tout tient, les transcriptions entières sont envoyées à la place. Le nombre indique la quantité de texte indexée.",
+      "transcriptsHelp_agent": "L'agent lit lui-même des transcriptions entières, à partir de fichiers que ARK Shoulder prépare pour ce chat, et seulement quand votre question en a besoin. D'ici là, elles n'occupent aucune place. Le nombre indique la quantité de texte indexée.",
+      "transcriptsHelp_tools": "Après les résumés, ARK Shoulder cherche dans les transcriptions des mots de votre question (une recherche par mots-clés sur ce PC, sans IA), et seuls les passages qui correspondent sont envoyés. Le modèle peut aussi demander une recherche ou une transcription entière pendant qu'il répond ; ce qu'il lit s'ajoute sous la réponse, dans le budget de jetons. Le nombre indique la quantité de texte indexée.",
       "poolMeetings_one": "{{count}} réunion",
       "poolMeetings_many": "{{count}} de réunions",
       "poolMeetings_other": "{{count}} réunions",
@@ -379,7 +379,7 @@
       "privateLine_one": "{{count}} réunion tenue à l'écart de l'IA",
       "privateLine_many": "{{count}} de réunions tenues à l'écart de l'IA",
       "privateLine_other": "{{count}} réunions tenues à l'écart de l'IA",
-      "privateHelp": "Une réunion marquée comme privée n'est jamais envoyée à l'IA d'elle-même. Si vous lancez une action qui a besoin de l'IA, NexQ demande d'abord. Les chats de l'espace de travail et les résumés automatiques ne l'utilisent jamais. Vous pouvez toujours la trouver avec la recherche sur ce PC. Désactivez cette option sur la page de la réunion.",
+      "privateHelp": "Une réunion marquée comme privée n'est jamais envoyée à l'IA d'elle-même. Si vous lancez une action qui a besoin de l'IA, ARK Shoulder demande d'abord. Les chats de l'espace de travail et les résumés automatiques ne l'utilisent jamais. Vous pouvez toujours la trouver avec la recherche sur ce PC. Désactivez cette option sur la page de la réunion.",
       "whyMatched": "correspond à votre question",
       "whyRecent": "une des 10 plus récentes"
     },
@@ -396,7 +396,7 @@
       "hoursMinutes": "{{hours}} h {{minutes}} min"
     },
     "layerHelp": {
-      "instructions": "Les instructions de l'espace de travail et la mémoire que NexQ a enregistrée pour lui. Envoyées avec chaque question.",
+      "instructions": "Les instructions de l'espace de travail et la mémoire que ARK Shoulder a enregistrée pour lui. Envoyées avec chaque question.",
       "documents": "Notes écrites ou collées et fichiers joints. Les petits sont envoyés en entier avec chaque question ; les plus volumineux font l'objet d'une recherche, comme les dossiers.",
       "conversation": "Les messages de ce chat. Vide jusqu'à la première question ; les échanges suivants sont envoyés tels quels et les plus anciens sont condensés.",
       "meetings": "Réunions de cet espace de travail. Quand tout tient, les transcriptions entières sont envoyées. Sinon, chaque question porte le résumé des 10 réunions les plus récentes et des plus anciennes qui correspondent (un court extrait de la transcription pour une réunion sans résumé), et les passages correspondants des transcriptions s'y ajoutent. Les réunions marquées comme privées ne sont jamais envoyées.",

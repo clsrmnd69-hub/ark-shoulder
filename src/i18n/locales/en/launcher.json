@@ -28,14 +28,14 @@
       "live": "This meeting is being recorded now. Select it to go back to it.",
       "summary": "You have a summary for this meeting. Open it to read, copy or export it.",
       "inPerson": "Recorded in a room with one microphone, not a call on this computer.",
-      "private": "Never sent to AI on its own. If you start something that needs AI, NexQ asks first. Workspace chats and automatic summaries never use this meeting. Right-click it to allow AI again.",
+      "private": "Never sent to AI on its own. If you start something that needs AI, ARK Shoulder asks first. Workspace chats and automatic summaries never use this meeting. Right-click it to allow AI again.",
       "summarize": "Write the summary of this meeting with your AI model, without opening it. It sends the transcript to that model.",
-      "suggestMemory": "Reads this meeting with your AI model and suggests facts to remember in its workspace. They wait in that workspace's Memory until you save or dismiss them. If the meeting is kept out of AI, NexQ asks first.",
+      "suggestMemory": "Reads this meeting with your AI model and suggests facts to remember in its workspace. They wait in that workspace's Memory until you save or dismiss them. If the meeting is kept out of AI, ARK Shoulder asks first.",
       "suggestMemoryLive": "Memory is suggested after the meeting ends.",
       "suggestMemoryUnfiled": "File this meeting in a workspace first.",
       "suggestMemoryNoTranscript": "This meeting has no transcript to read.",
       "suggestMemoryBusy": "Another memory suggestion is running in this workspace. Wait for it to finish.",
-      "keepOutOfAi": "Keep this meeting out of AI. It is then never sent to AI on its own, and NexQ asks first if you start something that needs AI.",
+      "keepOutOfAi": "Keep this meeting out of AI. It is then never sent to AI on its own, and ARK Shoulder asks first if you start something that needs AI.",
       "allowAi": "Let AI use this meeting again: in workspace chats, summaries and other AI apps.",
       "open": "Opens this meeting: its transcript, summary and chat.",
       "rename": "Changes the title of this meeting. Press Enter to save, or Escape to cancel.",
@@ -127,9 +127,9 @@
   "help": {
     "delete": "Removes this meeting with its transcript and summary from this PC. You are asked to confirm first.",
     "import": "Turns the recording into a past meeting with a transcript and a summary. The transcription runs in the background, so you can keep working.",
-    "promptStart": "Starts a NexQ meeting named after this call, so NexQ begins listening and transcribing right away.",
-    "start": "Starts the meeting with these choices: NexQ begins listening and transcribing, and the meeting window opens.",
-    "stealth": "Keeps NexQ out of screen sharing and recordings. It also removes the windows from the taskbar, so use this button or the shortcut to bring them back.",
+    "promptStart": "Starts a ARK Shoulder meeting named after this call, so ARK Shoulder begins listening and transcribing right away.",
+    "start": "Starts the meeting with these choices: ARK Shoulder begins listening and transcribing, and the meeting window opens.",
+    "stealth": "Keeps ARK Shoulder out of screen sharing and recordings. It also removes the windows from the taskbar, so use this button or the shortcut to bring them back.",
     "settings": "Opens the app settings: audio, speech to text, AI models and more."
   },
   "next": {
@@ -143,7 +143,7 @@
     "emptyHint": "Start a meeting and it will be kept here."
   },
   "pill": {
-    "announceStarting": "Starting NexQ for {{app}}",
+    "announceStarting": "Starting ARK Shoulder for {{app}}",
     "announceEnding_one": "{{app}} call ended. The meeting ends in {{count}} second unless you keep going.",
     "announceEnding_other": "{{app}} call ended. The meeting ends in {{count}} seconds unless you keep going.",
     "announceStarted": "Meeting started in {{app}}",
@@ -165,7 +165,7 @@
     "dismiss": "Dismiss",
     "namePlaceholder": "Name this meeting ({{app}})",
     "nameLabel": "Meeting name",
-    "start": "Start NexQ",
+    "start": "Start ARK Shoulder",
     "meetingTypeIs": "Meeting type: {{name}}",
     "workspaceIs": "Workspace: {{name}}",
     "notice": "Let everyone know the meeting is being transcribed.",

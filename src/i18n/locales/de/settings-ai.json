@@ -147,7 +147,7 @@
       },
       "detectedQuestion": {
         "label": "Erkannte Frage",
-        "help": "Fügt die zuletzt von NexQ erkannte Frage hinzu, damit die Antwort darauf eingeht."
+        "help": "Fügt die zuletzt von ARK Shoulder erkannte Frage hinzu, damit die Antwort darauf eingeht."
       },
       "webSearch": {
         "label": "Websuche",

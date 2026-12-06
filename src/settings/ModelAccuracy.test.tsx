@@ -4,7 +4,7 @@ import type { LocalSTTModelDetails, PublishedWer } from "../lib/types";
 import { groupAccuracy } from "../lib/publishedAccuracy";
 import { expectHelpOnEveryControl } from "../test/helpCoverage";
 // Written by the Rust test `the_frontend_fixture_of_every_models_published_numbers_is_current`
-// from the real registry, so this runs over every model NexQ ships.
+// from the real registry, so this runs over every model ARK Shoulder ships.
 import registry from "./__fixtures__/registry-benchmarks.json";
 
 vi.mock("@tauri-apps/plugin-shell", () => ({ open: vi.fn() }));

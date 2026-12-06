@@ -195,7 +195,7 @@
   },
   "noTranscript": {
     "title": "Kein Transkript von „{{who}}“.",
-    "body": "NexQ hat {{seconds}} s Audio gehört, aber {{provider}} hat keinen Text zurückgegeben.",
+    "body": "ARK Shoulder hat {{seconds}} s Audio gehört, aber {{provider}} hat keinen Text zurückgegeben.",
     "you": "Ich",
     "them": "Andere",
     "theProvider": "der Anbieter",
@@ -312,7 +312,7 @@
       "bookmarks": "Zeigt die Zeilen, für die Sie ein Lesezeichen gesetzt haben. Drücken Sie B, um die neueste Zeile mit einem Lesezeichen zu versehen.",
       "callLog": "Zeigt jede an die KI gesendete Anfrage mit Zeitangabe und Größe.",
       "devLog": "Zeigt technische Meldungen der App. Nützlich, wenn etwas nicht funktioniert.",
-      "stealthHidden": "NexQ ist bei Bildschirmfreigaben und Aufzeichnungen ausgeblendet, und nur Sie sehen es. Klicken, um es wieder anzuzeigen.",
+      "stealthHidden": "ARK Shoulder ist bei Bildschirmfreigaben und Aufzeichnungen ausgeblendet, und nur Sie sehen es. Klicken, um es wieder anzuzeigen.",
       "stealthVisible": "Blendet dieses Fenster bei Bildschirmfreigaben und Aufzeichnungen aus, sodass nur Sie es sehen. Klicken, um das Ausblenden einzuschalten.",
       "transparency": "Wechselt durch die Durchsichtigkeitsstufen dieses Fensters. Jeder Klick geht zur nächsten Stufe.",
       "settings": "Öffnet die Einstellungen. Ihr Meeting läuft weiter, und Sie kehren danach dorthin zurück.",
@@ -365,7 +365,7 @@
     "help": {
       "assist": "Beantwortet diese Frage anhand des aktuellen Transkripts. Ein Klick auf die Frage bewirkt dasselbe.",
       "dismiss": "Entfernt diese Frage aus der Liste. Eine bereits laufende Antwort wird nicht beendet.",
-      "asker": "Die Person, die diese Frage gestellt hat. Der Name folgt dem Sprecher: Benennen Sie ihn im Transkript um, ändert er sich auch hier. NexQ sagt der KI außerdem, wer gefragt hat, damit die Antwort zur Person passt."
+      "asker": "Die Person, die diese Frage gestellt hat. Der Name folgt dem Sprecher: Benennen Sie ihn im Transkript um, ändert er sich auch hier. ARK Shoulder sagt der KI außerdem, wer gefragt hat, damit die Antwort zur Person passt."
     }
   },
   "responseFormat": {
@@ -474,11 +474,11 @@
   },
   "liveNames": {
     "maybe": "{{name}}?",
-    "maybeHelp": "NexQ vermutet anhand einer gemerkten Stimme, dass dies {{name}} ist. Antworten Sie mit Ja oder Nein.",
+    "maybeHelp": "ARK Shoulder vermutet anhand einer gemerkten Stimme, dass dies {{name}} ist. Antworten Sie mit Ja oder Nein.",
     "yes": "Ja, das ist {{name}}",
     "no": "Nein, das ist nicht {{name}}",
     "question": "Ist {{speaker}} {{name}}?",
-    "recognized": "NexQ hat diesen Sprecher anhand einer gemerkten Stimme benannt. Benennen Sie ihn um, falls das nicht stimmt.",
+    "recognized": "ARK Shoulder hat diesen Sprecher anhand einer gemerkten Stimme benannt. Benennen Sie ihn um, falls das nicht stimmt.",
     "dismissHelp": "Schließt diese Karte. Die Frage bleibt am Namen des Sprechers."
   },
   "transcriptPanel": {

@@ -53,7 +53,7 @@
   "apiKey": {
     "title": "API Key",
     "label": "API key",
-    "help": "The key that lets NexQ use this service. It is kept {{store}}, not in NexQ's settings file.",
+    "help": "The key that lets ARK Shoulder use this service. It is kept {{store}}, not in ARK Shoulder's settings file.",
     "stored": "Key stored, type to replace",
     "enter": "Enter {{provider}} API key",
     "show": "Show API key",

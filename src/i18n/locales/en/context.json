@@ -40,7 +40,7 @@
       "sentence": "{{text}}.",
       "nothingAdded": "Nothing was added.",
       "withHint": "{{summary}} {{hint}}",
-      "restartHint": "The library needs a restart. Quit NexQ from the tray menu, then open it again.",
+      "restartHint": "The library needs a restart. Quit ARK Shoulder from the tray menu, then open it again.",
       "pdfHint": "The PDF reader stopped on this file. Export a fresh PDF or use a text file instead."
     },
     "rag": {
@@ -206,7 +206,7 @@
       "autoSkipped": "Automatic suggestions were skipped for {{meeting}}",
       "autoNothingNew": "Automatic suggestions read {{meeting}}: nothing new",
       "autoNoteAbout": "the last automatic suggestion run",
-      "autoNoteInfo": "NexQ suggests memory items by itself after a meeting when suggesting after meetings is on. This note says how the last automatic try ended when it added nothing: it did not work, it was skipped for the reason shown, or it read the meeting and found nothing new. You can always ask for suggestions from the meeting yourself. The note goes away when a later automatic try adds suggestions.",
+      "autoNoteInfo": "ARK Shoulder suggests memory items by itself after a meeting when suggesting after meetings is on. This note says how the last automatic try ended when it added nothing: it did not work, it was skipped for the reason shown, or it read the meeting and found nothing new. You can always ask for suggestions from the meeting yourself. The note goes away when a later automatic try adds suggestions.",
       "autoNoteDismissHelp": "Hides this note. It comes back only after another automatic try that adds nothing.",
       "dismiss": "Dismiss",
       "none": "Nothing new to remember was found in that meeting.",
@@ -253,7 +253,7 @@
       "failed": "Couldn't get suggestions: {{error}}",
       "busy": "Another memory suggestion is running in this workspace. Wait for it to finish.",
       "started": "Reading the meeting for things worth remembering",
-      "help": "Reads this meeting with your AI model and suggests facts to remember in this workspace. They wait in its Memory until you save or dismiss them. If the meeting is kept out of AI, NexQ asks first.",
+      "help": "Reads this meeting with your AI model and suggests facts to remember in this workspace. They wait in its Memory until you save or dismiss them. If the meeting is kept out of AI, ARK Shoulder asks first.",
       "modelHelp": "Choose the AI model that reads meetings for memory suggestions."
     }
   },
@@ -289,7 +289,7 @@
       "groupSearchedHelp_agent": "The agent finds these itself. It reads the full meeting transcripts and the files of your folders when your question needs them, and uses a tool only when it needs it. The dotted boxes show what there is to read; they use none of the token budget.",
       "groupSearchedHelp_tools": "When the workspace does not all fit, matching passages (short parts) of meeting transcripts, folders and larger notes and files are found for each question. The model can also ask for more while it answers: search, list meetings, read whole transcripts and files. What it reads is added within the token budget and shown under the answer. A tool is used only when the AI needs it.",
       "transcriptsHelp": "After the summaries, the transcripts are searched for words from your question (a keyword search on this PC, no AI), and only the matching passages, which are short parts, are sent. Until something matches, they use none of the space. When everything fits, whole transcripts are sent instead. The number is how much text is indexed.",
-      "transcriptsHelp_agent": "The agent reads whole transcripts itself, from files NexQ prepares for this chat, and only when your question needs them. Until then they use none of the space. The number is how much text is indexed.",
+      "transcriptsHelp_agent": "The agent reads whole transcripts itself, from files ARK Shoulder prepares for this chat, and only when your question needs them. Until then they use none of the space. The number is how much text is indexed.",
       "transcriptsHelp_tools": "After the summaries, the transcripts are searched for words from your question (a keyword search on this PC, no AI), and only the matching passages are sent. The model can also ask for a search or a whole transcript while it answers; what it reads is added under the answer, within the token budget. The number is how much text is indexed.",
       "poolMeetings_one": "{{count}} meeting",
       "poolMeetings_other": "{{count}} meetings",
@@ -356,7 +356,7 @@
       },
       "privateLine_one": "{{count}} meeting kept out of AI",
       "privateLine_other": "{{count}} meetings kept out of AI",
-      "privateHelp": "A meeting marked private is never sent to AI on its own. If you start something that needs AI, NexQ asks first. Workspace chats and automatic summaries never use it. You can still find it with the search on this PC. Turn it off on the meeting's own page.",
+      "privateHelp": "A meeting marked private is never sent to AI on its own. If you start something that needs AI, ARK Shoulder asks first. Workspace chats and automatic summaries never use it. You can still find it with the search on this PC. Turn it off on the meeting's own page.",
       "whyMatched": "matches your question",
       "whyRecent": "one of the 10 newest"
     },
@@ -372,7 +372,7 @@
       "hoursMinutes": "{{hours}} h {{minutes}} min"
     },
     "layerHelp": {
-      "instructions": "The workspace instructions and the memory NexQ has saved for it. Sent with every question.",
+      "instructions": "The workspace instructions and the memory ARK Shoulder has saved for it. Sent with every question.",
       "documents": "Notes you wrote or pasted and files you attached. Small ones are sent whole with every question; larger ones are searched, like folders.",
       "conversation": "The messages of this chat. Empty until you ask the first question; later turns are sent as they are, and older ones are condensed.",
       "meetings": "Meetings of this workspace. When everything fits, whole transcripts are sent. Otherwise every question carries the summary of the 10 newest meetings and of older ones that match (a short extract of the transcript for a meeting without a summary), and matching passages of the transcripts are added. Meetings marked private are never sent.",

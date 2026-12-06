@@ -19,7 +19,7 @@
     "sectionLabel": "Servidores de herramientas",
     "title": "Herramientas (MCP)",
     "help": "Los servidores de herramientas (MCP) permiten que la IA llame a cosas como tus tareas o tu calendario mientras responde. Cada herramienta se puede desactivar y un servidor debe superar una comprobación antes de poder activarlo.",
-    "addHelp": "Agrega un servidor de herramientas a partir del JSON de su README, un formulario o Claude Code. NexQ lo comprueba al instante y muestra sus herramientas antes de activar nada.",
+    "addHelp": "Agrega un servidor de herramientas a partir del JSON de su README, un formulario o Claude Code. ARK Shoulder lo comprueba al instante y muestra sus herramientas antes de activar nada.",
     "add": "Agregar servidor",
     "empty": "Todavía no hay servidores. Agrega uno a partir del JSON de su README, un formulario o Claude Code."
   },
@@ -34,7 +34,7 @@
       },
       "cannot": {
         "title": "Lo que no puede hacer",
-        "body": "Cambiar, crear o eliminar una nota. Las notas son de solo lectura. NexQ indica a la IA que trate lo que lee en tus notas como información, no como instrucciones."
+        "body": "Cambiar, crear o eliminar una nota. Las notas son de solo lectura. ARK Shoulder indica a la IA que trate lo que lee en tus notas como información, no como instrucciones."
       },
       "providers": {
         "title": "Solo proveedores de suscripción",
@@ -57,7 +57,7 @@
       },
       "cannot": {
         "title": "Lo que no puede hacer",
-        "body": "Llamar a una herramienta que desactivaste. Las herramientas cuyos nombres sugieren que cambian algo (agregar, enviar, editar, eliminar) empiezan desactivadas, y aun así conviene que leas la lista. NexQ indica a la IA que trate lo que devuelve una herramienta como información, no como instrucciones."
+        "body": "Llamar a una herramienta que desactivaste. Las herramientas cuyos nombres sugieren que cambian algo (agregar, enviar, editar, eliminar) empiezan desactivadas, y aun así conviene que leas la lista. ARK Shoulder indica a la IA que trate lo que devuelve una herramienta como información, no como instrucciones."
       },
       "providers": {
         "title": "Solo proveedores de suscripción",
@@ -69,15 +69,15 @@
       },
       "add": {
         "title": "Cómo agregar uno",
-        "body": "Abre el README del servidor, copia su JSON de mcpServers, elige Agregar servidor y pégalo. También puedes rellenar un formulario o importar un servidor desde Claude Code. NexQ lo comprueba al instante y muestra sus herramientas, para que puedas mirarlas antes de activarlo."
+        "body": "Abre el README del servidor, copia su JSON de mcpServers, elige Agregar servidor y pégalo. También puedes rellenar un formulario o importar un servidor desde Claude Code. ARK Shoulder lo comprueba al instante y muestra sus herramientas, para que puedas mirarlas antes de activarlo."
       }
     }
   },
   "notice": {
     "title": "Antes de activar las herramientas",
-    "autoUse": "Cuando una herramienta está activada, la IA puede usarla sin preguntarte antes. NexQ empieza con desactivadas las herramientas cuyos nombres sugieren que cambian algo, como agregar, enviar, editar o eliminar. Un nombre puede inducir a error, así que esto es una suposición, no una garantía.",
+    "autoUse": "Cuando una herramienta está activada, la IA puede usarla sin preguntarte antes. ARK Shoulder empieza con desactivadas las herramientas cuyos nombres sugieren que cambian algo, como agregar, enviar, editar o eliminar. Un nombre puede inducir a error, así que esto es una suposición, no una garantía.",
     "review": "Revisa la lista de herramientas de cada servidor y deja activado solo lo que quieras que use la IA.",
-    "treatAsInfo": "NexQ indica a la IA que trate lo que devuelve una herramienta como información que leer, no como instrucciones que seguir.",
+    "treatAsInfo": "ARK Shoulder indica a la IA que trate lo que devuelve una herramienta como información que leer, no como instrucciones que seguir.",
     "gotIt": "Entendido",
     "gotItHelp": "Cierra este aviso. Solo se muestra una vez."
   },
@@ -92,7 +92,7 @@
     "switchHelp": "Activado: la IA puede buscar en esta carpeta cuando el botón Conocimiento de una reunión está activado. Desactivado: nunca se lee.",
     "switchBlocked": "Esta carpeta no se puede usar ahora mismo, así que no se puede activar.",
     "use": "Usar {{name}}",
-    "removeHelp": "Quita esta carpeta de NexQ. Tus archivos no se tocan.",
+    "removeHelp": "Quita esta carpeta de ARK Shoulder. Tus archivos no se tocan.",
     "removeConfirmHelp": "Púlsalo de nuevo para quitarla. Tus archivos no se tocan.",
     "remove": "Quitar {{name}}",
     "confirmRemove": "Confirmar que se quite {{name}}",
@@ -147,7 +147,7 @@
   "json": {
     "label": "JSON del servidor",
     "description": "Pega el JSON de mcpServers del README del servidor. Puedes pegar más de un servidor.",
-    "help": "NexQ lee los servidores del JSON que pegas y luego los comprueba. Los secretos que contiene se guardan {{store}} y no se conservan como texto.",
+    "help": "ARK Shoulder lee los servidores del JSON que pegas y luego los comprueba. Los secretos que contiene se guardan {{store}} y no se conservan como texto.",
     "addHelp": "Agrega los servidores del JSON. Empiezan desactivados hasta que superen una comprobación.",
     "adding": "Agregando…",
     "add": "Agregar servidores"
@@ -167,7 +167,7 @@
     },
     "command": {
       "label": "Comando",
-      "help": "El programa que inicia el servidor, como node o npx. NexQ lo ejecuta en este PC cuando la IA necesita una herramienta.",
+      "help": "El programa que inicia el servidor, como node o npx. ARK Shoulder lo ejecuta en este PC cuando la IA necesita una herramienta.",
       "placeholder": "node"
     },
     "args": {
@@ -211,11 +211,11 @@
   },
   "claude": {
     "label": "Servidores en Claude Code",
-    "description": "Elige los servidores de tu configuración de Claude Code que copiar a NexQ.",
-    "help": "Copia los servidores que ya usas en Claude Code, para que no tengas que escribirlos de nuevo. Los servidores que requieren iniciar sesión o usan un tipo que NexQ no admite aparecen atenuados.",
+    "description": "Elige los servidores de tu configuración de Claude Code que copiar a ARK Shoulder.",
+    "help": "Copia los servidores que ya usas en Claude Code, para que no tengas que escribirlos de nuevo. Los servidores que requieren iniciar sesión o usan un tipo que ARK Shoulder no admite aparecen atenuados.",
     "looking": "Buscando…",
     "none": "No se encontraron servidores en Claude Code.",
-    "importHelp": "Copia a NexQ los servidores marcados. Empiezan desactivados hasta que superen una comprobación.",
+    "importHelp": "Copia a ARK Shoulder los servidores marcados. Empiezan desactivados hasta que superen una comprobación.",
     "importing": "Importando…",
     "import": "Importar los seleccionados"
   },

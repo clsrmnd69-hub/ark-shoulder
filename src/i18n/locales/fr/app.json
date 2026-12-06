@@ -1,8 +1,8 @@
 {
   "app": {
-    "starting": "Démarrage de NexQ…",
+    "starting": "Démarrage de ARK Shoulder…",
     "couldntEndMeeting": "Impossible de terminer la réunion",
-    "errorApp": "NexQ a rencontré une erreur",
+    "errorApp": "ARK Shoulder a rencontré une erreur",
     "errorOverlay": "Échec du chargement de l'overlay",
     "errorLauncher": "Échec du chargement du lanceur",
     "errorWizard": "Échec du chargement de l'assistant de configuration",
@@ -54,14 +54,14 @@
   },
   "databaseDamage": {
     "title": "Votre fichier de réunions est endommagé",
-    "keepsWorking": "NexQ continue de l'utiliser et n'a rien modifié.",
+    "keepsWorking": "ARK Shoulder continue de l'utiliser et n'a rien modifié.",
     "copies_one": "{{count}} copie de vos réunions existe dans le dossier de données de l'application : {{folder}}",
     "copies_many": "{{count}} de copies de vos réunions existent dans le dossier de données de l'application : {{folder}}",
     "copies_other": "{{count}} copies de vos réunions existent dans le dossier de données de l'application : {{folder}}",
     "noCopy": "Aucune copie de vos réunions n'a encore été trouvée. Le fichier se trouve dans le dossier de données de l'application : {{folder}}"
   },
   "devLog": {
-    "windowTitle": "Journal de développement NexQ",
+    "windowTitle": "Journal de développement ARK Shoulder",
     "resize": "Redimensionner le panneau du journal de développement",
     "title": "Journal de développement",
     "filterAll": "tous",
@@ -82,7 +82,7 @@
     "label": "Avis"
   },
   "starPrompt": {
-    "title": "NexQ vous est-il utile ?",
+    "title": "ARK Shoulder vous est-il utile ?",
     "body": "C'est gratuit et open source. Une étoile sur GitHub aide d'autres personnes à le trouver.",
     "thanks": "Merci. GitHub est ouvert dans votre navigateur.",
     "openFailed": "Impossible d'ouvrir votre navigateur.",
@@ -96,7 +96,7 @@
       "updatePreferences": "vos préférences de mise à jour",
       "translationSettings": "vos paramètres de traduction"
     },
-    "restored": "Le fichier contenant {{what}} était endommagé. NexQ a remis en place la dernière bonne copie.",
+    "restored": "Le fichier contenant {{what}} était endommagé. ARK Shoulder a remis en place la dernière bonne copie.",
     "reset": "Le fichier contenant {{what}} était endommagé et il n'existait aucune bonne copie, donc les valeurs par défaut ont été rétablies.",
     "kept": "Le fichier endommagé est conservé dans le dossier de données de l'application sous le nom {{files}}.",
     "titleRestored": "Paramètres restaurés",
@@ -114,10 +114,10 @@
   "selectionToolbar": {
     "translate": "Traduire",
     "copy": "Copier",
-    "translateHelp": "Traduit le texte sélectionné avec le service de traduction choisi dans les Paramètres. Si le texte vient d'une réunion tenue à l'écart de l'IA et que le service est en ligne, NexQ demande d'abord."
+    "translateHelp": "Traduit le texte sélectionné avec le service de traduction choisi dans les Paramètres. Si le texte vient d'une réunion tenue à l'écart de l'IA et que le service est en ligne, ARK Shoulder demande d'abord."
   },
   "updateToast": {
-    "ready": "NexQ v{{version}} est prêt",
+    "ready": "ARK Shoulder v{{version}} est prêt",
     "installOrQuit": "Installez-le depuis le pied de page, ou il s'installera à la fermeture.",
     "install": "Installez-le depuis le pied de page.",
     "whatsNew": "Nouveautés",
@@ -145,7 +145,7 @@
     "ready": "Mise à jour prête",
     "fullNotes": "Notes de version complètes",
     "later": "Plus tard",
-    "laterHelp": "Elle s'installe toute seule quand vous quittez NexQ"
+    "laterHelp": "Elle s'installe toute seule quand vous quittez ARK Shoulder"
   },
   "select": {
     "choose": "Choisir",
@@ -212,11 +212,11 @@
       "line": "{{product}} {{version}} est trop ancien",
       "lineNoVersion": "{{product}} est trop ancien",
       "needsRelease": "Nécessite OpenCode {{line}}",
-      "noteRelease": "NexQ est testé avec OpenCode {{line}}. Installez-le avec `{{command}}`, puis vérifiez la connexion.",
-      "noteMinimum": "NexQ nécessite Claude Code {{version}} ou une version plus récente. Mettez-le à jour, puis vérifiez la connexion.",
-      "noteNewer": "NexQ nécessite une version plus récente de Claude Code. Mettez-le à jour, puis vérifiez la connexion."
+      "noteRelease": "ARK Shoulder est testé avec OpenCode {{line}}. Installez-le avec `{{command}}`, puis vérifiez la connexion.",
+      "noteMinimum": "ARK Shoulder nécessite Claude Code {{version}} ou une version plus récente. Mettez-le à jour, puis vérifiez la connexion.",
+      "noteNewer": "ARK Shoulder nécessite une version plus récente de Claude Code. Mettez-le à jour, puis vérifiez la connexion."
     },
-    "codexApiKey": "Cette connexion Codex utilise une clé d'API. NexQ nécessite Codex connecté avec votre compte ChatGPT : exécutez `codex login` et choisissez Sign in with ChatGPT."
+    "codexApiKey": "Cette connexion Codex utilise une clé d'API. ARK Shoulder nécessite Codex connecté avec votre compte ChatGPT : exécutez `codex login` et choisissez Sign in with ChatGPT."
   },
   "actionItems": {
     "none": "Aucune tâche trouvée dans cette réunion",
@@ -254,7 +254,7 @@
   },
   "updater": {
     "unknownError": "Erreur inconnue",
-    "endMeetingBody": "Votre réunion sera enregistrée, puis NexQ redémarrera avec la nouvelle version.",
+    "endMeetingBody": "Votre réunion sera enregistrée, puis ARK Shoulder redémarrera avec la nouvelle version.",
     "endMeetingTitle": "Terminer la réunion et mettre à jour ?",
     "endMeetingOk": "Terminer et mettre à jour",
     "saveFailed": "Impossible de terminer l'enregistrement de la réunion. Mise à jour reportée.",
@@ -413,7 +413,7 @@
     },
     "limit": {
       "knowledgeCli": "{{agent}} lit lui-même les fichiers des dossiers.",
-      "knowledgeSearch": "Avec ce fournisseur, NexQ cherche dans les dossiers et envoie les passages les plus pertinents avec votre question.",
+      "knowledgeSearch": "Avec ce fournisseur, ARK Shoulder cherche dans les dossiers et envoie les passages les plus pertinents avec votre question.",
       "tools": "Les outils fonctionnent avec un abonnement Claude, Codex ou Antigravity. Changez de fournisseur dans les paramètres pour les utiliser."
     }
   },

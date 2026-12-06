@@ -4,7 +4,7 @@
     "fastDeep": "Fast: {{fast}} · Deep: {{deep}}",
     "noModel": "no model selected",
     "setupHint": "Select a provider, test connection, and load models below",
-    "usingThis": "NexQ answers with this provider"
+    "usingThis": "ARK Shoulder answers with this provider"
   },
   "providerCard": {
     "inUse": "In use",
@@ -22,7 +22,7 @@
   },
   "providers": {
     "title": "API & local providers",
-    "description": "Pick a provider to see its details. Click \"Use\" to make it the one NexQ answers with.",
+    "description": "Pick a provider to see its details. Click \"Use\" to make it the one ARK Shoulder answers with.",
     "ollama": {
       "description": "Local models via Ollama",
       "help": "Runs models on this PC through Ollama, so nothing leaves your computer. Ollama has to be running."
@@ -65,12 +65,12 @@
     }
   },
   "viewing": {
-    "line": "Viewing {{viewing}}. NexQ is using {{inUse}}.",
+    "line": "Viewing {{viewing}}. ARK Shoulder is using {{inUse}}.",
     "use": "Use {{provider}}"
   },
   "use": {
     "button": "Use {{provider}} for AI responses",
-    "help": "Makes {{provider}} the provider NexQ answers with, now and in your next meetings. The footer chip changes too."
+    "help": "Makes {{provider}} the provider ARK Shoulder answers with, now and in your next meetings. The footer chip changes too."
   },
   "apiKey": {
     "title": "API Key",
@@ -86,7 +86,7 @@
     "title": "Custom Provider",
     "baseUrl": {
       "label": "Base URL",
-      "help": "The address of your server, usually ending in /v1. NexQ adds the chat path itself.",
+      "help": "The address of your server, usually ending in /v1. ARK Shoulder adds the chat path itself.",
       "default": "Empty"
     },
     "authType": {
@@ -176,7 +176,7 @@
       },
       "tools": {
         "label": "Tools",
-        "help": "Only models that can call tools, which NexQ needs to search your documents and sources while answering."
+        "help": "Only models that can call tools, which ARK Shoulder needs to search your documents and sources while answering."
       },
       "reasoning": {
         "label": "Reasoning",

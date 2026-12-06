@@ -5,7 +5,7 @@
   "strategy": {
     "label": "Stratégie de contexte",
     "description": "Comment vos documents parviennent à l'IA pendant une réunion.",
-    "help": "Le RAG local cherche dans vos documents sur ce PC et n'envoie que les meilleurs résultats ; Gemini Context Cache les envoie une fois à Google. Si aucun des deux n'est choisi, NexQ envoie les documents en entier.",
+    "help": "Le RAG local cherche dans vos documents sur ce PC et n'envoie que les meilleurs résultats ; Gemini Context Cache les envoie une fois à Google. Si aucun des deux n'est choisi, ARK Shoulder envoie les documents en entier.",
     "localRag": {
       "title": "RAG local",
       "description": "Génère les embeddings des documents en local via Ollama, recherche hybride sémantique et par mots-clés"
@@ -54,7 +54,7 @@
     "modelMissing": "{{model}} introuvable, téléchargez-le ci-dessous",
     "embeddingModel": {
       "label": "Modèle d'embeddings",
-      "help": "Transforme vos documents et chaque question en codes numériques pour que NexQ puisse les faire correspondre, avec Ollama sur ce PC. Le changer impose de reconstruire l'index."
+      "help": "Transforme vos documents et chaque question en codes numériques pour que ARK Shoulder puisse les faire correspondre, avec Ollama sur ce PC. Le changer impose de reconstruire l'index."
     },
     "test": {
       "label": "Connexion à Ollama",
@@ -100,7 +100,7 @@
     "progress": "{{done}}/{{total}} fichiers",
     "build": {
       "label": "Indexer vos documents",
-      "description": "NexQ lit les documents et les prépare pour la recherche.",
+      "description": "ARK Shoulder lit les documents et les prépare pour la recherche.",
       "confirm": "Confirmer la reconstruction",
       "required": "Reconstruction requise",
       "rebuild": "Reconstruire l'index",

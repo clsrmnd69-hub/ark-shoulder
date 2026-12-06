@@ -112,7 +112,7 @@ describe("termbase.json", () => {
     const names = [...dnt.brands, ...dnt.acronyms, ...dnt.keyNames];
 
     it("is filled and has no duplicates", () => {
-      expect(names).toEqual(expect.arrayContaining(["NexQ", "Deepgram", "Parakeet", "Whisper", "OpenCode", "Claude Desktop", "Claude Code", "Ollama", "ICS", "MCP"]));
+      expect(names).toEqual(expect.arrayContaining(["ARK Shoulder", "Deepgram", "Parakeet", "Whisper", "OpenCode", "Claude Desktop", "Claude Code", "Ollama", "ICS", "MCP"]));
       expect(new Set(names).size).toBe(names.length);
       expect(dnt.placeholders.rule.length).toBeGreaterThan(0);
     });

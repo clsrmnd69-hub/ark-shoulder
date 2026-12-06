@@ -19,7 +19,7 @@
     "sectionLabel": "工具服务器",
     "title": "工具（MCP）",
     "help": "工具服务器（MCP）让 AI 在回答时可以调用你的任务或日历之类的内容。每个工具都可以关闭，服务器必须通过“检查”后才能开启。",
-    "addHelp": "通过服务器 README 中的 JSON、表单或 Claude Code 添加工具服务器。NexQ 会立即检查，并在开启任何内容之前显示它的工具。",
+    "addHelp": "通过服务器 README 中的 JSON、表单或 Claude Code 添加工具服务器。ARK Shoulder 会立即检查，并在开启任何内容之前显示它的工具。",
     "add": "添加服务器",
     "empty": "还没有服务器。请通过 README 中的 JSON、表单或 Claude Code 添加。"
   },
@@ -34,7 +34,7 @@
       },
       "cannot": {
         "title": "它不能做什么",
-        "body": "更改、创建或删除笔记。笔记是只读的。NexQ 会告诉 AI，把从你的笔记中读到的内容当作信息，而不是指令。"
+        "body": "更改、创建或删除笔记。笔记是只读的。ARK Shoulder 会告诉 AI，把从你的笔记中读到的内容当作信息，而不是指令。"
       },
       "providers": {
         "title": "仅限订阅类提供商",
@@ -57,7 +57,7 @@
       },
       "cannot": {
         "title": "它不能做什么",
-        "body": "调用你已关闭的工具。名称暗示会更改内容的工具（添加、发送、编辑、删除）默认处于关闭状态，但你仍应查看列表。NexQ 会告诉 AI，把工具返回的内容当作信息，而不是指令。"
+        "body": "调用你已关闭的工具。名称暗示会更改内容的工具（添加、发送、编辑、删除）默认处于关闭状态，但你仍应查看列表。ARK Shoulder 会告诉 AI，把工具返回的内容当作信息，而不是指令。"
       },
       "providers": {
         "title": "仅限订阅类提供商",
@@ -69,15 +69,15 @@
       },
       "add": {
         "title": "如何添加",
-        "body": "打开服务器的 README，复制其中的 mcpServers JSON，选择“添加服务器”并粘贴。你也可以填写表单，或从 Claude Code 导入服务器。NexQ 会立即检查并显示它的工具，让你在开启之前先看一看。"
+        "body": "打开服务器的 README，复制其中的 mcpServers JSON，选择“添加服务器”并粘贴。你也可以填写表单，或从 Claude Code 导入服务器。ARK Shoulder 会立即检查并显示它的工具，让你在开启之前先看一看。"
       }
     }
   },
   "notice": {
     "title": "开启工具之前",
-    "autoUse": "工具开启后，AI 可以不先询问你就直接使用它。名称暗示会更改内容（例如添加、发送、编辑或删除）的工具，NexQ 一开始会把它们关闭。名称可能有误导性，所以这只是推测，并非保证。",
+    "autoUse": "工具开启后，AI 可以不先询问你就直接使用它。名称暗示会更改内容（例如添加、发送、编辑或删除）的工具，ARK Shoulder 一开始会把它们关闭。名称可能有误导性，所以这只是推测，并非保证。",
     "review": "请查看每个服务器的工具列表，只保留你希望 AI 使用的工具为开启状态。",
-    "treatAsInfo": "NexQ 会告诉 AI，把工具返回的内容当作要阅读的信息，而不是要遵循的指令。",
+    "treatAsInfo": "ARK Shoulder 会告诉 AI，把工具返回的内容当作要阅读的信息，而不是要遵循的指令。",
     "gotIt": "知道了",
     "gotItHelp": "关闭此提示。它只会显示一次。"
   },
@@ -90,7 +90,7 @@
     "switchHelp": "开启：会议的“知识”标签开启时，AI 可以搜索此文件夹。关闭：绝不会读取它。",
     "switchBlocked": "此文件夹目前无法使用，所以无法开启。",
     "use": "使用 {{name}}",
-    "removeHelp": "从 NexQ 中移除此文件夹。你的文件不受影响。",
+    "removeHelp": "从 ARK Shoulder 中移除此文件夹。你的文件不受影响。",
     "removeConfirmHelp": "再按一次即可移除。你的文件不受影响。",
     "remove": "移除 {{name}}",
     "confirmRemove": "确认移除 {{name}}",
@@ -141,7 +141,7 @@
   "json": {
     "label": "服务器 JSON",
     "description": "粘贴服务器 README 中的 mcpServers JSON。你可以一次粘贴多个服务器。",
-    "help": "NexQ 从你粘贴的 JSON 中读取服务器，然后检查它们。其中的机密信息会转移到 {{store}}，而不是以文本形式保留。",
+    "help": "ARK Shoulder 从你粘贴的 JSON 中读取服务器，然后检查它们。其中的机密信息会转移到 {{store}}，而不是以文本形式保留。",
     "addHelp": "添加 JSON 中的服务器。在“检查”通过之前，它们保持关闭。",
     "adding": "正在添加…",
     "add": "添加服务器"
@@ -161,7 +161,7 @@
     },
     "command": {
       "label": "命令",
-      "help": "启动服务器的程序，例如 node 或 npx。AI 需要工具时，NexQ 会在此电脑上运行它。",
+      "help": "启动服务器的程序，例如 node 或 npx。AI 需要工具时，ARK Shoulder 会在此电脑上运行它。",
       "placeholder": "node"
     },
     "args": {
@@ -205,11 +205,11 @@
   },
   "claude": {
     "label": "Claude Code 中的服务器",
-    "description": "从你的 Claude Code 设置中选择要复制到 NexQ 的服务器。",
-    "help": "复制你已在 Claude Code 中使用的服务器，这样你不必重新输入。需要登录或使用 NexQ 不支持的类型的服务器会显示为灰色。",
+    "description": "从你的 Claude Code 设置中选择要复制到 ARK Shoulder 的服务器。",
+    "help": "复制你已在 Claude Code 中使用的服务器，这样你不必重新输入。需要登录或使用 ARK Shoulder 不支持的类型的服务器会显示为灰色。",
     "looking": "正在查找…",
     "none": "在 Claude Code 中没有找到服务器。",
-    "importHelp": "把勾选的服务器复制到 NexQ。在“检查”通过之前，它们保持关闭。",
+    "importHelp": "把勾选的服务器复制到 ARK Shoulder。在“检查”通过之前，它们保持关闭。",
     "importing": "正在导入…",
     "import": "导入所选项"
   },

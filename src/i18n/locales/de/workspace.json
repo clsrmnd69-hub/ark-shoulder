@@ -83,20 +83,20 @@
   "dbProblem": {
     "kind": {
       "unreadable": {
-        "title": "NexQ konnte Ihre Meetings nicht öffnen",
+        "title": "ARK Shoulder konnte Ihre Meetings nicht öffnen",
         "what": "Die Datei, die sie enthält, konnte nicht gelesen werden."
       },
       "newer": {
-        "title": "Ihre Meetings wurden von einem neueren NexQ gespeichert",
+        "title": "Ihre Meetings wurden von einem neueren ARK Shoulder gespeichert",
         "what": "Diese Version ist älter als die, die sie zuletzt verwendet hat, und lässt sie daher unberührt."
       },
       "upgrade_failed": {
-        "title": "NexQ konnte das Aktualisieren Ihrer Daten nicht abschließen",
+        "title": "ARK Shoulder konnte das Aktualisieren Ihrer Daten nicht abschließen",
         "what": "Die Aktualisierung Ihrer Meetings auf diese Version wurde nicht abgeschlossen."
       },
       "locked": {
         "title": "Ihre Meetings sind in Verwendung",
-        "what": "Ein anderes NexQ oder ein anderes Programm nutzt die Datei gerade."
+        "what": "Ein anderes ARK Shoulder oder ein anderes Programm nutzt die Datei gerade."
       }
     },
     "notCounted": "Meetings nicht gezählt",
@@ -106,24 +106,24 @@
     "restoreLabel": "Die Kopie vom {{when}} wiederherstellen, {{counted}}",
     "restore": "Wiederherstellen",
     "reopened": "Ihre Meetings sind wieder geöffnet",
-    "restartTitle": "NexQ muss neu gestartet werden",
+    "restartTitle": "ARK Shoulder muss neu gestartet werden",
     "restartCanOpen": "Ihre Meetings lassen sich jetzt öffnen. Starten Sie neu, um Ihre Meetings zu öffnen.",
     "restartCopyBack": "Die Kopie ist wieder an ihrem Platz. Starten Sie neu, um Ihre Meetings zu öffnen.",
     "restartFreshReady": "Eine neue, leere Datenbank ist bereit. Ihre beschädigte Datei wurde beiseitegelegt. Starten Sie neu, um Ihre Meetings zu öffnen.",
-    "restartNexq": "NexQ neu starten",
+    "restartNexq": "ARK Shoulder neu starten",
     "nothingDeleted": "Nichts wurde gelöscht. Ihre Meetings sind noch in dieser Datei:",
     "details": "Details: ",
     "restoreTitle": "Eine Kopie wiederherstellen",
     "copiesLabel": "Kopien Ihrer Meetings",
     "noCopies": "Es wurden keine Kopien gefunden. Ihre eigene Datei ist unberührt, und Sie können ihren Ordner weiterhin öffnen.",
-    "installNewer": "Das neuere NexQ installieren",
+    "installNewer": "Das neuere ARK Shoulder installieren",
     "tryAgain": "Erneut versuchen",
     "openFolder": "Datenordner öffnen",
     "startEmpty": "Mit einer leeren Datenbank beginnen",
     "stillInUse": "Sie ist noch in Verwendung. Schließen Sie das andere Programm und versuchen Sie es dann erneut.",
     "failed": "Das hat nicht funktioniert: {{text}}",
     "emptyTitle": "Mit einer leeren Datenbank beginnen?",
-    "emptyBody": "NexQ legt eine neue, leere an. Die beschädigte Datei {{fileName}} wird nicht gelöscht: Sie bleibt unter ihrem Namen im selben Ordner beiseitegelegt, sodass sie noch wiederhergestellt werden kann.",
+    "emptyBody": "ARK Shoulder legt eine neue, leere an. Die beschädigte Datei {{fileName}} wird nicht gelöscht: Sie bleibt unter ihrem Namen im selben Ordner beiseitegelegt, sodass sie noch wiederhergestellt werden kann.",
     "emptyConfirm": "Leer beginnen",
     "shellLabel": "Ihre Meetings konnten nicht geöffnet werden",
     "working": {
@@ -501,7 +501,7 @@
     "expand": "Kopfbereich ausklappen",
     "waveHelp": "Jeder Balken ist ein Meeting, so lang, wie es dauerte.",
     "noMeetings": "Noch keine Meetings. Jedes, das Sie hier abhalten, wird zu einem Balken.",
-    "unavailable": "Arbeitsbereiche sind gerade nicht verfügbar. Alles ist in Allgemein, und NexQ funktioniert wie zuvor.",
+    "unavailable": "Arbeitsbereiche sind gerade nicht verfügbar. Alles ist in Allgemein, und ARK Shoulder funktioniert wie zuvor.",
     "startHint": "{{mode}}, {{scenario}}",
     "customScenario": "eigenes Szenario"
   },

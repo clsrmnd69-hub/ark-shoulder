@@ -64,7 +64,7 @@
     },
     "kindHelp": {
       "summary": "Dieses Meeting hat eine Zusammenfassung, daher wird sie gesendet.",
-      "extract": "Dieses Meeting hat keine Zusammenfassung, daher sendet NexQ einen kurzen Auszug aus dem Transkript: Titel, Datum, Schlüsselbegriffe und ein paar Zeilen. Fassen Sie das Meeting zusammen, damit stattdessen eine Zusammenfassung gesendet wird."
+      "extract": "Dieses Meeting hat keine Zusammenfassung, daher sendet ARK Shoulder einen kurzen Auszug aus dem Transkript: Titel, Datum, Schlüsselbegriffe und ein paar Zeilen. Fassen Sie das Meeting zusammen, damit stattdessen eine Zusammenfassung gesendet wird."
     }
   },
   "prefs": {

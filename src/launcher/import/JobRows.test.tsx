@@ -86,7 +86,7 @@ describe("the job rows of the meetings list", () => {
   });
 
   it("a job interrupted by a restart says Interrupted and offers Retry", () => {
-    useJobStore.getState().apply(job({ status: "interrupted", error: "NexQ closed while this was running." }));
+    useJobStore.getState().apply(job({ status: "interrupted", error: "ARK Shoulder closed while this was running." }));
     render(<JobRows />);
     expect(screen.getByText(/Interrupted · Retry/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));

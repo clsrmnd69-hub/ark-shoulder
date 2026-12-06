@@ -4,7 +4,7 @@
     "label": "Beta",
     "help": "Still being tested. It works, but expect rough edges."
   },
-  "intro": "Uses your own Claude, Antigravity, Codex or OpenCode sign-in on this PC. NexQ never sees your credentials.",
+  "intro": "Uses your own Claude, Antigravity, Codex or OpenCode sign-in on this PC. ARK Shoulder never sees your credentials.",
   "tile": {
     "help": "Shows the connection, models and fallback of {{name}} below."
   },
@@ -26,7 +26,7 @@
     "checking": "Looking for {{product}}…",
     "failed": "Couldn't check for {{product}}",
     "notInstalled": "Not installed",
-    "npmOnly": "Found an npm install of Claude Code. NexQ needs the native installer.",
+    "npmOnly": "Found an npm install of Claude Code. ARK Shoulder needs the native installer.",
     "pickModel": "Signed in. Pick a model for each tier below.",
     "unknown": "Installed. Login state unavailable.",
     "apiKeyLogin": "API key login, needs ChatGPT",
@@ -42,9 +42,9 @@
     "line": "{{product}} {{version}} is too old",
     "lineNoVersion": "{{product}} is too old",
     "needsRelease": "Needs OpenCode {{line}}",
-    "noteRelease": "NexQ is tested with OpenCode {{line}}. Install it with `{{command}}`, then check the connection.",
-    "noteMinimum": "NexQ needs Claude Code {{version}} or newer. Update it, then check the connection.",
-    "noteNewer": "NexQ needs a newer Claude Code. Update it, then check the connection.",
+    "noteRelease": "ARK Shoulder is tested with OpenCode {{line}}. Install it with `{{command}}`, then check the connection.",
+    "noteMinimum": "ARK Shoulder needs Claude Code {{version}} or newer. Update it, then check the connection.",
+    "noteNewer": "ARK Shoulder needs a newer Claude Code. Update it, then check the connection.",
     "in": "In {{where}}:",
     "terminal": "a terminal"
   },
@@ -55,7 +55,7 @@
     "notSubscription": "Not on your subscription",
     "notLoggedIn": "Not logged in",
     "loginUnavailable": "Login state unavailable",
-    "npmOnly": "npm install found. NexQ needs the native installer.",
+    "npmOnly": "npm install found. ARK Shoulder needs the native installer.",
     "updateNeeded": "Update needed",
     "pickModel": "Pick a model",
     "notInstalled": "Not installed",
@@ -69,13 +69,13 @@
   },
   "binary": {
     "version": "v{{version}}",
-    "help": "Where NexQ found the program on this PC: {{path}}"
+    "help": "Where ARK Shoulder found the program on this PC: {{path}}"
   },
   "viewing": {
-    "line": "Viewing {{name}}. NexQ is using {{inUse}}.",
+    "line": "Viewing {{name}}. ARK Shoulder is using {{inUse}}.",
     "anotherProvider": "another provider",
     "use": "Use {{name}}",
-    "useHelp": "Makes {{name}} the AI that answers in NexQ. It stays off until {{name}} is installed and logged in.",
+    "useHelp": "Makes {{name}} the AI that answers in ARK Shoulder. It stays off until {{name}} is installed and logged in.",
     "switchFailed": "Couldn't switch to {{name}}: {{message}}"
   },
   "check": {
@@ -84,14 +84,14 @@
     "help": "Looks again for {{name}} and your login, and refreshes its model list."
   },
   "install": {
-    "npmNote": "NexQ runs Claude Code's native app, not the npm package. Install it with the native installer, log in once, then check the connection.",
+    "npmNote": "ARK Shoulder runs Claude Code's native app, not the npm package. Install it with the native installer, log in once, then check the connection.",
     "linkHelp": "Opens the {{name}} install page in your browser.",
     "linkDefault": "Install {{name}}",
     "openFailed": "Couldn't open the browser: {{message}}"
   },
   "login": {
     "open": "Open terminal to log in",
-    "help": "Opens a terminal where you log in to {{name}}. NexQ does not see what you type there.",
+    "help": "Opens a terminal where you log in to {{name}}. ARK Shoulder does not see what you type there.",
     "waiting": "Waiting for login…",
     "openFailed": "Couldn't open a terminal: {{message}}"
   },
@@ -103,7 +103,7 @@
       "other": "It still works, at API prices. To use your subscription, log in with your {{name}} account in a terminal."
     }
   },
-  "codexApiKey": "This Codex login uses an API key. NexQ needs Codex signed in with your ChatGPT account: run `codex login` and choose Sign in with ChatGPT.",
+  "codexApiKey": "This Codex login uses an API key. ARK Shoulder needs Codex signed in with your ChatGPT account: run `codex login` and choose Sign in with ChatGPT.",
   "agents": {
     "claude_cli": {
       "loginHint": "Log in once in a terminal: Claude opens there and walks you through it. Your login stays between you and Claude.",
@@ -121,8 +121,8 @@
       "installHint": "Codex isn't installed on this PC. Install it with `npm i -g @openai/codex`, sign in once, then check the connection."
     },
     "opencode_cli": {
-      "loginHint": "Sign in once in a terminal: run `opencode auth login` and pick a provider. Your credentials stay with OpenCode. NexQ only uses models of the providers you signed in to, and never picks one for you.",
-      "installHint": "OpenCode isn't installed on this PC. Install the release NexQ is tested with (`{{command}}`), run `opencode auth login` once, then check the connection.",
+      "loginHint": "Sign in once in a terminal: run `opencode auth login` and pick a provider. Your credentials stay with OpenCode. ARK Shoulder only uses models of the providers you signed in to, and never picks one for you.",
+      "installHint": "OpenCode isn't installed on this PC. Install the release ARK Shoulder is tested with (`{{command}}`), run `opencode auth login` once, then check the connection.",
       "installLink": "Get OpenCode",
       "effortNote": "OpenCode runs each model at its own effort level, so there is no separate effort setting."
     }
@@ -191,7 +191,7 @@
   "opencode": {
     "privacy": "OpenCode keeps nothing of your meeting: its sessions live in memory only.",
     "noProvider": "No provider connected yet. Run `opencode auth login`, then check the connection.",
-    "connected": "Connected: {{providers}}. Pick a model for each tier; NexQ never picks one for you.",
+    "connected": "Connected: {{providers}}. Pick a model for each tier; ARK Shoulder never picks one for you.",
     "perUseKey": "{{label}} (key from this PC, pay per use)"
   },
   "fallback": {

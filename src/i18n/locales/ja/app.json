@@ -1,8 +1,8 @@
 {
   "app": {
-    "starting": "NexQを起動しています…",
+    "starting": "ARK Shoulderを起動しています…",
     "couldntEndMeeting": "会議を終了できませんでした",
-    "errorApp": "NexQでエラーが発生しました",
+    "errorApp": "ARK Shoulderでエラーが発生しました",
     "errorOverlay": "オーバーレイを読み込めませんでした",
     "errorLauncher": "ランチャーを読み込めませんでした",
     "errorWizard": "セットアップウィザードを読み込めませんでした",
@@ -52,12 +52,12 @@
   },
   "databaseDamage": {
     "title": "会議のファイルが一部破損しています",
-    "keepsWorking": "NexQは、このファイルをそのまま使い続けており、何も変更していません。",
+    "keepsWorking": "ARK Shoulderは、このファイルをそのまま使い続けており、何も変更していません。",
     "copies_other": "会議のコピーが{{count}}件、アプリのデータフォルダーにあります：{{folder}}",
     "noCopy": "会議のコピーはまだ見つかっていません。ファイルはアプリのデータフォルダーにあります：{{folder}}"
   },
   "devLog": {
-    "windowTitle": "NexQ開発ログ",
+    "windowTitle": "ARK Shoulder開発ログ",
     "resize": "開発ログのパネルをリサイズ",
     "title": "開発ログ",
     "filterAll": "すべて",
@@ -78,8 +78,8 @@
     "label": "通知"
   },
   "starPrompt": {
-    "title": "NexQはお役に立っていますか？",
-    "body": "NexQは無料のオープンソースです。GitHubでスターを付けていただくと、他の人が見つけやすくなります。",
+    "title": "ARK Shoulderはお役に立っていますか？",
+    "body": "ARK Shoulderは無料のオープンソースです。GitHubでスターを付けていただくと、他の人が見つけやすくなります。",
     "thanks": "ありがとうございます。GitHubをブラウザーで開きました。",
     "openFailed": "ブラウザーを開けませんでした。",
     "dontShowAgain": "今後は表示しない",
@@ -92,7 +92,7 @@
       "updatePreferences": "更新の設定",
       "translationSettings": "翻訳の設定"
     },
-    "restored": "{{what}}のファイルが破損していたため、NexQは最後の正常なコピーに戻しました。",
+    "restored": "{{what}}のファイルが破損していたため、ARK Shoulderは最後の正常なコピーに戻しました。",
     "reset": "{{what}}のファイルが破損しており、正常なコピーもなかったため、既定の状態から開始します。",
     "kept": "破損したファイルは、{{files}}という名前でアプリのデータフォルダーに保管されています。",
     "titleRestored": "設定を復元しました",
@@ -110,10 +110,10 @@
   "selectionToolbar": {
     "translate": "翻訳する",
     "copy": "コピー",
-    "translateHelp": "設定で選んだ翻訳サービスで、選択したテキストを翻訳します。AIに使わせない設定の会議のテキストで、サービスがオンラインの場合は、先にNexQが確認します。"
+    "translateHelp": "設定で選んだ翻訳サービスで、選択したテキストを翻訳します。AIに使わせない設定の会議のテキストで、サービスがオンラインの場合は、先にARK Shoulderが確認します。"
   },
   "updateToast": {
-    "ready": "NexQ v{{version}}の準備ができました",
+    "ready": "ARK Shoulder v{{version}}の準備ができました",
     "installOrQuit": "フッターからインストールできます。インストールしない場合は、終了時にインストールされます。",
     "install": "フッターからインストールできます。",
     "whatsNew": "新機能",
@@ -137,7 +137,7 @@
     "ready": "更新の準備完了",
     "fullNotes": "リリースノート全文",
     "later": "後で",
-    "laterHelp": "NexQの終了時に自動的にインストールされます"
+    "laterHelp": "ARK Shoulderの終了時に自動的にインストールされます"
   },
   "select": {
     "choose": "選択",
@@ -204,11 +204,11 @@
       "line": "{{product}} {{version}}は古すぎます",
       "lineNoVersion": "{{product}}は古すぎます",
       "needsRelease": "OpenCode {{line}}が必要です",
-      "noteRelease": "NexQはOpenCode {{line}}でテストされています。`{{command}}`でインストールしてから、接続を確認してください。",
-      "noteMinimum": "NexQにはClaude Code {{version}}以降が必要です。更新してから、接続を確認してください。",
-      "noteNewer": "NexQにはより新しいClaude Codeが必要です。更新してから、接続を確認してください。"
+      "noteRelease": "ARK ShoulderはOpenCode {{line}}でテストされています。`{{command}}`でインストールしてから、接続を確認してください。",
+      "noteMinimum": "ARK ShoulderにはClaude Code {{version}}以降が必要です。更新してから、接続を確認してください。",
+      "noteNewer": "ARK Shoulderにはより新しいClaude Codeが必要です。更新してから、接続を確認してください。"
     },
-    "codexApiKey": "このCodexのログインはAPIキーを使用しています。NexQには、ChatGPTアカウントでログインしたCodexが必要です。`codex login`を実行し、「Sign in with ChatGPT」を選択してください。"
+    "codexApiKey": "このCodexのログインはAPIキーを使用しています。ARK Shoulderには、ChatGPTアカウントでログインしたCodexが必要です。`codex login`を実行し、「Sign in with ChatGPT」を選択してください。"
   },
   "actionItems": {
     "none": "この会議にアクションアイテムは見つかりませんでした",
@@ -244,7 +244,7 @@
   },
   "updater": {
     "unknownError": "不明なエラー",
-    "endMeetingBody": "会議は保存され、その後NexQが新しいバージョンで再起動します。",
+    "endMeetingBody": "会議は保存され、その後ARK Shoulderが新しいバージョンで再起動します。",
     "endMeetingTitle": "会議を終了して更新しますか？",
     "endMeetingOk": "終了して更新",
     "saveFailed": "会議の保存を完了できませんでした。更新は延期されました。",
@@ -391,7 +391,7 @@
     },
     "limit": {
       "knowledgeCli": "{{agent}}が、フォルダー内のファイルを自分で読み取ります。",
-      "knowledgeSearch": "このプロバイダーでは、NexQがフォルダーを検索し、最も一致する箇所を質問と一緒に送信します。",
+      "knowledgeSearch": "このプロバイダーでは、ARK Shoulderがフォルダーを検索し、最も一致する箇所を質問と一緒に送信します。",
       "tools": "ツールは、Claude、Codex、Antigravityのサブスクリプションで使えます。使用するには、設定でプロバイダーを切り替えてください。"
     }
   },

@@ -59,7 +59,7 @@ afterEach(() => {
   useConfigStore.setState({ speakers: initial.speakers });
 });
 
-describe("People: the list of people NexQ remembers", () => {
+describe("People: the list of people ARK Shoulder remembers", () => {
   it("is not shown while the switch is off and nobody is remembered", async () => {
     memory(false);
     const { container } = render(<PeopleSection />);

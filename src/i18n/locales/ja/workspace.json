@@ -78,20 +78,20 @@
   "dbProblem": {
     "kind": {
       "unreadable": {
-        "title": "NexQが会議を開けませんでした",
+        "title": "ARK Shoulderが会議を開けませんでした",
         "what": "会議を保存したファイルを読み取れませんでした。"
       },
       "newer": {
-        "title": "会議は、より新しいNexQで保存されました",
+        "title": "会議は、より新しいARK Shoulderで保存されました",
         "what": "このバージョンは、最後に使われたものより古いため、会議には手を付けません。"
       },
       "upgrade_failed": {
-        "title": "NexQがデータの更新を完了できませんでした",
+        "title": "ARK Shoulderがデータの更新を完了できませんでした",
         "what": "会議をこのバージョンに更新する処理が、完了しませんでした。"
       },
       "locked": {
         "title": "会議が使用中です",
-        "what": "別のNexQまたはプログラムが、今このファイルを使用しています。"
+        "what": "別のARK Shoulderまたはプログラムが、今このファイルを使用しています。"
       }
     },
     "notCounted": "集計されなかった会議",
@@ -100,24 +100,24 @@
     "restoreLabel": "{{when}}のコピー（{{counted}}）を復元",
     "restore": "復元",
     "reopened": "会議が再び開かれました",
-    "restartTitle": "NexQの再起動が必要です",
+    "restartTitle": "ARK Shoulderの再起動が必要です",
     "restartCanOpen": "会議を開けるようになりました。会議を開くには、再起動してください。",
     "restartCopyBack": "コピーを元の場所に戻しました。会議を開くには、再起動してください。",
     "restartFreshReady": "新しい空のデータベースを用意しました。破損したファイルは、別に保管されています。会議を開くには、再起動してください。",
-    "restartNexq": "NexQを再起動",
+    "restartNexq": "ARK Shoulderを再起動",
     "nothingDeleted": "何も削除されていません。会議は、このファイルにまだ残っています：",
     "details": "詳細：",
     "restoreTitle": "コピーを復元",
     "copiesLabel": "会議のコピー",
     "noCopies": "コピーは見つかりませんでした。元のファイルには手を付けていません。そのフォルダーは、引き続き開けます。",
-    "installNewer": "新しいNexQをインストール",
+    "installNewer": "新しいARK Shoulderをインストール",
     "tryAgain": "再試行",
     "openFolder": "データフォルダーを開く",
     "startEmpty": "空のデータベースで開始",
     "stillInUse": "まだ使用中です。他のプログラムを閉じてから、もう一度お試しください。",
     "failed": "うまくいきませんでした：{{text}}",
     "emptyTitle": "空のデータベースで開始しますか？",
-    "emptyBody": "NexQは新しい空のデータベースを作成します。破損したファイル（{{fileName}}）は削除されず、同じフォルダーにその名前のまま別に保管されるため、復旧できます。",
+    "emptyBody": "ARK Shoulderは新しい空のデータベースを作成します。破損したファイル（{{fileName}}）は削除されず、同じフォルダーにその名前のまま別に保管されるため、復旧できます。",
     "emptyConfirm": "空で開始",
     "shellLabel": "会議を開けませんでした",
     "working": {
@@ -481,7 +481,7 @@
     "expand": "ヘッダーを展開",
     "waveHelp": "各バーは1つの会議を表し、長さは会議の時間に対応します。",
     "noMeetings": "会議はまだありません。ここで行った会議が、1本のバーになります。",
-    "unavailable": "現在、ワークスペースを利用できません。すべてが「全般」にあり、NexQはこれまでどおりに動作します。",
+    "unavailable": "現在、ワークスペースを利用できません。すべてが「全般」にあり、ARK Shoulderはこれまでどおりに動作します。",
     "startHint": "{{mode}}、{{scenario}}",
     "customScenario": "カスタムシナリオ"
   },

@@ -4,7 +4,7 @@
     "label": "ベータ",
     "help": "テスト中です。動作しますが、不完全な部分があります。"
   },
-  "intro": "このPCにある、ご自身のClaude、Antigravity、Codex、OpenCodeのログインを使用します。NexQが認証情報を見ることはありません。",
+  "intro": "このPCにある、ご自身のClaude、Antigravity、Codex、OpenCodeのログインを使用します。ARK Shoulderが認証情報を見ることはありません。",
   "tile": {
     "help": "以下に、{{name}}の接続、モデル、フォールバックを表示します。"
   },
@@ -26,7 +26,7 @@
     "checking": "{{product}}を探しています…",
     "failed": "{{product}}を確認できませんでした",
     "notInstalled": "未インストール",
-    "npmOnly": "Claude Codeのnpm版が見つかりました。NexQにはネイティブ版のインストーラーが必要です。",
+    "npmOnly": "Claude Codeのnpm版が見つかりました。ARK Shoulderにはネイティブ版のインストーラーが必要です。",
     "pickModel": "ログイン済みです。下で、各レベルのモデルを選択してください。",
     "unknown": "インストール済みです。ログイン状態は確認できません。",
     "apiKeyLogin": "APIキーでログイン中です。ChatGPTが必要です",
@@ -42,9 +42,9 @@
     "line": "{{product}} {{version}}は古すぎます",
     "lineNoVersion": "{{product}}は古すぎます",
     "needsRelease": "OpenCode {{line}}が必要です",
-    "noteRelease": "NexQはOpenCode {{line}}でテストされています。`{{command}}`でインストールしてから、接続を確認してください。",
-    "noteMinimum": "NexQにはClaude Code {{version}}以降が必要です。更新してから、接続を確認してください。",
-    "noteNewer": "NexQにはより新しいClaude Codeが必要です。更新してから、接続を確認してください。",
+    "noteRelease": "ARK ShoulderはOpenCode {{line}}でテストされています。`{{command}}`でインストールしてから、接続を確認してください。",
+    "noteMinimum": "ARK ShoulderにはClaude Code {{version}}以降が必要です。更新してから、接続を確認してください。",
+    "noteNewer": "ARK Shoulderにはより新しいClaude Codeが必要です。更新してから、接続を確認してください。",
     "in": "{{where}}で：",
     "terminal": "ターミナル"
   },
@@ -55,7 +55,7 @@
     "notSubscription": "サブスクリプションではありません",
     "notLoggedIn": "未ログイン",
     "loginUnavailable": "ログイン状態は確認できません",
-    "npmOnly": "npm版が見つかりました。NexQにはネイティブ版のインストーラーが必要です。",
+    "npmOnly": "npm版が見つかりました。ARK Shoulderにはネイティブ版のインストーラーが必要です。",
     "updateNeeded": "更新が必要です",
     "pickModel": "モデルを選択",
     "notInstalled": "未インストール",
@@ -69,13 +69,13 @@
   },
   "binary": {
     "version": "v{{version}}",
-    "help": "NexQがこのPC上でプログラムを見つけた場所：{{path}}"
+    "help": "ARK ShoulderがこのPC上でプログラムを見つけた場所：{{path}}"
   },
   "viewing": {
-    "line": "{{name}}を表示中です。NexQは{{inUse}}を使用しています。",
+    "line": "{{name}}を表示中です。ARK Shoulderは{{inUse}}を使用しています。",
     "anotherProvider": "別のプロバイダー",
     "use": "{{name}}を使用",
-    "useHelp": "{{name}}を、NexQで回答するAIにします。{{name}}がインストールされ、ログインされるまでは、オフのままです。",
+    "useHelp": "{{name}}を、ARK Shoulderで回答するAIにします。{{name}}がインストールされ、ログインされるまでは、オフのままです。",
     "switchFailed": "{{name}}に切り替えられませんでした：{{message}}"
   },
   "check": {
@@ -84,14 +84,14 @@
     "help": "{{name}}とログインをもう一度探し、モデルの一覧を更新します。"
   },
   "install": {
-    "npmNote": "NexQは、npmパッケージではなく、Claude Codeのネイティブアプリを使用します。ネイティブ版のインストーラーでインストールし、1回ログインしてから、接続を確認してください。",
+    "npmNote": "ARK Shoulderは、npmパッケージではなく、Claude Codeのネイティブアプリを使用します。ネイティブ版のインストーラーでインストールし、1回ログインしてから、接続を確認してください。",
     "linkHelp": "ブラウザーで{{name}}のインストールページを開きます。",
     "linkDefault": "{{name}}をインストール",
     "openFailed": "ブラウザーを開けませんでした：{{message}}"
   },
   "login": {
     "open": "ターミナルを開いてログイン",
-    "help": "{{name}}にログインするターミナルを開きます。NexQは、そこで入力した内容を見ることはありません。",
+    "help": "{{name}}にログインするターミナルを開きます。ARK Shoulderは、そこで入力した内容を見ることはありません。",
     "waiting": "ログインを待っています…",
     "openFailed": "ターミナルを開けませんでした：{{message}}"
   },
@@ -103,7 +103,7 @@
       "other": "引き続き使用できますが、API料金になります。サブスクリプションを使うには、ターミナルで{{name}}のアカウントにログインしてください。"
     }
   },
-  "codexApiKey": "このCodexのログインはAPIキーを使用しています。NexQには、ChatGPTアカウントでログインしたCodexが必要です。`codex login`を実行し、「Sign in with ChatGPT」を選択してください。",
+  "codexApiKey": "このCodexのログインはAPIキーを使用しています。ARK Shoulderには、ChatGPTアカウントでログインしたCodexが必要です。`codex login`を実行し、「Sign in with ChatGPT」を選択してください。",
   "agents": {
     "claude_cli": {
       "loginHint": "ターミナルで1回ログインします。Claudeがそこで起動し、手順を案内します。ログイン情報は、自分とClaudeの間だけで扱われます。",
@@ -121,8 +121,8 @@
       "installHint": "CodexがこのPCにインストールされていません。`npm i -g @openai/codex`でインストールし、1回ログインしてから、接続を確認してください。"
     },
     "opencode_cli": {
-      "loginHint": "ターミナルで1回ログインします。`opencode auth login`を実行して、プロバイダーを選びます。認証情報はOpenCodeが保持します。NexQは、ログインしたプロバイダーのモデルだけを使い、勝手に選ぶことはありません。",
-      "installHint": "OpenCodeがこのPCにインストールされていません。NexQでテスト済みのリリースを（`{{command}}`で）インストールし、`opencode auth login`を1回実行してから、接続を確認してください。",
+      "loginHint": "ターミナルで1回ログインします。`opencode auth login`を実行して、プロバイダーを選びます。認証情報はOpenCodeが保持します。ARK Shoulderは、ログインしたプロバイダーのモデルだけを使い、勝手に選ぶことはありません。",
+      "installHint": "OpenCodeがこのPCにインストールされていません。ARK Shoulderでテスト済みのリリースを（`{{command}}`で）インストールし、`opencode auth login`を1回実行してから、接続を確認してください。",
       "installLink": "OpenCodeを入手",
       "effortNote": "OpenCodeでは、各モデルが独自の思考レベルで動作するため、別の思考レベル設定はありません。"
     }
@@ -191,7 +191,7 @@
   "opencode": {
     "privacy": "OpenCodeは、会議の内容を一切保持しません。セッションはメモリー内にのみ存在します。",
     "noProvider": "接続されているプロバイダーがまだありません。`opencode auth login`を実行してから、接続を確認してください。",
-    "connected": "接続済み：{{providers}}。各レベルのモデルを選択してください。NexQが勝手に選ぶことはありません。",
+    "connected": "接続済み：{{providers}}。各レベルのモデルを選択してください。ARK Shoulderが勝手に選ぶことはありません。",
     "perUseKey": "{{label}}（このPCのキー、従量課金）"
   },
   "fallback": {

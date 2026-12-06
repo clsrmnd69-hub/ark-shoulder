@@ -5,7 +5,7 @@
   "strategy": {
     "label": "上下文策略",
     "description": "会议期间你的文档如何送到 AI 那里。",
-    "help": "本地 RAG 在此电脑上搜索你的文档，只发送最匹配的部分；Gemini 上下文缓存会把它们一次性上传到 Google。两者都不选时，NexQ 会把文档整份发送。",
+    "help": "本地 RAG 在此电脑上搜索你的文档，只发送最匹配的部分；Gemini 上下文缓存会把它们一次性上传到 Google。两者都不选时，ARK Shoulder 会把文档整份发送。",
     "localRag": {
       "title": "本地 RAG",
       "description": "通过 Ollama 在本地为文档生成嵌入向量，使用语义和关键词混合搜索"
@@ -52,7 +52,7 @@
     "modelMissing": "未找到 {{model}}，请在下方拉取",
     "embeddingModel": {
       "label": "嵌入模型",
-      "help": "用此电脑上的 Ollama，把你的文档和每个问题变成数字编码，让 NexQ 能够匹配它们。更改它需要重建索引。"
+      "help": "用此电脑上的 Ollama，把你的文档和每个问题变成数字编码，让 ARK Shoulder 能够匹配它们。更改它需要重建索引。"
     },
     "test": {
       "label": "Ollama 连接",

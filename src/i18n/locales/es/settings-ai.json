@@ -147,7 +147,7 @@
       },
       "detectedQuestion": {
         "label": "Pregunta detectada",
-        "help": "Agrega la pregunta que NexQ detectó más recientemente, para que la respuesta vaya dirigida a ella."
+        "help": "Agrega la pregunta que ARK Shoulder detectó más recientemente, para que la respuesta vaya dirigida a ella."
       },
       "webSearch": {
         "label": "Búsqueda web",

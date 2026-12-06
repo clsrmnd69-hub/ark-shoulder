@@ -28,14 +28,14 @@
       "live": "Esta reunião está sendo gravada agora. Selecione-a para voltar a ela.",
       "summary": "Esta reunião tem um resumo. Abra-o para ler, copiar ou exportar.",
       "inPerson": "Gravada em uma sala com um único microfone, não uma chamada neste computador.",
-      "private": "Nunca é enviada à IA por conta própria. Se você iniciar algo que precise de IA, o NexQ pergunta antes. Os chats do espaço de trabalho e os resumos automáticos nunca usam esta reunião. Clique com o botão direito para permitir a IA novamente.",
+      "private": "Nunca é enviada à IA por conta própria. Se você iniciar algo que precise de IA, o ARK Shoulder pergunta antes. Os chats do espaço de trabalho e os resumos automáticos nunca usam esta reunião. Clique com o botão direito para permitir a IA novamente.",
       "summarize": "Escreve o resumo desta reunião com o seu modelo de IA, sem abri-la. A transcrição é enviada a esse modelo.",
-      "suggestMemory": "Lê esta reunião com seu modelo de IA e sugere fatos para lembrar no espaço de trabalho dela. Eles ficam esperando na Memória desse espaço até você salvá-los ou descartá-los. Se a reunião estiver fora da IA, o NexQ pergunta primeiro.",
+      "suggestMemory": "Lê esta reunião com seu modelo de IA e sugere fatos para lembrar no espaço de trabalho dela. Eles ficam esperando na Memória desse espaço até você salvá-los ou descartá-los. Se a reunião estiver fora da IA, o ARK Shoulder pergunta primeiro.",
       "suggestMemoryLive": "A memória é sugerida depois que a reunião termina.",
       "suggestMemoryUnfiled": "Primeiro coloque esta reunião em um espaço de trabalho.",
       "suggestMemoryNoTranscript": "Esta reunião não tem transcrição para ler.",
       "suggestMemoryBusy": "Outra sugestão de memória está em andamento neste espaço de trabalho. Espere ela terminar.",
-      "keepOutOfAi": "Manter esta reunião fora da IA. Ela nunca é enviada à IA por conta própria, e o NexQ pergunta antes se você iniciar algo que precise de IA.",
+      "keepOutOfAi": "Manter esta reunião fora da IA. Ela nunca é enviada à IA por conta própria, e o ARK Shoulder pergunta antes se você iniciar algo que precise de IA.",
       "allowAi": "Permitir que a IA use esta reunião de novo: nos chats do espaço de trabalho, nos resumos e em outros aplicativos de IA.",
       "open": "Abre esta reunião com a transcrição, o resumo e o chat.",
       "rename": "Muda o título desta reunião. Pressione Enter para salvar ou Esc para cancelar.",
@@ -127,9 +127,9 @@
   "help": {
     "delete": "Remove esta reunião, com a transcrição e o resumo, deste PC. Você precisa confirmar antes.",
     "import": "Transforma a gravação em uma reunião passada com transcrição e resumo. A transcrição roda em segundo plano, então você pode continuar trabalhando.",
-    "promptStart": "Inicia uma reunião do NexQ com o nome desta chamada, para o NexQ começar a ouvir e transcrever na hora.",
-    "start": "Inicia a reunião com estas escolhas: o NexQ começa a ouvir e transcrever, e a janela da reunião abre.",
-    "stealth": "Mantém o NexQ fora do compartilhamento de tela e das gravações. Também tira as janelas da barra de tarefas, então use este botão ou o atalho para trazê-las de volta.",
+    "promptStart": "Inicia uma reunião do ARK Shoulder com o nome desta chamada, para o ARK Shoulder começar a ouvir e transcrever na hora.",
+    "start": "Inicia a reunião com estas escolhas: o ARK Shoulder começa a ouvir e transcrever, e a janela da reunião abre.",
+    "stealth": "Mantém o ARK Shoulder fora do compartilhamento de tela e das gravações. Também tira as janelas da barra de tarefas, então use este botão ou o atalho para trazê-las de volta.",
     "settings": "Abre as configurações do aplicativo: áudio, reconhecimento de fala, modelos de IA e mais."
   },
   "next": {
@@ -143,7 +143,7 @@
     "emptyHint": "Inicie uma reunião e ela ficará guardada aqui."
   },
   "pill": {
-    "announceStarting": "Iniciando o NexQ para {{app}}",
+    "announceStarting": "Iniciando o ARK Shoulder para {{app}}",
     "announceEnding_one": "A chamada do {{app}} terminou. A reunião termina em {{count}} segundo, a menos que você continue.",
     "announceEnding_many": "A chamada do {{app}} terminou. A reunião termina em {{count}} de segundos, a menos que você continue.",
     "announceEnding_other": "A chamada do {{app}} terminou. A reunião termina em {{count}} segundos, a menos que você continue.",
@@ -166,7 +166,7 @@
     "dismiss": "Dispensar",
     "namePlaceholder": "Dê um nome a esta reunião ({{app}})",
     "nameLabel": "Nome da reunião",
-    "start": "Iniciar o NexQ",
+    "start": "Iniciar o ARK Shoulder",
     "meetingTypeIs": "Tipo de reunião: {{name}}",
     "workspaceIs": "Espaço de trabalho: {{name}}",
     "notice": "Avise a todos que a reunião está sendo transcrita.",

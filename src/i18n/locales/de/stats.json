@@ -64,7 +64,7 @@
     "label": "Zu zählende Meetings",
     "workspace": "Dieser Arbeitsbereich: {{name}}",
     "all": "Alle Arbeitsbereiche",
-    "help": "Nur den geöffneten Arbeitsbereich zählen oder jeden Arbeitsbereich. NexQ merkt sich Ihre Auswahl."
+    "help": "Nur den geöffneten Arbeitsbereich zählen oder jeden Arbeitsbereich. ARK Shoulder merkt sich Ihre Auswahl."
   },
   "period": {
     "label": "Zeitraum",

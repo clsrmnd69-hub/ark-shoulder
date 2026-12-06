@@ -64,7 +64,7 @@
     },
     "kindHelp": {
       "summary": "This meeting has a summary, so its summary is sent.",
-      "extract": "This meeting has no summary, so NexQ sends a short extract of its transcript: title, date, key terms and a few lines. Summarize the meeting to send a summary instead."
+      "extract": "This meeting has no summary, so ARK Shoulder sends a short extract of its transcript: title, date, key terms and a few lines. Summarize the meeting to send a summary instead."
     }
   },
   "prefs": {

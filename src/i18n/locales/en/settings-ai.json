@@ -147,7 +147,7 @@
       },
       "detectedQuestion": {
         "label": "Detected Question",
-        "help": "Adds the question NexQ detected most recently, so the answer is aimed at it."
+        "help": "Adds the question ARK Shoulder detected most recently, so the answer is aimed at it."
       },
       "webSearch": {
         "label": "Web Search",

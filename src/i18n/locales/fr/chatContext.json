@@ -18,10 +18,10 @@
   "noEstimate": "Aucune estimation",
   "strategy": {
     "full": "Tout l'espace de travail tient, donc tout est envoyé.",
-    "ladder": "Les petits éléments sont inclus en entier. Chacune des 10 réunions les plus récentes, et les plus anciennes qui correspondent, envoie son résumé ou, à défaut, un court extrait de sa transcription. Dans le reste, NexQ cherche votre question et les mots proches que le modèle suggère.",
+    "ladder": "Les petits éléments sont inclus en entier. Chacune des 10 réunions les plus récentes, et les plus anciennes qui correspondent, envoie son résumé ou, à défaut, un court extrait de sa transcription. Dans le reste, ARK Shoulder cherche votre question et les mots proches que le modèle suggère.",
     "ladder_agent": "Un agent par abonnement part de vos instructions, des éléments épinglés et d'une liste de vos réunions avec leur date et une ligne de résumé. Il cherche et lit ensuite lui-même les transcriptions complètes et vos dossiers avant de répondre.",
     "ladder_tools": "Ce modèle part des résumés des 10 réunions les plus récentes et de ce qui correspond à votre question. Il peut demander plus pendant qu'il répond : chercher, lister les réunions et lire des transcriptions et des fichiers entiers. Chaque étape est affichée sous la réponse.",
-    "ladder_plain": "Les petits éléments sont inclus en entier. Chacune des 10 réunions les plus récentes, et les plus anciennes qui correspondent, envoie son résumé ou, à défaut, un court extrait de sa transcription. Dans le reste, NexQ cherche les mots de votre question."
+    "ladder_plain": "Les petits éléments sont inclus en entier. Chacune des 10 réunions les plus récentes, et les plus anciennes qui correspondent, envoie son résumé ou, à défaut, un court extrait de sa transcription. Dans le reste, ARK Shoulder cherche les mots de votre question."
   },
   "omitted_one": "{{count}} élément plus petit a été exclu.",
   "omitted_many": "{{count}} d'éléments plus petits ont été exclus.",
@@ -66,7 +66,7 @@
     },
     "kindHelp": {
       "summary": "Cette réunion a un résumé, donc son résumé est envoyé.",
-      "extract": "Cette réunion n'a pas de résumé, donc NexQ envoie un court extrait de sa transcription : titre, date, termes clés et quelques lignes. Résumez la réunion pour envoyer un résumé à la place."
+      "extract": "Cette réunion n'a pas de résumé, donc ARK Shoulder envoie un court extrait de sa transcription : titre, date, termes clés et quelques lignes. Résumez la réunion pour envoyer un résumé à la place."
     }
   },
   "prefs": {

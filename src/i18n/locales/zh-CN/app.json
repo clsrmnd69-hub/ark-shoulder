@@ -1,8 +1,8 @@
 {
   "app": {
-    "starting": "正在启动 NexQ…",
+    "starting": "正在启动 ARK Shoulder…",
     "couldntEndMeeting": "无法结束会议",
-    "errorApp": "NexQ 遇到错误",
+    "errorApp": "ARK Shoulder 遇到错误",
     "errorOverlay": "无法加载悬浮窗",
     "errorLauncher": "无法加载启动器",
     "errorWizard": "无法加载设置向导",
@@ -52,12 +52,12 @@
   },
   "databaseDamage": {
     "title": "你的会议文件有损坏",
-    "keepsWorking": "NexQ 仍可继续使用它，没有做任何更改。",
+    "keepsWorking": "ARK Shoulder 仍可继续使用它，没有做任何更改。",
     "copies_other": "应用数据文件夹中有 {{count}} 份会议副本：{{folder}}",
     "noCopy": "尚未找到会议副本。该文件位于应用数据文件夹：{{folder}}"
   },
   "devLog": {
-    "windowTitle": "NexQ 开发日志",
+    "windowTitle": "ARK Shoulder 开发日志",
     "resize": "调整开发日志面板大小",
     "title": "开发日志",
     "filterAll": "全部",
@@ -78,7 +78,7 @@
     "label": "通知"
   },
   "starPrompt": {
-    "title": "NexQ 对你有帮助吗？",
+    "title": "ARK Shoulder 对你有帮助吗？",
     "body": "它免费且开源。在 GitHub 上点一个星标，能帮助更多人发现它。",
     "thanks": "谢谢。已在你的浏览器中打开 GitHub。",
     "openFailed": "无法打开你的浏览器。",
@@ -92,7 +92,7 @@
       "updatePreferences": "你的更新偏好",
       "translationSettings": "你的翻译设置"
     },
-    "restored": "包含{{what}}的文件已损坏。NexQ 已恢复为上一份完好的副本。",
+    "restored": "包含{{what}}的文件已损坏。ARK Shoulder 已恢复为上一份完好的副本。",
     "reset": "包含{{what}}的文件已损坏，且没有完好的副本，因此将从默认值重新开始。",
     "kept": "损坏的文件保留在应用数据文件夹中，名为 {{files}}。",
     "titleRestored": "设置已恢复",
@@ -110,10 +110,10 @@
   "selectionToolbar": {
     "translate": "翻译",
     "copy": "复制",
-    "translateHelp": "用设置中选定的翻译服务翻译所选文字。如果文字来自不让 AI 使用的会议，且该服务是在线的，NexQ 会先询问。"
+    "translateHelp": "用设置中选定的翻译服务翻译所选文字。如果文字来自不让 AI 使用的会议，且该服务是在线的，ARK Shoulder 会先询问。"
   },
   "updateToast": {
-    "ready": "NexQ v{{version}} 已就绪",
+    "ready": "ARK Shoulder v{{version}} 已就绪",
     "installOrQuit": "请从页脚安装，否则会在你退出时安装。",
     "install": "请从页脚安装。",
     "whatsNew": "新增内容",
@@ -137,7 +137,7 @@
     "ready": "更新已就绪",
     "fullNotes": "完整发行说明",
     "later": "稍后",
-    "laterHelp": "你退出 NexQ 时会自动安装"
+    "laterHelp": "你退出 ARK Shoulder 时会自动安装"
   },
   "select": {
     "choose": "选择",
@@ -204,11 +204,11 @@
       "line": "{{product}} {{version}} 版本过旧",
       "lineNoVersion": "{{product}} 版本过旧",
       "needsRelease": "需要 OpenCode {{line}}",
-      "noteRelease": "NexQ 已针对 OpenCode {{line}} 测试。请用 `{{command}}` 安装它，然后检查连接。",
-      "noteMinimum": "NexQ 需要 Claude Code {{version}} 或更高版本。请更新它，然后检查连接。",
-      "noteNewer": "NexQ 需要更新版本的 Claude Code。请更新它，然后检查连接。"
+      "noteRelease": "ARK Shoulder 已针对 OpenCode {{line}} 测试。请用 `{{command}}` 安装它，然后检查连接。",
+      "noteMinimum": "ARK Shoulder 需要 Claude Code {{version}} 或更高版本。请更新它，然后检查连接。",
+      "noteNewer": "ARK Shoulder 需要更新版本的 Claude Code。请更新它，然后检查连接。"
     },
-    "codexApiKey": "此 Codex 登录使用的是 API 密钥。NexQ 需要用你的 ChatGPT 账户登录的 Codex：请运行 `codex login`，并选择“Sign in with ChatGPT”。"
+    "codexApiKey": "此 Codex 登录使用的是 API 密钥。ARK Shoulder 需要用你的 ChatGPT 账户登录的 Codex：请运行 `codex login`，并选择“Sign in with ChatGPT”。"
   },
   "actionItems": {
     "none": "此会议中没有找到行动项",
@@ -244,7 +244,7 @@
   },
   "updater": {
     "unknownError": "未知错误",
-    "endMeetingBody": "你的会议将被保存，然后 NexQ 会以新版本重新启动。",
+    "endMeetingBody": "你的会议将被保存，然后 ARK Shoulder 会以新版本重新启动。",
     "endMeetingTitle": "结束会议并更新？",
     "endMeetingOk": "结束并更新",
     "saveFailed": "无法完成会议的保存。更新已推迟。",
@@ -391,7 +391,7 @@
     },
     "limit": {
       "knowledgeCli": "{{agent}} 会自行读取这些文件夹中的文件。",
-      "knowledgeSearch": "使用此提供商时，NexQ 会搜索这些文件夹，并把最匹配的段落连同你的问题一起发送。",
+      "knowledgeSearch": "使用此提供商时，ARK Shoulder 会搜索这些文件夹，并把最匹配的段落连同你的问题一起发送。",
       "tools": "工具可配合 Claude、Codex 或 Antigravity 订阅使用。请在“设置”中切换提供商以使用它们。"
     }
   },

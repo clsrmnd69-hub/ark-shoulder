@@ -371,7 +371,7 @@ describe("meetings kept out of AI", () => {
     expect(line).toHaveTextContent("2 meetings kept out of AI");
     expect(within(line).queryByRole("button", { name: /^About / })).toBeNull(); // one hover on the line, no extra (i)
     await userEvent.hover(line.querySelector<HTMLElement>("[data-has-tooltip]")!);
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(/never sent to AI on its own\. If you start something that needs AI, NexQ asks first/);
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(/never sent to AI on its own\. If you start something that needs AI, ARK Shoulder asks first/);
     expect(container.textContent).not.toContain("Salary talk");
   });
 

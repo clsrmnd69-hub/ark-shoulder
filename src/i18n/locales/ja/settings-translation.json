@@ -52,7 +52,7 @@
   "apiKey": {
     "title": "APIキー",
     "label": "APIキー",
-    "help": "NexQがこのサービスを使うためのキーです。NexQの設定ファイルではなく、{{store}}に保存されます。",
+    "help": "ARK Shoulderがこのサービスを使うためのキーです。ARK Shoulderの設定ファイルではなく、{{store}}に保存されます。",
     "stored": "キーは保存済みです。置き換えるには入力してください",
     "enter": "{{provider}}のAPIキーを入力",
     "show": "APIキーを表示",

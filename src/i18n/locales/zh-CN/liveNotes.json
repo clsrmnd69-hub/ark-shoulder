@@ -48,7 +48,7 @@
       "manual": "笔记设为手动，所以没有自动更新。",
       "out_of_time": "最后一次更新超时了。",
       "stopped": "你停止了笔记。",
-      "interrupted": "笔记尚未完成时，NexQ 就被关闭了。",
+      "interrupted": "笔记尚未完成时，ARK Shoulder 就被关闭了。",
       "other_meeting": "因为另一场会议开始，笔记已停止。",
       "nothing_to_note": "笔记读完了整个通话，没有发现需要记下的内容。"
     },

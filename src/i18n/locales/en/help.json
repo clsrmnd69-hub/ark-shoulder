@@ -37,11 +37,11 @@
   },
   "vocabulary": {
     "term": "Vocabulary",
-    "body": "Your list of names and jargon that speech recognition keeps getting wrong. NexQ sends it to every engine that can use it, and to the AI."
+    "body": "Your list of names and jargon that speech recognition keeps getting wrong. ARK Shoulder sends it to every engine that can use it, and to the AI."
   },
   "soundFromThisPc": {
     "term": "Sound from this PC",
-    "body": "Everything your PC plays through its speakers or headphones, which is how NexQ hears the other side of a call. Your microphone is separate."
+    "body": "Everything your PC plays through its speakers or headphones, which is how ARK Shoulder hears the other side of a call. Your microphone is separate."
   },
   "echoCancellation": {
     "term": "Echo cancellation",
@@ -61,27 +61,27 @@
   },
   "stt": {
     "term": "Speech to text (STT)",
-    "body": "The engine that turns what people say into written words. NexQ uses one for You and one for Them."
+    "body": "The engine that turns what people say into written words. ARK Shoulder uses one for You and one for Them."
   },
   "llm": {
     "term": "AI model (LLM)",
-    "body": "The large language model that writes answers, summaries and notes. You choose which one NexQ talks to."
+    "body": "The large language model that writes answers, summaries and notes. You choose which one ARK Shoulder talks to."
   },
   "rag": {
     "term": "Your documents",
-    "body": "Files you add so the AI can look things up in them while it answers. NexQ searches them on this PC and sends only the matching parts."
+    "body": "Files you add so the AI can look things up in them while it answers. ARK Shoulder searches them on this PC and sends only the matching parts."
   },
   "embeddings": {
     "term": "Embeddings",
-    "body": "A number code for the meaning of a piece of text, made on this PC. It lets NexQ find the parts of your documents that fit a question."
+    "body": "A number code for the meaning of a piece of text, made on this PC. It lets ARK Shoulder find the parts of your documents that fit a question."
   },
   "mcp": {
     "term": "MCP",
-    "body": "A standard way for AI apps to connect to tools and data. NexQ can share your meetings with an AI app that supports it."
+    "body": "A standard way for AI apps to connect to tools and data. ARK Shoulder can share your meetings with an AI app that supports it."
   },
   "cliAgent": {
     "term": "CLI agent",
-    "body": "An AI app you installed that runs in a command window, such as Claude Code. NexQ asks it for answers using your own login."
+    "body": "An AI app you installed that runs in a command window, such as Claude Code. ARK Shoulder asks it for answers using your own login."
   },
   "workspace": {
     "term": "Workspace",
@@ -93,11 +93,11 @@
   },
   "editedLines": {
     "term": "Edited lines",
-    "body": "Lines you changed by hand. NexQ keeps your edit, and you can show the original or restore it."
+    "body": "Lines you changed by hand. ARK Shoulder keeps your edit, and you can show the original or restore it."
   },
   "retention": {
     "term": "Retention",
-    "body": "How long NexQ keeps recordings and transcripts before it removes them. The meeting itself, with its title and summary, stays unless you choose to delete the whole meeting."
+    "body": "How long ARK Shoulder keeps recordings and transcripts before it removes them. The meeting itself, with its title and summary, stays unless you choose to delete the whole meeting."
   },
   "proxy": {
     "term": "Proxy",
@@ -105,11 +105,11 @@
   },
   "icsFeed": {
     "term": "ICS feed",
-    "body": "A private web address that lists your calendar events. NexQ reads it to show your next meeting and cannot change your calendar."
+    "body": "A private web address that lists your calendar events. ARK Shoulder reads it to show your next meeting and cannot change your calendar."
   },
   "hideFromScreenShare": {
     "term": "Hide from screen share",
-    "body": "Keeps NexQ's windows out of screen sharing and recordings. You still see them."
+    "body": "Keeps ARK Shoulder's windows out of screen sharing and recordings. You still see them."
   },
   "splitRecording": {
     "term": "Split recording",

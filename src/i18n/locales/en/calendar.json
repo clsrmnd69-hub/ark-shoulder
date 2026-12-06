@@ -1,6 +1,6 @@
 {
   "title": "Calendar",
-  "intro": "Paste a calendar's secret link. When a meeting starts, NexQ names it after the event and remembers who was invited, and the home screen shows your next meeting with a Join button. NexQ reads the link every 15 minutes through your network settings. No sign-in, no reminders, and nothing else leaves your computer. The link is kept {{store}}, not in settings.",
+  "intro": "Paste a calendar's secret link. When a meeting starts, ARK Shoulder names it after the event and remembers who was invited, and the home screen shows your next meeting with a Join button. ARK Shoulder reads the link every 15 minutes through your network settings. No sign-in, no reminders, and nothing else leaves your computer. The link is kept {{store}}, not in settings.",
   "list": "Calendars",
   "remove": "Remove",
   "removeNamed": "Remove calendar {{name}}",
@@ -10,14 +10,14 @@
     "label": "Calendar link",
     "description": "The secret ICS address of your calendar.",
     "full": "You can add up to {{max}} calendars. Remove one to add another.",
-    "help": "The secret address (an ICS link) of a calendar. NexQ reads it to name your meetings and to show your next one. Anyone who has the link can read that calendar, so NexQ keeps it {{store}} and never shows it again, only a short masked form.",
+    "help": "The secret address (an ICS link) of a calendar. ARK Shoulder reads it to name your meetings and to show your next one. Anyone who has the link can read that calendar, so ARK Shoulder keeps it {{store}} and never shows it again, only a short masked form.",
     "default": "No calendar"
   },
   "add": "Add",
   "adding": "Adding…",
   "refresh": {
     "label": "Check for new events",
-    "description": "NexQ also reads each link by itself every 15 minutes.",
+    "description": "ARK Shoulder also reads each link by itself every 15 minutes.",
     "button": "Update now",
     "updating": "Updating…",
     "help": "Reads every calendar link again right now, for example after you add an event. It uses your network settings and sends nothing about you."

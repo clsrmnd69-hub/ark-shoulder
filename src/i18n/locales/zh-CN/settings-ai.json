@@ -147,7 +147,7 @@
       },
       "detectedQuestion": {
         "label": "检测到的问题",
-        "help": "添加 NexQ 最近检测到的问题，让回答针对它。"
+        "help": "添加 ARK Shoulder 最近检测到的问题，让回答针对它。"
       },
       "webSearch": {
         "label": "网络搜索",

@@ -147,7 +147,7 @@
       },
       "detectedQuestion": {
         "label": "検出された質問",
-        "help": "NexQが最後に検出した質問を追加し、回答がそれに向けられるようにします。"
+        "help": "ARK Shoulderが最後に検出した質問を追加し、回答がそれに向けられるようにします。"
       },
       "webSearch": {
         "label": "Web検索",

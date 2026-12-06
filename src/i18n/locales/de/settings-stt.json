@@ -277,8 +277,8 @@
       }
     },
     "flux": {
-      "main": "Flux sagt NexQ, wann jeder Sprecher fertig ist, sodass die Automatische Antwort sofort reagiert, statt 1,5 s zu warten, und bei einem wahrscheinlichen Ende schon beginnen kann.",
-      "caveat": "Es unterscheidet keine Sprecher. NexQ streamt Stille dorthin, daher zählen auch Pausen zur Deepgram-Nutzung. Stummgeschaltete Zeit nicht: Stummschalten schließt den Stream."
+      "main": "Flux sagt ARK Shoulder, wann jeder Sprecher fertig ist, sodass die Automatische Antwort sofort reagiert, statt 1,5 s zu warten, und bei einem wahrscheinlichen Ende schon beginnen kann.",
+      "caveat": "Es unterscheidet keine Sprecher. ARK Shoulder streamt Stille dorthin, daher zählen auch Pausen zur Deepgram-Nutzung. Stummgeschaltete Zeit nicht: Stummschalten schließt den Stream."
     },
     "smartFormat": {
       "label": "Smart Format",
@@ -301,7 +301,7 @@
     "vad": {
       "label": "VAD-Ereignisse",
       "description": "Ereignisse senden, wenn Sprache beginnt oder endet (verbessert die Endpunkterkennung)",
-      "help": "Lässt Deepgram NexQ mitteilen, wann Sprache beginnt und endet, was hilft, das Ende eines Satzteils zu finden.",
+      "help": "Lässt Deepgram ARK Shoulder mitteilen, wann Sprache beginnt und endet, was hilft, das Ende eines Satzteils zu finden.",
       "default": "Ein"
     },
     "endpointing": {

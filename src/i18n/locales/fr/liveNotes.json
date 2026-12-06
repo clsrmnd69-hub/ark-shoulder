@@ -48,7 +48,7 @@
       "manual": "Les notes étaient en mode manuel, elles n'ont donc pas été mises à jour d'elles-mêmes.",
       "out_of_time": "La dernière mise à jour a manqué de temps.",
       "stopped": "Vous avez arrêté les notes.",
-      "interrupted": "NexQ a été fermé avant la fin des notes.",
+      "interrupted": "ARK Shoulder a été fermé avant la fin des notes.",
       "other_meeting": "Les notes se sont arrêtées parce qu'une autre réunion a commencé.",
       "nothing_to_note": "Les notes ont lu tout l'appel et n'ont rien trouvé à noter."
     },

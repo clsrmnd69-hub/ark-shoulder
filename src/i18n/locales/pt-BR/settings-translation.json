@@ -54,7 +54,7 @@
   "apiKey": {
     "title": "Chave de API",
     "label": "Chave de API",
-    "help": "A chave que permite ao NexQ usar este serviço. Ela fica {{store}}, não no arquivo de configurações do NexQ.",
+    "help": "A chave que permite ao ARK Shoulder usar este serviço. Ela fica {{store}}, não no arquivo de configurações do ARK Shoulder.",
     "stored": "Chave guardada, digite para substituir",
     "enter": "Digite a chave de API de {{provider}}",
     "show": "Mostrar chave de API",

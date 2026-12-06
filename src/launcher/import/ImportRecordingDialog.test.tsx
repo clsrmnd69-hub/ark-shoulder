@@ -93,10 +93,10 @@ describe("Add a meeting from a recording", () => {
   });
 
   it("a file that can not be read says why and can be replaced", async () => {
-    ipc.probeMediaFile.mockRejectedValueOnce("NexQ can not read AC-3 audio yet. It reads WAV, MP3 and more.");
+    ipc.probeMediaFile.mockRejectedValueOnce("ARK Shoulder can not read AC-3 audio yet. It reads WAV, MP3 and more.");
     render(<ImportRecordingDialog />);
     await act(async () => useImportDialog.getState().show("C:/audio/film.mkv"));
-    expect(await screen.findByRole("alert")).toHaveTextContent("NexQ can not read AC-3 audio yet");
+    expect(await screen.findByRole("alert")).toHaveTextContent("ARK Shoulder can not read AC-3 audio yet");
     expect(addButton()).toBeDisabled();
     expect(screen.getByRole("button", { name: "Choose a recording" })).toBeEnabled();
   });

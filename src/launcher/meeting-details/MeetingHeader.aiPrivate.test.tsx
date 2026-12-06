@@ -50,7 +50,7 @@ describe("the Keep out of AI switch", () => {
     expect(screen.queryByRole("button", { name: "About Keep out of AI" })).toBeNull();
     const tip = await screen.findByRole("tooltip");
     expect(tip).toHaveTextContent("Keep out of AI");
-    expect(tip).toHaveTextContent(/Never sent to AI on its own\. If you start something that needs AI, NexQ asks first\. That covers asking about the meeting.*updating its notes.*Workspace chats, automatic summaries, automatic memory suggestions and other AI apps never use it/);
+    expect(tip).toHaveTextContent(/Never sent to AI on its own\. If you start something that needs AI, ARK Shoulder asks first\. That covers asking about the meeting.*updating its notes.*Workspace chats, automatic summaries, automatic memory suggestions and other AI apps never use it/);
   });
 
   it("waits for the end of a live meeting: the switch does nothing and says so", async () => {

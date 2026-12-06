@@ -20,7 +20,7 @@ function status(over: Partial<McpStatus> = {}): McpStatus {
   return {
     enabled: false,
     workspace_ids: [],
-    exe_path: "C:\NexQ\nexq.exe",
+    exe_path: "C:\ARK Shoulder\nexq.exe",
     config_json: '{ "mcpServers": {} }',
     apps: [
       { id: "claude_desktop", name: "Claude Desktop", path: "C:\Users\a\AppData\Roaming\Claude\claude_desktop_config.json", file_exists: true, state: "not_installed", method: "file", problem: null, problem_kind: null, app_running: false },
@@ -39,7 +39,7 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-describe("Use NexQ in other AI apps", () => {
+describe("Use ARK Shoulder in other AI apps", () => {
   it("starts off, and turning it on saves the setting", async () => {
     render(<OtherAppsSettings />);
     const sw = await screen.findByRole("switch", { name: /Let other AI apps read your meetings/ });
@@ -117,19 +117,19 @@ describe("Use NexQ in other AI apps", () => {
   it("does not repeat the page heading", async () => {
     render(<OtherAppsSettings />);
     await screen.findByRole("switch", { name: /Let other AI apps read your meetings/ });
-    expect(screen.queryByRole("heading", { name: "Use NexQ in other AI apps" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Use ARK Shoulder in other AI apps" })).toBeNull();
   });
 
-  it("shows the file first and changes nothing until Add NexQ is pressed", async () => {
+  it("shows the file first and changes nothing until Add ARK Shoulder is pressed", async () => {
     ipc.installMcpApp.mockResolvedValue({ changed: true, path: "x", backup: "x.nexq-backup-1", method: "file" });
     render(<OtherAppsSettings />);
     fireEvent.click(await screen.findByRole("button", { name: "Add to Claude Desktop" }));
     expect(ipc.installMcpApp).not.toHaveBeenCalled();
     const confirm = screen.getByRole("group", { name: "Confirm for Claude Desktop" });
     expect(confirm).toHaveTextContent("claude_desktop_config.json");
-    fireEvent.click(screen.getByRole("button", { name: "Add NexQ" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add ARK Shoulder" }));
     await waitFor(() => expect(ipc.installMcpApp).toHaveBeenCalledWith("claude_desktop"));
-    expect(await screen.findByText(/Added NexQ to Claude Desktop/)).toBeInTheDocument();
+    expect(await screen.findByText(/Added ARK Shoulder to Claude Desktop/)).toBeInTheDocument();
   });
 
   it("Cancel closes the confirmation without calling anything", async () => {
@@ -144,7 +144,7 @@ describe("Use NexQ in other AI apps", () => {
     ipc.removeMcpApp.mockResolvedValue({ changed: true, path: "x", backup: null, method: "cli" });
     render(<OtherAppsSettings />);
     fireEvent.click(await screen.findByRole("button", { name: "Remove from Codex" }));
-    fireEvent.click(screen.getByRole("button", { name: "Remove NexQ" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove ARK Shoulder" }));
     await waitFor(() => expect(ipc.removeMcpApp).toHaveBeenCalledWith("codex"));
   });
 
@@ -158,13 +158,13 @@ describe("Use NexQ in other AI apps", () => {
     ipc.installMcpApp.mockRejectedValue("Claude Desktop can't be changed safely");
     render(<OtherAppsSettings />);
     fireEvent.click(await screen.findByRole("button", { name: "Add to Claude Desktop" }));
-    fireEvent.click(screen.getByRole("button", { name: "Add NexQ" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add ARK Shoulder" }));
     expect(await screen.findByText(/copy the config below/)).toBeInTheDocument();
   });
 
   it("describes what was done", () => {
     const t = i18n.getFixedT("en", "connect");
-    expect(changeMessage(t, "Cursor", "add",{ changed: false, path: "p", backup: null, method: "file" })).toBe("Cursor already has NexQ.");
+    expect(changeMessage(t, "Cursor", "add",{ changed: false, path: "p", backup: null, method: "file" })).toBe("Cursor already has ARK Shoulder.");
     expect(changeMessage(t, "Cursor", "remove",{ changed: true, path: "p", backup: "b", method: "file" })).toContain("saved next to it as b");
   });
 

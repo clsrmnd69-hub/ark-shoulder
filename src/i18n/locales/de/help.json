@@ -37,11 +37,11 @@
   },
   "vocabulary": {
     "term": "Vokabular",
-    "body": "Ihre Liste von Namen und Fachwörtern, die die Spracherkennung immer wieder falsch versteht. NexQ sendet sie an jede Engine, die sie nutzen kann, und an die KI."
+    "body": "Ihre Liste von Namen und Fachwörtern, die die Spracherkennung immer wieder falsch versteht. ARK Shoulder sendet sie an jede Engine, die sie nutzen kann, und an die KI."
   },
   "soundFromThisPc": {
     "term": "Ton von diesem PC",
-    "body": "Alles, was Ihr PC über Lautsprecher oder Kopfhörer wiedergibt. So hört NexQ die andere Seite eines Gesprächs. Ihr Mikrofon ist davon getrennt."
+    "body": "Alles, was Ihr PC über Lautsprecher oder Kopfhörer wiedergibt. So hört ARK Shoulder die andere Seite eines Gesprächs. Ihr Mikrofon ist davon getrennt."
   },
   "echoCancellation": {
     "term": "Echounterdrückung",
@@ -61,27 +61,27 @@
   },
   "stt": {
     "term": "Spracherkennung (STT)",
-    "body": "Die Engine, die das Gesprochene in geschriebene Wörter umwandelt. NexQ verwendet eine für „Ich“ und eine für „Andere“."
+    "body": "Die Engine, die das Gesprochene in geschriebene Wörter umwandelt. ARK Shoulder verwendet eine für „Ich“ und eine für „Andere“."
   },
   "llm": {
     "term": "KI-Modell (LLM)",
-    "body": "Das große Sprachmodell, das Antworten, Zusammenfassungen und Notizen schreibt. Sie wählen, mit welchem NexQ arbeitet."
+    "body": "Das große Sprachmodell, das Antworten, Zusammenfassungen und Notizen schreibt. Sie wählen, mit welchem ARK Shoulder arbeitet."
   },
   "rag": {
     "term": "Ihre Dokumente",
-    "body": "Dateien, die Sie hinzufügen, damit die KI beim Antworten darin nachschlagen kann. NexQ durchsucht sie auf diesem PC und sendet nur die passenden Teile."
+    "body": "Dateien, die Sie hinzufügen, damit die KI beim Antworten darin nachschlagen kann. ARK Shoulder durchsucht sie auf diesem PC und sendet nur die passenden Teile."
   },
   "embeddings": {
     "term": "Embeddings",
-    "body": "Ein Zahlencode für die Bedeutung eines Textstücks, der auf diesem PC erstellt wird. So findet NexQ die Teile Ihrer Dokumente, die zu einer Frage passen."
+    "body": "Ein Zahlencode für die Bedeutung eines Textstücks, der auf diesem PC erstellt wird. So findet ARK Shoulder die Teile Ihrer Dokumente, die zu einer Frage passen."
   },
   "mcp": {
     "term": "MCP",
-    "body": "Ein Standard, mit dem KI-Apps sich mit Werkzeugen und Daten verbinden. NexQ kann Ihre Meetings mit einer KI-App teilen, die ihn unterstützt."
+    "body": "Ein Standard, mit dem KI-Apps sich mit Werkzeugen und Daten verbinden. ARK Shoulder kann Ihre Meetings mit einer KI-App teilen, die ihn unterstützt."
   },
   "cliAgent": {
     "term": "CLI-Agent",
-    "body": "Eine von Ihnen installierte KI-App, die in einem Befehlsfenster läuft, etwa Claude Code. NexQ fragt sie mit Ihrer eigenen Anmeldung nach Antworten."
+    "body": "Eine von Ihnen installierte KI-App, die in einem Befehlsfenster läuft, etwa Claude Code. ARK Shoulder fragt sie mit Ihrer eigenen Anmeldung nach Antworten."
   },
   "workspace": {
     "term": "Arbeitsbereich",
@@ -93,11 +93,11 @@
   },
   "editedLines": {
     "term": "Bearbeitete Zeilen",
-    "body": "Zeilen, die Sie von Hand geändert haben. NexQ behält Ihre Änderung, und Sie können das Original anzeigen oder wiederherstellen."
+    "body": "Zeilen, die Sie von Hand geändert haben. ARK Shoulder behält Ihre Änderung, und Sie können das Original anzeigen oder wiederherstellen."
   },
   "retention": {
     "term": "Aufbewahrung",
-    "body": "Wie lange NexQ Aufnahmen und Transkripte aufbewahrt, bevor es sie entfernt. Das Meeting selbst mit Titel und Zusammenfassung bleibt erhalten, außer Sie löschen das ganze Meeting."
+    "body": "Wie lange ARK Shoulder Aufnahmen und Transkripte aufbewahrt, bevor es sie entfernt. Das Meeting selbst mit Titel und Zusammenfassung bleibt erhalten, außer Sie löschen das ganze Meeting."
   },
   "proxy": {
     "term": "Proxy",
@@ -105,11 +105,11 @@
   },
   "icsFeed": {
     "term": "ICS-Feed",
-    "body": "Eine private Webadresse, die Ihre Kalendertermine auflistet. NexQ liest sie, um Ihr nächstes Meeting anzuzeigen, und kann Ihren Kalender nicht ändern."
+    "body": "Eine private Webadresse, die Ihre Kalendertermine auflistet. ARK Shoulder liest sie, um Ihr nächstes Meeting anzuzeigen, und kann Ihren Kalender nicht ändern."
   },
   "hideFromScreenShare": {
     "term": "Bei Bildschirmfreigabe ausblenden",
-    "body": "Hält die Fenster von NexQ aus Bildschirmfreigaben und Aufzeichnungen heraus. Sie selbst sehen sie weiterhin."
+    "body": "Hält die Fenster von ARK Shoulder aus Bildschirmfreigaben und Aufzeichnungen heraus. Sie selbst sehen sie weiterhin."
   },
   "splitRecording": {
     "term": "Getrennte Aufnahme",

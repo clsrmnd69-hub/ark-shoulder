@@ -197,7 +197,7 @@
   },
   "noTranscript": {
     "title": "Sem transcrição: {{who}}",
-    "body": "O NexQ ouviu {{seconds}} s de áudio, mas {{provider}} não devolveu nenhum texto.",
+    "body": "O ARK Shoulder ouviu {{seconds}} s de áudio, mas {{provider}} não devolveu nenhum texto.",
     "you": "Você",
     "them": "Outros",
     "theProvider": "O provedor",
@@ -315,7 +315,7 @@
       "bookmarks": "Mostra as linhas que você marcou. Pressione B para marcar a última linha.",
       "callLog": "Mostra cada solicitação enviada à IA, com o tempo e o tamanho.",
       "devLog": "Mostra mensagens técnicas do aplicativo. Útil quando algo não funciona.",
-      "stealthHidden": "O NexQ está oculto no compartilhamento de tela e nas gravações, e só você o vê. Clique para mostrá-lo de novo.",
+      "stealthHidden": "O ARK Shoulder está oculto no compartilhamento de tela e nas gravações, e só você o vê. Clique para mostrá-lo de novo.",
       "stealthVisible": "Oculta esta janela do compartilhamento de tela e das gravações, para só você vê-la. Clique para ativar.",
       "transparency": "Percorre os níveis de transparência desta janela. Cada clique vai para o próximo nível.",
       "settings": "Abre as Configurações. Sua reunião continua e você volta a ela depois.",
@@ -348,7 +348,7 @@
     "notes": "Notas",
     "region": "Pontos de discussão: {{title}}",
     "readerHelp": "Enter marca a linha atual ou vai ao ponto sugerido. Backspace volta depois de um grande salto. Mais e menos alteram o tamanho do texto. Space inicia ou pausa a rolagem automática.",
-    "saveFailed": "Sua última alteração ainda não foi salva. O NexQ vai continuar tentando.",
+    "saveFailed": "Sua última alteração ainda não foi salva. O ARK Shoulder vai continuar tentando.",
     "empty": "Esta nota está vazia"
   },
   "questions": {
@@ -368,7 +368,7 @@
     "help": {
       "assist": "Responde a esta pergunta usando a transcrição recente. Clicar na pergunta faz o mesmo.",
       "dismiss": "Remove esta pergunta da lista. Isso não interrompe uma resposta que já está em andamento.",
-      "asker": "A pessoa que fez esta pergunta. O nome acompanha o falante: se você o renomear na transcrição, ele muda aqui também. O NexQ também diz à IA quem perguntou, para a resposta combinar com essa pessoa."
+      "asker": "A pessoa que fez esta pergunta. O nome acompanha o falante: se você o renomear na transcrição, ele muda aqui também. O ARK Shoulder também diz à IA quem perguntou, para a resposta combinar com essa pessoa."
     }
   },
   "responseFormat": {
@@ -480,11 +480,11 @@
   },
   "liveNames": {
     "maybe": "{{name}}?",
-    "maybeHelp": "O NexQ acha que pode ser {{name}}, por uma voz que ele lembra. Responda sim ou não.",
+    "maybeHelp": "O ARK Shoulder acha que pode ser {{name}}, por uma voz que ele lembra. Responda sim ou não.",
     "yes": "Sim, é {{name}}",
     "no": "Não, não é {{name}}",
     "question": "{{speaker}} é {{name}}?",
-    "recognized": "O NexQ nomeou este falante por uma voz que ele lembra. Renomeie se estiver errado.",
+    "recognized": "O ARK Shoulder nomeou este falante por uma voz que ele lembra. Renomeie se estiver errado.",
     "dismissHelp": "Fecha este cartão. A pergunta fica no nome do falante."
   },
   "transcriptPanel": {

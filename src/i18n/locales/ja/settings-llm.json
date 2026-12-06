@@ -4,7 +4,7 @@
     "fastDeep": "高速：{{fast}} · 高精度：{{deep}}",
     "noModel": "モデル未選択",
     "setupHint": "下でプロバイダーを選択し、接続をテストして、モデルを読み込んでください",
-    "usingThis": "NexQはこのプロバイダーで回答します"
+    "usingThis": "ARK Shoulderはこのプロバイダーで回答します"
   },
   "providerCard": {
     "inUse": "使用中",
@@ -22,7 +22,7 @@
   },
   "providers": {
     "title": "APIとローカルのプロバイダー",
-    "description": "プロバイダーを選ぶと詳細が表示されます。「使用」をクリックすると、NexQが回答に使うプロバイダーになります。",
+    "description": "プロバイダーを選ぶと詳細が表示されます。「使用」をクリックすると、ARK Shoulderが回答に使うプロバイダーになります。",
     "ollama": {
       "description": "Ollamaによるローカルモデル",
       "help": "Ollamaを通じて、このPC上でモデルを実行するため、データはPCの外に出ません。Ollamaを実行しておく必要があります。"
@@ -65,12 +65,12 @@
     }
   },
   "viewing": {
-    "line": "{{viewing}}を表示中です。NexQは{{inUse}}を使用しています。",
+    "line": "{{viewing}}を表示中です。ARK Shoulderは{{inUse}}を使用しています。",
     "use": "{{provider}}を使用"
   },
   "use": {
     "button": "AIの回答に{{provider}}を使用",
-    "help": "{{provider}}を、今後の会議でも、NexQが回答に使うプロバイダーにします。フッターのチップも変わります。"
+    "help": "{{provider}}を、今後の会議でも、ARK Shoulderが回答に使うプロバイダーにします。フッターのチップも変わります。"
   },
   "apiKey": {
     "title": "APIキー",
@@ -86,7 +86,7 @@
     "title": "カスタムプロバイダー",
     "baseUrl": {
       "label": "ベースURL",
-      "help": "サーバーのアドレスで、通常は/v1で終わります。チャットのパスはNexQが追加します。",
+      "help": "サーバーのアドレスで、通常は/v1で終わります。チャットのパスはARK Shoulderが追加します。",
       "default": "空"
     },
     "authType": {
@@ -176,7 +176,7 @@
       },
       "tools": {
         "label": "ツール",
-        "help": "ツールを呼び出せるモデルだけを表示します。NexQが回答中にドキュメントやソースを検索するために必要です。"
+        "help": "ツールを呼び出せるモデルだけを表示します。ARK Shoulderが回答中にドキュメントやソースを検索するために必要です。"
       },
       "reasoning": {
         "label": "推論",

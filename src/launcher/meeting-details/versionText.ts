@@ -14,7 +14,7 @@ const PROVIDER_NAMES: Record<string, string> = {
   whisper_api: "OpenAI Whisper",
   whisper_cpp: "whisper.cpp",
   parakeet_tdt: "Parakeet",
-  ort_streaming: "NexQ engine",
+  ort_streaming: "ARK Shoulder engine",
   sherpa_onnx: "sherpa-onnx",
   gigaam: "GigaAM",
 };

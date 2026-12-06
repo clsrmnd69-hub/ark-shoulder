@@ -19,7 +19,7 @@ import { useToastStore } from "../stores/toastStore";
 import { NEXQ_NEW_ISSUE_URL, NEXQ_REPO_URL } from "../lib/links";
 
 // The card's English words (the catalog's source text).
-const STAR_PROMPT_TITLE = "Is NexQ working for you?";
+const STAR_PROMPT_TITLE = "Is ARK Shoulder working for you?";
 const STAR_PROMPT_BODY = "It's free and open source. A star on GitHub helps other people find it.";
 const STAR_PROMPT_THANKS = "Thanks. GitHub is open in your browser.";
 const STAR_PROMPT_OPEN_FAILED = "Couldn't open your browser.";
@@ -56,7 +56,7 @@ describe("StarPrompt", () => {
   it("shows the title, body and exactly three actions, with no close button", () => {
     render(<StarPrompt />);
     const region = screen.getByRole("region", { name: STAR_PROMPT_TITLE });
-    expect(STAR_PROMPT_TITLE).toBe("Is NexQ working for you?");
+    expect(STAR_PROMPT_TITLE).toBe("Is ARK Shoulder working for you?");
     expect(region).toHaveTextContent("It's free and open source. A star on GitHub helps other people find it.");
     expect(STAR_PROMPT_BODY).not.toMatch(/[—–]/);
     const buttons = screen.getAllByRole("button").map((b) => b.textContent);

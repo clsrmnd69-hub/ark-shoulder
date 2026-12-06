@@ -193,7 +193,7 @@
   },
   "noTranscript": {
     "title": "{{who}}：没有转录文本。",
-    "body": "NexQ 已听到 {{seconds}} 秒的音频，但 {{provider}} 尚未返回任何文本。",
+    "body": "ARK Shoulder 已听到 {{seconds}} 秒的音频，但 {{provider}} 尚未返回任何文本。",
     "you": "你",
     "them": "对方",
     "theProvider": "提供商",
@@ -309,7 +309,7 @@
       "bookmarks": "显示你添加了书签的行。按 B 可为最新的一行添加书签。",
       "callLog": "显示发送给 AI 的每个请求，以及它的用时和大小。",
       "devLog": "显示应用的技术消息。出问题时很有用。",
-      "stealthHidden": "NexQ 已对屏幕共享和录制隐藏，只有你能看到它。点击即可再次显示。",
+      "stealthHidden": "ARK Shoulder 已对屏幕共享和录制隐藏，只有你能看到它。点击即可再次显示。",
       "stealthVisible": "让此窗口不出现在屏幕共享和录制中，只有你能看到它。点击即可开启。",
       "transparency": "依次切换此窗口的透明级别。每点击一次，就进入下一级。",
       "settings": "打开设置。你的会议会继续进行，之后可以回到会议。",
@@ -362,7 +362,7 @@
     "help": {
       "assist": "根据最近的转录文本回答这个问题。点击问题本身效果相同。",
       "dismiss": "把这个问题从列表中移除。这不会停止已经在进行的回答。",
-      "asker": "提出这个问题的人。名字跟随说话人：在转录中改名后，这里也会更新。NexQ 还会告诉 AI 是谁提的问题，让回答更适合这个人。"
+      "asker": "提出这个问题的人。名字跟随说话人：在转录中改名后，这里也会更新。ARK Shoulder 还会告诉 AI 是谁提的问题，让回答更适合这个人。"
     }
   },
   "responseFormat": {
@@ -468,11 +468,11 @@
   },
   "liveNames": {
     "maybe": "{{name}}？",
-    "maybeHelp": "NexQ 根据记住的声音，认为这可能是{{name}}。请回答是或否。",
+    "maybeHelp": "ARK Shoulder 根据记住的声音，认为这可能是{{name}}。请回答是或否。",
     "yes": "是，这是{{name}}",
     "no": "不是，这不是{{name}}",
     "question": "{{speaker}}是{{name}}吗？",
-    "recognized": "NexQ 根据记住的声音为这位说话人命名。如果不对，请重命名。",
+    "recognized": "ARK Shoulder 根据记住的声音为这位说话人命名。如果不对，请重命名。",
     "dismissHelp": "关闭此卡片。问题会保留在说话人的名称上。"
   },
   "transcriptPanel": {

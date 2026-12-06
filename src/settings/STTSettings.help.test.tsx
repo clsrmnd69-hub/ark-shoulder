@@ -131,7 +131,7 @@ describe("STT settings: help on every control (no allowlist)", () => {
     expectHelpOnEveryControl(container, {});
 
     useConfigStore.setState({ deepgramConfig: { ...useConfigStore.getState().deepgramConfig, model: "flux-general-en" } });
-    await waitFor(() => expect(screen.getByText(/Flux tells NexQ/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Flux tells ARK Shoulder/)).toBeInTheDocument());
     expect(screen.queryByText("Dictation")).toBeNull();
     expectHelpOnEveryControl(container, {});
   });

@@ -31,7 +31,7 @@
         "large": {
           "name": "Parakeet TDT 0.6B v3",
           "detail": "465 MB，25 种语言，最准确",
-          "help": "NexQ 在此电脑上能提供的最高准确度。会议进行时，每一方大约需要 750 MB 内存。"
+          "help": "ARK Shoulder 在此电脑上能提供的最高准确度。会议进行时，每一方大约需要 750 MB 内存。"
         },
         "small": {
           "name": "较小：Parakeet 110M",
@@ -113,7 +113,7 @@
   },
   "ready": {
     "title": "一切就绪。",
-    "subtitle": "NexQ 已准备好成为你的 AI 会议助手。",
+    "subtitle": "ARK Shoulder 已准备好成为你的 AI 会议助手。",
     "consent": "请确认你的通话允许这样做，并在转录或录制他人时告知相关的人。",
     "audioHeading": "音频配置",
     "you": "你：",
@@ -157,7 +157,7 @@
   },
   "audio": {
     "title": "音频设置",
-    "intro": "选择 NexQ 收听你和对方的位置。",
+    "intro": "选择 ARK Shoulder 收听你和对方的位置。",
     "smartDetect": "智能检测来源",
     "smartDetectHelp": "对每个设备各听一会儿，并选出有声音的设备。它只在此电脑上收听，不保留任何内容。",
     "scanning": "正在扫描设备…",
@@ -196,14 +196,14 @@
     "help": {
       "ollama": "通过 Ollama 在此电脑上运行模型。你的问题和会议文本不会离开这台电脑。",
       "lm_studio": "通过 LM Studio 在此电脑上运行模型。你的问题和会议文本不会离开这台电脑。",
-      "agent": "使用此电脑上已有的 {{name}}，以及你在那里登录的账户。NexQ 看不到你的登录信息。",
+      "agent": "使用此电脑上已有的 {{name}}，以及你在那里登录的账户。ARK Shoulder 看不到你的登录信息。",
       "anthropic": "把你的问题和会议文本发送到 Anthropic 的服务器以获得回答。需要你自己的 Anthropic API 密钥。",
       "openai": "把你的问题和会议文本发送到 OpenAI 的服务器以获得回答。需要你自己的 OpenAI API 密钥。",
       "groq": "把你的问题和会议文本发送到 Groq 的服务器以获得回答。需要你自己的 Groq API 密钥。",
       "grok": "Sends your questions and the meeting text to xAI's servers for an answer. You need your own xAI API key."
     },
     "apiKey": "API 密钥",
-    "apiKeyHelp": "你在此提供商的密钥。NexQ 把它保存在此电脑的 {{store}}中，并且只发送给该提供商。",
+    "apiKeyHelp": "你在此提供商的密钥。ARK Shoulder 把它保存在此电脑的 {{store}}中，并且只发送给该提供商。",
     "showKey": "显示 API 密钥",
     "hideKey": "隐藏 API 密钥",
     "keyStored": "保存在此电脑的 {{store}}中",
@@ -217,13 +217,13 @@
     "useAgent": "使用 {{name}}",
     "useAgentHelp": "让 {{name}} 成为你的 AI。它使用你在此电脑上已有的登录信息。",
     "openTerminal": "打开终端以登录",
-    "openTerminalHelp": "打开一个终端，让你登录 {{name}}。NexQ 看不到你在其中输入的内容。",
+    "openTerminalHelp": "打开一个终端，让你登录 {{name}}。ARK Shoulder 看不到你在其中输入的内容。",
     "checkAgain": "再次检查",
     "checkAgainHelp": "重新查找 {{name}} 和你的登录，例如在你登录之后。",
     "fastModel": "快速模型",
-    "fastModelHelp": "会议进行时用于快速回答的模型。由你选择；NexQ 绝不会替你选择。",
+    "fastModelHelp": "会议进行时用于快速回答的模型。由你选择；ARK Shoulder 绝不会替你选择。",
     "deepModel": "深度模型",
-    "deepModelHelp": "用于摘要等更长、更慢的回答的模型。由你选择；NexQ 绝不会替你选择。",
+    "deepModelHelp": "用于摘要等更长、更慢的回答的模型。由你选择；ARK Shoulder 绝不会替你选择。",
     "pickModel": "选择模型",
     "localDetected": "检测到本地 LLM",
     "ollamaRunning_other": "Ollama 正在运行，有 {{count}} 个模型。",
@@ -246,9 +246,9 @@
       "loggedIn": "你的 {{name}} 登录信息",
       "loggedInEmail": "你的 {{name}} 登录信息（{{email}}）",
       "foundLogIn": "已找到 {{name}}。请登录后使用。",
-      "note": "使用你在此电脑上的 {{name}} 登录信息。NexQ 永远看不到你的凭据。",
-      "noteOpencode": "使用你在此电脑上提供给 OpenCode 的提供商账户或密钥。NexQ 永远看不到你的凭据。",
-      "pickTiers": "已登录，但尚未就绪：请为每个档位选择模型。NexQ 绝不会替你选择。",
+      "note": "使用你在此电脑上的 {{name}} 登录信息。ARK Shoulder 永远看不到你的凭据。",
+      "noteOpencode": "使用你在此电脑上提供给 OpenCode 的提供商账户或密钥。ARK Shoulder 永远看不到你的凭据。",
+      "pickTiers": "已登录，但尚未就绪：请为每个档位选择模型。ARK Shoulder 绝不会替你选择。",
       "loadingModels": "正在加载模型…",
       "noModels": "OpenCode 没有列出任何模型。{{hint}}",
       "isYourProvider": "{{name}} 是你的 AI 提供商",
@@ -261,10 +261,10 @@
     "contextSize": "（{{size}}K 上下文）",
     "tip": "提示：",
     "tipLocal": "为了隐私和速度，我们建议使用 Ollama 搭配 llama3.2。你的对话永远不会离开你的电脑。",
-    "tipCloud": "为了获得最佳体验，我们建议使用 Anthropic Claude。若要本地保护隐私，请安装 Ollama，并在启动 NexQ 之前运行它。"
+    "tipCloud": "为了获得最佳体验，我们建议使用 Anthropic Claude。若要本地保护隐私，请安装 Ollama，并在启动 ARK Shoulder 之前运行它。"
   },
   "welcome": {
-    "title": "欢迎使用 NexQ",
+    "title": "欢迎使用 ARK Shoulder",
     "intro": "我们来设置你的 AI 会议助手，只需一分钟。",
     "audioDevices": "音频设备",
     "microphones_other": "{{count}} 个麦克风",

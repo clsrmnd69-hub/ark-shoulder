@@ -277,8 +277,8 @@
       }
     },
     "flux": {
-      "main": "Flux tells NexQ when each speaker has finished, so Auto-Answer replies right away instead of waiting 1.5 s, and can start on a likely finish.",
-      "caveat": "It doesn't tell speakers apart. NexQ streams silence to it, so quiet time counts toward Deepgram usage. Muted time doesn't: muting closes the stream."
+      "main": "Flux tells ARK Shoulder when each speaker has finished, so Auto-Answer replies right away instead of waiting 1.5 s, and can start on a likely finish.",
+      "caveat": "It doesn't tell speakers apart. ARK Shoulder streams silence to it, so quiet time counts toward Deepgram usage. Muted time doesn't: muting closes the stream."
     },
     "smartFormat": {
       "label": "Smart Format",
@@ -301,7 +301,7 @@
     "vad": {
       "label": "VAD Events",
       "description": "Emit events when speech starts/ends (improves endpointing)",
-      "help": "Lets Deepgram tell NexQ when speech starts and stops, which helps it find the end of a phrase.",
+      "help": "Lets Deepgram tell ARK Shoulder when speech starts and stops, which helps it find the end of a phrase.",
       "default": "On"
     },
     "endpointing": {

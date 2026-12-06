@@ -213,7 +213,7 @@ describe("a source with no way to open it", () => {
   it("says why on hover", async () => {
     render(<FactList stealth={false} facts={[fact("A fact", src({ ref_id: "" }))]} />);
     await userEvent.hover(screen.getByRole("note", { name: "Source: Launch notes" }));
-    expect(await screen.findByRole("tooltip")).toHaveTextContent("This source cannot be opened. NexQ did not keep where it came from.");
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("This source cannot be opened. ARK Shoulder did not keep where it came from.");
   });
 
   it("openBriefSource sends nothing for one", async () => {

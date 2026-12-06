@@ -278,8 +278,8 @@
       }
     },
     "flux": {
-      "main": "O Flux avisa o NexQ quando cada pessoa terminou de falar, então a Resposta automática responde na hora em vez de esperar 1,5 s, e pode começar quando a fala provavelmente terminou.",
-      "caveat": "Ele não distingue falantes. O NexQ envia silêncio a ele, então o tempo em silêncio conta no uso do Deepgram. O tempo silenciado não conta: silenciar fecha o stream."
+      "main": "O Flux avisa o ARK Shoulder quando cada pessoa terminou de falar, então a Resposta automática responde na hora em vez de esperar 1,5 s, e pode começar quando a fala provavelmente terminou.",
+      "caveat": "Ele não distingue falantes. O ARK Shoulder envia silêncio a ele, então o tempo em silêncio conta no uso do Deepgram. O tempo silenciado não conta: silenciar fecha o stream."
     },
     "smartFormat": {
       "label": "Formatação inteligente",
@@ -302,7 +302,7 @@
     "vad": {
       "label": "Eventos de VAD",
       "description": "Emite eventos quando a fala começa e termina (melhora a detecção de fim de frase)",
-      "help": "Deixa o Deepgram avisar o NexQ quando a fala começa e para, o que ajuda a achar o fim de uma frase.",
+      "help": "Deixa o Deepgram avisar o ARK Shoulder quando a fala começa e para, o que ajuda a achar o fim de uma frase.",
       "default": "Ativados"
     },
     "endpointing": {

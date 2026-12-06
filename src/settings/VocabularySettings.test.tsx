@@ -94,12 +94,12 @@ describe("VocabularySettings", () => {
 
   it("adds a term with Enter, clears the box, and saves the whole list", async () => {
     const user = userEvent.setup();
-    const lists = backend({ "": ["NexQ"] });
+    const lists = backend({ "": ["ARK Shoulder"] });
     render(<VocabularySettings />);
-    await screen.findByText("NexQ");
+    await screen.findByText("ARK Shoulder");
     await user.type(addBox(), "  Acme Corp {Enter}");
-    await waitFor(() => expect(ipc.set).toHaveBeenCalledWith(["NexQ", "Acme Corp"], null));
-    expect(lists[""]).toEqual(["NexQ", "Acme Corp"]);
+    await waitFor(() => expect(ipc.set).toHaveBeenCalledWith(["ARK Shoulder", "Acme Corp"], null));
+    expect(lists[""]).toEqual(["ARK Shoulder", "Acme Corp"]);
     expect(addBox()).toHaveValue("");
     expect(within(screen.getByRole("list", { name: "Terms" })).getAllByRole("listitem")).toHaveLength(2);
     expect(screen.getByRole("status")).toHaveTextContent("Added 1 term");
@@ -107,9 +107,9 @@ describe("VocabularySettings", () => {
 
   it("says a repeat (any case) was skipped and does not save it", async () => {
     const user = userEvent.setup();
-    backend({ "": ["NexQ"] });
+    backend({ "": ["ARK Shoulder"] });
     render(<VocabularySettings />);
-    await screen.findByText("NexQ");
+    await screen.findByText("ARK Shoulder");
     await user.type(addBox(), "nexq{Enter}");
     expect(screen.getByRole("status")).toHaveTextContent("1 duplicate skipped");
     expect(ipc.set).not.toHaveBeenCalled();
@@ -140,19 +140,19 @@ describe("VocabularySettings", () => {
 
   it("removes a term with its button", async () => {
     const user = userEvent.setup();
-    backend({ "": ["NexQ", "Zoom"] });
+    backend({ "": ["ARK Shoulder", "Zoom"] });
     render(<VocabularySettings />);
-    await screen.findByText("NexQ");
-    await user.click(screen.getByRole("button", { name: "Remove NexQ" }));
+    await screen.findByText("ARK Shoulder");
+    await user.click(screen.getByRole("button", { name: "Remove ARK Shoulder" }));
     await waitFor(() => expect(ipc.set).toHaveBeenCalledWith(["Zoom"], null));
-    expect(screen.queryByText("NexQ")).not.toBeInTheDocument();
+    expect(screen.queryByText("ARK Shoulder")).not.toBeInTheDocument();
   });
 
   it("empties the list only after a confirmation", async () => {
     const user = userEvent.setup();
-    backend({ "": ["NexQ", "Zoom"] });
+    backend({ "": ["ARK Shoulder", "Zoom"] });
     render(<VocabularySettings />);
-    await screen.findByText("NexQ");
+    await screen.findByText("ARK Shoulder");
     await user.click(screen.getByRole("button", { name: "Remove all" }));
     expect(ipc.set).not.toHaveBeenCalled();
     const dialog = await screen.findByRole("alertdialog");
@@ -165,7 +165,7 @@ describe("VocabularySettings", () => {
     backend({ "": ["Zoom"] });
     render(<VocabularySettings />);
     await screen.findByText("Zoom");
-    const csv = "﻿term\r\nNexQ\r\n\"Acme, Inc.\"\r\nzoom\r\n\"\"\r\n";
+    const csv = "﻿term\r\nARK Shoulder\r\n\"Acme, Inc.\"\r\nzoom\r\n\"\"\r\n";
     await user.upload(screen.getByLabelText("Choose a CSV file to import"), new File([csv], "terms.csv", { type: "text/csv" }));
     const preview = await screen.findByRole("group", { name: "Import preview" });
     expect(within(preview).getByText("terms.csv")).toBeInTheDocument();
@@ -174,7 +174,7 @@ describe("VocabularySettings", () => {
     expect(preview).toHaveTextContent("1 invalid");
     expect(ipc.set).not.toHaveBeenCalled();
     await user.click(within(preview).getByRole("button", { name: "Add 2 terms" }));
-    await waitFor(() => expect(ipc.set).toHaveBeenCalledWith(["Zoom", "NexQ", "Acme, Inc."], null));
+    await waitFor(() => expect(ipc.set).toHaveBeenCalledWith(["Zoom", "ARK Shoulder", "Acme, Inc."], null));
     expect(screen.queryByRole("group", { name: "Import preview" })).not.toBeInTheDocument();
   });
 
@@ -183,7 +183,7 @@ describe("VocabularySettings", () => {
     backend();
     render(<VocabularySettings />);
     await screen.findByText(/No terms yet/);
-    await user.upload(screen.getByLabelText("Choose a CSV file to import"), new File(["NexQ"], "t.csv", { type: "text/csv" }));
+    await user.upload(screen.getByLabelText("Choose a CSV file to import"), new File(["ARK Shoulder"], "t.csv", { type: "text/csv" }));
     const preview = await screen.findByRole("group", { name: "Import preview" });
     await user.click(within(preview).getByRole("button", { name: "Cancel" }));
     expect(ipc.set).not.toHaveBeenCalled();
@@ -212,7 +212,7 @@ describe("VocabularySettings", () => {
   });
 
   it("shows which providers use the list, with their limits, and which do not", async () => {
-    backend({ "": ["NexQ"] });
+    backend({ "": ["ARK Shoulder"] });
     ipc.usage.mockResolvedValue(usage({ total: 150, deepgram: 100, whisper: 40, ai: 90 }));
     render(<VocabularySettings />);
     expect(await screen.findByText(/Uses the first 100: 100 of your 150/)).toBeInTheDocument();
@@ -225,7 +225,7 @@ describe("VocabularySettings", () => {
   });
 
   it("opens with Used now: what You and Them do with the list, and folds the provider table below", async () => {
-    backend({ "": ["NexQ"] });
+    backend({ "": ["ARK Shoulder"] });
     ipc.usage.mockResolvedValue(usage({ total: 150, deepgram: 37, whisper: 40, ai: 90 }));
     useConfigStore.setState({
       deepgramConfig: { ...useConfigStore.getState().deepgramConfig, model: "nova-3" },
@@ -303,17 +303,17 @@ describe("VocabularySettings", () => {
 
   it("every control has hover help, with an import preview open", async () => {
     const user = userEvent.setup();
-    backend({ "": ["NexQ"] });
+    backend({ "": ["ARK Shoulder"] });
     useConfigStore.setState({ vocabularyOverflow: ["Alpha"] });
     const { container } = render(<VocabularySettings />);
-    await screen.findByText("NexQ");
+    await screen.findByText("ARK Shoulder");
     await user.upload(screen.getByLabelText("Choose a CSV file to import"), new File(["Zed"], "t.csv", { type: "text/csv" }));
     await screen.findByRole("group", { name: "Import preview" });
     expectHelpOnEveryControl(container);
   });
 
   it("says a Deepgram model without keyterms cannot use the list", async () => {
-    backend({ "": ["NexQ"] });
+    backend({ "": ["ARK Shoulder"] });
     ipc.usage.mockResolvedValue(usage({ total: 1, deepgram: 0, deepgram_model_supported: false }));
     render(<VocabularySettings />);
     expect(await screen.findByText(/model has no keyterms/)).toBeInTheDocument();

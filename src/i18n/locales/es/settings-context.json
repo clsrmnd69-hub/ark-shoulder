@@ -5,7 +5,7 @@
   "strategy": {
     "label": "Estrategia de contexto",
     "description": "Cómo llegan tus documentos a la IA durante una reunión.",
-    "help": "RAG local busca en tus documentos en este PC y envía solo las mejores coincidencias; Caché de contexto de Gemini los sube a Google una sola vez. Si no eliges ninguna, NexQ envía los documentos completos.",
+    "help": "RAG local busca en tus documentos en este PC y envía solo las mejores coincidencias; Caché de contexto de Gemini los sube a Google una sola vez. Si no eliges ninguna, ARK Shoulder envía los documentos completos.",
     "localRag": {
       "title": "RAG local",
       "description": "Genera embeddings de los documentos en local con Ollama, con búsqueda híbrida semántica y por palabras clave"
@@ -54,7 +54,7 @@
     "modelMissing": "{{model}} no encontrado, descárgalo más abajo",
     "embeddingModel": {
       "label": "Modelo de embeddings",
-      "help": "Convierte tus documentos y cada pregunta en códigos numéricos para que NexQ pueda compararlos, con Ollama en este PC. Cambiarlo implica reconstruir el índice."
+      "help": "Convierte tus documentos y cada pregunta en códigos numéricos para que ARK Shoulder pueda compararlos, con Ollama en este PC. Cambiarlo implica reconstruir el índice."
     },
     "test": {
       "label": "Conexión con Ollama",

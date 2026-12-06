@@ -35,7 +35,7 @@ const idle = (over: Partial<SummaryGenerationState> = {}): SummaryGenerationStat
   ...over,
 });
 
-describe("the Summary tab: one summary, written by NexQ or by hand", () => {
+describe("the Summary tab: one summary, written by ARK Shoulder or by hand", () => {
   it("offers Summarize, with help, for a meeting without a summary", async () => {
     const generation = idle();
     const { container } = render(<SummaryView meeting={meeting()} generation={generation} onExport={() => {}} />);

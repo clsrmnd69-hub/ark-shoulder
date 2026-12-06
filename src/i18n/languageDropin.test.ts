@@ -255,11 +255,11 @@ describe("tray.json, the tray menu and native dialog text", () => {
 
   it("is checked like any catalog: placeholders must match, gaps in a preview language only warn", () => {
     const withInfo = (lang: string, preview: boolean, tray: Record<string, string>): Catalog => cat(lang, { tray }, { info: info({ code: lang, preview }) });
-    const source = withInfo("en", false, { tipRecording: "NexQ: {{elapsed}} elapsed", quit: "Quit NexQ" });
-    const ok = checkCatalogs([source, withInfo("xx", true, { tipRecording: "NexQ · {{elapsed}}" })]);
+    const source = withInfo("en", false, { tipRecording: "ARK Shoulder: {{elapsed}} elapsed", quit: "Quit ARK Shoulder" });
+    const ok = checkCatalogs([source, withInfo("xx", true, { tipRecording: "ARK Shoulder · {{elapsed}}" })]);
     expect(ok.problems).toEqual([]);
     expect(ok.warnings.map((w) => w.key)).toEqual(["quit"]);
-    const bad = checkCatalogs([source, withInfo("xx", true, { tipRecording: "NexQ · {elapsed}" })]);
+    const bad = checkCatalogs([source, withInfo("xx", true, { tipRecording: "ARK Shoulder · {elapsed}" })]);
     expect(bad.problems.map((p) => p.kind)).toEqual(["placeholders"]);
   });
 
@@ -376,4 +376,4 @@ describe("npm run i18n:status", () => {
 });
 
 // ARK Shoulder: the upstream contributor guide (docs/contributing-translations.md) was
-// removed with the other NexQ community docs, so its checks are gone too.
+// removed with the other ARK Shoulder community docs, so its checks are gone too.

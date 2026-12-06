@@ -84,8 +84,8 @@
     "saving": "Salvando…",
     "unsaved": "Alterações não salvas",
     "saved": "Salvo",
-    "failed": "Não salvo. O NexQ continua tentando.",
-    "failedWith": "Não salvo: {{error}}. O NexQ continua tentando.",
+    "failed": "Não salvo. O ARK Shoulder continua tentando.",
+    "failedWith": "Não salvo: {{error}}. O ARK Shoulder continua tentando.",
     "failedShort": "Não salvo",
     "needsLook": "Precisa de atenção",
     "tryNow": "Tentar agora"
@@ -183,7 +183,7 @@
     "loading": "Carregando suas notas",
     "loadFailed": "Suas notas não foram carregadas",
     "title": "Escreva seus primeiros pontos de discussão",
-    "body": "Mantenha à sua frente o que você quer dizer. O NexQ pode acompanhar sua voz e marcar o que você já cobriu.",
+    "body": "Mantenha à sua frente o que você quer dizer. O ARK Shoulder pode acompanhar sua voz e marcar o que você já cobriu.",
     "write": "Escrever uma nota"
   },
   "promptEditor": {

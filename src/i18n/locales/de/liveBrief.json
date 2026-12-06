@@ -72,7 +72,7 @@
     "title": "Das hat nicht geklappt"
   },
   "intro": {
-    "body": "Während Sie sprechen, durchsucht NexQ diesen Arbeitsbereich nach dem, was zum Thema bekannt ist, und führt ein kurzes Blatt. Live-Antworten nutzen es. Dabei werden das Transkript und die passenden Textstellen an das von Ihnen gewählte Modell gesendet."
+    "body": "Während Sie sprechen, durchsucht ARK Shoulder diesen Arbeitsbereich nach dem, was zum Thema bekannt ist, und führt ein kurzes Blatt. Live-Antworten nutzen es. Dabei werden das Transkript und die passenden Textstellen an das von Ihnen gewählte Modell gesendet."
   },
   "sheet": {
     "finding": "Bekanntes zum neuen Thema wird gesucht",
@@ -118,7 +118,7 @@
       "talkingPoint": "Öffnet diesen Gesprächspunkt im Hauptfenster."
     },
     "opensStealth": "„Bei Bildschirmfreigabe ausblenden“ ist an, daher bleibt das Hauptfenster verborgen. Es wird dort für später vorbereitet.",
-    "noTarget": "Diese Quelle lässt sich nicht öffnen. NexQ hat nicht gespeichert, woher sie stammt.",
+    "noTarget": "Diese Quelle lässt sich nicht öffnen. ARK Shoulder hat nicht gespeichert, woher sie stammt.",
     "label": "Quelle: {{title}}",
     "readyToast": "Im Hauptfenster bereit. „Bei Bildschirmfreigabe ausblenden“ ist an, daher bleibt dieses Fenster verborgen."
   }

@@ -78,20 +78,20 @@
   "dbProblem": {
     "kind": {
       "unreadable": {
-        "title": "NexQ 无法打开你的会议",
+        "title": "ARK Shoulder 无法打开你的会议",
         "what": "存放会议的文件无法读取。"
       },
       "newer": {
-        "title": "你的会议由较新版本的 NexQ 保存",
+        "title": "你的会议由较新版本的 ARK Shoulder 保存",
         "what": "当前版本比上次使用这些会议的版本旧，所以不会改动它们。"
       },
       "upgrade_failed": {
-        "title": "NexQ 无法完成数据更新",
+        "title": "ARK Shoulder 无法完成数据更新",
         "what": "把你的会议升级到此版本的过程没有完成。"
       },
       "locked": {
         "title": "你的会议正在使用中",
-        "what": "另一个 NexQ 或程序正在使用该文件。"
+        "what": "另一个 ARK Shoulder 或程序正在使用该文件。"
       }
     },
     "notCounted": "未统计会议数",
@@ -100,24 +100,24 @@
     "restoreLabel": "恢复 {{when}} 的副本，{{counted}}",
     "restore": "恢复",
     "reopened": "你的会议已重新打开",
-    "restartTitle": "NexQ 需要重新启动",
+    "restartTitle": "ARK Shoulder 需要重新启动",
     "restartCanOpen": "现在可以打开你的会议了。请重新启动以打开会议。",
     "restartCopyBack": "副本已放回原处。请重新启动以打开会议。",
     "restartFreshReady": "已准备好一个新的空数据库。损坏的文件已另行保留。请重新启动以打开会议。",
-    "restartNexq": "重新启动 NexQ",
+    "restartNexq": "重新启动 ARK Shoulder",
     "nothingDeleted": "没有删除任何内容。你的会议仍在这个文件中：",
     "details": "详情：",
     "restoreTitle": "恢复副本",
     "copiesLabel": "你的会议副本",
     "noCopies": "没有找到副本。你自己的文件未被改动，你仍然可以打开它所在的文件夹。",
-    "installNewer": "安装较新版本的 NexQ",
+    "installNewer": "安装较新版本的 ARK Shoulder",
     "tryAgain": "重试",
     "openFolder": "打开数据文件夹",
     "startEmpty": "使用空数据库开始",
     "stillInUse": "它仍在使用中。请关闭另一个程序，然后重试。",
     "failed": "没有成功：{{text}}",
     "emptyTitle": "使用空数据库开始？",
-    "emptyBody": "NexQ 会新建一个空数据库。损坏的文件 {{fileName}} 不会被删除：它会以原名保存在同一文件夹中，因此仍可恢复。",
+    "emptyBody": "ARK Shoulder 会新建一个空数据库。损坏的文件 {{fileName}} 不会被删除：它会以原名保存在同一文件夹中，因此仍可恢复。",
     "emptyConfirm": "从空数据库开始",
     "shellLabel": "无法打开你的会议",
     "working": {
@@ -481,7 +481,7 @@
     "expand": "展开页眉",
     "waveHelp": "每根竖条代表一场会议，高度对应会议时长。",
     "noMeetings": "还没有会议。你在这里召开的每场会议都会变成一根竖条。",
-    "unavailable": "工作区暂时不可用。所有内容都在“常规”中，NexQ 照常工作。",
+    "unavailable": "工作区暂时不可用。所有内容都在“常规”中，ARK Shoulder 照常工作。",
     "startHint": "{{mode}}，{{scenario}}",
     "customScenario": "自定义场景"
   },

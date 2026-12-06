@@ -22,11 +22,11 @@ describe("invoke", () => {
   });
 
   it("turns a coded rejection into a BackendError", async () => {
-    failWith("start_capture", { code: "audio.alreadyCapturing", params: {}, message: "NexQ is already capturing audio." });
+    failWith("start_capture", { code: "audio.alreadyCapturing", params: {}, message: "ARK Shoulder is already capturing audio." });
     const err = await invoke("start_capture").catch((e: unknown) => e);
     expect(err).toBeInstanceOf(BackendError);
     expect((err as BackendError).code).toBe("audio.alreadyCapturing");
-    expect((err as BackendError).message).toBe("NexQ is already capturing audio.");
+    expect((err as BackendError).message).toBe("ARK Shoulder is already capturing audio.");
   });
 
   it("leaves a plain string rejection a string", async () => {

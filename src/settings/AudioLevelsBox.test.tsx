@@ -260,7 +260,7 @@ describe("Levels box: Devices and Apps", () => {
   it("the call app, found automatically, says so and lights the app once the meeting found it", async () => {
     useConfigStore.setState({ themAudioSource: { mode: "call_app_auto" } });
     const { box } = await open();
-    expect(within(box).getByText("Them follows the call app NexQ finds.")).toBeInTheDocument();
+    expect(within(box).getByText("Them follows the call app ARK Shoulder finds.")).toBeInTheDocument();
     expect(pressed(box)).toEqual(["You: USB Mic"]);
     act(() =>
       useThemSourceStore.getState().setStatus({ mode: "call_app_auto", state: "capturing", app_name: "Zoom", exe: "zoom.exe", note: null, meeting_only: false }),

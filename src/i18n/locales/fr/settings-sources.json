@@ -19,7 +19,7 @@
     "sectionLabel": "Serveurs d'outils",
     "title": "Outils (MCP)",
     "help": "Les serveurs d'outils (MCP) permettent à l'IA d'appeler, par exemple, vos tâches ou votre calendrier pendant qu'elle répond. Chaque outil peut être désactivé, et un serveur doit réussir une vérification avant d'être activé.",
-    "addHelp": "Ajoutez un serveur d'outils à partir du JSON de son README, d'un formulaire ou de Claude Code. NexQ le vérifie aussitôt et affiche ses outils avant toute activation.",
+    "addHelp": "Ajoutez un serveur d'outils à partir du JSON de son README, d'un formulaire ou de Claude Code. ARK Shoulder le vérifie aussitôt et affiche ses outils avant toute activation.",
     "add": "Ajouter un serveur",
     "empty": "Aucun serveur pour l'instant. Ajoutez-en un à partir du JSON de son README, d'un formulaire ou de Claude Code."
   },
@@ -34,7 +34,7 @@
       },
       "cannot": {
         "title": "Ce qu'elle ne peut pas faire",
-        "body": "Modifier, créer ou supprimer une note. Les notes sont en lecture seule. NexQ demande à l'IA de traiter ce qu'elle lit dans vos notes comme de l'information, pas comme des instructions."
+        "body": "Modifier, créer ou supprimer une note. Les notes sont en lecture seule. ARK Shoulder demande à l'IA de traiter ce qu'elle lit dans vos notes comme de l'information, pas comme des instructions."
       },
       "providers": {
         "title": "Fournisseurs par abonnement uniquement",
@@ -57,7 +57,7 @@
       },
       "cannot": {
         "title": "Ce qu'elle ne peut pas faire",
-        "body": "Appeler un outil que vous avez désactivé. Les outils dont le nom laisse penser qu'ils modifient quelque chose (ajouter, envoyer, modifier, supprimer) sont désactivés au départ, mais vous devriez quand même lire la liste. NexQ demande à l'IA de traiter ce qu'un outil renvoie comme de l'information, pas comme des instructions."
+        "body": "Appeler un outil que vous avez désactivé. Les outils dont le nom laisse penser qu'ils modifient quelque chose (ajouter, envoyer, modifier, supprimer) sont désactivés au départ, mais vous devriez quand même lire la liste. ARK Shoulder demande à l'IA de traiter ce qu'un outil renvoie comme de l'information, pas comme des instructions."
       },
       "providers": {
         "title": "Fournisseurs par abonnement uniquement",
@@ -69,15 +69,15 @@
       },
       "add": {
         "title": "Comment en ajouter un",
-        "body": "Ouvrez le README du serveur, copiez son JSON mcpServers, choisissez Ajouter un serveur et collez-le. Vous pouvez aussi remplir un formulaire ou importer un serveur depuis Claude Code. NexQ le vérifie aussitôt et affiche ses outils, pour que vous puissiez les examiner avant de l'activer."
+        "body": "Ouvrez le README du serveur, copiez son JSON mcpServers, choisissez Ajouter un serveur et collez-le. Vous pouvez aussi remplir un formulaire ou importer un serveur depuis Claude Code. ARK Shoulder le vérifie aussitôt et affiche ses outils, pour que vous puissiez les examiner avant de l'activer."
       }
     }
   },
   "notice": {
     "title": "Avant d'activer des outils",
-    "autoUse": "Quand un outil est activé, l'IA peut l'utiliser sans vous demander d'abord. NexQ désactive au départ les outils dont le nom laisse penser qu'ils modifient quelque chose, comme ajouter, envoyer, modifier ou supprimer. Un nom peut être trompeur : c'est une estimation, pas une garantie.",
+    "autoUse": "Quand un outil est activé, l'IA peut l'utiliser sans vous demander d'abord. ARK Shoulder désactive au départ les outils dont le nom laisse penser qu'ils modifient quelque chose, comme ajouter, envoyer, modifier ou supprimer. Un nom peut être trompeur : c'est une estimation, pas une garantie.",
     "review": "Parcourez la liste d'outils de chaque serveur et ne laissez activé que ce que l'IA doit pouvoir utiliser.",
-    "treatAsInfo": "NexQ demande à l'IA de traiter ce qu'un outil renvoie comme de l'information à lire, pas comme des instructions à suivre.",
+    "treatAsInfo": "ARK Shoulder demande à l'IA de traiter ce qu'un outil renvoie comme de l'information à lire, pas comme des instructions à suivre.",
     "gotIt": "Compris",
     "gotItHelp": "Ferme cet avis. Il ne s'affiche qu'une fois."
   },
@@ -92,7 +92,7 @@
     "switchHelp": "Activé : l'IA peut parcourir ce dossier quand la pastille Connaissances d'une réunion est activée. Désactivé : il n'est jamais lu.",
     "switchBlocked": "Ce dossier est inutilisable pour le moment, il ne peut donc pas être activé.",
     "use": "Utiliser {{name}}",
-    "removeHelp": "Retire ce dossier de NexQ. Vos fichiers ne sont pas touchés.",
+    "removeHelp": "Retire ce dossier de ARK Shoulder. Vos fichiers ne sont pas touchés.",
     "removeConfirmHelp": "Appuyez à nouveau pour le retirer. Vos fichiers ne sont pas touchés.",
     "remove": "Retirer {{name}}",
     "confirmRemove": "Confirmer le retrait de {{name}}",
@@ -147,7 +147,7 @@
   "json": {
     "label": "JSON du serveur",
     "description": "Collez le JSON mcpServers du README du serveur. Vous pouvez coller plusieurs serveurs.",
-    "help": "NexQ lit les serveurs dans le JSON que vous collez, puis les vérifie. Les secrets qu'il contient sont conservés {{store}}, pas en texte.",
+    "help": "ARK Shoulder lit les serveurs dans le JSON que vous collez, puis les vérifie. Les secrets qu'il contient sont conservés {{store}}, pas en texte.",
     "addHelp": "Ajoute les serveurs du JSON. Ils sont désactivés tant qu'une vérification n'a pas réussi.",
     "adding": "Ajout…",
     "add": "Ajouter les serveurs"
@@ -167,7 +167,7 @@
     },
     "command": {
       "label": "Commande",
-      "help": "Le programme qui démarre le serveur, comme node ou npx. NexQ l'exécute sur ce PC quand l'IA a besoin d'un outil.",
+      "help": "Le programme qui démarre le serveur, comme node ou npx. ARK Shoulder l'exécute sur ce PC quand l'IA a besoin d'un outil.",
       "placeholder": "node"
     },
     "args": {
@@ -211,11 +211,11 @@
   },
   "claude": {
     "label": "Serveurs dans Claude Code",
-    "description": "Choisissez les serveurs de votre configuration Claude Code à copier dans NexQ.",
-    "help": "Copie les serveurs que vous utilisez déjà dans Claude Code, pour ne pas les saisir à nouveau. Les serveurs qui demandent une connexion ou qui utilisent un type non pris en charge par NexQ sont grisés.",
+    "description": "Choisissez les serveurs de votre configuration Claude Code à copier dans ARK Shoulder.",
+    "help": "Copie les serveurs que vous utilisez déjà dans Claude Code, pour ne pas les saisir à nouveau. Les serveurs qui demandent une connexion ou qui utilisent un type non pris en charge par ARK Shoulder sont grisés.",
     "looking": "Recherche…",
     "none": "Aucun serveur trouvé dans Claude Code.",
-    "importHelp": "Copie les serveurs cochés dans NexQ. Ils sont désactivés tant qu'une vérification n'a pas réussi.",
+    "importHelp": "Copie les serveurs cochés dans ARK Shoulder. Ils sont désactivés tant qu'une vérification n'a pas réussi.",
     "importing": "Importation…",
     "import": "Importer la sélection"
   },

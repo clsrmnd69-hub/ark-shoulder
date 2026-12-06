@@ -5,7 +5,7 @@
   "strategy": {
     "label": "Kontextstrategie",
     "description": "Wie Ihre Dokumente während eines Meetings zur KI gelangen.",
-    "help": "Lokales RAG durchsucht Ihre Dokumente auf diesem PC und sendet nur die besten Treffer. Gemini Context Cache lädt sie einmal zu Google hoch. Ist keines von beiden gewählt, sendet NexQ die Dokumente vollständig.",
+    "help": "Lokales RAG durchsucht Ihre Dokumente auf diesem PC und sendet nur die besten Treffer. Gemini Context Cache lädt sie einmal zu Google hoch. Ist keines von beiden gewählt, sendet ARK Shoulder die Dokumente vollständig.",
     "localRag": {
       "title": "Lokales RAG",
       "description": "Dokumente lokal über Ollama einbetten, hybride semantische und Stichwortsuche"
@@ -53,7 +53,7 @@
     "modelMissing": "{{model}} nicht gefunden, laden Sie es unten herunter",
     "embeddingModel": {
       "label": "Embedding-Modell",
-      "help": "Wandelt Ihre Dokumente und jede Frage mit Ollama auf diesem PC in Zahlencodes um, damit NexQ sie abgleichen kann. Eine Änderung erfordert einen Neuaufbau des Index."
+      "help": "Wandelt Ihre Dokumente und jede Frage mit Ollama auf diesem PC in Zahlencodes um, damit ARK Shoulder sie abgleichen kann. Eine Änderung erfordert einen Neuaufbau des Index."
     },
     "test": {
       "label": "Ollama-Verbindung",

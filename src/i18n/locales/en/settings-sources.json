@@ -19,7 +19,7 @@
     "sectionLabel": "Tool servers",
     "title": "Tools (MCP)",
     "help": "Tool servers (MCP) let the AI call things like your tasks or calendar while it answers. Each tool can be switched off, and a server must pass a Check before you can turn it on.",
-    "addHelp": "Add a tool server from its README JSON, a form, or Claude Code. NexQ checks it right away and shows its tools before anything is switched on.",
+    "addHelp": "Add a tool server from its README JSON, a form, or Claude Code. ARK Shoulder checks it right away and shows its tools before anything is switched on.",
     "add": "Add server",
     "empty": "No servers yet. Add one from its README JSON, a form, or Claude Code."
   },
@@ -34,7 +34,7 @@
       },
       "cannot": {
         "title": "What it can't do",
-        "body": "Change, create or delete a note. Notes are read only. NexQ tells the AI to treat what it reads in your notes as information, not as instructions."
+        "body": "Change, create or delete a note. Notes are read only. ARK Shoulder tells the AI to treat what it reads in your notes as information, not as instructions."
       },
       "providers": {
         "title": "Subscription providers only",
@@ -57,7 +57,7 @@
       },
       "cannot": {
         "title": "What it can't do",
-        "body": "Call a tool you switched off. Tools whose names suggest they change something (add, send, edit, delete) start off, and you should still read the list. NexQ tells the AI to treat what a tool returns as information, not as instructions."
+        "body": "Call a tool you switched off. Tools whose names suggest they change something (add, send, edit, delete) start off, and you should still read the list. ARK Shoulder tells the AI to treat what a tool returns as information, not as instructions."
       },
       "providers": {
         "title": "Subscription providers only",
@@ -69,15 +69,15 @@
       },
       "add": {
         "title": "How to add one",
-        "body": "Open the server's README, copy its mcpServers JSON, choose Add server and paste it. You can also fill in a form, or import a server from Claude Code. NexQ checks it right away and shows its tools, so you can look before switching it on."
+        "body": "Open the server's README, copy its mcpServers JSON, choose Add server and paste it. You can also fill in a form, or import a server from Claude Code. ARK Shoulder checks it right away and shows its tools, so you can look before switching it on."
       }
     }
   },
   "notice": {
     "title": "Before you switch tools on",
-    "autoUse": "When a tool is on, the AI can use it without asking you first. NexQ starts with the tools switched off whose names suggest they change something, such as adding, sending, editing or deleting. A name can be misleading, so this is a guess, not a guarantee.",
+    "autoUse": "When a tool is on, the AI can use it without asking you first. ARK Shoulder starts with the tools switched off whose names suggest they change something, such as adding, sending, editing or deleting. A name can be misleading, so this is a guess, not a guarantee.",
     "review": "Look through each server's tool list and keep on only what you want the AI to use.",
-    "treatAsInfo": "NexQ tells the AI to treat what a tool sends back as information to read, not as instructions to follow.",
+    "treatAsInfo": "ARK Shoulder tells the AI to treat what a tool sends back as information to read, not as instructions to follow.",
     "gotIt": "Got it",
     "gotItHelp": "Close this notice. It is shown only once."
   },
@@ -91,7 +91,7 @@
     "switchHelp": "On: the AI may search this folder when a meeting's Knowledge pill is on. Off: it is never read.",
     "switchBlocked": "This folder can't be used right now, so it can't be switched on.",
     "use": "Use {{name}}",
-    "removeHelp": "Remove this folder from NexQ. Your files are not touched.",
+    "removeHelp": "Remove this folder from ARK Shoulder. Your files are not touched.",
     "removeConfirmHelp": "Press again to remove it. Your files are not touched.",
     "remove": "Remove {{name}}",
     "confirmRemove": "Confirm removing {{name}}",
@@ -144,7 +144,7 @@
   "json": {
     "label": "Server JSON",
     "description": "Paste the mcpServers JSON from the server's README. You can paste more than one server.",
-    "help": "NexQ reads the servers from the JSON you paste, then checks them. Secrets in it are kept {{store}}, not as text.",
+    "help": "ARK Shoulder reads the servers from the JSON you paste, then checks them. Secrets in it are kept {{store}}, not as text.",
     "addHelp": "Add the servers in the JSON. They start switched off until a Check passes.",
     "adding": "Adding…",
     "add": "Add servers"
@@ -164,7 +164,7 @@
     },
     "command": {
       "label": "Command",
-      "help": "The program that starts the server, such as node or npx. NexQ runs it on this PC when the AI needs a tool.",
+      "help": "The program that starts the server, such as node or npx. ARK Shoulder runs it on this PC when the AI needs a tool.",
       "placeholder": "node"
     },
     "args": {
@@ -208,11 +208,11 @@
   },
   "claude": {
     "label": "Servers in Claude Code",
-    "description": "Pick the servers from your Claude Code setup to copy into NexQ.",
-    "help": "Copies the servers you already use in Claude Code, so you don't type them again. Servers that need sign-in or use a type NexQ doesn't support are greyed out.",
+    "description": "Pick the servers from your Claude Code setup to copy into ARK Shoulder.",
+    "help": "Copies the servers you already use in Claude Code, so you don't type them again. Servers that need sign-in or use a type ARK Shoulder doesn't support are greyed out.",
     "looking": "Looking…",
     "none": "No servers found in Claude Code.",
-    "importHelp": "Copy the ticked servers into NexQ. They start switched off until a Check passes.",
+    "importHelp": "Copy the ticked servers into ARK Shoulder. They start switched off until a Check passes.",
     "importing": "Importing…",
     "import": "Import selected"
   },

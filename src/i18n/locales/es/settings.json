@@ -9,7 +9,7 @@
   },
   "hotkeys": {
     "title": "Atajos de teclado",
-    "description": "Estas teclas ejecutan las acciones de IA durante una reunión mientras una ventana de NexQ tiene el foco. Haz clic en un atajo y pulsa la tecla nueva. Esc cancela.",
+    "description": "Estas teclas ejecutan las acciones de IA durante una reunión mientras una ventana de ARK Shoulder tiene el foco. Haz clic en un atajo y pulsa la tecla nueva. Esc cancela.",
     "reset": {
       "label": "Restablecer los valores predeterminados",
       "aria": "Restablecer todos los atajos a sus valores predeterminados",
@@ -23,7 +23,7 @@
     "pressKey": "Pulsa una tecla…",
     "changeFor": "Cambiar el atajo de {{action}}, actualmente {{keys}}",
     "cancel": "Cancelar",
-    "footer": "Los cambios se guardan automáticamente. Las teclas de acción no se activan mientras escribes en un cuadro de texto. Una tecla marcada con \"cualquier aplicación\" se quita a las demás aplicaciones mientras NexQ está en ejecución. Desactívala para devolverla.",
+    "footer": "Los cambios se guardan automáticamente. Las teclas de acción no se activan mientras escribes en un cuadro de texto. Una tecla marcada con \"cualquier aplicación\" se quita a las demás aplicaciones mientras ARK Shoulder está en ejecución. Desactívala para devolverla.",
     "names": {
       "mode_assist": "Ayudar",
       "mode_say": "Qué decir",
@@ -53,7 +53,7 @@
     "actions": {
       "mode_assist": {
         "description": "Responde a lo que se acaba de decir.",
-        "help": "Pide a la IA la respuesta que encaja con la conversación en este momento. Funciona mientras una ventana de NexQ tiene el foco."
+        "help": "Pide a la IA la respuesta que encaja con la conversación en este momento. Funciona mientras una ventana de ARK Shoulder tiene el foco."
       },
       "mode_say": {
         "description": "Sugiere las palabras que decir a continuación.",
@@ -81,11 +81,11 @@
       "description": "Estas teclas se establecen en otro lugar o son fijas, así que se muestran como referencia.",
       "fixedHelp": "Una tecla fija que no se puede cambiar aquí.",
       "assistAnyApp": "Ayudar desde cualquier aplicación (se cambia en General)",
-      "assistAnyAppHelp": "Pide una respuesta sin cambiar a NexQ. Se cambia en General, en Ocultar al compartir pantalla.",
+      "assistAnyAppHelp": "Pide una respuesta sin cambiar a ARK Shoulder. Se cambia en General, en Ocultar al compartir pantalla.",
       "capture": "Capturar la pantalla en Preguntar (se cambia en General)",
       "captureHelp": "Adjunta al cuadro Preguntar la pantalla en la que está el ratón. Se cambia en General.",
       "stealth": "Ocultar al compartir pantalla (se cambia en General)",
-      "stealthHelp": "Muestra u oculta NexQ en las pantallas compartidas y las grabaciones, desde cualquier aplicación. Se cambia en General.",
+      "stealthHelp": "Muestra u oculta ARK Shoulder en las pantallas compartidas y las grabaciones, desde cualquier aplicación. Se cambia en General.",
       "startEnd": "Iniciar o finalizar reunión (cualquier aplicación)",
       "startEndHelp": "Inicia una reunión o finaliza la que está en curso, desde cualquier aplicación. Si lo desactivas, otras aplicaciones recuperan {{keys}}.",
       "switchView": "Cambiar entre superposición y panel (cualquier aplicación)",
@@ -96,15 +96,15 @@
       "bookmarkHelp": "Marca este momento de la reunión para que puedas encontrarlo después.",
       "statsHelp": "Muestra cuánto ha hablado cada persona hasta ahora.",
       "bookmarksHelp": "Abre la lista de momentos que marcaste.",
-      "muteHelp": "Silencia o activa tu micrófono para NexQ. Las demás personas de la llamada no se ven afectadas.",
+      "muteHelp": "Silencia o activa tu micrófono para ARK Shoulder. Las demás personas de la llamada no se ven afectadas.",
       "notesHelp": "Pide que las notas en vivo se actualicen ahora en lugar de esperar.",
       "closePanelsHelp": "Cierra cualquier panel abierto y vuelve a la transcripción.",
-      "settingsHelp": "Abre esta pantalla de Configuración desde cualquier punto de NexQ. Si lo desactivas, otras aplicaciones recuperan {{keys}}."
+      "settingsHelp": "Abre esta pantalla de Configuración desde cualquier punto de ARK Shoulder. Si lo desactivas, otras aplicaciones recuperan {{keys}}."
     }
   },
   "retention": {
     "title": "Conservar grabaciones y transcripciones",
-    "description": "No se elimina nada salvo que elijas un periodo. NexQ comprueba una vez al día, nunca durante una reunión. Las reuniones que fijas con Conservar nunca se tocan, ni tampoco las copias guardadas en tu carpeta de exportación. Las grabaciones van a la {{trash}}.",
+    "description": "No se elimina nada salvo que elijas un periodo. ARK Shoulder comprueba una vez al día, nunca durante una reunión. Las reuniones que fijas con Conservar nunca se tocan, ni tampoco las copias guardadas en tu carpeta de exportación. Las grabaciones van a la {{trash}}.",
     "previewFailed": "No se pudo comprobar qué se quitaría, así que no se cambió nada",
     "periods": {
       "forever": "Para siempre",
@@ -136,7 +136,7 @@
       "summary": "Grabaciones: {{audio}}. Transcripciones: {{transcripts}}.",
       "summary_wholeMeeting": "Grabaciones: {{audio}}. Transcripciones: {{transcripts}}, eliminando la reunión completa.",
       "nothingYet": "Todavía no hay nada tan antiguo, así que ahora no se quita nada. Lo más antiguo se quitará a partir de la próxima comprobación diaria.",
-      "willRemove": "NexQ quitará esto en su próxima comprobación diaria, y de nuevo a medida que las cosas envejezcan:",
+      "willRemove": "ARK Shoulder quitará esto en su próxima comprobación diaria, y de nuevo a medida que las cosas envejezcan:",
       "listLabel": "Lo que se quitará"
     }
   },
@@ -149,8 +149,8 @@
     "toggleFailed": "No se pudo cambiar la visibilidad al compartir pantalla: {{error}}",
     "hide": {
       "label": "Ocultar al compartir pantalla",
-      "description": "NexQ se queda en tu pantalla pero no aparece en pantallas compartidas, grabaciones ni capturas de pantalla (Zoom, Teams, Meet, OBS y otros). Úsalo solo donde esté permitido.",
-      "help": "Oculta las ventanas de NexQ a la vista de otras personas mientras tú las sigues viendo. Funciona con la mayoría de las herramientas de pantalla compartida y grabación.",
+      "description": "ARK Shoulder se queda en tu pantalla pero no aparece en pantallas compartidas, grabaciones ni capturas de pantalla (Zoom, Teams, Meet, OBS y otros). Úsalo solo donde esté permitido.",
+      "help": "Oculta las ventanas de ARK Shoulder a la vista de otras personas mientras tú las sigues viendo. Funciona con la mayoría de las herramientas de pantalla compartida y grabación.",
       "unsupported": "No disponible en este equipo."
     },
     "shortcut": {
@@ -160,7 +160,7 @@
     },
     "assist": {
       "label": "Ayudar desde cualquier aplicación",
-      "description": "Durante una reunión, pide una respuesta sin cambiar a NexQ. Space funciona solo en la superposición.",
+      "description": "Durante una reunión, pide una respuesta sin cambiar a ARK Shoulder. Space funciona solo en la superposición.",
       "help": "Pide una respuesta a la IA mientras otra aplicación está al frente, para que nunca tengas que cambiar de ventana en plena llamada."
     },
     "capture": {
@@ -172,7 +172,7 @@
   },
   "network": {
     "title": "Red",
-    "description": "Cómo llega NexQ a los servicios de IA, voz y traducción. Las aplicaciones locales como Ollama y LM Studio nunca usan un proxy.",
+    "description": "Cómo llega ARK Shoulder a los servicios de IA, voz y traducción. Las aplicaciones locales como Ollama y LM Studio nunca usan un proxy.",
     "webViewNote": "Web Speech, Azure MAI Streaming y las notas de actualización se ejecutan dentro de la vista web de la aplicación. Solo siguen la configuración de proxy de Windows, sea cual sea el modo que elijas aquí.",
     "mode": {
       "label": "Modo de proxy",
@@ -198,7 +198,7 @@
     "password": {
       "label": "Contraseña",
       "description": "La contraseña se guarda en el almacén de credenciales del sistema, no en la configuración.",
-      "help": "Se guarda {{store}} al salir del campo, nunca en el archivo de configuración de NexQ. NexQ no puede mostrártela de nuevo.",
+      "help": "Se guarda {{store}} al salir del campo, nunca en el archivo de configuración de ARK Shoulder. ARK Shoulder no puede mostrártela de nuevo.",
       "saved": "Guardada. Escribe para reemplazarla",
       "remove": "Quitar la contraseña guardada",
       "saveFailed": "No se pudo guardar la contraseña: {{error}}",
@@ -208,13 +208,13 @@
       "label": "Omitir el proxy para (opcional)",
       "none": "Nada",
       "description": "Sepáralos con comas. Funcionan nombres de host, *.dominio, direcciones IP e intervalos.",
-      "help": "Direcciones a las que NexQ llega directamente, sin el proxy, como los servidores de la empresa. Todo lo demás sigue pasando por el proxy.",
+      "help": "Direcciones a las que ARK Shoulder llega directamente, sin el proxy, como los servidores de la empresa. Todo lo demás sigue pasando por el proxy.",
       "placeholder": "intranet.company.com, *.internal, 10.0.0.0/8"
     },
     "test": {
       "label": "Probar conexión",
       "testing": "Probando…",
-      "help": "Aplica lo que escribiste y hace una solicitud de prueba como lo hace NexQ. Muestra si funcionó y con qué rapidez.",
+      "help": "Aplica lo que escribiste y hace una solicitud de prueba como lo hace ARK Shoulder. Muestra si funcionó y con qué rapidez.",
       "okDirect": "Conectado directamente en {{ms}} ms.",
       "okVia": "Conectado a través de {{via}} en {{ms}} ms.",
       "failed": "Error de conexión."
@@ -222,7 +222,7 @@
   },
   "thinking": {
     "label": "Pensamiento",
-    "description": "Desactivado responde más rápido. No todos los modelos lo admiten; NexQ recurre a otra opción automáticamente.",
+    "description": "Desactivado responde más rápido. No todos los modelos lo admiten; ARK Shoulder recurre a otra opción automáticamente.",
     "help": "Permite que un modelo de razonamiento piense antes de responder. Pensar más puede dar mejores respuestas, pero tarda más y cuesta más.",
     "options": {
       "auto": "Automático",
@@ -234,7 +234,7 @@
     "advancedHelp": "Muestra un campo para ajustes adicionales que se envían con cada solicitud a esta IA. La mayoría de la gente nunca lo necesita.",
     "json": {
       "label": "JSON de solicitud adicional",
-      "description": "Un objeto JSON que se combina con cada solicitud después de los campos propios de NexQ.",
+      "description": "Un objeto JSON que se combina con cada solicitud después de los campos propios de ARK Shoulder.",
       "ollamaNote": "\"options\" se combina clave por clave.",
       "ignored": "\"model\", \"messages\" y \"stream\" se ignoran.",
       "invalid": "{{error}}. No se envía nada hasta que se corrija.",
@@ -255,7 +255,7 @@
     },
     "enabled": {
       "label": "Detectar reuniones",
-      "description": "Cuando empieza una llamada en una de estas aplicaciones, un pequeño aviso ofrece iniciar NexQ con el nombre de la llamada. NexQ solo comprueba qué aplicación usa tu micrófono; nunca escucha hasta que tú inicias.",
+      "description": "Cuando empieza una llamada en una de estas aplicaciones, un pequeño aviso ofrece iniciar ARK Shoulder con el nombre de la llamada. ARK Shoulder solo comprueba qué aplicación usa tu micrófono; nunca escucha hasta que tú inicias.",
       "help": "Vigila qué aplicaciones usan tu micrófono y ofrece iniciar una reunión cuando lo hace una aplicación de llamadas. Nunca graba ni escucha hasta que digas que empiece."
     },
     "apps": {
@@ -287,7 +287,7 @@
     "check": {
       "label": "Buscar llamadas",
       "description": "Cada comprobación tarda unos milisegundos. Comprobar más a menudo hace que el aviso aparezca antes cuando empieza una llamada.",
-      "help": "Cada cuánto mira NexQ qué aplicaciones usan el micrófono. Las comprobaciones más rápidas encuentran una llamada antes y casi no cuestan nada.",
+      "help": "Cada cuánto mira ARK Shoulder qué aplicaciones usan el micrófono. Las comprobaciones más rápidas encuentran una llamada antes y casi no cuestan nada.",
       "options": {
         "1": "Cada segundo",
         "2": "Cada 2 segundos",
@@ -300,8 +300,8 @@
   "general": {
     "language": {
       "label": "Idioma",
-      "description": "El idioma de las propias pantallas de NexQ. El predeterminado es el inglés.",
-      "help": "Cambia las palabras de las pantallas de NexQ al instante, sin reiniciar. Los idiomas marcados como Versión preliminar están traducidos automáticamente y aún no se han revisado; el texto de licencia y privacidad se queda en inglés.",
+      "description": "El idioma de las propias pantallas de ARK Shoulder. El predeterminado es el inglés.",
+      "help": "Cambia las palabras de las pantallas de ARK Shoulder al instante, sin reiniciar. Los idiomas marcados como Versión preliminar están traducidos automáticamente y aún no se han revisado; el texto de licencia y privacidad se queda en inglés.",
       "preview": "{{name}} (Versión preliminar)"
     },
     "theme": {
@@ -317,8 +317,8 @@
     },
     "autoSummary": {
       "label": "Escribir un resumen después de cada reunión",
-      "description": "NexQ escribe el resumen cuando termina una reunión. Se omiten las reuniones muy cortas y las mantenidas fuera de la IA.",
-      "help": "Cuando termina una reunión, NexQ escribe el mismo resumen que genera la pestaña Resumen, con el modelo de IA que elegiste, y lo guarda con la reunión. Envía la transcripción a ese modelo, así que nunca lo hace con una reunión mantenida fuera de la IA ni con una muy corta (menos de 2 minutos o con solo unas pocas líneas). Si falla, la pestaña Resumen de la reunión muestra el error con Reintentar. Desactívalo para escribir resúmenes solo cuando lo pidas. Una reunión sin resumen siempre se puede resumir a mano."
+      "description": "ARK Shoulder escribe el resumen cuando termina una reunión. Se omiten las reuniones muy cortas y las mantenidas fuera de la IA.",
+      "help": "Cuando termina una reunión, ARK Shoulder escribe el mismo resumen que genera la pestaña Resumen, con el modelo de IA que elegiste, y lo guarda con la reunión. Envía la transcripción a ese modelo, así que nunca lo hace con una reunión mantenida fuera de la IA ni con una muy corta (menos de 2 minutos o con solo unas pocas líneas). Si falla, la pestaña Resumen de la reunión muestra el error con Reintentar. Desactívalo para escribir resúmenes solo cuando lo pidas. Una reunión sin resumen siempre se puede resumir a mano."
     },
     "aiTitles": {
       "label": "Títulos de IA",
@@ -327,9 +327,9 @@
     },
     "startOnLogin": {
       "label": "Abrir al iniciar sesión",
-      "description": "Inicia NexQ automáticamente cuando inicias sesión",
-      "helpLinux": "Abre NexQ en la bandeja cuando inicias sesión, mediante la lista de inicio automático de tu escritorio. No se muestra ninguna ventana y nunca empieza a grabar por sí solo.",
-      "help": "Abre NexQ en la bandeja cuando inicias sesión en Windows. No se muestra ninguna ventana y nunca empieza a grabar por sí solo."
+      "description": "Inicia ARK Shoulder automáticamente cuando inicias sesión",
+      "helpLinux": "Abre ARK Shoulder en la bandeja cuando inicias sesión, mediante la lista de inicio automático de tu escritorio. No se muestra ninguna ventana y nunca empieza a grabar por sí solo.",
+      "help": "Abre ARK Shoulder en la bandeja cuando inicias sesión en Windows. No se muestra ninguna ventana y nunca empieza a grabar por sí solo."
     },
     "export": {
       "title": "Exportar",
@@ -341,7 +341,7 @@
         "none": "Aún no hay carpeta",
         "pick": "Elegir",
         "choose": "Elige una carpeta para empezar a guardar.",
-        "help": "Dónde se escriben las copias. NexQ recuerda la carpeta y crea un archivo por formato."
+        "help": "Dónde se escriben las copias. ARK Shoulder recuerda la carpeta y crea un archivo por formato."
       },
       "formats": {
         "label": "Formatos",
@@ -370,7 +370,7 @@
     },
     "positions": {
       "label": "Posiciones de las ventanas",
-      "description": "NexQ recuerda dónde estaba cada ventana para cada configuración de monitores. Si una ventana quedó fuera de alcance, devuelve ambas a tu pantalla principal.",
+      "description": "ARK Shoulder recuerda dónde estaba cada ventana para cada configuración de monitores. Si una ventana quedó fuera de alcance, devuelve ambas a tu pantalla principal.",
       "help": "Devuelve la ventana principal y la superposición de la reunión a tu pantalla principal. Úsalo cuando una ventana queda fuera de la pantalla tras un cambio de monitor.",
       "reset": "Restablecer posiciones"
     },
@@ -401,7 +401,7 @@
     },
     "updates": {
       "title": "Actualizaciones",
-      "help": "Muestra si esta copia de NexQ es la más reciente y te permite comprobarlo a mano. Las actualizaciones se descargan de GitHub y se verifican con la firma de NexQ antes de instalarse.",
+      "help": "Muestra si esta copia de ARK Shoulder es la más reciente y te permite comprobarlo a mano. Las actualizaciones se descargan de GitHub y se verifican con la firma de ARK Shoulder antes de instalarse.",
       "justNow": "ahora mismo",
       "lastChecked": "Última comprobación: {{when}}",
       "notChecked": "Todavía sin comprobar",
@@ -412,7 +412,7 @@
       "downloadingVersion": "Descargando v{{version}}",
       "inBackground": "En segundo plano",
       "ready": "v{{version}} lista para instalar",
-      "installsOnQuit": "Se instala cuando cierras NexQ",
+      "installsOnQuit": "Se instala cuando cierras ARK Shoulder",
       "openToInstall": "Ábrela para instalar",
       "downloadFailed": "Error de descarga",
       "checkFailed": "Error al buscar actualizaciones",
@@ -426,7 +426,7 @@
       "retry": "Reintentar",
       "retryHelp": "Vuelve a intentar la descarga.",
       "download": "Descargar",
-      "downloadHelp": "Descarga ahora la versión nueva. Se instala cuando cierras NexQ o desde la ventana Novedades.",
+      "downloadHelp": "Descarga ahora la versión nueva. Se instala cuando cierras ARK Shoulder o desde la ventana Novedades.",
       "skip": {
         "label": "Omitir esta versión",
         "action": "Omitir esta versión",
@@ -435,17 +435,17 @@
       "auto": {
         "label": "Actualizaciones automáticas",
         "description": "Descargar en segundo plano e instalar al cerrar",
-        "help": "Descarga las versiones nuevas sin hacer ruido y las instala cuando cierras NexQ, nunca en mitad de una reunión. Desactívalo para actualizar solo cuando tú elijas."
+        "help": "Descarga las versiones nuevas sin hacer ruido y las instala cuando cierras ARK Shoulder, nunca en mitad de una reunión. Desactívalo para actualizar solo cuando tú elijas."
       }
     },
     "diagnostics": {
       "title": "Diagnóstico",
-      "description": "NexQ guarda un registro en este equipo para ayudar a diagnosticar problemas. Las claves de API se quitan automáticamente; adjúntalo cuando informes de un problema.",
+      "description": "ARK Shoulder guarda un registro en este equipo para ayudar a diagnosticar problemas. Las claves de API se quitan automáticamente; adjúntalo cuando informes de un problema.",
       "copyFailed": "No se pudo copiar el registro: {{error}}",
       "folder": {
         "label": "Carpeta del registro",
         "open": "Abrir la carpeta del registro",
-        "help": "Abre en el Explorador la carpeta que contiene los archivos de registro de NexQ."
+        "help": "Abre en el Explorador la carpeta que contiene los archivos de registro de ARK Shoulder."
       },
       "copy": {
         "label": "Registro reciente",
@@ -462,7 +462,7 @@
     "links": {
       "github": {
         "label": "GitHub",
-        "help": "Abre en tu navegador la página del proyecto NexQ en GitHub."
+        "help": "Abre en tu navegador la página del proyecto ARK Shoulder en GitHub."
       },
       "changelog": {
         "label": "Registro de cambios",
@@ -477,10 +477,10 @@
         "help": "Abre la guía de usuario en tu navegador."
       }
     },
-    "footer": "NexQ es una aplicación de escritorio abierta. Todo el procesamiento puede ejecutarse en local con Ollama o LM Studio, o conectarse opcionalmente a proveedores de IA en la nube.",
+    "footer": "ARK Shoulder es una aplicación de escritorio abierta. Todo el procesamiento puede ejecutarse en local con Ollama o LM Studio, o conectarse opcionalmente a proveedores de IA en la nube.",
     "licenses": {
       "label": "Licencias de código abierto",
-      "help": "Abre la lista de proyectos de código abierto que usa NexQ y sus licencias."
+      "help": "Abre la lista de proyectos de código abierto que usa ARK Shoulder y sus licencias."
     }
   },
   "scenarios": {
@@ -533,7 +533,7 @@
     },
     "resetAll": {
       "label": "Restablecer todo",
-      "help": "Devuelve todos los prompts de este escenario al texto original de NexQ."
+      "help": "Devuelve todos los prompts de este escenario al texto original de ARK Shoulder."
     },
     "form": {
       "cloneLabel": "Duplicar el escenario como:",
@@ -547,7 +547,7 @@
     },
     "prompts": {
       "title": "Prompts",
-      "resetHelp": "Devuelve este prompt al texto original de NexQ.",
+      "resetHelp": "Devuelve este prompt al texto original de ARK Shoulder.",
       "resetAria": "Restablecer {{prompt}} a su valor predeterminado",
       "editHelp": "Abre este prompt para editarlo. Los cambios se aplican a la próxima respuesta.",
       "editAria": "Editar {{prompt}}",
@@ -575,7 +575,7 @@
   "noise": {
     "label": "Entorno de ruido",
     "description": "Afecta sobre todo a las reuniones presenciales",
-    "help": "Ajusta lo sensible que es NexQ a la voz y cuánto ruido de fondo ignora. Elige la sala en la que estás; déjalo en Predeterminado si tienes dudas.",
+    "help": "Ajusta lo sensible que es ARK Shoulder a la voz y cuánto ruido de fondo ignora. Elige la sala en la que estás; déjalo en Predeterminado si tienes dudas.",
     "none": {
       "name": "Predeterminado",
       "description": "Sin filtrado de ruido, se usan los valores predeterminados del proveedor"
@@ -709,10 +709,10 @@
       "about": "Acerca de"
     },
     "intros": {
-      "meeting_audio": "Elige qué escucha NexQ en cada lado de una llamada.",
-      "vocabulary": "Enseña a NexQ los nombres y términos que usan tus reuniones.",
+      "meeting_audio": "Elige qué escucha ARK Shoulder en cada lado de una llamada.",
+      "vocabulary": "Enseña a ARK Shoulder los nombres y términos que usan tus reuniones.",
       "calendar": "Muestra tus próximas reuniones agregando un enlace de calendario.",
-      "speakers": "Distingue las voces y gestiona a las personas que NexQ recuerda.",
+      "speakers": "Distingue las voces y gestiona a las personas que ARK Shoulder recuerda.",
       "llm": "Elige la IA que responde preguntas y escribe resúmenes.",
       "stt": "Elige los motores de reconocimiento de voz que convierten el audio en palabras.",
       "translation": "Traduce la transcripción mientras la gente habla.",
@@ -722,7 +722,7 @@
       "live_notes": "Notas y un briefing que se actualizan mientras hablas.",
       "other_apps": "Deja que Claude, Cursor, Codex y otros lean tus reuniones.",
       "scenarios": "Elige el tipo de reunión y edita sus instrucciones.",
-      "noise_presets": "Adapta NexQ a la sala en la que estás.",
+      "noise_presets": "Adapta ARK Shoulder a la sala en la que estás.",
       "confidence": "Marca las palabras de las que la transcripción no está segura.",
       "hotkeys": "Teclas que ejecutan acciones de IA durante una reunión.",
       "general": "Apariencia, privacidad, almacenamiento y comportamiento cotidiano.",

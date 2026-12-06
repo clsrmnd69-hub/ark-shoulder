@@ -63,7 +63,7 @@
       "latency": "Latenz"
     },
     "aiPrivate": "Von der KI fernhalten",
-    "aiPrivateHelp": "Wird nie von selbst an die KI gesendet. Wenn Sie etwas starten, das KI braucht, fragt NexQ vorher nach. Das gilt für Fragen zum Meeting, seine Zusammenfassung, Aufgaben, Lesezeichen- und Gedächtnisvorschläge, das Aktualisieren der Notizen sowie für das Übersetzen oder das Transkribieren der Aufnahme mit einem Cloud-Dienst. Auch das Speichern in einem Bibliotheksordner, den Ihre KI-Chats lesen, wird erst nach Rückfrage ausgeführt. Chats im Arbeitsbereich, automatische Zusammenfassungen, automatische Gedächtnisvorschläge und andere KI-Apps nutzen es nie. Auf diesem PC lässt es sich weiterhin durchsuchen.",
+    "aiPrivateHelp": "Wird nie von selbst an die KI gesendet. Wenn Sie etwas starten, das KI braucht, fragt ARK Shoulder vorher nach. Das gilt für Fragen zum Meeting, seine Zusammenfassung, Aufgaben, Lesezeichen- und Gedächtnisvorschläge, das Aktualisieren der Notizen sowie für das Übersetzen oder das Transkribieren der Aufnahme mit einem Cloud-Dienst. Auch das Speichern in einem Bibliotheksordner, den Ihre KI-Chats lesen, wird erst nach Rückfrage ausgeführt. Chats im Arbeitsbereich, automatische Zusammenfassungen, automatische Gedächtnisvorschläge und andere KI-Apps nutzen es nie. Auf diesem PC lässt es sich weiterhin durchsuchen.",
     "aiPrivateFailed": "„Von der KI fernhalten“ konnte nicht geändert werden: {{error}}",
     "aiPrivateLiveTip": "Sie können ein Meeting von der KI fernhalten, sobald es beendet ist."
   },
@@ -130,7 +130,7 @@
     "copy": "Kopieren",
     "export": "Exportieren",
     "none": "Noch keine Zusammenfassung",
-    "noneHint": "NexQ schreibt mit Ihrem KI-Modell eine Zusammenfassung aus dem Transkript",
+    "noneHint": "ARK Shoulder schreibt mit Ihrem KI-Modell eine Zusammenfassung aus dem Transkript",
     "copied": "In die Zwischenablage kopiert",
     "copyFailed": "Kopieren in die Zwischenablage nicht möglich",
     "summarize": "Zusammenfassen",
@@ -298,21 +298,21 @@
       "rememberHelp": "Speichert auf diesem PC eine kurze Stimmsignatur für {{name}}, damit andere Meetings die Person benennen können. Sie wird nirgendwohin gesendet.",
       "rememberYes": "Merken",
       "update": "Stimme von {{name}} mit diesem Meeting aktualisieren?",
-      "updateHelp": "Fügt die Stimme aus diesem Meeting zu dem hinzu, was NexQ über {{name}} weiß. Pro Person werden bis zu 8 Stimmen behalten.",
+      "updateHelp": "Fügt die Stimme aus diesem Meeting zu dem hinzu, was ARK Shoulder über {{name}} weiß. Pro Person werden bis zu 8 Stimmen behalten.",
       "updateYes": "Aktualisieren",
       "notNow": "Jetzt nicht",
       "notNowHelp": "Behält den Namen und lernt nichts.",
-      "noPrint": "NexQ hat für diesen Sprecher in diesem Meeting noch keine Stimme.",
+      "noPrint": "ARK Shoulder hat für diesen Sprecher in diesem Meeting noch keine Stimme.",
       "findVoice": "Diese Stimme finden",
       "findVoiceHelp": "Hört die Aufnahme auf diesem PC ab und ermittelt die Stimmen dieses Meetings. Nichts verlässt diesen PC.",
       "finding": "Diese Stimme wird gesucht",
-      "notFound": "NexQ konnte diese Stimme in der Aufnahme nicht finden."
+      "notFound": "ARK Shoulder konnte diese Stimme in der Aufnahme nicht finden."
     }
   },
   "findSpeakers": {
     "title": "Sprecher unterscheiden",
     "description": "Hört die Aufnahme auf diesem PC ab und weist jeder Stimme einen Sprecher zu.",
-    "descriptionVoices": "Dieses Meeting hat bereits Sprecher. NexQ kann ihre Stimmen auf diesem PC lernen, um sie mit von Ihnen benannten Personen abzugleichen.",
+    "descriptionVoices": "Dieses Meeting hat bereits Sprecher. ARK Shoulder kann ihre Stimmen auf diesem PC lernen, um sie mit von Ihnen benannten Personen abzugleichen.",
     "action": "Sprecher finden",
     "actionVoices": "Stimmen abgleichen",
     "tip": "Unterscheidet die Stimmen der Aufnahme auf diesem PC. Das Ergebnis ist ein neues Transkript unter Versionen, Sie können also zurückgehen.",
@@ -338,7 +338,7 @@
     "description": "Ermittelt auf diesem PC die Stimme jedes Sprechers und ordnet sie den Personen zu, die Sie benannt haben.",
     "action": "Personen erkennen",
     "tip": "Ordnet die Stimmen dieses Meetings den Personen zu, die Sie benannt haben. Von Ihnen benannte Sprecher behalten ihre Namen.",
-    "help": "Läuft mit dem Sprechermodell auf diesem PC, die Aufnahme verlässt ihn also nie. Die Stimmen dieses Meetings werden mit Personen verglichen, die Sie zuvor benannt haben. Von Ihnen benannte Sprecher behalten ihre Namen. Hat das Meeting noch keine Sprecher, unterscheidet NexQ sie zusätzlich und speichert das als neues Transkript unter Versionen.",
+    "help": "Läuft mit dem Sprechermodell auf diesem PC, die Aufnahme verlässt ihn also nie. Die Stimmen dieses Meetings werden mit Personen verglichen, die Sie zuvor benannt haben. Von Ihnen benannte Sprecher behalten ihre Namen. Hat das Meeting noch keine Sprecher, unterscheidet ARK Shoulder sie zusätzlich und speichert das als neues Transkript unter Versionen.",
     "offReason": "Schalten Sie in den Einstellungen „Von mir benannte Personen erkennen“ ein, um dies zu nutzen.",
     "openSettings": "Einstellungen öffnen",
     "openSettingsTip": "Öffnet die Einstellungen, in denen Sie „Von mir benannte Personen erkennen“ einschalten können.",

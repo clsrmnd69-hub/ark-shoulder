@@ -264,7 +264,7 @@
     "failed": "Didn't work",
     "limit": "Limit reached",
     "helpLabel": "the steps of this answer",
-    "help": "What this answer did on its own to look further: the searches it ran, the meetings and files it opened and the tools it called, with how much of the model's room each one used. A subscription agent reads your meetings and folders itself. An API or local model that can call tools asks NexQ for more. Other models get a package built by search, with extra search words.",
+    "help": "What this answer did on its own to look further: the searches it ran, the meetings and files it opened and the tools it called, with how much of the model's room each one used. A subscription agent reads your meetings and folders itself. An API or local model that can call tools asks ARK Shoulder for more. Other models get a package built by search, with extra search words.",
     "results_one": "{{count}} result",
     "results_other": "{{count}} results",
     "meetings_one": "{{count}} meeting",

@@ -119,8 +119,8 @@ describe("Groq extra prompt", () => {
     const onChange = vi.fn();
     const { container, rerender } = render(<GroqExtraPrompt value="" onChange={onChange} />);
     const box = screen.getByRole("textbox", { name: /Extra prompt \(optional\)/ });
-    fireEvent.change(box, { target: { value: "NexQ" } });
-    expect(onChange).toHaveBeenCalledWith("NexQ");
+    fireEvent.change(box, { target: { value: "ARK Shoulder" } });
+    expect(onChange).toHaveBeenCalledWith("ARK Shoulder");
     rerender(<GroqExtraPrompt value={"x".repeat(40)} onChange={onChange} />);
     expect(screen.getByText(/~10 tokens/)).toBeInTheDocument();
     expectHelpOnEveryControl(container);
@@ -138,6 +138,6 @@ describe("Deepgram preset matching", () => {
 
   it("ignores the keyterms a 3.3.0 config still carries", () => {
     const preset = DEEPGRAM_PRESETS[0];
-    expect(configMatchesPreset({ ...preset.config, keyterms: ["Kubernetes", "NexQ"] }, preset.config)).toBe(true);
+    expect(configMatchesPreset({ ...preset.config, keyterms: ["Kubernetes", "ARK Shoulder"] }, preset.config)).toBe(true);
   });
 });
