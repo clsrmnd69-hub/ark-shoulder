@@ -840,6 +840,7 @@
     "openBrowserFailed": "Non riesco ad aprire il browser per l'accesso a ChatGPT: {{reason}}",
     "timeout": "L'accesso con ChatGPT non è stato completato in tempo. Riprova.",
     "denied": "L'accesso con ChatGPT è stato annullato o rifiutato.",
+    "cancelled": "Accesso con ChatGPT annullato.",
     "failed": "L'accesso con ChatGPT non è riuscito: {{reason}}",
     "signInAgain": "L'accesso a ChatGPT è scaduto. Vai in Impostazioni › Modelli e premi «Accedi con ChatGPT».",
     "notSignedIn": "ChatGPT non è ancora collegato. Vai in Impostazioni › Modelli e premi «Accedi con ChatGPT».",

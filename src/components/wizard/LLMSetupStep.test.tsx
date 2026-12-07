@@ -24,6 +24,8 @@ vi.mock("../../lib/siwc", () => ({
   siwcStatus: () => siwc.siwcStatus(),
   siwcSignIn: () => siwc.siwcSignIn(),
   siwcSignOut: () => siwc.siwcSignOut(),
+  siwcCancelSignIn: async () => undefined,
+  onSiwcLoginLink: async () => () => {},
 }));
 
 import { LLMSetupStep } from "./LLMSetupStep";

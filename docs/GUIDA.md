@@ -30,7 +30,7 @@ Puoi rifare tutto quando vuoi: **Impostazioni**, in basso a sinistra **Configura
 
 L'AI è quella che scrive i suggerimenti, i riassunti e risponde alle tue domande. Si sceglie in **Impostazioni > Intelligenza artificiale**.
 
-- **ChatGPT**: usi il tuo abbonamento ChatGPT, senza chiave. Premi **Accedi con ChatGPT**, accedi nella pagina che si apre e torna al programma. L'accesso resta salvato solo su questo PC, nel portachiavi di Windows.
+- **ChatGPT**: usi il tuo abbonamento ChatGPT, senza chiave. Premi **Accedi con ChatGPT**, accedi nella pagina che si apre e torna al programma. Se il browser non si apre, premi **Copia link** nel riquadro che compare e incolla il link nel browser. L'accesso resta salvato solo su questo PC, nel portachiavi di Windows.
 - **Claude, Google Gemini**: serve la **chiave di accesso** del servizio. La crei sul sito del servizio e la incolli nel campo che compare.
 - **Ollama**: modelli che girano sul tuo PC, gratis e privati. Va installato a parte; è facoltativo.
 - **Altri servizi (avanzate)**: OpenAI con chiave, Groq, xAI Grok, OpenRouter, LM Studio o un tuo indirizzo.
@@ -139,6 +139,8 @@ Accanto a molte voci c'è il simbolo **ⓘ**: passaci sopra con il mouse per una
 **Non vedo le mie parole.** In Impostazioni > Audio scegli il microfono che usi in chiamata e parla: la barra del livello deve muoversi.
 
 **L'AI non risponde.** In Impostazioni > Intelligenza artificiale il riquadro in alto dice cosa manca: l'accesso a ChatGPT o la chiave di accesso. Poi premi **Verifica che funzioni**.
+
+**Premo «Accedi con ChatGPT» e il browser non si apre.** Sotto il pulsante compare il link di accesso: premi **Copia link**, apri il browser e incolla il link nella barra degli indirizzi. Se cambi idea, premi **Annulla**.
 
 **Scrive male nomi e parole tecniche.** Aggiungili in Impostazioni > Parole da riconoscere.
 

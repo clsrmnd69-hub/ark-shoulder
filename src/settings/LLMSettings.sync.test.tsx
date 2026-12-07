@@ -20,6 +20,8 @@ vi.mock("../lib/siwc", () => ({
   siwcStatus: async () => ({ signed_in: true, account: "me@example.com" }),
   siwcSignIn: async () => ({ signed_in: true, account: "me@example.com" }),
   siwcSignOut: async () => ({ signed_in: false, account: null }),
+  siwcCancelSignIn: async () => undefined,
+  onSiwcLoginLink: async () => () => {},
 }));
 
 const ipc = vi.hoisted(() => ({

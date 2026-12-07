@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "ARK Shoulder",
   "mainBinaryName": "ark-shoulder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "it.arkshoulder.app",
   "build": {
     "beforeDevCommand": "node scripts/fetch-onnxruntime.mjs && npm run dev",

@@ -102,3 +102,47 @@ jobs:
         env:
           # A missing ONNX Runtime fails the Silero test instead of skipping it.
           NEXQ_REQUIRE_ORT: "1"
+
+      # "Accedi con ChatGPT": the real sign-in link (real length and parameters)
+      # must be accepted by the Windows shell, and the browser must start.
+      - name: Sign-in link opens in the browser
+        shell: pwsh
+        working-directory: src-tauri
+        env:
+          SIWC_PROBE_URL_FILE: ${{ runner.temp }}\siwc-url.txt
+        run: |
+          $assoc = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice' -ErrorAction SilentlyContinue).ProgId
+          Write-Output "Default https handler: $assoc"
+          $names = 'msedge','chrome','firefox'
+          $before = @(Get-Process -Name $names -ErrorAction SilentlyContinue).Count
+          cargo test --lib -- --ignored --nocapture llm::openai_siwc::tests::real_sign_in_link_opens_in_the_browser
+          if ($LASTEXITCODE -ne 0) { throw "the shell refused the real sign-in link" }
+          Start-Sleep 8
+          $after = @(Get-Process -Name $names -ErrorAction SilentlyContinue).Count
+          Write-Output "Browser processes before: $before, after: $after"
+          if ($after -le $before) { Write-Output "WARNING: no new browser process seen" }
+          Get-Process -Name $names -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+
+      # What OpenAI answers to that link (informative: a refusal here is the next wall, not a build error).
+      - name: What auth.openai.com answers to the sign-in link
+        continue-on-error: true
+        shell: pwsh
+        env:
+          SIWC_PROBE_URL_FILE: ${{ runner.temp }}\siwc-url.txt
+        run: |
+          $url = (Get-Content $env:SIWC_PROBE_URL_FILE -Raw).Trim()
+          Write-Output "Link length: $($url.Length)"
+          $ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0'
+          $first = & curl.exe -s -o first.html -w "%{http_code} %{redirect_url}" -A $ua $url
+          Write-Output "First answer: $first"
+          $final = & curl.exe -s -L --max-redirs 10 -o final.html -w "%{http_code} %{url_effective}" -A $ua $url
+          Write-Output "After redirects: $final"
+          foreach ($f in 'first.html','final.html') {
+            if (Test-Path $f) {
+              $text = Get-Content $f -Raw
+              $title = [regex]::Match($text, '<title[^>]*>(.*?)</title>', 'Singleline').Groups[1].Value
+              Write-Output "${f}: $((Get-Item $f).Length) bytes, title: $title"
+              [regex]::Matches($text, '(?i)(invalid_client|invalid_request|unauthorized_client|client_id[^"<]{0,80}|error[_ ]description[^<]{0,160}|cf-chl|Just a moment)') |
+                Select-Object -First 8 | ForEach-Object { Write-Output "  match: $($_.Value)" }
+            }
+          }

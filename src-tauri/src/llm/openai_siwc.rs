@@ -419,8 +419,30 @@ async fn post_token(form: &[(&str, &str)]) -> Result<TokenResponse, UserError> {
     serde_json::from_str(&text).map_err(|e| UserError::because("siwc.failed", e))
 }
 
-/// The whole browser sign-in. Returns the new state.
-pub async fn sign_in() -> Result<SiwcStatus, UserError> {
+/// Event the window listens to while the sign-in waits: the full link to show
+/// (with "Copia link") and whether the browser really opened it.
+pub const LOGIN_LINK_EVENT: &str = "siwc_login_link";
+
+/// Payload of [`LOGIN_LINK_EVENT`].
+#[derive(Debug, Clone, Serialize)]
+pub struct LoginLink {
+    pub url: String,
+    /// `false` when Windows refused to open the browser: the window then says
+    /// to copy the link by hand.
+    pub opened: bool,
+}
+
+/// "Annulla" while the browser sign-in waits: wakes the waiting sign-in.
+fn cancel_signal() -> &'static tokio::sync::Notify {
+    static CANCEL: OnceLock<tokio::sync::Notify> = OnceLock::new();
+    CANCEL.get_or_init(tokio::sync::Notify::new)
+}
+
+/// The whole browser sign-in. Returns the new state. `on_link` receives the
+/// sign-in link and whether the browser opened it, before the wait starts.
+pub async fn sign_in(on_link: impl FnOnce(LoginLink)) -> Result<SiwcStatus, UserError> {
+    // Registered before anything else, so an "Annulla" pressed at once is not lost.
+    let cancelled = cancel_signal().notified();
     let host = host_id()?;
     let known_client = read(CRED_CLIENT_ID);
     let listener = TcpListener::bind(("127.0.0.1", 0)).await.map_err(|e| UserError::because("siwc.failed", e))?;
@@ -430,9 +452,20 @@ pub async fn sign_in() -> Result<SiwcStatus, UserError> {
     let state = random_b64(2);
     let nonce = random_b64(2);
     let url = authorize_url(&redirect_uri, &state, &nonce, &challenge, &host, known_client.as_deref());
-    crate::open_url::open_https(&url, "siwc.openBrowserFailed")?;
+    // The browser not opening is not the end: the window shows the link to copy.
+    let opened = match crate::open_url::open_https(&url, "siwc.openBrowserFailed") {
+        Ok(()) => true,
+        Err(e) => {
+            log::warn!("sign in with ChatGPT: the browser did not open ({e:?}); the link is shown to copy");
+            false
+        }
+    };
+    on_link(LoginLink { url, opened });
 
-    let cb = wait_for_callback(listener, &state).await?;
+    let cb = tokio::select! {
+        cb = wait_for_callback(listener, &state) => cb?,
+        _ = cancelled => return Err(UserError::new("siwc.cancelled")),
+    };
     let client_id = cb
         .client_id
         .clone()
@@ -759,8 +792,19 @@ pub fn siwc_status() -> SiwcStatus {
 
 /// Settings: "Accedi con ChatGPT". Opens the browser and waits for the user.
 #[tauri::command]
-pub async fn siwc_sign_in() -> Result<SiwcStatus, UserError> {
-    sign_in().await
+pub async fn siwc_sign_in(app: tauri::AppHandle) -> Result<SiwcStatus, UserError> {
+    use tauri::Emitter;
+    // The window shows this link (with "Copia link") while the sign-in waits.
+    sign_in(move |link| {
+        let _ = app.emit(LOGIN_LINK_EVENT, link);
+    })
+    .await
+}
+
+/// Settings: "Annulla" while the sign-in waits. Stops the wait and frees the port.
+#[tauri::command]
+pub fn siwc_cancel_sign_in() {
+    cancel_signal().notify_waiters();
 }
 
 /// Settings: "Esci". Deletes the tokens from this PC.
@@ -773,6 +817,35 @@ pub fn siwc_sign_out() -> SiwcStatus {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Run by CI on the Windows runner (`--ignored`): the real sign-in link,
+    /// with its real length and parameters, must be accepted by the shell.
+    /// It writes the link to `SIWC_PROBE_URL_FILE` so CI can then ask
+    /// auth.openai.com what it answers to it.
+    #[test]
+    #[ignore = "opens the default browser: run on purpose on a Windows machine"]
+    fn real_sign_in_link_opens_in_the_browser() {
+        let (_, challenge) = pkce_pair();
+        let host = format!("urn:uuid:{}", uuid::Uuid::new_v4());
+        let url = authorize_url("http://127.0.0.1:49152/auth/callback", &random_b64(2), &random_b64(2), &challenge, &host, None);
+        println!("sign-in link: {} characters", url.len());
+        if let Some(path) = std::env::var_os("SIWC_PROBE_URL_FILE") {
+            std::fs::write(path, &url).expect("write the probe link");
+        }
+        let opened = crate::open_url::open_https(&url, "siwc.openBrowserFailed");
+        println!("open_https: {opened:?}");
+        assert!(opened.is_ok(), "the shell refused the real sign-in link: {opened:?}");
+    }
+
+    #[test]
+    fn cancel_wakes_a_waiting_sign_in() {
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        rt.block_on(async {
+            let waiting = cancel_signal().notified();
+            cancel_signal().notify_waiters();
+            tokio::time::timeout(Duration::from_secs(1), waiting).await.expect("Annulla must wake the wait");
+        });
+    }
 
     #[test]
     fn pkce_challenge_is_s256_of_the_verifier() {

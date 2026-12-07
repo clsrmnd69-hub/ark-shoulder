@@ -957,6 +957,7 @@ pub fn run() {
             // == COMMANDS: Sign in with ChatGPT (ARK Shoulder) ==
             llm::openai_siwc::siwc_status,
             llm::openai_siwc::siwc_sign_in,
+            llm::openai_siwc::siwc_cancel_sign_in,
             llm::openai_siwc::siwc_sign_out,
             network_commands::set_proxy_config,
             network_commands::set_proxy_password,

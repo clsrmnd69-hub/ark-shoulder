@@ -840,6 +840,7 @@
     "openBrowserFailed": "The browser could not be opened for the ChatGPT sign-in: {{reason}}",
     "timeout": "The ChatGPT sign-in was not completed in time. Try again.",
     "denied": "The ChatGPT sign-in was cancelled or refused.",
+    "cancelled": "Sign in with ChatGPT cancelled.",
     "failed": "The ChatGPT sign-in did not work: {{reason}}",
     "signInAgain": "Your ChatGPT sign-in has expired. Go to Settings › Models and press \"Sign in with ChatGPT\".",
     "notSignedIn": "ChatGPT is not connected yet. Go to Settings › Models and press \"Sign in with ChatGPT\".",
