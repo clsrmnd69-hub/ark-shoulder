@@ -622,7 +622,7 @@ mod tests {
 
     #[test]
     fn rtf_keeps_text_and_accents() {
-        let rtf = br"{\rtf1\ansi{\fonttbl{\f0 Arial;}}{\*\generator Word;}\f0 Perch\'e8 il \b prezzo\b0  荤?10\par Seconda riga}";
+        let rtf = br"{\rtf1\ansi{\fonttbl{\f0 Arial;}}{\*\generator Word;}\f0 Perch\'e8 il \b prezzo\b0  \u8364?10\par Seconda riga}";
         let text = extract_bytes("rtf", rtf).unwrap();
         assert!(text.contains("Perchè il prezzo €10"), "{text}");
         assert!(text.contains("\nSeconda riga"), "{text}");
