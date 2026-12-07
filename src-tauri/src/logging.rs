@@ -4,8 +4,8 @@
 //! thread (which redacts and writes it) over a bounded channel (lines are dropped, and counted, if it ever
 //! fills). Audio callbacks and STT loops can log without stalling.
 //!
-//! - Windows: `%LOCALAPPDATA%\com.nexq.app\logs\nexq.log`
-//! - macOS: `~/Library/Logs/com.nexq.app/nexq.log`
+//! - Windows: `%LOCALAPPDATA%\it.arkshoulder.app\logs\ark-shoulder.log`
+//! - macOS: `~/Library/Logs/it.arkshoulder.app/ark-shoulder.log`
 //!
 //! The file rotates at `MAX_FILE_BYTES`, keeping `KEPT_FILES` older files, so
 //! logs never take more than ~20 MB. Lines are scrubbed of anything that looks
@@ -21,7 +21,7 @@ use std::time::Duration;
 
 use log::{Level, LevelFilter, Log, Metadata, Record};
 
-pub const LOG_FILE: &str = "nexq.log";
+pub const LOG_FILE: &str = "ark-shoulder.log";
 const MAX_FILE_BYTES: u64 = 4 * 1024 * 1024;
 const KEPT_FILES: usize = 4;
 const CHANNEL_CAPACITY: usize = 8192;
@@ -79,7 +79,7 @@ fn enabled(target: &str, level: Level, verbose: bool) -> bool {
 }
 
 fn format_line(time: &str, level: Level, target: &str, message: &str) -> String {
-    let target = target.strip_prefix("nexq_lib::").unwrap_or(target);
+    let target = if target == "nexq_lib" { "app" } else { target.strip_prefix("nexq_lib::").unwrap_or(target) };
     format!("{time} {level:<5} [{target}] {message}\n")
 }
 
@@ -112,7 +112,7 @@ pub fn init() {
     install_panic_hook();
 }
 
-/// Start writing to `dir/nexq.log` (Tauri's `app_log_dir`).
+/// Start writing to `dir/ark-shoulder.log` (Tauri's `app_log_dir`).
 pub fn open_dir(dir: PathBuf, verbose: bool) {
     set_verbose(verbose);
     let _ = DIR.set(dir.clone());
@@ -212,7 +212,7 @@ impl Sink {
     }
 }
 
-/// `nexq.log` → `nexq.1.log` → … → `nexq.{kept}.log` (the oldest is removed).
+/// `ark-shoulder.log` → `ark-shoulder.1.log` → … → `ark-shoulder.{kept}.log` (the oldest is removed).
 fn rotate_files(path: &Path, kept: usize) {
     let numbered = |n: usize| path.with_extension(format!("{n}.log"));
     let _ = fs::remove_file(numbered(kept));
@@ -495,9 +495,9 @@ mod tests {
             rotate_files(&path, 3);
         }
         assert!(!path.exists());
-        assert_eq!(fs::read_to_string(dir.join("nexq.1.log")).unwrap(), "gen 5");
-        assert_eq!(fs::read_to_string(dir.join("nexq.3.log")).unwrap(), "gen 3");
-        assert!(!dir.join("nexq.4.log").exists());
+        assert_eq!(fs::read_to_string(dir.join("ark-shoulder.1.log")).unwrap(), "gen 5");
+        assert_eq!(fs::read_to_string(dir.join("ark-shoulder.3.log")).unwrap(), "gen 3");
+        assert!(!dir.join("ark-shoulder.4.log").exists());
         let _ = fs::remove_dir_all(&dir);
     }
 

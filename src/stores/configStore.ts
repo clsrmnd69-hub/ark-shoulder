@@ -119,6 +119,8 @@ export function cliSlotModel(config: ClaudeCliConfig, catalog?: ClaudeModelInfo[
 function pushCliAgentConfig(kind: CliAgentKind, config: ClaudeCliConfig): void {
   import("../lib/ipc").then(({ setCliAgentConfig }) =>
     setCliAgentConfig(kind, config).catch((e) => {
+      // ARK Shoulder ships without the CLI agents: their backend command is absent, nothing to apply.
+      if (/command \S+ not found/i.test(e instanceof Error ? e.message : String(e))) return;
       console.warn(`[configStore] Failed to push the ${kind} config:`, e);
       import("./toastStore").then(({ showToast }) =>
         showToast(i18n.t("app:config.cliNotApplied", { agent: cliAgentName(kind), error: e instanceof Error ? e.message : String(e) }), "error")
