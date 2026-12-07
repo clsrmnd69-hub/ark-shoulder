@@ -76,6 +76,7 @@ pub fn decode_text(bytes: &[u8]) -> String {
 
 struct Parts<R: Read + std::io::Seek> {
     archive: zip::ZipArchive<R>,
+    names: Vec<String>,
     kind: &'static str,
     read_total: u64,
 }
@@ -87,23 +88,27 @@ impl<'a> Parts<std::io::Cursor<&'a [u8]>> {
         if archive.len() > MAX_ENTRIES {
             return Err(UserError::new("library.fileTooBig").with("kind", kind));
         }
-        Ok(Self { archive, kind, read_total: 0 })
+        // zip 9 yields each name as a Result: a name that does not decode is left out
+        let names = archive.file_names().filter_map(|n| n.ok().map(|n| n.into_owned())).collect();
+        Ok(Self { archive, names, kind, read_total: 0 })
     }
 }
 
 impl<R: Read + std::io::Seek> Parts<R> {
     fn names(&self) -> Vec<String> {
-        self.archive.file_names().map(str::to_string).collect()
+        self.names.clone()
     }
 
     /// The text of one part, or `None` when the archive has no such part.
     fn read(&mut self, name: &str) -> Result<Option<String>, UserError> {
         let kind = self.kind;
-        let part = match self.archive.by_name(name) {
-            Ok(p) => p,
-            Err(zip::result::ZipError::FileNotFound) => return Ok(None),
-            Err(e) => return Err(UserError::because("library.fileUnreadable", e).with("kind", kind)),
-        };
+        if !self.names.iter().any(|n| n == name) {
+            return Ok(None);
+        }
+        let part = self
+            .archive
+            .by_name(name)
+            .map_err(|e| UserError::because("library.fileUnreadable", e).with("kind", kind))?;
         let (size, packed) = (part.size(), part.compressed_size().max(1));
         if size > MAX_PART || (size > 1024 * 1024 && size / packed > MAX_RATIO) {
             return Err(UserError::new("library.fileTooBig").with("kind", kind));
