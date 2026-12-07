@@ -418,20 +418,38 @@ describe("the Stats view", () => {
     expect(container.querySelector("path[stroke-dasharray]")?.getAttribute("stroke")).toContain("--speaker-interviewer");
   });
 
+  const nothing: Partial<StatsReport> = {
+    meetings: 0, seconds: 0, talk: { you_words: 0, them_words: 0, other_words: 0 }, pace: [], pace_wpm: null, them_pace: [], them_pace_wpm: null, talk_weeks: [], when: [],
+    follow: { done: 0, open: 0 }, recordings: { count: 0, bytes: 0 }, days: [], weeks: report().weeks.map((w) => ({ ...w, seconds: 0, meetings: 0 })),
+    turns: { you_turns: 0, them_turns: 0, you_avg_seconds: null, them_avg_seconds: null, longest_you: null },
+    length: { avg_seconds: null, median_seconds: null, longest_seconds: null, longest_meeting_id: null, buckets: { under_15: 0, from_15_to_30: 0, from_30_to_60: 0, over_60: 0 } },
+    kinds: { online: 0, in_person: 0, imported: 0 },
+  };
+
   it("says what is missing instead of drawing nothing", async () => {
-    backend({
-      meetings: 0, seconds: 0, talk: { you_words: 0, them_words: 0, other_words: 0 }, pace: [], pace_wpm: null, them_pace: [], them_pace_wpm: null, talk_weeks: [], when: [],
-      follow: { done: 0, open: 0 }, recordings: { count: 0, bytes: 0 }, days: [], weeks: report().weeks.map((w) => ({ ...w, seconds: 0, meetings: 0 })),
-      turns: { you_turns: 0, them_turns: 0, you_avg_seconds: null, them_avg_seconds: null, longest_you: null },
-      length: { avg_seconds: null, median_seconds: null, longest_seconds: null, longest_meeting_id: null, buckets: { under_15: 0, from_15_to_30: 0, from_30_to_60: 0, over_60: 0 } },
-      kinds: { online: 0, in_person: 0, imported: 0 },
-    });
-    render(view());
+    // Meetings exist (older ones), just none in this period: the figures stay, with a line that says why they are empty.
+    const acme = { ...ACME, meeting_count: 3 };
+    useWorkspaceStore.setState({ workspaces: [acme] });
+    backend(nothing);
+    render(<StatsView workspace={acme} onOpenMeeting={open} />);
     expect(await screen.findByText(/No meetings in this period/)).toBeInTheDocument();
     expect(screen.getByTestId("stats-hours")).toHaveTextContent("0 h");
     expect(screen.queryByText("Who talked")).toBeNull();
     expect(screen.queryByText("When you meet")).toBeNull();
     expect(screen.getByText("No recordings kept.")).toBeInTheDocument();
+  });
+
+  it("on first use says there is nothing yet and offers to start the first meeting, without empty charts", async () => {
+    useWorkspaceStore.setState({ workspaces: [{ ...ACME, meeting_count: 0 }] });
+    backend(nothing);
+    const start = vi.fn();
+    render(<StatsView workspace={{ ...ACME, meeting_count: 0 }} onOpenMeeting={open} onStart={start} />);
+    expect(await screen.findByText("No statistics yet")).toBeInTheDocument();
+    expect(screen.getByText(/The figures appear after your first meeting/)).toBeInTheDocument();
+    expect(screen.queryByTestId("stats-hours")).toBeNull();
+    expect(screen.queryByText("Meeting time by day")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Start your first meeting" }));
+    expect(start).toHaveBeenCalledTimes(1);
   });
 
   it("explains each missing figure inside a busy period", async () => {

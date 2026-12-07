@@ -197,14 +197,14 @@ export function TranscriptPanel({ onOpenDevLog, short = false }: { onOpenDevLog?
                   <span className="absolute inline-flex h-full w-full animate-pulse rounded-full bg-primary opacity-40" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
                 </span>
-                <span className="text-xs font-medium text-primary">{t("transcriptPanel.capturing")}</span>
+                <span className="ui-section text-foreground">{t("transcriptPanel.capturing")}</span>
               </div>
-              <p className="text-meta text-muted-foreground/50">{t("transcriptPanel.capturingHint")}</p>
+              <p className="ui-body max-w-sm px-6 text-center text-muted-foreground">{t("transcriptPanel.capturingHint")}</p>
             </>
           ) : (
             <>
-              <Mic className="h-5 w-5 text-muted-foreground/30" />
-              <p className="text-xs text-muted-foreground/50">{t("transcriptPanel.empty")}</p>
+              <Mic className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+              <p className="ui-body max-w-sm px-6 text-center text-muted-foreground">{t("transcriptPanel.empty")}</p>
             </>
           )}
         </div>

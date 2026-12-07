@@ -207,7 +207,7 @@
       "saveAllReviewed": "確認済みをすべて保存",
       "saveAllReviewedCount": "確認済みをすべて保存（{{count}}）",
       "loadFailed": "記憶を読み込めませんでした：{{error}}",
-      "empty": "まだ記憶したものはありません。",
+      "empty": "まだ空です。覚えておくことを自分で追加するか、下のスイッチで会議ごとの提案をオンにしてください。",
       "listLabel": "記憶の項目",
       "listNoun": "記憶の項目",
       "suggestAfterMeetings": "会議の後に提案する",
@@ -222,7 +222,8 @@
       "forgetConfirm": "忘れる",
       "forgetKeep": "保持",
       "showAllTitle": "記憶",
-      "showAllNoun": "記憶"
+      "showAllNoun": "記憶",
+      "addFirst": "覚えておくことを追加"
     },
     "model": {
       "dialogTitle": "記憶の提案に使うモデル",

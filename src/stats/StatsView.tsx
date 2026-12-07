@@ -219,9 +219,21 @@ function Storage({ report, t }: { report: StatsReport; t: T }) {
  * the recordings take. One column that reads top to bottom and fits the launcher at its smallest.
  * Whose meetings and which period are remembered between visits.
  */
-export function StatsView({ workspace, onOpenMeeting }: { workspace: WorkspaceSummary; onOpenMeeting: (meetingId: string) => void }) {
+export function StatsView({
+  workspace,
+  onOpenMeeting,
+  onStart,
+  starting = false,
+}: {
+  workspace: WorkspaceSummary;
+  onOpenMeeting: (meetingId: string) => void;
+  /** Starts a meeting: offered when there is nothing to count yet. */
+  onStart?: () => void;
+  starting?: boolean;
+}) {
   const t = useT("stats");
   const setView = useWorkspaceStore((s) => s.setView);
+  const workspaces = useWorkspaceStore((s) => s.workspaces);
   const statsScope = useConfigStore((s) => s.statsScope);
   const period = useConfigStore((s) => s.statsPeriod);
   const setStatsScope = useConfigStore((s) => s.setStatsScope);
@@ -231,6 +243,11 @@ export function StatsView({ workspace, onOpenMeeting }: { workspace: WorkspaceSu
   const scope = scopeKind === "all" ? "all" : workspace.id;
   const workspaceName = workspaceDisplayName(workspace, t);
   const { report, loading, failed, error } = useStats(scope, period);
+  // Nothing recorded yet in what is shown (not just in this period): one plain empty state instead of zeros and empty charts.
+  const anywhere = workspaces.reduce((n, w) => n + (w.meeting_count ?? 0), 0);
+  const recorded = scopeKind === "all" ? anywhere : workspace.meeting_count;
+  const neverMet = !!report && recorded === 0 && report.meetings === 0 && report.days.length === 0 && report.recordings.count === 0;
+  const elsewhere = scopeKind === "workspace" && anywhere > 0;
 
   return (
     <div className="h-full overflow-y-auto" data-testid="stats-view">
@@ -269,7 +286,27 @@ export function StatsView({ workspace, onOpenMeeting }: { workspace: WorkspaceSu
             </p>
           )}
           {!report && loading && <p className="ui-body text-muted-foreground">{t("counting")}</p>}
-          {report && (
+          {report && neverMet && (
+            <section aria-label={t("empty.title")} data-testid="stats-empty" className="rounded-xl border border-border px-6 py-8">
+              <h2 className="ui-section text-foreground">{t("empty.title")}</h2>
+              <p className="ui-body mt-2 max-w-xl text-muted-foreground">
+                {elsewhere ? t("empty.bodyHere", { name: workspaceName }) : t("empty.body")}
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                {onStart && (
+                  <Button variant="primary" onClick={onStart} disabled={starting} aria-busy={starting}>
+                    {t("empty.start")}
+                  </Button>
+                )}
+                {elsewhere && (
+                  <Button onClick={() => setStatsScope("all")}>
+                    {t("empty.seeAll")}
+                  </Button>
+                )}
+              </div>
+            </section>
+          )}
+          {report && !neverMet && (
             <>
               <Hours report={report} t={t} />
               {report.meetings === 0 && <p className="ui-body text-muted-foreground">{t("noMeetings")}</p>}

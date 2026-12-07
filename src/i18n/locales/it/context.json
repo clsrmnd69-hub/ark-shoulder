@@ -229,7 +229,7 @@
       "saveAllReviewed": "Salva tutte le controllate",
       "saveAllReviewedCount": "Salva tutte le controllate ({{count}})",
       "loadFailed": "Non sono riuscito a caricare la memoria: {{error}}",
-      "empty": "Qui l'AI terrà le cose importanti su di te e sul tuo lavoro.",
+      "empty": "Ancora vuota. Aggiungi tu cosa ricordare, oppure accendi qui sotto le proposte dopo ogni riunione.",
       "listLabel": "Voci della memoria",
       "listNoun": "voci della memoria",
       "suggestAfterMeetings": "Dopo ogni riunione, suggeriscimi cosa ricordare",
@@ -244,7 +244,8 @@
       "forgetConfirm": "Dimentica",
       "forgetKeep": "Tieni",
       "showAllTitle": "Memoria",
-      "showAllNoun": "memoria"
+      "showAllNoun": "memoria",
+      "addFirst": "Aggiungi una cosa da ricordare"
     },
     "model": {
       "dialogTitle": "Modello per le proposte di memoria",

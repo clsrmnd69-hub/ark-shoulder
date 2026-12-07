@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { MoreHorizontal } from "lucide-react";
 import { Dialog, IconButton, Menu, Tooltip, type MenuItemSpec } from "../ui";
 import { cn } from "../lib/utils";
@@ -21,7 +21,24 @@ export function KindTile({ look }: { look: KindLook }) {
 
 /** An empty list in the panel: one short muted line. Longer help lives in the section's "i". */
 export function PanelEmpty({ children }: { children: ReactNode }) {
-  return <p className="ui-meta py-0.5 text-muted-foreground">{children}</p>;
+  return <p className="ui-body py-0.5 text-muted-foreground">{children}</p>;
+}
+
+/**
+ * The first step of an empty section, written out (the header's small icon alone is easy to miss): the same dashed
+ * button as "Add documents" in the Library.
+ */
+export function PanelEmptyAction({ label, icon: Icon, onClick }: { label: string; icon: ComponentType<{ className?: string }>; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="ui-body mt-2 flex w-full items-center gap-2 rounded-lg border border-dashed border-border px-2.5 py-1.5 text-left font-medium text-foreground outline-none transition-colors hover:border-foreground/30 hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring/60"
+    >
+      <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <span className="min-w-0">{label}</span>
+    </button>
+  );
 }
 
 /**

@@ -124,7 +124,7 @@
     "infoLabel": "os pontos de discussão",
     "newNote": "Nova nota",
     "loadFailed": "Os pontos de discussão não foram carregados: {{error}}",
-    "none": "Ainda não há pontos de discussão. Clique em Nova nota para escrever um.",
+    "none": "Nenhuma nota ainda. Escreva o que você quer dizer na reunião: você terá isso à vista durante a chamada.",
     "notes": "Notas",
     "noun": "notas",
     "kind": "Nota",
@@ -133,7 +133,8 @@
     "duplicate": "Duplicar",
     "delete": "Excluir",
     "actionsFor": "Ações para {{title}}",
-    "aiContext": "Contexto da IA"
+    "aiContext": "Contexto da IA",
+    "writeFirst": "Escrever uma nota"
   },
   "toolbar": {
     "label": "Formatação do texto",

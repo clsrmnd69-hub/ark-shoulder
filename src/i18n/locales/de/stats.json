@@ -194,5 +194,12 @@
   "inline": {
     "hoursThisMonth": "{{hours}} diesen Monat",
     "open": "Statistiken für diesen Arbeitsbereich öffnen"
+  },
+  "empty": {
+    "title": "Noch keine Statistiken",
+    "body": "Hier sehen Sie, wie viel Zeit Sie in Meetings verbringen, wer am meisten spricht und was noch zu tun ist. Die Zahlen erscheinen nach Ihrem ersten Meeting.",
+    "bodyHere": "In {{name}} gibt es noch kein Meeting: Die Zahlen erscheinen nach dem ersten, das hier aufgenommen wird. Ihre anderen Meetings sehen Sie unter Alle Arbeitsbereiche.",
+    "start": "Erstes Meeting starten",
+    "seeAll": "Alle Arbeitsbereiche anzeigen"
   }
 }

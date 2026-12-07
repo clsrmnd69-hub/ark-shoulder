@@ -309,7 +309,7 @@ export function WorkspaceHeader(p: WorkspaceHeaderProps) {
               />
             </>
           ) : (
-            <p className="ui-meta text-muted-foreground">{t("header.noMeetings")}</p>
+            <p className="ui-body max-w-xl text-muted-foreground">{t("header.noMeetings")}</p>
           )}
         </div>
         {tools}

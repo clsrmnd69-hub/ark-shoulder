@@ -13,7 +13,9 @@
     "lastAsked": "What did {{name}} last ask me for?",
     "cameUp": "What came up in \"{{title}}\" that I haven't followed up?",
     "tryAsking": "Try asking",
-    "heading": "Ask a question about your meetings and documents"
+    "heading": "Ask a question about your meetings and documents",
+    "headingBare": "Ask the AI a question",
+    "bareHint": "There are no meetings or documents here yet. After your first meeting you can ask what was said and what is left to do."
   },
   "announcer": {
     "answering": "Answering",
@@ -130,7 +132,8 @@
     "askMore": "{{provider}} reads part of your meetings and files to answer, and can look up more by itself. It can't open folders or use tools.",
     "smallWindow": "This model's window is small ({{window}} tokens), so answers see less of your material.",
     "depthHint": "{{depth}}: {{text}}",
-    "almostFull": "Chat nearly full"
+    "almostFull": "Chat nearly full",
+    "placeholderBare": "Type your question here"
   },
   "approval": {
     "needsAnswer": "Needs your answer",
@@ -173,7 +176,7 @@
     "deleteName": "Delete chat",
     "writing": "Writing an answer",
     "noMatch": "No chat matches.",
-    "none": "No chats yet.",
+    "none": "No chats yet. Type a question below to start one.",
     "deleteTitle": "Delete this chat?",
     "deleteBody": "\"{{title}}\" and its answers are deleted. This can't be undone.",
     "deleteConfirm": "Delete chat"

@@ -120,7 +120,7 @@
     "infoLabel": "話すポイント",
     "newNote": "新しいノート",
     "loadFailed": "話すポイントを読み込めませんでした：{{error}}",
-    "none": "話すポイントはまだありません。「新しいノート」を押して書きましょう。",
+    "none": "ノートはまだありません。会議で話したいことを書いておくと、通話中に目の前に表示されます。",
     "notes": "ノート",
     "noun": "ノート",
     "kind": "ノート",
@@ -129,7 +129,8 @@
     "duplicate": "複製",
     "delete": "削除",
     "actionsFor": "{{title}}の操作",
-    "aiContext": "AIコンテキスト"
+    "aiContext": "AIコンテキスト",
+    "writeFirst": "ノートを書く"
   },
   "toolbar": {
     "label": "テキストの書式",

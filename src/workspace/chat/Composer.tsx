@@ -44,6 +44,8 @@ export interface ComposerProps {
   meetingActive: boolean;
   /** The workspace has folders or servers the answer could read. */
   hasLibrary: boolean;
+  /** No meeting and no document yet: the empty box does not ask about them. */
+  bare?: boolean;
   selection: Selection;
   onPickModel: (choice: ModelChoice) => void;
   onEffort: (effort: string) => void;
@@ -201,7 +203,7 @@ export function Composer(p: ComposerProps) {
           if (!p.chat) void p.ensureChat();
         }}
         onKeyDown={onKeyDown}
-        placeholder={compact ? t("composer.placeholderFollowUp") : t("composer.placeholder")}
+        placeholder={compact ? t("composer.placeholderFollowUp") : p.bare ? t("composer.placeholderBare") : t("composer.placeholder")}
         aria-describedby={`${uid}-hint`}
         className={cn(
           "ui-body block w-full min-w-0 resize-none bg-transparent text-foreground outline-none focus-visible:outline-none placeholder:text-muted-foreground/70",

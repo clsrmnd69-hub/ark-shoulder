@@ -13,7 +13,7 @@ import { Composer, selectionText } from "./Composer";
 import { ContextStrip } from "./ContextStrip";
 import { pickChatReport } from "./chatReport";
 import { scopeSummary } from "./ScopeControl";
-import { ExampleQuestions, StartHeading, useExamples } from "./StartState";
+import { ExampleQuestions, StartHeading, useExamples, workspaceIsBare } from "./StartState";
 import { Transcript } from "./Transcript";
 import type { TurnContext } from "./TurnView";
 import { useSelection, type ModelChoice } from "./models";
@@ -79,6 +79,9 @@ export function ChatPane({ workspaceId, startAction, topInset = 0, onOpenMeeting
   const stopping = turn?.status === "stopping";
   const openers = useMemo<ChatOpeners>(() => ({ onOpenMeeting, onOpenItem }), [onOpenMeeting, onOpenItem]);
   const hasLibrary = !!detail?.items.some((i) => i.kind === "folder" || i.kind === "server");
+  const workspaces = useWorkspaceStore((s) => s.workspaces);
+  // The counts can lag behind the list: questions made from real meetings or memory mean there is something to ask about.
+  const bare = examples.length === 0 && workspaceIsBare(workspace, workspaces, Array.isArray(detail?.items) ? detail.items.length : null);
 
   // The estimate follows what is typed and everything that changes the context.
   const libraryRevision = useWorkspaceStore((s) => s.revision);
@@ -176,7 +179,7 @@ export function ChatPane({ workspaceId, startAction, topInset = 0, onOpenMeeting
       {empty ? (
         <div className="flex shrink-0 grow-[2] basis-auto flex-col justify-end px-5 pt-4">
           <div className={cn(COLUMN, "flex items-end justify-between gap-4 pb-1")}>
-            <StartHeading workspace={workspace} />
+            <StartHeading workspace={workspace} bare={bare} />
             {startAction && <div className="shrink-0 pb-4">{startAction}</div>}
           </div>
         </div>
@@ -227,6 +230,7 @@ export function ChatPane({ workspaceId, startAction, topInset = 0, onOpenMeeting
           waitingForOther={waitingForOther}
           meetingActive={meetingActive}
           hasLibrary={hasLibrary}
+          bare={bare}
           selection={selection}
           onPickModel={(c) => void pickModel(c)}
           onEffort={(effort) => void patch({ effort })}

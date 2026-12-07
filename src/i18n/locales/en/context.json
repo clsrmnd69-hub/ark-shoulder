@@ -218,7 +218,7 @@
       "saveAllReviewed": "Save all reviewed",
       "saveAllReviewedCount": "Save all reviewed ({{count}})",
       "loadFailed": "Couldn't load memory: {{error}}",
-      "empty": "The AI will keep the important things about you and your work here.",
+      "empty": "Empty for now. Add what to remember yourself, or turn on the suggestions after each meeting below.",
       "listLabel": "Memory items",
       "listNoun": "memory items",
       "suggestAfterMeetings": "After each meeting, suggest what to remember",
@@ -233,7 +233,8 @@
       "forgetConfirm": "Forget",
       "forgetKeep": "Keep",
       "showAllTitle": "Memory",
-      "showAllNoun": "memory"
+      "showAllNoun": "memory",
+      "addFirst": "Add something to remember"
     },
     "model": {
       "dialogTitle": "Model for memory suggestions",

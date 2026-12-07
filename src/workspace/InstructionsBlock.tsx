@@ -6,7 +6,7 @@ import { useT } from "../i18n";
 import { useWorkspaceStore } from "../stores/workspaceStore";
 import { fieldClass, hintClass } from "./styles";
 import { PanelAction, PanelSection } from "./PanelSection";
-import { PanelEmpty } from "./PanelRow";
+import { PanelEmpty, PanelEmptyAction } from "./PanelRow";
 import { TruncatedText } from "../ui/TruncatedText";
 
 /** Rough size the way the old custom instructions counted it: characters over four. */
@@ -58,7 +58,10 @@ export function InstructionsBlock({ workspaceId, instructions }: { workspaceId: 
       {preview ? (
         <TruncatedText as="button" text={preview} className="ui-body ui-focus ui-r-md -mx-1 block w-[calc(100%+0.5rem)] rounded-md px-1 py-0.5 text-left text-muted-foreground outline-none transition-colors hover:bg-accent/50 hover:text-foreground" type="button" onClick={() => setEditing(true)} aria-haspopup="dialog" />
       ) : (
-        <PanelEmpty>{t("instructions.none")}</PanelEmpty>
+        <>
+          <PanelEmpty>{t("instructions.none")}</PanelEmpty>
+          <PanelEmptyAction label={t("instructions.write")} icon={Pencil} onClick={() => setEditing(true)} />
+        </>
       )}
       <Dialog
         open={editing}

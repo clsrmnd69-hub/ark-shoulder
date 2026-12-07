@@ -157,12 +157,13 @@
     "info": "AI 在此工作区中该如何工作：涉及哪些人、重点关注什么、如何回答。它在这里每次回答之前都会先读一遍。",
     "infoLabel": "指令",
     "edit": "编辑指令",
-    "none": "写下你希望怎样回答，例如：“简短回答，用通俗的中文”。",
+    "none": "还没有指令。写下你希望怎样回答，例如：“简短回答，用通俗的中文”。",
     "description": "AI 在此工作区中该如何工作。",
     "tokens": "约 {{n}} 个 Token",
     "saving": "正在保存",
     "fieldLabel": "给 AI 的指令",
-    "placeholder": "涉及哪些人、重点关注什么、如何回答。"
+    "placeholder": "涉及哪些人、重点关注什么、如何回答。",
+    "write": "编写指令"
   },
   "panel": {
     "items": "条目",
@@ -345,11 +346,11 @@
     "deleteAll": "删除所有会议",
     "filterShort": "筛选",
     "loadFailed": "无法加载会议：{{error}}",
-    "noneMatchAll": "没有匹配的会议。",
-    "noneMatchHere": "{{name}} 中没有匹配的内容。试试“所有位置”。",
+    "noneMatchAll": "没有找到与“{{query}}”相关的会议。换个词试试。",
+    "noneMatchHere": "{{name}} 中没有找到与“{{query}}”相关的会议。",
     "noneForFilter": "没有符合此筛选条件的会议。",
     "noneYet": "{{name}} 中还没有会议",
-    "startOne": "开始一场会议，它就会保存在这里。",
+    "startOne": "录制会议后，你会在这个列表里找到它。",
     "showMore": "显示更多",
     "deleteTitleAll": "删除这些会议？",
     "deleteTitleHere": "删除 {{name}} 中的所有会议？",
@@ -362,7 +363,9 @@
     "summaryStarted": "正在生成摘要，完成后会保存到该会议中。",
     "summaryFailed": "无法生成摘要：{{error}}",
     "addRecordingShort": "录音",
-    "showFilter": "显示：{{filter}}"
+    "showFilter": "显示：{{filter}}",
+    "searchEverywhere": "在所有工作区中搜索",
+    "nothingToSearch": "你还没有录制任何会议，所以现在没有可搜索的内容。"
   },
   "chip": {
     "noticeHome": "从现在起，回答会使用 {{name}}。已经说过的内容仍留在这次通话中。",
@@ -487,7 +490,7 @@
     "expandHelp": "显示完整页眉",
     "expand": "展开页眉",
     "waveHelp": "每根竖条代表一场会议，高度对应会议时长。",
-    "noMeetings": "还没有会议。你在这里召开的每场会议都会变成一根竖条。",
+    "noMeetings": "你还没有在这个工作区录制会议。通话或会面开始时，点击“开始会议”：ARK Shoulder 会听并记下大家说的话。",
     "unavailable": "工作区暂时不可用。所有内容都在“常规”中，ARK Shoulder 照常工作。",
     "startHint": "{{mode}}，{{scenario}}",
     "customScenario": "自定义场景",

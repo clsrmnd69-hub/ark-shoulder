@@ -218,7 +218,7 @@
       "saveAllReviewed": "Alle geprüften speichern",
       "saveAllReviewedCount": "Alle geprüften speichern ({{count}})",
       "loadFailed": "Das Gedächtnis konnte nicht geladen werden: {{error}}",
-      "empty": "Noch nichts gemerkt.",
+      "empty": "Noch leer. Fügen Sie selbst hinzu, was gemerkt werden soll, oder schalten Sie unten die Vorschläge nach jedem Meeting ein.",
       "listLabel": "Gedächtniseinträge",
       "listNoun": "Gedächtniseinträge",
       "suggestAfterMeetings": "Nach Meetings vorschlagen",
@@ -233,7 +233,8 @@
       "forgetConfirm": "Vergessen",
       "forgetKeep": "Behalten",
       "showAllTitle": "Gedächtnis",
-      "showAllNoun": "Gedächtnis"
+      "showAllNoun": "Gedächtnis",
+      "addFirst": "Etwas zum Merken hinzufügen"
     },
     "model": {
       "dialogTitle": "Modell für Gedächtnisvorschläge",

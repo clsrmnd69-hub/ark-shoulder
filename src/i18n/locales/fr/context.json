@@ -229,7 +229,7 @@
       "saveAllReviewed": "Enregistrer les éléments examinés",
       "saveAllReviewedCount": "Enregistrer les éléments examinés ({{count}})",
       "loadFailed": "Impossible de charger la mémoire : {{error}}",
-      "empty": "Rien n'a encore été retenu.",
+      "empty": "Vide pour l'instant. Ajoutez vous-même ce qu'il faut retenir, ou activez ci-dessous les suggestions après chaque réunion.",
       "listLabel": "Éléments de la mémoire",
       "listNoun": "éléments de la mémoire",
       "suggestAfterMeetings": "Suggérer après les réunions",
@@ -244,7 +244,8 @@
       "forgetConfirm": "Oublier",
       "forgetKeep": "Conserver",
       "showAllTitle": "Mémoire",
-      "showAllNoun": "mémoire"
+      "showAllNoun": "mémoire",
+      "addFirst": "Ajouter quelque chose à retenir"
     },
     "model": {
       "dialogTitle": "Modèle pour les suggestions de mémoire",

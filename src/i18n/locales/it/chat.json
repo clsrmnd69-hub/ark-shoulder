@@ -13,7 +13,9 @@
     "lastAsked": "Cosa mi ha chiesto {{name}} l'ultima volta?",
     "cameUp": "Cosa è venuto fuori in \"{{title}}\" a cui non ho dato seguito?",
     "tryAsking": "Prova a chiedere",
-    "heading": "Fai una domanda sulle tue riunioni e sui tuoi documenti"
+    "heading": "Fai una domanda sulle tue riunioni e sui tuoi documenti",
+    "headingBare": "Fai una domanda all'AI",
+    "bareHint": "Qui non ci sono ancora riunioni né documenti. Dopo la prima riunione potrai chiedere cosa si è detto e cosa resta da fare."
   },
   "announcer": {
     "answering": "Sto rispondendo",
@@ -139,7 +141,8 @@
     "askMore": "{{provider}} legge una parte delle tue riunioni e dei tuoi file per rispondere, e può cercarne altri da sola. Non può aprire le cartelle né usare strumenti.",
     "smallWindow": "La finestra di questo modello è piccola ({{window}} token), quindi le risposte vedono meno del tuo materiale.",
     "depthHint": "{{depth}}: {{text}}",
-    "almostFull": "Chat quasi piena"
+    "almostFull": "Chat quasi piena",
+    "placeholderBare": "Scrivi qui la tua domanda"
   },
   "approval": {
     "needsAnswer": "Aspetta la tua risposta",
@@ -183,7 +186,7 @@
     "deleteName": "Elimina la chat",
     "writing": "Sto scrivendo una risposta",
     "noMatch": "Nessuna chat corrisponde.",
-    "none": "Ancora nessuna chat.",
+    "none": "Ancora nessuna chat. Scrivi una domanda qui sotto per cominciarne una.",
     "deleteTitle": "Eliminare questa chat?",
     "deleteBody": "\"{{title}}\" e le sue risposte vengono eliminate. Non si può annullare.",
     "deleteConfirm": "Elimina la chat"

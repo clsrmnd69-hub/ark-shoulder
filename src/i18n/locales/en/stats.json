@@ -194,5 +194,12 @@
   "inline": {
     "hoursThisMonth": "{{hours}} this month",
     "open": "Open Stats for this workspace"
+  },
+  "empty": {
+    "title": "No statistics yet",
+    "body": "Here you will see how much time you spend in meetings, who talks the most and what is left to do. The figures appear after your first meeting.",
+    "bodyHere": "There is no meeting in {{name}} yet: the figures appear after the first one recorded here. Your other meetings are in All workspaces.",
+    "start": "Start your first meeting",
+    "seeAll": "See all workspaces"
   }
 }

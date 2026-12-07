@@ -199,5 +199,12 @@
   "inline": {
     "hoursThisMonth": "{{hours}} este mês",
     "open": "Abrir as estatísticas deste espaço de trabalho"
+  },
+  "empty": {
+    "title": "Ainda não há estatísticas",
+    "body": "Aqui você verá quanto tempo passa em reuniões, quem fala mais e o que falta fazer. Os números aparecem depois da sua primeira reunião.",
+    "bodyHere": "Ainda não há reuniões em {{name}}: os números aparecem depois da primeira gravada aqui. Suas outras reuniões estão em Todos os espaços de trabalho.",
+    "start": "Iniciar a primeira reunião",
+    "seeAll": "Ver todos os espaços de trabalho"
   }
 }

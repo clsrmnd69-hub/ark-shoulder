@@ -124,7 +124,7 @@
     "infoLabel": "les points à aborder",
     "newNote": "Nouvelle note",
     "loadFailed": "Les points à aborder n'ont pas été chargés : {{error}}",
-    "none": "Aucun point à aborder pour l'instant. Cliquez sur Nouvelle note pour en écrire un.",
+    "none": "Aucune note pour l'instant. Écrivez ce que vous voulez dire en réunion : vous l'aurez sous les yeux pendant l'appel.",
     "notes": "Notes",
     "noun": "notes",
     "kind": "Note",
@@ -133,7 +133,8 @@
     "duplicate": "Dupliquer",
     "delete": "Supprimer",
     "actionsFor": "Actions pour {{title}}",
-    "aiContext": "Contexte IA"
+    "aiContext": "Contexte IA",
+    "writeFirst": "Écrire une note"
   },
   "toolbar": {
     "label": "Mise en forme du texte",

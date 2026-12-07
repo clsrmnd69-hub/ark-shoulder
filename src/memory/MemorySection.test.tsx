@@ -249,7 +249,8 @@ describe("MemorySection", () => {
   it("says it is empty, and says nothing was found, and says what failed with a way on", async () => {
     mockBackend({ list_memory: [] });
     render(<MemorySection workspaceId="acme" />);
-    expect(await screen.findByText(/The AI will keep the important things about you and your work here/)).toBeInTheDocument();
+    expect(await screen.findByText(/Empty for now\. Add what to remember yourself/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add something to remember" })).toBeInTheDocument();
     useMemoryStore.setState({ suggest: { acme: { status: "none", meetingId: "hp" } } });
     expect(await screen.findByText(/Nothing new to remember was found/)).toBeInTheDocument();
     useMemoryStore.setState({ suggest: { acme: { status: "failed", meetingId: "hp", error: "The model is not set up" } } });

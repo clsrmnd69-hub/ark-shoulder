@@ -165,12 +165,13 @@
     "info": "How the AI should work in this workspace: who the people are, what to focus on, how to answer. It reads them before every answer here.",
     "infoLabel": "instructions",
     "edit": "Edit instructions",
-    "none": "Write how you want the answers, for example: \"Answer briefly, in plain English\".",
+    "none": "No instructions yet. Write how you want the answers, for example: \"Answer briefly, in plain English\".",
     "description": "How the AI should work in this workspace.",
     "tokens": "About {{n}} tokens",
     "saving": "Saving",
     "fieldLabel": "Instructions for the AI",
-    "placeholder": "Who the people are, what to focus on, how to answer."
+    "placeholder": "Who the people are, what to focus on, how to answer.",
+    "write": "Write instructions"
   },
   "panel": {
     "items": "items",
@@ -360,11 +361,11 @@
     "deleteAll": "Delete all meetings",
     "filterShort": "Filter",
     "loadFailed": "Couldn't load meetings: {{error}}",
-    "noneMatchAll": "No meeting matches that.",
-    "noneMatchHere": "Nothing in {{name}} matches that. Try Everywhere.",
+    "noneMatchAll": "No meeting found for \"{{query}}\". Try another word.",
+    "noneMatchHere": "No meeting in {{name}} found for \"{{query}}\".",
     "noneForFilter": "No meetings match this filter.",
     "noneYet": "No meetings in {{name}} yet",
-    "startOne": "Start one and it is kept here.",
+    "startOne": "When you record a meeting, you will find it in this list.",
     "showMore": "Show more",
     "deleteTitleAll": "Delete these meetings?",
     "deleteTitleHere": "Delete all meetings in {{name}}?",
@@ -379,7 +380,9 @@
     "summaryStarted": "Writing the summary. It is saved with the meeting.",
     "summaryFailed": "Couldn't write the summary: {{error}}",
     "addRecordingShort": "Recording",
-    "showFilter": "Show: {{filter}}"
+    "showFilter": "Show: {{filter}}",
+    "searchEverywhere": "Search all workspaces",
+    "nothingToSearch": "You have not recorded any meeting yet, so there is nothing to search for now."
   },
   "chip": {
     "noticeHome": "Answers use {{name}} from now on. What was already said stays in this call.",
@@ -507,7 +510,7 @@
     "expandHelp": "Show the full header",
     "expand": "Expand the header",
     "waveHelp": "Each bar is one meeting, as long as it ran.",
-    "noMeetings": "No meetings yet. Each one you hold here becomes a bar.",
+    "noMeetings": "You have not recorded any meeting in this workspace yet. When a call or a meeting begins, press Start meeting: ARK Shoulder listens and writes down what is said.",
     "unavailable": "Workspaces aren't available right now. Everything is in General, and ARK Shoulder works as before.",
     "startHint": "{{mode}}, {{scenario}}",
     "customScenario": "custom scenario",

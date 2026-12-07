@@ -207,7 +207,7 @@
       "saveAllReviewed": "保存所有已审阅项",
       "saveAllReviewedCount": "保存所有已审阅项（{{count}}）",
       "loadFailed": "无法加载记忆：{{error}}",
-      "empty": "还没有记住任何内容。",
+      "empty": "目前是空的。你可以自己添加要记住的内容，或在下方打开每次会议后的建议。",
       "listLabel": "记忆项",
       "listNoun": "记忆项",
       "suggestAfterMeetings": "会议后提出建议",
@@ -222,7 +222,8 @@
       "forgetConfirm": "忘记",
       "forgetKeep": "保留",
       "showAllTitle": "记忆",
-      "showAllNoun": "记忆"
+      "showAllNoun": "记忆",
+      "addFirst": "添加要记住的内容"
     },
     "model": {
       "dialogTitle": "记忆建议所用的模型",

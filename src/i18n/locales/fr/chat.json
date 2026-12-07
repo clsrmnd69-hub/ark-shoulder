@@ -13,7 +13,9 @@
     "lastAsked": "Qu'est-ce que {{name}} m'a demandé en dernier ?",
     "cameUp": "Qu'est-ce qui a été abordé dans « {{title}} » sans que j'y aie donné suite ?",
     "tryAsking": "Essayez de demander",
-    "heading": "Posez une question sur vos réunions et vos documents"
+    "heading": "Posez une question sur vos réunions et vos documents",
+    "headingBare": "Posez une question à l'IA",
+    "bareHint": "Il n'y a encore ni réunion ni document ici. Après votre première réunion, vous pourrez demander ce qui a été dit et ce qu'il reste à faire."
   },
   "announcer": {
     "answering": "Réponse en cours",
@@ -139,7 +141,8 @@
     "askMore": "{{provider}} lit une partie de vos réunions et fichiers pour répondre, et peut en chercher d'autres de lui-même. Il ne peut pas ouvrir de dossiers ni utiliser d'outils.",
     "smallWindow": "La fenêtre de ce modèle est petite ({{window}} jetons), donc les réponses voient moins de votre contenu.",
     "depthHint": "{{depth}} : {{text}}",
-    "almostFull": "Discussion presque pleine"
+    "almostFull": "Discussion presque pleine",
+    "placeholderBare": "Écrivez votre question ici"
   },
   "approval": {
     "needsAnswer": "Votre réponse est attendue",
@@ -183,7 +186,7 @@
     "deleteName": "Supprimer le chat",
     "writing": "Rédaction d'une réponse",
     "noMatch": "Aucun chat ne correspond.",
-    "none": "Aucun chat pour l'instant.",
+    "none": "Aucun chat pour l'instant. Écrivez une question ci-dessous pour en commencer un.",
     "deleteTitle": "Supprimer ce chat ?",
     "deleteBody": "« {{title}} » et ses réponses seront supprimés. Cette action est irréversible.",
     "deleteConfirm": "Supprimer le chat"

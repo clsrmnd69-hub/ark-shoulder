@@ -122,7 +122,7 @@
     "infoLabel": "die Gesprächspunkte",
     "newNote": "Neue Notiz",
     "loadFailed": "Die Gesprächspunkte konnten nicht geladen werden: {{error}}",
-    "none": "Noch keine Gesprächspunkte. Klicken Sie auf Neue Notiz, um einen zu schreiben.",
+    "none": "Noch keine Notizen. Schreiben Sie auf, was Sie im Meeting sagen möchten: Während des Anrufs haben Sie es vor Augen.",
     "notes": "Notizen",
     "noun": "Notizen",
     "kind": "Notiz",
@@ -131,7 +131,8 @@
     "duplicate": "Duplizieren",
     "delete": "Löschen",
     "actionsFor": "Aktionen für {{title}}",
-    "aiContext": "KI-Kontext"
+    "aiContext": "KI-Kontext",
+    "writeFirst": "Notiz schreiben"
   },
   "toolbar": {
     "label": "Textformatierung",

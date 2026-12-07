@@ -122,7 +122,7 @@
     "infoLabel": "talking points",
     "newNote": "New note",
     "loadFailed": "Talking points did not load: {{error}}",
-    "none": "No talking points yet. Press New note to write one.",
+    "none": "No notes yet. Write down what you want to say in the meeting: you will have it in front of you during the call.",
     "notes": "Notes",
     "noun": "notes",
     "kind": "Note",
@@ -131,7 +131,8 @@
     "duplicate": "Duplicate",
     "delete": "Delete",
     "actionsFor": "Actions for {{title}}",
-    "aiContext": "AI context"
+    "aiContext": "AI context",
+    "writeFirst": "Write a note"
   },
   "toolbar": {
     "label": "Text formatting",

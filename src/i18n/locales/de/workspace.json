@@ -165,12 +165,13 @@
     "info": "Wie die KI in diesem Arbeitsbereich arbeiten soll: wer die Beteiligten sind, worauf sie sich konzentrieren soll, wie sie antwortet. Die KI liest sie vor jeder Antwort hier.",
     "infoLabel": "die Anweisungen",
     "edit": "Anweisungen bearbeiten",
-    "none": "Schreiben Sie, wie Sie die Antworten möchten, zum Beispiel: „Antworte kurz, in einfachem Deutsch“.",
+    "none": "Noch keine Anweisungen. Schreiben Sie, wie Sie die Antworten möchten, zum Beispiel: „Antworte kurz, in einfachem Deutsch“.",
     "description": "Wie die KI in diesem Arbeitsbereich arbeiten soll.",
     "tokens": "Etwa {{n}} Tokens",
     "saving": "Wird gespeichert",
     "fieldLabel": "Anweisungen für die KI",
-    "placeholder": "Wer die Beteiligten sind, worauf sie sich konzentrieren soll, wie sie antwortet."
+    "placeholder": "Wer die Beteiligten sind, worauf sie sich konzentrieren soll, wie sie antwortet.",
+    "write": "Anweisungen schreiben"
   },
   "panel": {
     "items": "Einträge",
@@ -360,11 +361,11 @@
     "deleteAll": "Alle Meetings löschen",
     "filterShort": "Filter",
     "loadFailed": "Die Meetings konnten nicht geladen werden: {{error}}",
-    "noneMatchAll": "Kein Meeting passt dazu.",
-    "noneMatchHere": "Nichts in {{name}} passt dazu. Versuchen Sie es mit „Überall“.",
+    "noneMatchAll": "Kein Meeting für „{{query}}“ gefunden. Versuchen Sie ein anderes Wort.",
+    "noneMatchHere": "In {{name}} wurde kein Meeting für „{{query}}“ gefunden.",
     "noneForFilter": "Kein Meeting passt zu diesem Filter.",
     "noneYet": "Noch keine Meetings in {{name}}",
-    "startOne": "Starten Sie eines, und es wird hier aufbewahrt.",
+    "startOne": "Wenn Sie ein Meeting aufnehmen, finden Sie es in dieser Liste.",
     "showMore": "Mehr anzeigen",
     "deleteTitleAll": "Diese Meetings löschen?",
     "deleteTitleHere": "Alle Meetings in {{name}} löschen?",
@@ -379,7 +380,9 @@
     "summaryStarted": "Die Zusammenfassung wird geschrieben. Sie wird beim Meeting gespeichert.",
     "summaryFailed": "Die Zusammenfassung konnte nicht geschrieben werden: {{error}}",
     "addRecordingShort": "Aufnahme",
-    "showFilter": "Zeigen: {{filter}}"
+    "showFilter": "Zeigen: {{filter}}",
+    "searchEverywhere": "In allen Arbeitsbereichen suchen",
+    "nothingToSearch": "Sie haben noch kein Meeting aufgenommen, daher gibt es noch nichts zu durchsuchen."
   },
   "chip": {
     "noticeHome": "Antworten nutzen ab jetzt {{name}}. Was bereits gesagt wurde, bleibt in diesem Gespräch.",
@@ -507,7 +510,7 @@
     "expandHelp": "Den vollen Kopfbereich anzeigen",
     "expand": "Kopfbereich ausklappen",
     "waveHelp": "Jeder Balken ist ein Meeting, so lang, wie es dauerte.",
-    "noMeetings": "Noch keine Meetings. Jedes, das Sie hier abhalten, wird zu einem Balken.",
+    "noMeetings": "Sie haben in diesem Arbeitsbereich noch kein Meeting aufgenommen. Wenn ein Anruf oder ein Treffen beginnt, klicken Sie auf Meeting starten: ARK Shoulder hört zu und schreibt mit, was gesagt wird.",
     "unavailable": "Arbeitsbereiche sind gerade nicht verfügbar. Alles ist in Allgemein, und ARK Shoulder funktioniert wie zuvor.",
     "startHint": "{{mode}}, {{scenario}}",
     "customScenario": "eigenes Szenario",

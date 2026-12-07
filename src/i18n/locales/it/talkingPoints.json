@@ -124,7 +124,7 @@
     "infoLabel": "punti da toccare",
     "newNote": "Nuova nota",
     "loadFailed": "I punti da toccare non si sono caricati: {{error}}",
-    "none": "Nessun punto da toccare. Premi Nuova nota per scriverne uno.",
+    "none": "Ancora nessuna nota. Scrivi le cose da dire in riunione: durante la chiamata le avrai sott'occhio.",
     "notes": "Note",
     "noun": "note",
     "kind": "Nota",
@@ -133,7 +133,8 @@
     "duplicate": "Duplica",
     "delete": "Elimina",
     "actionsFor": "Azioni per {{title}}",
-    "aiContext": "Contesto per l'AI"
+    "aiContext": "Contesto per l'AI",
+    "writeFirst": "Scrivi una nota"
   },
   "toolbar": {
     "label": "Formattazione del testo",

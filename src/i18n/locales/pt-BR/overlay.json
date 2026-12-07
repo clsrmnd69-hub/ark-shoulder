@@ -7,7 +7,7 @@
     "historyLabel_many": "Histórico, {{count}} de respostas",
     "historyLabel_other": "Histórico, {{count}} respostas",
     "history": "Histórico ·",
-    "emptyHint": "Pressione <k>{{key}}</k> para obter ajuda da IA",
+    "emptyHint": "Para ajuda, pressione <k>{{key}}</k> ou um dos botões do Assistente",
     "typeset": {
       "title": "Respostas do assistente",
       "smaller": "Texto da IA menor",
@@ -499,8 +499,8 @@
     "dismissHelp": "Fecha este cartão. A pergunta fica no nome do falante."
   },
   "transcriptPanel": {
-    "capturing": "Capturando áudio",
-    "capturingHint": "A fala aparecerá conforme for detectada",
+    "capturing": "Ouvindo",
+    "capturingHint": "Assim que alguém falar, o que disser aparece aqui. As barras abaixo se mexem quando chega som.",
     "empty": "Inicie uma reunião para ver a transcrição",
     "searchPlaceholder": "Pesquisar na transcrição…",
     "search": "Pesquisar na transcrição",

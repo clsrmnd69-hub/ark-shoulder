@@ -173,12 +173,13 @@
     "info": "Como a IA deve trabalhar neste espaço de trabalho: quem são as pessoas, no que focar, como responder. Ela as lê antes de toda resposta aqui.",
     "infoLabel": "as instruções",
     "edit": "Editar instruções",
-    "none": "Escreva como você quer as respostas, por exemplo: \"Responda de forma curta, em português\".",
+    "none": "Nenhuma instrução ainda. Escreva como você quer as respostas, por exemplo: \"Responda de forma curta, em português\".",
     "description": "Como a IA deve trabalhar neste espaço de trabalho.",
     "tokens": "Cerca de {{n}} tokens",
     "saving": "Salvando",
     "fieldLabel": "Instruções para a IA",
-    "placeholder": "Quem são as pessoas, no que focar, como responder."
+    "placeholder": "Quem são as pessoas, no que focar, como responder.",
+    "write": "Escrever instruções"
   },
   "panel": {
     "items": "itens",
@@ -375,11 +376,11 @@
     "deleteAll": "Excluir todas as reuniões",
     "filterShort": "Filtrar",
     "loadFailed": "Não foi possível carregar as reuniões: {{error}}",
-    "noneMatchAll": "Nenhuma reunião corresponde.",
-    "noneMatchHere": "Nada em {{name}} corresponde. Tente Em todo lugar.",
+    "noneMatchAll": "Nenhuma reunião encontrada para \"{{query}}\". Tente outra palavra.",
+    "noneMatchHere": "Nenhuma reunião em {{name}} encontrada para \"{{query}}\".",
     "noneForFilter": "Nenhuma reunião corresponde a este filtro.",
     "noneYet": "Ainda não há reuniões em {{name}}",
-    "startOne": "Inicie uma e ela fica guardada aqui.",
+    "startOne": "Quando você gravar uma reunião, ela aparece nesta lista.",
     "showMore": "Mostrar mais",
     "deleteTitleAll": "Excluir estas reuniões?",
     "deleteTitleHere": "Excluir todas as reuniões em {{name}}?",
@@ -396,7 +397,9 @@
     "summaryStarted": "Escrevendo o resumo. Ele é salvo com a reunião.",
     "summaryFailed": "Não foi possível escrever o resumo: {{error}}",
     "addRecordingShort": "Gravação",
-    "showFilter": "Mostrar: {{filter}}"
+    "showFilter": "Mostrar: {{filter}}",
+    "searchEverywhere": "Buscar em todos os espaços",
+    "nothingToSearch": "Você ainda não gravou nenhuma reunião, então por enquanto não há nada para buscar."
   },
   "chip": {
     "noticeHome": "As respostas passam a usar {{name}} a partir de agora. O que já foi dito fica nesta chamada.",
@@ -527,7 +530,7 @@
     "expandHelp": "Mostrar o cabeçalho completo",
     "expand": "Expandir o cabeçalho",
     "waveHelp": "Cada barra é uma reunião, com a duração que ela teve.",
-    "noMeetings": "Ainda não há reuniões. Cada uma que você fizer aqui vira uma barra.",
+    "noMeetings": "Você ainda não gravou reuniões neste espaço. Quando começar uma chamada ou um encontro, clique em Iniciar reunião: o ARK Shoulder ouve e escreve o que é dito.",
     "unavailable": "Os espaços de trabalho não estão disponíveis no momento. Tudo está em Geral, e o ARK Shoulder funciona como antes.",
     "startHint": "{{mode}}, {{scenario}}",
     "customScenario": "cenário personalizado",

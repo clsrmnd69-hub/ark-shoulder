@@ -173,12 +173,13 @@
     "info": "Comment l'IA doit travailler dans cet espace de travail : qui sont les personnes, sur quoi se concentrer, comment répondre. Elle les lit avant chaque réponse ici.",
     "infoLabel": "les instructions",
     "edit": "Modifier les instructions",
-    "none": "Écrivez comment vous voulez les réponses, par exemple : « Réponds brièvement, en français simple ».",
+    "none": "Aucune instruction pour l'instant. Écrivez comment vous voulez les réponses, par exemple : « Réponds brièvement, en français simple ».",
     "description": "Comment l'IA doit travailler dans cet espace de travail.",
     "tokens": "Environ {{n}} jetons",
     "saving": "Enregistrement",
     "fieldLabel": "Instructions pour l'IA",
-    "placeholder": "Qui sont les personnes, sur quoi se concentrer, comment répondre."
+    "placeholder": "Qui sont les personnes, sur quoi se concentrer, comment répondre.",
+    "write": "Écrire les instructions"
   },
   "panel": {
     "items": "éléments",
@@ -375,11 +376,11 @@
     "deleteAll": "Supprimer toutes les réunions",
     "filterShort": "Filtrer",
     "loadFailed": "Impossible de charger les réunions : {{error}}",
-    "noneMatchAll": "Aucune réunion ne correspond.",
-    "noneMatchHere": "Rien dans {{name}} ne correspond. Essayez Partout.",
+    "noneMatchAll": "Aucune réunion trouvée pour « {{query}} ». Essayez un autre mot.",
+    "noneMatchHere": "Aucune réunion trouvée dans {{name}} pour « {{query}} ».",
     "noneForFilter": "Aucune réunion ne correspond à ce filtre.",
     "noneYet": "Aucune réunion dans {{name}} pour le moment",
-    "startOne": "Démarrez-en une et elle sera conservée ici.",
+    "startOne": "Quand vous enregistrez une réunion, vous la retrouvez dans cette liste.",
     "showMore": "Afficher plus",
     "deleteTitleAll": "Supprimer ces réunions ?",
     "deleteTitleHere": "Supprimer toutes les réunions de {{name}} ?",
@@ -396,7 +397,9 @@
     "summaryStarted": "Rédaction du résumé en cours. Il est enregistré avec la réunion.",
     "summaryFailed": "Impossible de rédiger le résumé : {{error}}",
     "addRecordingShort": "Enregistrement",
-    "showFilter": "Afficher : {{filter}}"
+    "showFilter": "Afficher : {{filter}}",
+    "searchEverywhere": "Chercher dans tous les espaces",
+    "nothingToSearch": "Vous n'avez encore enregistré aucune réunion : il n'y a donc rien à chercher pour l'instant."
   },
   "chip": {
     "noticeHome": "Les réponses utilisent désormais {{name}}. Ce qui a déjà été dit reste dans cet appel.",
@@ -527,7 +530,7 @@
     "expandHelp": "Afficher l'en-tête complet",
     "expand": "Développer l'en-tête",
     "waveHelp": "Chaque barre représente une réunion, selon sa durée.",
-    "noMeetings": "Aucune réunion pour le moment. Chaque réunion tenue ici devient une barre.",
+    "noMeetings": "Vous n'avez encore enregistré aucune réunion dans cet espace. Quand un appel ou une réunion commence, cliquez sur Démarrer la réunion : ARK Shoulder écoute et écrit ce qui se dit.",
     "unavailable": "Les espaces de travail ne sont pas disponibles pour le moment. Tout est dans Général et ARK Shoulder fonctionne comme avant.",
     "startHint": "{{mode}}, {{scenario}}",
     "customScenario": "scénario personnalisé",

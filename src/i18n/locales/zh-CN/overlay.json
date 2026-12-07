@@ -5,7 +5,7 @@
     "contentLabel": "AI 回答内容",
     "historyLabel_other": "历史记录，{{count}} 条回答",
     "history": "历史记录 ·",
-    "emptyHint": "按 <k>{{key}}</k> 获取 AI 协助",
+    "emptyHint": "需要帮助时，按 <k>{{key}}</k> 或点击助手的任一按钮",
     "typeset": {
       "title": "助手的回答",
       "smaller": "缩小 AI 文本",
@@ -487,8 +487,8 @@
     "dismissHelp": "关闭此卡片。问题会保留在说话人的名称上。"
   },
   "transcriptPanel": {
-    "capturing": "正在采集音频",
-    "capturingHint": "检测到语音后会显示在这里",
+    "capturing": "正在聆听",
+    "capturingHint": "有人说话时，内容会显示在这里。收到声音时，下方的条会跳动。",
     "empty": "开始一场会议即可查看转录文本",
     "searchPlaceholder": "搜索转录文本…",
     "search": "搜索转录文本",

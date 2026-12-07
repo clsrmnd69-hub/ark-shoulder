@@ -29,6 +29,7 @@ import { useT } from "../i18n";
 import { revealSelection, selectedLinesLabel } from "../lib/transcriptSelection";
 import { SourceActivityLines, SourceNotices } from "../sources/SourceActivityLines";
 import { TruncatedText } from "../ui/TruncatedText";
+import { localizeKeys } from "../lib/shortcutLabel";
 
 /** "current", "resp-<id>" (a history answer) or "pinned-<id>". */
 type TabId = "current" | `resp-${string}` | `pinned-${string}`;
@@ -291,13 +292,13 @@ export function AIResponsePanel({ short = false }: { short?: boolean } = {}) {
         {/* Empty state */}
         {activeTab === "current" && !inFlight && !currentContent && (
           <div className="flex h-full flex-col items-center justify-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary/30" />
-            <p className="text-xs text-muted-foreground/50">
+            <Sparkles className="h-5 w-5 text-primary/60" aria-hidden="true" />
+            <p className="ui-body max-w-sm px-6 text-center text-muted-foreground">
               <Trans
                 i18nKey="aiResponse.emptyHint"
                 ns="overlay"
-                values={{ key: assistKey }}
-                components={{ k: <kbd className="mx-0.5 rounded border border-border/30 bg-secondary/30 px-1.5 py-0.5 font-mono text-meta text-foreground/70" /> }}
+                values={{ key: localizeKeys(assistKey) }}
+                components={{ k: <kbd className="mx-0.5 rounded border border-border bg-secondary px-1.5 py-0.5 font-sans font-medium text-foreground" /> }}
               />
             </p>
           </div>

@@ -13,7 +13,9 @@
     "lastAsked": "O que {{name}} me pediu por último?",
     "cameUp": "O que surgiu em \"{{title}}\" que eu não acompanhei?",
     "tryAsking": "Experimente perguntar",
-    "heading": "Faça uma pergunta sobre suas reuniões e documentos"
+    "heading": "Faça uma pergunta sobre suas reuniões e documentos",
+    "headingBare": "Faça uma pergunta à IA",
+    "bareHint": "Ainda não há reuniões nem documentos aqui. Depois da sua primeira reunião, você poderá perguntar o que foi dito e o que falta fazer."
   },
   "announcer": {
     "answering": "Respondendo",
@@ -139,7 +141,8 @@
     "askMore": "O {{provider}} lê uma parte das suas reuniões e arquivos para responder, e pode procurar mais sozinho. Ele não consegue abrir pastas nem usar ferramentas.",
     "smallWindow": "A janela deste modelo é pequena ({{window}} tokens), então as respostas veem menos do seu material.",
     "depthHint": "{{depth}}: {{text}}",
-    "almostFull": "Chat quase cheio"
+    "almostFull": "Chat quase cheio",
+    "placeholderBare": "Escreva sua pergunta aqui"
   },
   "approval": {
     "needsAnswer": "Precisa da sua resposta",
@@ -183,7 +186,7 @@
     "deleteName": "Excluir chat",
     "writing": "Escrevendo uma resposta",
     "noMatch": "Nenhum chat corresponde.",
-    "none": "Nenhum chat ainda.",
+    "none": "Nenhum chat ainda. Escreva uma pergunta abaixo para começar um.",
     "deleteTitle": "Excluir este chat?",
     "deleteBody": "\"{{title}}\" e as respostas dele serão excluídos. Isso não pode ser desfeito.",
     "deleteConfirm": "Excluir chat"

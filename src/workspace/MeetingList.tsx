@@ -185,6 +185,9 @@ export function MeetingList({
   const deleteTargetCount = everywhere ? meetings.length : workspace.meeting_count || total;
   const countText = hasMore ? t("meetings.countSoFar", { count: shown.length }) : t("meetings.count", { count: shown.length });
   const emptyForFilter = filter !== "all" && meetings.length > 0;
+  // First use: no meeting anywhere yet, so a search has nothing to look in (said plainly instead of "no match").
+  const nothingRecorded = workspace.meeting_count === 0 && workspaces.length > 0 && workspaces.every((w) => w.meeting_count === 0);
+  const searchQuery = query.trim();
 
   return (
     <section aria-label={t("meetings.label")} className="flex min-h-0 flex-1 flex-col">
@@ -278,14 +281,27 @@ export function MeetingList({
           activeMeetingId={activeMeeting?.id ?? null}
           workspaces={everywhere ? workspaces : undefined}
           empty={
-            query ? (
-              <p className="ui-body text-muted-foreground">{everywhere ? t("meetings.noneMatchAll") : t("meetings.noneMatchHere", { name: workspaceName })}</p>
+            query && nothingRecorded ? (
+              <>
+                <p className="ui-body text-foreground">{t("meetings.nothingToSearch")}</p>
+                <p className="ui-body mt-1 text-muted-foreground">{t("meetings.startOne")}</p>
+              </>
+            ) : query && everywhere ? (
+              <p className="ui-body text-muted-foreground">{t("meetings.noneMatchAll", { query: searchQuery })}</p>
+            ) : query ? (
+              <>
+                <p className="ui-body text-muted-foreground">{t("meetings.noneMatchHere", { name: workspaceName, query: searchQuery })}</p>
+                <Button size="sm" onClick={() => setScope("everywhere")} className="mt-2">
+                  <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t("meetings.searchEverywhere")}
+                </Button>
+              </>
             ) : emptyForFilter ? (
               <p className="ui-body text-muted-foreground">{t("meetings.noneForFilter")}</p>
             ) : (
               <>
                 <p className="ui-section text-foreground">{t("meetings.noneYet", { name: workspaceName })}</p>
-                <p className="ui-meta mt-1 text-muted-foreground">{t("meetings.startOne")}</p>
+                <p className="ui-body mt-1 text-muted-foreground">{t("meetings.startOne")}</p>
               </>
             )
           }

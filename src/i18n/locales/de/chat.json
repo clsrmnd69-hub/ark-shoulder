@@ -13,7 +13,9 @@
     "lastAsked": "Worum hat {{name}} mich zuletzt gebeten?",
     "cameUp": "Welche Punkte aus „{{title}}“ habe ich noch nicht weiterverfolgt?",
     "tryAsking": "Beispielfragen",
-    "heading": "Stellen Sie eine Frage zu Ihren Besprechungen und Dokumenten"
+    "heading": "Stellen Sie eine Frage zu Ihren Besprechungen und Dokumenten",
+    "headingBare": "Stellen Sie der KI eine Frage",
+    "bareHint": "Hier gibt es noch keine Meetings und keine Dokumente. Nach Ihrem ersten Meeting können Sie fragen, was gesagt wurde und was noch zu tun ist."
   },
   "announcer": {
     "answering": "Antwortet",
@@ -130,7 +132,8 @@
     "askMore": "{{provider}} liest zum Antworten einen Teil Ihrer Meetings und Dateien und kann selbst weiter nachschauen. Ordner öffnen oder Werkzeuge verwenden kann es nicht.",
     "smallWindow": "Das Fenster dieses Modells ist klein ({{window}} Tokens), daher sehen Antworten weniger von Ihrem Material.",
     "depthHint": "{{depth}}: {{text}}",
-    "almostFull": "Chat fast voll"
+    "almostFull": "Chat fast voll",
+    "placeholderBare": "Schreiben Sie hier Ihre Frage"
   },
   "approval": {
     "needsAnswer": "Braucht Ihre Antwort",
@@ -173,7 +176,7 @@
     "deleteName": "Chat löschen",
     "writing": "Eine Antwort wird geschrieben",
     "noMatch": "Kein Chat passt.",
-    "none": "Noch keine Chats.",
+    "none": "Noch keine Chats. Schreiben Sie unten eine Frage, um einen zu beginnen.",
     "deleteTitle": "Diesen Chat löschen?",
     "deleteBody": "„{{title}}“ und seine Antworten werden gelöscht. Das kann nicht rückgängig gemacht werden.",
     "deleteConfirm": "Chat löschen"

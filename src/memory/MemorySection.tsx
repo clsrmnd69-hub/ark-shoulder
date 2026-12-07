@@ -9,7 +9,7 @@ import { useWorkspaceStore } from "../stores/workspaceStore";
 import type { MemoryKind } from "../lib/types";
 import { fieldClass, hintClass } from "../workspace/styles";
 import { PanelAction, PanelSection } from "../workspace/PanelSection";
-import { KindTile, PanelEmpty, PanelList, PanelRow, ShowAllDialog } from "../workspace/PanelRow";
+import { KindTile, PanelEmpty, PanelEmptyAction, PanelList, PanelRow, ShowAllDialog } from "../workspace/PanelRow";
 import { cn } from "../lib/utils";
 import { onMemoryChanged } from "../lib/events";
 import { MEMORY_KINDS, unsupportedText, useMemoryStore, type MemoryRow } from "./memoryStore";
@@ -517,7 +517,12 @@ export function MemorySection({ workspaceId }: { workspaceId: string }) {
         </p>
       )}
 
-      {savedCount === 0 && suggested.length === 0 && !suggest && !loadError && <PanelEmpty>{t("memory.section.empty")}</PanelEmpty>}
+      {savedCount === 0 && suggested.length === 0 && !suggest && !loadError && (
+        <>
+          <PanelEmpty>{t("memory.section.empty")}</PanelEmpty>
+          <PanelEmptyAction label={t("memory.section.addFirst")} icon={Plus} onClick={() => setDialog({ id: null, mode: "add" })} />
+        </>
+      )}
       {savedCount > 0 && (
         <PanelList label={t("memory.section.listLabel")} noun={t("memory.section.listNoun")} count={savedCount} onShowAll={() => setShowAll(true)}>
           {saved.map((m) => row(m, false))}

@@ -229,7 +229,7 @@
       "saveAllReviewed": "Salvar todas as revisadas",
       "saveAllReviewedCount": "Salvar todas as revisadas ({{count}})",
       "loadFailed": "Não foi possível carregar a memória: {{error}}",
-      "empty": "Nada lembrado ainda.",
+      "empty": "Ainda vazia. Adicione você mesmo o que lembrar, ou ative abaixo as sugestões depois de cada reunião.",
       "listLabel": "Itens da memória",
       "listNoun": "itens da memória",
       "suggestAfterMeetings": "Sugerir após as reuniões",
@@ -244,7 +244,8 @@
       "forgetConfirm": "Esquecer",
       "forgetKeep": "Manter",
       "showAllTitle": "Memória",
-      "showAllNoun": "memória"
+      "showAllNoun": "memória",
+      "addFirst": "Adicionar algo para lembrar"
     },
     "model": {
       "dialogTitle": "Modelo para sugestões de memória",

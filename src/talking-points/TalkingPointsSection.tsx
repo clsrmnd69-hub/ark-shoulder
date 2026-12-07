@@ -8,7 +8,7 @@ import { ListChecks, Plus, StickyNote } from "lucide-react";
 import { useTalkingPointsStore } from "../stores/talkingPointsStore";
 import { ConfirmDialog, type MenuItemSpec } from "../ui";
 import { PanelAction, PanelSection } from "../workspace/PanelSection";
-import { PanelEmpty, PanelList, PanelRow, ShowAllDialog } from "../workspace/PanelRow";
+import { PanelEmpty, PanelEmptyAction, PanelList, PanelRow, ShowAllDialog } from "../workspace/PanelRow";
 import type { KindLook } from "../workspace/libraryKinds";
 import type { TalkingPoint } from "../lib/types";
 import { countWords } from "./doc/model";
@@ -91,7 +91,12 @@ export function TalkingPointsSection({ workspaceId }: { workspaceId: string }) {
           {t("section.loadFailed", { error: loadError })}
         </p>
       )}
-      {notes && list.length === 0 && <PanelEmpty>{t("section.none")}</PanelEmpty>}
+      {notes && list.length === 0 && (
+        <>
+          <PanelEmpty>{t("section.none")}</PanelEmpty>
+          <PanelEmptyAction label={t("section.writeFirst")} icon={Plus} onClick={() => void create()} />
+        </>
+      )}
       {list.length > 0 && (
         <PanelList label={t("section.notes")} noun={t("section.noun")} count={list.length} onShowAll={() => setShowAll(true)}>
           {list.map((n) => row(n, false))}

@@ -6,7 +6,7 @@
     "historyLabel_one": "History, {{count}} answer",
     "historyLabel_other": "History, {{count}} answers",
     "history": "History ·",
-    "emptyHint": "Press <k>{{key}}</k> for AI assistance",
+    "emptyHint": "For help, press <k>{{key}}</k> or one of the Assistant's buttons",
     "typeset": {
       "title": "Assistant's answers",
       "smaller": "Smaller AI text",
@@ -493,8 +493,8 @@
     "dismissHelp": "Closes this card. The question stays on the speaker's name."
   },
   "transcriptPanel": {
-    "capturing": "Capturing audio",
-    "capturingHint": "Speech will appear as it's detected",
+    "capturing": "Listening",
+    "capturingHint": "As soon as someone speaks, what they say appears here. The bars below move when sound comes in.",
     "empty": "Start a meeting to see the transcript",
     "searchPlaceholder": "Search transcript…",
     "search": "Search transcript",

@@ -5,7 +5,7 @@
     "contentLabel": "AI回答の内容",
     "historyLabel_other": "履歴、回答{{count}}件",
     "history": "履歴 ·",
-    "emptyHint": "AIのサポートを使うには<k>{{key}}</k>を押します",
+    "emptyHint": "サポートが必要なときは <k>{{key}}</k> か、アシスタントのボタンを押してください",
     "typeset": {
       "title": "アシスタントの回答",
       "smaller": "AIテキストを小さくする",
@@ -487,8 +487,8 @@
     "dismissHelp": "このカードを閉じます。質問は話者の名前に残ります。"
   },
   "transcriptPanel": {
-    "capturing": "音声を取得しています",
-    "capturingHint": "音声が検出されると、文字がここに表示されます",
+    "capturing": "聞き取り中",
+    "capturingHint": "だれかが話すと、その内容がここに表示されます。音が届くと下のバーが動きます。",
     "empty": "会議を開始すると、文字起こしが表示されます",
     "searchPlaceholder": "文字起こしを検索…",
     "search": "文字起こしを検索",

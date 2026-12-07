@@ -56,14 +56,34 @@ export function useExamples(workspaceId: string): string[] {
   return examples;
 }
 
+/**
+ * True when the AI has nothing of this workspace to read yet: no meeting and nothing in the Library (nor in General's,
+ * when the workspace takes it in). The start screen then does not offer questions about meetings that do not exist.
+ */
+export function workspaceIsBare(
+  workspace: WorkspaceSummary | null,
+  workspaces: WorkspaceSummary[],
+  itemCount: number | null | undefined,
+): boolean {
+  if (!workspace) return false;
+  const items = typeof itemCount === "number" ? itemCount : workspace.item_count;
+  if (workspace.meeting_count > 0 || items > 0) return false;
+  if (!workspace.include_general || workspace.keep_separate) return true;
+  const general = workspaces.find((w) => w.is_default && w.id !== workspace.id);
+  return !general || (general.meeting_count === 0 && general.item_count === 0);
+}
+
 /** The empty chat: the workspace's name and voiceprint, quietly. The composer below is the focus. */
-export function StartHeading({ workspace }: { workspace: WorkspaceSummary | null; }) {
+export function StartHeading({ workspace, bare = false }: { workspace: WorkspaceSummary | null; bare?: boolean }) {
   const t = useT("chat");
   return (
-    <div className={`${COLUMN} flex items-center gap-2.5 px-0 pb-4`}>
-      {workspace && <VoiceprintMark id={workspace.id} hue={workspace.color} size={18} />}
-      {/* What to do here, in words: the workspace's name is already the page title. */}
-      <h2 className="ui-section text-foreground">{t("start.heading")}</h2>
+    <div className={`${COLUMN} px-0 pb-4`}>
+      <div className="flex items-center gap-2.5">
+        {workspace && <VoiceprintMark id={workspace.id} hue={workspace.color} size={18} />}
+        {/* What to do here, in words: the workspace's name is already the page title. */}
+        <h2 className="ui-section text-foreground">{bare ? t("start.headingBare") : t("start.heading")}</h2>
+      </div>
+      {bare && <p className="ui-body mt-1.5 text-muted-foreground">{t("start.bareHint")}</p>}
     </div>
   );
 }

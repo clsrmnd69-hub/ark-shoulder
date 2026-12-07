@@ -146,8 +146,10 @@ describe("talking points on the shared section", () => {
   it("says there are no talking points yet in one line, with the help behind the i", async () => {
     mockBackend({ list_talking_points: [] });
     render(<TalkingPointsSection workspaceId="acme" />);
-    expect(await screen.findByText("No talking points yet. Press New note to write one.")).toBeInTheDocument();
+    expect(await screen.findByText("No notes yet. Write down what you want to say in the meeting: you will have it in front of you during the call.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "About talking points" })).toBeInTheDocument();
+    // The first step is written out, not only the small + in the header.
+    expect(screen.getByRole("button", { name: "Write a note" })).toBeInTheDocument();
   });
 
   it("keeps a long list to a fixed height with Show all and a search", async () => {

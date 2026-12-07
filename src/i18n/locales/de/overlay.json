@@ -6,7 +6,7 @@
     "historyLabel_one": "Verlauf, {{count}} Antwort",
     "historyLabel_other": "Verlauf, {{count}} Antworten",
     "history": "Verlauf ·",
-    "emptyHint": "Drücken Sie <k>{{key}}</k> für KI-Hilfe",
+    "emptyHint": "Für Hilfe drücken Sie <k>{{key}}</k> oder eine der Schaltflächen des Assistenten",
     "typeset": {
       "title": "Antworten des Assistenten",
       "smaller": "Kleinerer KI-Text",
@@ -493,8 +493,8 @@
     "dismissHelp": "Schließt diese Karte. Die Frage bleibt am Namen des Sprechers."
   },
   "transcriptPanel": {
-    "capturing": "Audio wird aufgenommen",
-    "capturingHint": "Sprache erscheint, sobald sie erkannt wird",
+    "capturing": "Hört zu",
+    "capturingHint": "Sobald jemand spricht, erscheint hier, was gesagt wird. Die Balken unten bewegen sich, wenn Ton ankommt.",
     "empty": "Starten Sie ein Meeting, um das Transkript zu sehen",
     "searchPlaceholder": "Transkript durchsuchen…",
     "search": "Transkript durchsuchen",

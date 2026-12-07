@@ -7,7 +7,7 @@
     "historyLabel_other": "Cronologia, {{count}} risposte",
     "historyLabel_many": "Cronologia, {{count}} risposte",
     "history": "Cronologia ·",
-    "emptyHint": "Premi <k>{{key}}</k> per farti aiutare",
+    "emptyHint": "Per un aiuto premi <k>{{key}}</k> oppure uno dei pulsanti dell'Assistente",
     "typeset": {
       "title": "Risposte dell'assistente",
       "smaller": "Testo più piccolo",
@@ -499,8 +499,8 @@
     "dismissHelp": "Chiude questa scheda. La domanda resta sul nome della voce."
   },
   "transcriptPanel": {
-    "capturing": "Ascolto dell'audio",
-    "capturingHint": "Le parole compaiono appena vengono sentite",
+    "capturing": "Sto ascoltando",
+    "capturingHint": "Appena qualcuno parla, qui compare quello che dice. Le barre qui sotto si muovono quando arriva il suono.",
     "empty": "Avvia una riunione per vedere la trascrizione",
     "searchPlaceholder": "Cerca nella trascrizione…",
     "search": "Cerca nella trascrizione",

@@ -9,6 +9,8 @@
 //                             (meetings sent as summaries, transcripts searched) / a chat whose whole workspace fits (meetings whole)
 //   &them=pc|app|auto|mic     what Them listens to (Settings > Audio): sound from this PC, Chrome, the call app, a microphone
 //   &you=mic2                 You on the USB microphone instead of the default one
+//   &fresh=1                  first use: no meetings, only an empty General workspace, no chats, no statistics,
+//                             no documents, no calendar (overrides &ctx and &star)
 //   window.__nexqEmit(event, payload)   deliver a Tauri event to the page's listeners
 
 type Json = Record<string, unknown>;
@@ -240,7 +242,68 @@ function meetingsOf(id: string, ctx: CtxMode | null): StubMeeting[] {
   return [];
 }
 
-function handler(cmd: string, args: Json, state: { store: Record<string, unknown>; star: boolean; ctx: CtxMode | null }): unknown {
+/** `&fresh=1`: the statistics of someone who has not recorded anything yet (every figure zero, no days). */
+function freshStatsReport(scope: string, period: string) {
+  const zeroWeeks = statsWeeks().map((w) => ({ ...w, seconds: 0, meetings: 0 }));
+  return {
+    scope, period, period_start: periodStart(period), today: localDay(new Date()),
+    meetings: 0, seconds: 0, weeks: zeroWeeks, heatmap_from: mondayOf(52), days: [],
+    talk: { you_words: 0, them_words: 0, other_words: 0 },
+    pace: [], pace_wpm: null, follow: { done: 0, open: 0 }, recordings: { count: 0, bytes: 0 },
+    them_pace: [], them_pace_wpm: null, talk_weeks: [],
+    turns: { you_turns: 0, them_turns: 0, you_avg_seconds: 0, them_avg_seconds: 0, longest_you: null },
+    when: [],
+    length: { avg_seconds: 0, median_seconds: 0, longest_seconds: 0, longest_meeting_id: null, buckets: { under_15: 0, from_15_to_30: 0, from_30_to_60: 0, over_60: 0 } },
+    kinds: { online: 0, in_person: 0, imported: 0 },
+  };
+}
+
+/** `&fresh=1`: what the backend answers on the first use; null for the commands it does not cover (the normal fixtures answer). */
+function freshHandler(cmd: string, args: Json, created: Json[]): { value: unknown } | null {
+  const general = { ...WORKSPACES[0], meeting_count: 0, chat_count: 0, item_count: 0, last_activity: null };
+  const detail = (w: Json) => ({ ...w, items: [], instructions: "", memory: [], suggest_memory: false });
+  switch (cmd) {
+    case "list_meetings":
+    case "search_meetings":
+      return { value: "[]" };
+    case "list_workspaces":
+      return { value: [general, ...created] };
+    case "get_workspace":
+      return { value: detail(created.find((w) => w.id === args.id) ?? general) };
+    case "create_workspace": {
+      // A new, empty workspace, kept for the rest of the page's life (so "a new workspace" can be photographed too).
+      const input = (args.input ?? {}) as Json;
+      const w = {
+        ...general, id: (input.id as string) ?? `new${created.length + 1}`, name: (input.name as string) || "Nuovo", icon: input.icon ?? null, color: input.color ?? null,
+        description: (input.description as string) ?? "", include_general: input.include_general === true, keep_separate: input.keep_separate === true,
+        default_scenario: input.default_scenario ?? null, is_default: false, sort: created.length + 1, created_at: Date.now(), updated_at: Date.now(),
+      };
+      created.push(w);
+      return { value: detail(w) };
+    }
+    case "list_workspace_chats":
+    case "list_workspace_messages":
+      return { value: [] };
+    case "list_workspace_meetings":
+      return { value: { meetings: [], total: 0 } };
+    case "get_next_calendar_event":
+      return { value: null };
+    case "get_calendar_status":
+      return { value: { feeds: [] } };
+    case "get_stats_line":
+      return { value: { meetings: 0, seconds: 0, open_items: 0, any: false, weeks: [] } };
+    case "get_meeting_stats":
+      return { value: freshStatsReport(args.scope as string, args.period as string) };
+    default:
+      return null;
+  }
+}
+
+function handler(cmd: string, args: Json, state: { store: Record<string, unknown>; star: boolean; ctx: CtxMode | null; fresh: boolean; created: Json[] }): unknown {
+  if (state.fresh) {
+    const fresh = freshHandler(cmd, args, state.created);
+    if (fresh) return fresh.value;
+  }
   switch (cmd) {
     case "plugin:store|load":
       return 1;
@@ -340,7 +403,7 @@ export function installSweepStub(): void {
   const params = new URLSearchParams(window.location.search);
   const label = params.get("label") ?? "launcher";
   const ctx = params.get("ctx");
-  const state = { store: { ...SWEEP_STORE } as Record<string, unknown>, star: params.get("star") === "1", ctx: (["empty", "folders", "note", "both", "chat", "chatfull"].includes(ctx ?? "") ? ctx : null) as CtxMode | null };
+  const state = { store: { ...SWEEP_STORE } as Record<string, unknown>, star: params.get("star") === "1", ctx: (["empty", "folders", "note", "both", "chat", "chatfull"].includes(ctx ?? "") ? ctx : null) as CtxMode | null, fresh: params.get("fresh") === "1", created: [] as Json[] };
   if (params.get("wizard") === "1") state.store.firstRunCompleted = false;
   const them = params.get("them");
   if (them || params.get("you")) {

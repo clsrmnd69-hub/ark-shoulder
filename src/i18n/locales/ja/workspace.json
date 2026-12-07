@@ -157,12 +157,13 @@
     "info": "このワークスペースで、AIがどう動くべきかです。人物が誰か、何に注力するか、どう回答するかを書きます。AIは、ここでの回答の前に必ずこれを読みます。",
     "infoLabel": "指示",
     "edit": "指示を編集",
-    "none": "回答の書き方を書いてください。例：「簡潔に、わかりやすい日本語で答えて」",
+    "none": "指示はまだありません。回答の書き方を書いてください。例：「簡潔に、わかりやすい日本語で答えて」",
     "description": "このワークスペースで、AIがどう動くべきかです。",
     "tokens": "約{{n}}トークン",
     "saving": "保存しています",
     "fieldLabel": "AIへの指示",
-    "placeholder": "人物が誰か、何に注力するか、どう回答するか。"
+    "placeholder": "人物が誰か、何に注力するか、どう回答するか。",
+    "write": "指示を書く"
   },
   "panel": {
     "items": "項目",
@@ -345,11 +346,11 @@
     "deleteAll": "すべての会議を削除",
     "filterShort": "絞り込み",
     "loadFailed": "会議を読み込めませんでした：{{error}}",
-    "noneMatchAll": "一致する会議はありません。",
-    "noneMatchHere": "{{name}}には、それに一致するものがありません。「すべての場所」をお試しください。",
+    "noneMatchAll": "「{{query}}」に一致する会議は見つかりませんでした。別の言葉でお試しください。",
+    "noneMatchHere": "{{name}}には「{{query}}」に一致する会議がありません。",
     "noneForFilter": "この絞り込みに一致する会議はありません。",
     "noneYet": "{{name}}には、まだ会議がありません",
-    "startOne": "会議を開始すると、ここに保存されます。",
+    "startOne": "会議を記録すると、この一覧に表示されます。",
     "showMore": "さらに表示",
     "deleteTitleAll": "これらの会議を削除しますか？",
     "deleteTitleHere": "{{name}}のすべての会議を削除しますか？",
@@ -362,7 +363,9 @@
     "summaryStarted": "要約を書いています。会議と一緒に保存されます。",
     "summaryFailed": "要約を書けませんでした：{{error}}",
     "addRecordingShort": "録音",
-    "showFilter": "表示: {{filter}}"
+    "showFilter": "表示: {{filter}}",
+    "searchEverywhere": "すべてのワークスペースで検索",
+    "nothingToSearch": "まだ会議を記録していないため、今は検索できるものがありません。"
   },
   "chip": {
     "noticeHome": "これ以降、回答では{{name}}が使われます。すでに話された内容は、この通話に残ります。",
@@ -487,7 +490,7 @@
     "expandHelp": "ヘッダー全体を表示",
     "expand": "ヘッダーを展開",
     "waveHelp": "各バーは1つの会議を表し、長さは会議の時間に対応します。",
-    "noMeetings": "会議はまだありません。ここで行った会議が、1本のバーになります。",
+    "noMeetings": "このワークスペースにはまだ記録した会議がありません。通話や打ち合わせが始まったら「会議を開始」を押してください。ARK Shoulder が聞き取り、話した内容を書き起こします。",
     "unavailable": "現在、ワークスペースを利用できません。すべてが「全般」にあり、ARK Shoulderはこれまでどおりに動作します。",
     "startHint": "{{mode}}、{{scenario}}",
     "customScenario": "カスタムシナリオ",
