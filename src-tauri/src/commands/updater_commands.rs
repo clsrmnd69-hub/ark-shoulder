@@ -70,6 +70,21 @@ pub struct PendingUpdate {
     pub info: UpdateInfo,
 }
 
+/// Updates stay off until the build names a real update address and signing key
+/// (`tauri.conf.json` ships a `.invalid` placeholder): until then no request goes out
+/// and the app reads as up to date.
+fn updates_configured(app: &AppHandle) -> bool {
+    let Some(conf) = app.config().plugins.0.get("updater") else { return false };
+    let key_ok = conf
+        .get("pubkey")
+        .and_then(|v| v.as_str())
+        .is_some_and(|k| !k.trim().is_empty() && !k.starts_with("SOSTITUIRE"));
+    let urls_ok = conf.get("endpoints").and_then(|v| v.as_array()).is_some_and(|list| {
+        !list.is_empty() && list.iter().all(|u| u.as_str().is_some_and(|s| !s.contains(".invalid")))
+    });
+    key_ok && urls_ok
+}
+
 /// The updater with the app's proxy setting (Settings → General → Network):
 /// `system` leaves its own default (environment and OS), `none` is direct, and
 /// `manual` goes through the typed proxy unless the update host is bypassed.
@@ -93,6 +108,9 @@ fn build_updater(app: &AppHandle, installer_arg: Option<&str>) -> tauri_plugin_u
 /// app is already up-to-date.
 #[command]
 pub async fn check_for_update(app: AppHandle) -> Result<Option<UpdateInfo>, UserError> {
+    if !updates_configured(&app) {
+        return Ok(None);
+    }
     let updater = build_updater(&app, None).map_err(|e| UserError::because("update.setupFailed", e))?;
 
     let update = match updater.check().await {
@@ -145,6 +163,9 @@ pub async fn download_update(
 }
 
 async fn download_into_pending(app: &AppHandle, state: &AppState) -> Result<UpdateInfo, UserError> {
+    if !updates_configured(app) {
+        return Err(UserError::new("update.none"));
+    }
     let updater = build_updater(app, None).map_err(|e| UserError::because("update.setupFailed", e))?;
     let update = match updater.check().await {
         Ok(update) => update,
@@ -200,6 +221,9 @@ async fn download_into_pending(app: &AppHandle, state: &AppState) -> Result<Upda
 /// `version` as an [`Update`] whose installer gets [`POST_UPDATE_QUIT_ARG`]
 /// (installer arguments are fixed when the updater is built).
 async fn quit_variant(app: &AppHandle, version: &str) -> Option<Update> {
+    if !updates_configured(app) {
+        return None;
+    }
     let checked = match build_updater(app, Some(POST_UPDATE_QUIT_ARG)) {
         Ok(updater) => updater.check().await.map_err(|e| e.to_string()),
         Err(e) => Err(e.to_string()),

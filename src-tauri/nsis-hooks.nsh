@@ -7,7 +7,7 @@
 !macro NSIS_HOOK_PREINSTALL
   ; Updates (NexQ already installed) skip this: the app ships app-local runtime
   ; DLLs since v2.21.1, and a passive update must never block on a MessageBox.
-  ${If} ${FileExists} "$INSTDIR\nexq.exe"
+  ${If} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
     Goto vcredist_done
   ${EndIf}
 

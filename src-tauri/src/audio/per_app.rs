@@ -372,7 +372,7 @@ pub fn list_apps(procs: &[ProcInfo], sessions: &[SessionPid], own_pid: u32) -> V
     let own = own_tree(procs, own_pid);
     let mut apps: Vec<AudioApp> = Vec::new();
     let mut add = |exe: &str, playing: bool| {
-        if exe.is_empty() || exe == "nexq.exe" {
+        if exe.is_empty() || exe == "ark-shoulder.exe" {
             return;
         }
         match apps.iter_mut().find(|a| a.exe == exe) {
@@ -851,7 +851,7 @@ mod tests {
             p(102, 100, "chrome.exe"),
             p(200, 50, "zoom.exe"),
             p(201, 200, "cpthost.exe"),
-            p(OWN, 50, "nexq.exe"),
+            p(OWN, 50, "ark-shoulder.exe"),
             p(9001, OWN, "msedgewebview2.exe"),
         ]
     }
@@ -988,7 +988,7 @@ mod tests {
 
     #[test]
     fn nexq_is_never_a_target_nor_listed() {
-        let source = ThemAudioSource::app("nexq.exe", None);
+        let source = ThemAudioSource::app("ark-shoulder.exe", None);
         assert!(matches!(resolve(&source, &tree(), &none, None, OWN), Resolution::Waiting { .. }));
         // Its WebView2 child is NexQ too, even named like a browser helper.
         let mut procs = tree();
@@ -996,7 +996,7 @@ mod tests {
         assert_eq!(pick_root("msedge.exe", &procs, &none, OWN), None);
 
         let apps = list_apps(&procs, &active(&[9001, 9002, 200]), OWN);
-        assert!(apps.iter().all(|a| a.exe != "nexq.exe" && a.exe != "msedgewebview2.exe" && a.exe != "msedge.exe"));
+        assert!(apps.iter().all(|a| a.exe != "ark-shoulder.exe" && a.exe != "msedgewebview2.exe" && a.exe != "msedge.exe"));
         // Zoom, and the user's own Chrome (a running browser is always offered)
         let names: Vec<&str> = apps.iter().map(|a| a.exe.as_str()).collect();
         assert_eq!(names, vec!["zoom.exe", "chrome.exe"], "{apps:?}");
@@ -1037,7 +1037,7 @@ mod tests {
     #[test]
     fn every_known_browser_is_offered_while_it_runs() {
         for (exe, name) in BROWSER_APPS {
-            let procs = vec![p(50, 4, "explorer.exe"), p(300, 50, exe), p(301, 300, exe), p(OWN, 50, "nexq.exe")];
+            let procs = vec![p(50, 4, "explorer.exe"), p(300, 50, exe), p(301, 300, exe), p(OWN, 50, "ark-shoulder.exe")];
             let apps = list_apps(&procs, &[], OWN);
             assert_eq!(apps.len(), 1, "{exe}: {apps:?}");
             assert_eq!(apps[0].exe, *exe);
