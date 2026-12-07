@@ -540,5 +540,32 @@
   },
   "store": {
     "setupFailed": "No se pudieron configurar los espacios de trabajo."
+  },
+  "steps": {
+    "label": "Los tres pasos",
+    "optional": "(opcional)",
+    "ai": {
+      "title": "Conecta ChatGPT",
+      "checking": "Comprobando…",
+      "done": "Hecho: ChatGPT escribe las respuestas.",
+      "other": "Hecho: las respuestas las escribe la IA que elegiste en Configuración.",
+      "missing": "Hace falta para recibir las respuestas. Se hace una sola vez.",
+      "signInHelp": "Abre la página de ChatGPT en el navegador: entras con tu cuenta y vuelves aquí.",
+      "dialogBody": "Pulsa el botón: se abre la página de ChatGPT, entras con tu cuenta y vuelves aquí."
+    },
+    "docs": {
+      "title": "Tus documentos",
+      "none": "Si quieres, dale a la IA tus textos (PDF, Word y otros): los usará para responder. Se quedan en este PC.",
+      "count_one": "{{count}} documento: la IA lo usa para responder.",
+      "count_many": "{{count}} documentos: la IA los usa para responder.",
+      "count_other": "{{count}} documentos: la IA los usa para responder."
+    },
+    "start": {
+      "title": "Inicia la reunión",
+      "downloading": "Descargando la transcripción: {{percent}}%. Iniciar funciona cuando termine.",
+      "needsSpeech": "Falta la transcripción: hay que descargarla una vez.",
+      "download": "Descargar ahora",
+      "downloadHelp": "Descarga una sola vez el componente que escribe lo que se dice (465 MB). Después funciona sin internet."
+    }
   }
 }

@@ -202,7 +202,9 @@
     "recordAudio": "Registra audio",
     "recordHint": "Salva come file da riascoltare",
     "recordAudioLabel": "Registra audio",
-    "remember": "Ricorda queste impostazioni per la prossima volta"
+    "remember": "Ricorda queste impostazioni per la prossima volta",
+    "plain": "ARK Shoulder comincia ad ascoltare la tua voce e quella degli altri, e scrive quello che si dice. Assicurati di essere già nella chiamata e avvisa gli altri che stai trascrivendo.",
+    "moreOptions": "Altre opzioni"
   },
   "stealth": {
     "name": "Nascondi dalla condivisione",
@@ -238,24 +240,24 @@
     "title": "Come si usa ARK Shoulder",
     "intro": "Cinque cose da sapere, in ordine.",
     "one": {
-      "title": "Apri la tua riunione",
-      "body": "Apri prima Zoom, Teams, Meet o WhatsApp ed entra nella chiamata, come fai sempre."
+      "title": "Collega ChatGPT (una volta sola)",
+      "body": "Nella schermata principale, al passo 1, premi «Accedi con ChatGPT» ed entra con il tuo account. Quando compare la spunta verde è fatto."
     },
     "two": {
-      "title": "Premi Avvia riunione",
-      "body": "È il pulsante rosso della schermata principale. ARK Shoulder inizia ad ascoltare e a scrivere quello che si dice."
+      "title": "Aggiungi i tuoi documenti, se vuoi",
+      "body": "Al passo 2 premi «Aggiungi documenti» e scegli i file (PDF, Word e altri). L'AI li userà per rispondere. Restano sul PC. Puoi saltare questo passo."
     },
     "three": {
-      "title": "Guarda il pannello sopra la riunione",
-      "body": "Si apre un pannello trasparente con la trascrizione e i suggerimenti. Con «Nascosto in condivisione» chi guarda il tuo schermo non lo vede."
+      "title": "Apri la chiamata e premi Avvia riunione",
+      "body": "Apri prima Zoom, Teams, Meet o WhatsApp ed entra nella chiamata, come fai sempre. Poi premi il pulsante rosso «Avvia riunione» al passo 3. ARK Shoulder inizia ad ascoltare e a scrivere quello che si dice."
     },
     "four": {
-      "title": "Chiedi un suggerimento",
-      "body": "Durante la riunione premi il tasto indicato qui sotto: l'AI ti propone cosa rispondere."
+      "title": "Leggi la risposta nel pannello",
+      "body": "Sopra la chiamata si apre un pannello. Quando l'altra persona ti fa una domanda, a destra compare la risposta da dire. Puoi chiederla anche tu con il tasto indicato qui sotto. Con «Nascosto in condivisione» chi guarda il tuo schermo non vede il pannello."
     },
     "five": {
       "title": "Alla fine, rileggi e fai domande",
-      "body": "Premi Termina. La riunione resta nell'elenco a sinistra con trascrizione e riassunto, e nella chat puoi fare domande su tutte le tue riunioni."
+      "body": "Premi «Termina e salva». La riunione resta nell'elenco a sinistra con trascrizione e riassunto, e nella chat puoi fare domande su tutte le tue riunioni."
     },
     "keysTitle": "Tasti utili",
     "keyStart": "Avvia o termina la riunione",
@@ -296,7 +298,7 @@
       },
       "documents": {
         "q": "Come faccio leggere i miei documenti all'AI?",
-        "a": "Nella colonna a destra, alla voce Libreria, premi «Aggiungi documenti». Legge PDF, Word, Excel, PowerPoint, OpenDocument, testo, CSV, pagine web salvate e RTF. I file restano sul PC."
+        "a": "Nella schermata principale, al passo 2, premi «Aggiungi documenti» (lo stesso pulsante è nella colonna a destra, alla voce Libreria). Legge PDF, Word, Excel, PowerPoint, OpenDocument, testo, CSV, pagine web salvate e RTF. I file restano sul PC."
       },
       "whereMeetings": {
         "q": "Dove sono le mie riunioni?",

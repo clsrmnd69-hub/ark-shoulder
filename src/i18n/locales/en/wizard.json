@@ -7,7 +7,7 @@
       "welcome": "Welcome",
       "audio": "Audio",
       "stt": "Speech to text",
-      "llm": "Your AI",
+      "llm": "ChatGPT",
       "ready": "Ready"
     },
     "back": "Back",
@@ -17,11 +17,13 @@
     "next": "Next",
     "nextHelp": "Save this step and go on.",
     "downloadNext": "Download and continue",
-    "downloadNextHelp": "Starts downloading the transcription program and goes to the next step. The download keeps going on its own."
+    "downloadNextHelp": "Starts downloading the transcription program and goes to the next step. The download keeps going on its own.",
+    "later": "I'll do it later",
+    "laterHelp": "Go on without connecting ChatGPT. Until you connect it you get no answers: you can do it later from the main screen, at step 1."
   },
   "stt": {
     "title": "Speech to text",
-    "intro": "Choose where what is said in the meeting is turned into text. Everything happens on this PC: the audio does not go on the internet.",
+    "intro": "To write down what is said in the meeting, ARK Shoulder downloads one component, once. After that it works on this PC: the audio does not go on the internet. Press the red button below.",
     "local": {
       "heading": "On this PC (recommended)",
       "recommended": "Recommended",
@@ -67,7 +69,10 @@
       "progress": "{{done}} of {{total}}",
       "progressLabel": "Download progress",
       "keepsGoing": "You can go on to the next step. The download keeps running, and Start unlocks when it is done.",
-      "downloadTime": "With a normal connection it takes a few minutes."
+      "downloadTime": "With a normal connection it takes a few minutes.",
+      "more": "Other options",
+      "moreHint": "A lighter version, English only, for an old PC",
+      "moreHelp": "Opens the choice of the version to download. The one already chosen understands 25 languages and suits almost everyone: leave them closed."
     },
     "online": {
       "heading": "Or send audio to an online service",
@@ -114,21 +119,19 @@
   },
   "ready": {
     "title": "All set!",
-    "subtitle": "ARK Shoulder is ready to be your AI meeting assistant.",
+    "subtitle": "On the main screen you find the three steps: ChatGPT, your documents (if you like) and Start meeting.",
     "consent": "tell the other people that you are transcribing, and check that it is allowed in your call.",
-    "audioHeading": "How the audio is transcribed",
+    "audioHeading": "How it is set up",
     "you": "Your voice:",
     "them": "The others:",
     "onThisPc": "transcribed on this PC",
     "online": "transcribed online ({{name}})",
     "needsSetup": "Needs setup",
-    "start": "Start meeting",
+    "start": "I am already in a call: start the meeting now",
     "startHelp": "Start your first meeting now with the audio set above.",
     "startBlockedHelp": "Start is off until each side has a speech engine that can run. The note below says what is missing.",
     "launcher": "Go to the main screen",
     "launcherHelp": "Finish the setup and open the main screen. You can start a meeting from there whenever you want.",
-    "resume": "Add useful documents (for example your resume) for answers that fit you",
-    "resumeHelp": "Finish setup and open Settings so you can add your resume or other documents.",
     "blocked": {
       "model": "Start is off until the speech model for {{sides}} is downloaded.",
       "other": "Start is off until the speech engine for {{sides}} can run.",
@@ -163,11 +166,19 @@
     "keys": {
       "space": "Space"
     },
-    "showAllHelp": "Shows or hides every keyboard shortcut. You can change them later in Settings."
+    "showAllHelp": "Shows or hides every keyboard shortcut. You can change them later in Settings.",
+    "titleAlmost": "Almost there",
+    "subtitleAlmost": "Something is still missing: you see it below. You can finish now, or later from the main screen.",
+    "ai": "The answers:",
+    "aiChatGpt": "written by ChatGPT, connected",
+    "aiOther": "written by the AI you chose",
+    "aiMissing": "ChatGPT is not connected yet",
+    "aiFix": "Go back and connect ChatGPT",
+    "aiFixHelp": "Opens the step where you connect your ChatGPT account."
   },
   "audio": {
-    "title": "Audio setup",
-    "intro": "Choose where ARK Shoulder hears you and the other people.",
+    "title": "Microphone and speakers",
+    "intro": "We already chose the ones you normally use: there is nothing to do. If you like, run a test, then press Next.",
     "smartDetect": "Choose automatically (recommended)",
     "smartDetectHelp": "Listens to each device for a moment and picks the ones with sound. It only listens on this PC and keeps nothing.",
     "scanning": "Scanning devices…",
@@ -204,11 +215,15 @@
     "heardThem": "I can hear the PC sound",
     "notHeardThem": "I heard nothing: check that something is playing, or choose other speakers",
     "youSourceHelp": "The microphone that picks up your own voice. The default microphone is right for most people.",
-    "themSourceHelp": "Where the other people's voices come from. The default output captures the sound your PC plays, such as a call, without a microphone."
+    "themSourceHelp": "Where the other people's voices come from. The default output captures the sound your PC plays, such as a call, without a microphone.",
+    "chosenHeading": "We will use these",
+    "more": "Other options",
+    "moreHint": "Choose another microphone or other speakers",
+    "moreHelp": "Opens the lists to change the microphone or the speakers, for example when you use a headset. If the test above works, leave them closed."
   },
   "llm": {
-    "title": "Who gives you suggestions",
-    "intro": "Choose the AI that suggests what to say and answers your questions during the meeting.",
+    "title": "Connect ChatGPT",
+    "intro": "ChatGPT writes the answers to say during the meeting. Press the red button: the ChatGPT page opens, you sign in with your account and come back here.",
     "localProviders": "On your PC (private, free)",
     "cloudProviders": "Online services (paid, with an API key)",
     "recommended": "Recommended",
@@ -272,36 +287,35 @@
     "connected": "Connected successfully",
     "connectionFailed": "Connection failed",
     "switchFailed": "Couldn't switch provider",
-    "compareLocalName": "On your PC:",
-    "compareLocal": "private and free, a little slower.",
-    "compareChatGptName": "ChatGPT:",
-    "compareChatGpt": "faster and more precise, uses your subscription and goes over the internet.",
     "localName": "AI on your PC",
     "localDesc": "Private and free. Your questions never leave this PC.",
     "localDescNamed": "Private and free, through {{app}}.",
-    "advanced": "Other services and advanced options",
-    "advancedHint": "Claude, Grok and others, with your own API key (paid)",
+    "advanced": "Other options",
+    "advancedHint": "For those who do not use ChatGPT: an AI on this PC or another paid service",
     "chosen": "Chosen",
     "chosenRecommended": "Chosen (recommended)",
     "selectModelHint": "Pick one to finish this step. If unsure, the first in the list is fine.",
-    "advancedHelp": "Opens the services that need your own API key, and the connection test. You do not need them if you use ChatGPT or the AI on your PC."
+    "advancedHelp": "Opens the choices for those who do not use ChatGPT. If you use ChatGPT leave them closed: you do not need them.",
+    "doneTitle": "ChatGPT is connected.",
+    "doneBody": "There is nothing else to choose: press Next."
   },
   "welcome": {
     "title": "Welcome to ARK Shoulder",
-    "intro": "Let's get your AI meeting assistant set up. This will only take a minute.",
+    "intro": "We get you ready in three steps. It takes a few minutes.",
     "microphones_one": "{{count}} microphone",
     "microphones_other": "{{count}} microphones",
     "speakers_one": "{{count}} speaker",
     "speakers_other": "{{count}} speakers",
     "audioSummary": "{{microphones}}, {{speakers}}",
-    "localFound": "The assistant also works without internet.",
-    "noLocal": "No AI found on this PC. In step 4 you can connect your ChatGPT subscription.",
     "audioRow": "Microphone and speakers",
-    "localAi": "AI on your PC",
-    "localReady": "Found: it works without internet too",
-    "localMissing": "Not found: that is fine, you choose in step 4",
     "noMic": "I cannot find a microphone. Plug in your headset and press Try again.",
     "retry": "Try again",
-    "retryHelp": "Looks for microphones and speakers again, for example after you plug in a headset."
+    "retryHelp": "Looks for microphones and speakers again, for example after you plug in a headset.",
+    "plan": {
+      "title": "What we will do",
+      "one": "You connect your ChatGPT account: it writes the answers to say.",
+      "two": "We check the microphone and the speakers together: they are already chosen.",
+      "three": "You download the transcription once: it writes down what is said."
+    }
   }
 }

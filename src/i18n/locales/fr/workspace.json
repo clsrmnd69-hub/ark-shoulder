@@ -540,5 +540,32 @@
   },
   "store": {
     "setupFailed": "Impossible de configurer les espaces de travail."
+  },
+  "steps": {
+    "label": "Les trois étapes",
+    "optional": "(facultatif)",
+    "ai": {
+      "title": "Connectez ChatGPT",
+      "checking": "Vérification…",
+      "done": "C'est fait : ChatGPT écrit les réponses.",
+      "other": "C'est fait : les réponses sont écrites par l'IA que vous avez choisie dans les Paramètres.",
+      "missing": "C'est nécessaire pour recevoir les réponses. Cela se fait une seule fois.",
+      "signInHelp": "Ouvre la page de ChatGPT dans le navigateur : vous vous connectez avec votre compte et vous revenez ici.",
+      "dialogBody": "Appuyez sur le bouton : la page de ChatGPT s'ouvre, vous vous connectez avec votre compte et vous revenez ici."
+    },
+    "docs": {
+      "title": "Vos documents",
+      "none": "Si vous voulez, donnez à l'IA vos textes (PDF, Word et autres) : elle s'en servira pour répondre. Ils restent sur ce PC.",
+      "count_one": "{{count}} document : l'IA s'en sert pour répondre.",
+      "count_many": "{{count}} documents : l'IA s'en sert pour répondre.",
+      "count_other": "{{count}} documents : l'IA s'en sert pour répondre."
+    },
+    "start": {
+      "title": "Démarrez la réunion",
+      "downloading": "Téléchargement de la transcription : {{percent}}%. Démarrer fonctionne quand il est terminé.",
+      "needsSpeech": "La transcription manque : il faut la télécharger une fois.",
+      "download": "Télécharger maintenant",
+      "downloadHelp": "Télécharge une seule fois le composant qui écrit ce qui se dit (465 Mo). Ensuite il fonctionne sans internet."
+    }
   }
 }

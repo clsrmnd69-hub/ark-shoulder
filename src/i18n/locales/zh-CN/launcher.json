@@ -200,7 +200,9 @@
     "recordAudio": "录制音频",
     "recordHint": "保存为文件以便回放",
     "recordAudioLabel": "录制音频",
-    "remember": "记住这些设置，下次继续使用"
+    "remember": "记住这些设置，下次继续使用",
+    "plain": "ARK Shoulder 开始收听你和其他人的声音，并记录所说的内容。请确认你已在通话中，并告诉其他人你正在转写。",
+    "moreOptions": "其他选项"
   },
   "stealth": {
     "name": "共享屏幕时隐藏",
@@ -236,20 +238,20 @@
     "title": "如何使用 ARK Shoulder",
     "intro": "按顺序需要知道的五件事。",
     "one": {
-      "title": "打开你的会议",
-      "body": "先打开 Zoom、Teams、Meet 或 WhatsApp，像平常一样加入通话。"
+      "title": "连接 ChatGPT（只需一次）",
+      "body": "在主界面的第 1 步按“Sign in with ChatGPT”，用你的账号登录。出现绿色对勾就完成了。"
     },
     "two": {
-      "title": "按“开始会议”",
-      "body": "就是主界面上的红色按钮。ARK Shoulder 开始收听并记录所说的内容。"
+      "title": "愿意的话，添加你的文档",
+      "body": "在第 2 步按“选择文件”并选择文件（PDF、Word 等）。AI 会用它们来回答。文件留在这台电脑上。这一步可以跳过。"
     },
     "three": {
-      "title": "看会议上方的面板",
-      "body": "会打开一个透明面板，显示转写和建议。开启“共享时隐藏”后，看你屏幕的人看不到它。"
+      "title": "打开通话并按“开始会议”",
+      "body": "先打开 Zoom、Teams、Meet 或 WhatsApp，像平常一样加入通话。然后按第 3 步的红色按钮“开始会议”。ARK Shoulder 开始收听并记录所说的内容。"
     },
     "four": {
-      "title": "请求建议",
-      "body": "会议中按下面列出的键：AI 会建议你如何回答。"
+      "title": "在面板中阅读回答",
+      "body": "通话上方会打开一个面板。对方向你提问时，右侧会出现可以说的回答。你也可以用下面列出的键主动请求。开启“共享时隐藏”后，看你屏幕的人看不到面板。"
     },
     "five": {
       "title": "结束后，回看并提问",
@@ -294,7 +296,7 @@
       },
       "documents": {
         "q": "怎样让 AI 读我的文档？",
-        "a": "在右侧一栏的 资料库 中按“选择文件”。可以读取 PDF、Word、Excel、PowerPoint、OpenDocument、文本、CSV、保存的网页和 RTF。文件留在这台电脑上。"
+        "a": "在主界面的第 2 步按“选择文件”（右侧一栏的 资料库 中也有同样的按钮）。可以读取 PDF、Word、Excel、PowerPoint、OpenDocument、文本、CSV、保存的网页和 RTF。文件留在这台电脑上。"
       },
       "whereMeetings": {
         "q": "我的会议在哪里？",

@@ -1,24 +1,18 @@
 // The first choice on the speech step: turn speech into text on this PC (Parakeet), with the download
 // right here (progress, cancel, try again). Choosing a model puts both sides on it.
-import { useEffect, useMemo } from "react";
-import { CheckCircle, Cpu, Download, RotateCcw, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { CheckCircle, ChevronDown, Cpu, Download, RotateCcw, X } from "lucide-react";
 import { useConfigStore } from "../../stores/configStore";
 import { useSttSetupStore } from "../../stores/sttSetupStore";
-import { ensureListening, isBusy, selectDownload, useLocalDownloadStore } from "../../stores/localDownloadStore";
-import { FRESH_INSTALL_ENGINE, FRESH_INSTALL_MODEL } from "../../lib/freshInstall";
+import { ensureListening, useLocalDownloadStore } from "../../stores/localDownloadStore";
+import { FRESH_INSTALL_ENGINE } from "../../lib/freshInstall";
 import { useT } from "../../i18n";
-import { Button, HelpTip } from "../../ui";
+import { Button, HelpTip, Tooltip } from "../../ui";
 import { cn } from "../../lib/utils";
 import { radioArrowKeys } from "./radioKeys";
+import { LARGE_MODEL, MODELS, SMALL_MODEL, useLocalModel } from "../../lib/localSpeechModel";
 
-/** The smaller English model ("Parakeet 110M, English, 100 MB"). */
-export const SMALL_MODEL = "parakeet-tdt-ctc-110m-int8";
-export const LARGE_MODEL = FRESH_INSTALL_MODEL;
-
-const MODELS = [
-  { id: LARGE_MODEL, key: "large", fallbackMb: 465 },
-  { id: SMALL_MODEL, key: "small", fallbackMb: 100 },
-] as const;
+export { SMALL_MODEL, LARGE_MODEL, useLocalModel };
 
 const mb = (bytes: number) => Math.max(1, Math.round(bytes / (1024 * 1024)));
 
@@ -27,28 +21,6 @@ export function localSides(you: string | undefined, them: string | undefined): "
   const y = you === FRESH_INSTALL_ENGINE;
   const t = them === FRESH_INSTALL_ENGINE;
   return y && t ? "both" : y ? "you" : t ? "them" : "none";
-}
-
-/**
- * The model the speech step is about and where its download stands. The wizard's footer reads it too,
- * so "Next" can say "Download and continue" while the model is not on this PC yet.
- */
-export function useLocalModel() {
-  const config = useConfigStore((s) => s.meetingAudioConfig);
-  const engines = useSttSetupStore((s) => s.engines);
-  const byKey = useLocalDownloadStore((s) => s.byKey);
-  // The model the person is looking at: the one a side already uses, else the recommended one.
-  const configured = [config?.you, config?.them].find((p) => p?.stt_provider === FRESH_INSTALL_ENGINE)?.local_model_id;
-  const modelId = MODELS.some((m) => m.id === configured) ? (configured as string) : LARGE_MODEL;
-  const info = engines?.find((e) => e.engine === FRESH_INSTALL_ENGINE)?.models.find((m) => m.id === modelId);
-  const downloaded = info?.is_downloaded ?? null; // null: not read yet
-  const download = selectDownload(byKey, FRESH_INSTALL_ENGINE, modelId);
-  const busy = isBusy(download);
-  const ready = downloaded === true || download.phase === "complete";
-  const start = () => void useLocalDownloadStore.getState().start(FRESH_INSTALL_ENGINE, modelId);
-  /** Not on this PC and not downloading: the step's main action is to download it. */
-  const needsDownload = downloaded === false && !busy && !ready;
-  return { modelId, info, downloaded, download, busy, ready, start, needsDownload };
 }
 
 export function LocalSpeechCard() {
@@ -64,6 +36,9 @@ export function LocalSpeechCard() {
 
   const used = localSides(config?.you.stt_provider, config?.them.stt_provider);
   const { modelId, info, downloaded, download, busy, ready, start } = useLocalModel();
+  // "Other options" holds the choice of version: closed at first (the full one is right for Italian),
+  // open when the lighter one is already in use.
+  const [moreOpen, setMoreOpen] = useState(modelId !== LARGE_MODEL);
   const size = mb(info?.size_bytes ?? (MODELS.find((m) => m.id === modelId)?.fallbackMb ?? 465) * 1024 * 1024);
 
   // A finished download: read the models again, so "needs setup" goes away everywhere.
@@ -127,52 +102,6 @@ export function LocalSpeechCard() {
             <HelpTip label={t("stt.local.heading")} body={t("stt.local.help")} />
           </div>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("stt.local.blurb")}</p>
-        </div>
-      </div>
-
-      {/* The help next to the label covers both choices (their technical names are in it). */}
-      <div data-help-row="" className="mt-4">
-        <p id="wizard-local-models" className="mb-2 flex items-center text-sm font-semibold text-foreground">
-          {t("stt.local.modelsLabel")}
-          <HelpTip label={t("stt.local.modelsLabel")} body={t("stt.local.modelsHelp")} className="ml-0.5" />
-        </p>
-        {/* One column: the names are sentences ("Full version: understands Italian and 24 more languages"). */}
-        <div role="radiogroup" aria-labelledby="wizard-local-models" onKeyDown={radioArrowKeys} className="grid grid-cols-1 gap-2">
-          {MODELS.map((m) => {
-            const selected = modelId === m.id;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                tabIndex={selected ? 0 : -1}
-                aria-labelledby={`wizard-model-${m.key}`}
-                aria-describedby={`wizard-model-${m.key}-detail`}
-                onClick={() => choose(m.id)}
-                className={cn(
-                  "ui-focus flex min-w-0 items-start gap-3 rounded-xl border px-4 py-3 text-left outline-none transition-colors",
-                  selected ? "border-primary bg-primary/10" : "border-border hover:border-[hsl(var(--control-edge))]",
-                )}
-              >
-                <span
-                  aria-hidden="true"
-                  className={cn("mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2", selected ? "border-primary" : "border-[hsl(var(--control-edge))]")}
-                >
-                  {selected && <span className="h-2 w-2 rounded-full bg-primary" />}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-foreground">
-                    <span id={`wizard-model-${m.key}`}>{t(`stt.local.model.${m.key}.name`)}</span>
-                    {m.key === "large" && (
-                      <span className="ml-2 rounded-md border border-border px-1.5 py-0.5 align-middle text-xs font-medium text-foreground">{t("stt.local.recommended")}</span>
-                    )}
-                  </span>
-                  <span id={`wizard-model-${m.key}-detail`} className={cn("mt-0.5 block text-sm", m.key === "small" ? "text-destructive" : "text-muted-foreground")}>{t(`stt.local.model.${m.key}.detail`)}</span>
-                </span>
-              </button>
-            );
-          })}
         </div>
       </div>
 
@@ -243,6 +172,76 @@ export function LocalSpeechCard() {
           )}
         </div>
         <p className="text-sm text-muted-foreground">{t(`stt.local.usedFor.${used}`)}</p>
+      </div>
+
+      {/* Other options: the lighter, English-only version. Nothing to decide for a meeting in Italian. */}
+      <div className="mt-5 rounded-xl border border-border">
+        <Tooltip content={t("stt.local.moreHelp")}>
+          <button
+            type="button"
+            onClick={() => setMoreOpen((o) => !o)}
+            aria-expanded={moreOpen}
+            aria-controls="wizard-local-more"
+            aria-describedby="wizard-local-more-hint"
+            className="ui-focus flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left outline-none hover:bg-accent/40"
+          >
+            <span>
+              <span className="block text-sm font-semibold text-foreground">{t("stt.local.more")}</span>
+              <span id="wizard-local-more-hint" aria-hidden="true" className="block text-sm text-muted-foreground">{t("stt.local.moreHint")}</span>
+            </span>
+            <ChevronDown className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", moreOpen && "rotate-180")} aria-hidden="true" />
+          </button>
+        </Tooltip>
+        {moreOpen && (
+          <div id="wizard-local-more" className="border-t border-border px-4 pb-4">
+      {/* The help next to the label covers both choices (their technical names are in it). */}
+      <div data-help-row="" className="mt-4">
+        <p id="wizard-local-models" className="mb-2 flex items-center text-sm font-semibold text-foreground">
+          {t("stt.local.modelsLabel")}
+          <HelpTip label={t("stt.local.modelsLabel")} body={t("stt.local.modelsHelp")} className="ml-0.5" />
+        </p>
+        {/* One column: the names are sentences ("Full version: understands Italian and 24 more languages"). */}
+        <div role="radiogroup" aria-labelledby="wizard-local-models" onKeyDown={radioArrowKeys} className="grid grid-cols-1 gap-2">
+          {MODELS.map((m) => {
+            const selected = modelId === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                tabIndex={selected ? 0 : -1}
+                aria-labelledby={`wizard-model-${m.key}`}
+                aria-describedby={`wizard-model-${m.key}-detail`}
+                onClick={() => choose(m.id)}
+                className={cn(
+                  "ui-focus flex min-w-0 items-start gap-3 rounded-xl border px-4 py-3 text-left outline-none transition-colors",
+                  selected ? "border-primary bg-primary/10" : "border-border hover:border-[hsl(var(--control-edge))]",
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn("mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2", selected ? "border-primary" : "border-[hsl(var(--control-edge))]")}
+                >
+                  {selected && <span className="h-2 w-2 rounded-full bg-primary" />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold text-foreground">
+                    <span id={`wizard-model-${m.key}`}>{t(`stt.local.model.${m.key}.name`)}</span>
+                    {m.key === "large" && (
+                      <span className="ml-2 rounded-md border border-border px-1.5 py-0.5 align-middle text-xs font-medium text-foreground">{t("stt.local.recommended")}</span>
+                    )}
+                  </span>
+                  <span id={`wizard-model-${m.key}-detail`} className={cn("mt-0.5 block text-sm", m.key === "small" ? "text-destructive" : "text-muted-foreground")}>{t(`stt.local.model.${m.key}.detail`)}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+          </div>
+        )}
       </div>
     </section>
   );

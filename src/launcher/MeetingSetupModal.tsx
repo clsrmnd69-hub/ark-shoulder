@@ -74,8 +74,9 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
   const scenarioName = scenarios.find((s) => s.id === scenario)?.name ?? scenario;
   const [remember, setRemember] = useState(rememberedSetup !== null);
   const [showScenarioPicker, setShowScenarioPicker] = useState(false);
-  // When remembered setup exists, start in compact view; user can expand
-  const [isExpanded, setIsExpanded] = useState(rememberedSetup === null);
+  // The short view (one sentence and Start) comes first: when a setup is remembered, and when there is only one
+  // workspace (nothing has to be chosen). "Other options" opens the choices. Several workspaces: the choices at once.
+  const [isExpanded, setIsExpanded] = useState(rememberedSetup === null && selectable.length > 1);
 
   const backdropRef = useRef<HTMLDivElement>(null);
   const initialRef = useRef<HTMLElement | null>(null);
@@ -104,7 +105,7 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
     setScenarioPicked(false);
     setScenario(pickScenario({ workspaceDefault: start.default_scenario, remembered: rememberedSetup?.scenario }));
     setRemember(hasRemembered);
-    setIsExpanded(!hasRemembered);
+    setIsExpanded(!hasRemembered && all.filter((w) => !w.archived).length > 1);
     setShowScenarioPicker(false);
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -210,9 +211,14 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
         </div>
 
         {/* ── COMPACT VIEW (remembered, not expanded) ── */}
-        {!isExpanded && rememberedSetup !== null ? (
+        {!isExpanded ? (
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
+            {/* Nothing remembered: what Start does, in one plain sentence. */}
+            {rememberedSetup === null && (
+              <p className="text-sm leading-relaxed text-foreground">{t("setup.plain")}</p>
+            )}
             {/* Saved preferences summary */}
+            {rememberedSetup !== null && (
             <div className="rounded-xl border border-border/30 bg-secondary/20 px-4 py-3 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-medium text-muted-foreground/70">
@@ -272,6 +278,7 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
                 )}
               </div>
             </div>
+            )}
 
             {/* Big start button */}
             <Tooltip content={startTip}>
@@ -287,9 +294,9 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
             {/* Change settings link */}
             <button
               onClick={() => setIsExpanded(true)}
-              className="w-full text-center text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors cursor-pointer"
+              className="ui-focus w-full rounded-md py-1 text-center text-sm text-muted-foreground outline-none transition-colors hover:text-foreground cursor-pointer"
             >
-              {t("setup.changeSettings")}
+              {rememberedSetup === null ? t("setup.moreOptions") : t("setup.changeSettings")}
             </button>
           </div>
         ) : (

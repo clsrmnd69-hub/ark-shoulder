@@ -1537,7 +1537,11 @@ pub async fn generate_assist(
     // the attached documents directly so the AI still has the meeting context.
     if rag_wanted && rag.context_text.is_empty() {
         let cap = if small { DOC_FALLBACK_SMALL_CHARS } else { DOC_FALLBACK_CHARS };
-        let docs = state.context.as_ref().map(|c| crate::context::lock_library(c)).and_then(|c| c.documents_context_capped_for(&scoped, cap));
+        // A document too long for the cap gives the passages about the question, not only its first pages.
+        let docs = state.context.as_ref().map(|c| crate::context::lock_library(c)).and_then(|c| match question_text.as_deref() {
+            Some(q) => c.documents_context_for_question(&scoped, cap, q, &tail_chars(&transcript_text, 300)),
+            None => c.documents_context_capped_for(&scoped, cap),
+        });
         if let Some(docs) = docs {
             rag.context_text = docs;
         }

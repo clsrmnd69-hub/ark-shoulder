@@ -14,6 +14,7 @@ import { useWorkspaceActions } from "./WorkspaceActions";
 import { WorkspaceHeader, HEADER_ICONS_BELOW, HEADER_NAME_ONLY_BELOW } from "./WorkspaceHeader";
 import { DEFAULT_EXTRA, condenseRange } from "./headerCollapse";
 import { useHeaderCollapse } from "./useHeaderCollapse";
+import { FirstSteps } from "./FirstSteps";
 
 export { HEADER_ICONS_BELOW, HEADER_NAME_ONLY_BELOW };
 
@@ -107,6 +108,7 @@ export function MiddlePane({
         unavailable={unavailable}
         width={width}
         collapsing={collapsing}
+        stepsBelow={!collapsing}
         mode={mode}
         pinned={pinned}
         extra={range}
@@ -121,6 +123,9 @@ export function MiddlePane({
         showLibraryToggle={showLibraryToggle}
         onToggleLibrary={onToggleLibrary}
       />
+
+      {/* The three steps (ChatGPT, documents, Start): the way in, until a chat takes the room. */}
+      {!collapsing && <FirstSteps workspace={workspace} width={width} starting={starting} onStart={onStart} />}
 
       <div className={cn("min-h-0 flex-1 overflow-hidden", !collapsing && "border-t border-border")}>
         <ChatPane

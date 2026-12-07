@@ -102,6 +102,9 @@ describe("speech step on a fresh install", () => {
     await freshInstall();
     render(<STTSetupStep />);
     const local = await screen.findByRole("region", { name: /On this PC \(recommended\)/ });
+    // The full version is already chosen: the choice of version is under "Other options", closed at first.
+    expect(within(local).queryByRole("radio")).toBeNull();
+    fireEvent.click(within(local).getByRole("button", { name: "Other options" }));
     expect(within(local).getByRole("radio", { name: "Full version" })).toHaveAttribute("aria-checked", "true");
     expect(within(local).getByRole("radio", { name: "Light version: English only" })).toHaveAttribute("aria-checked", "false");
     expect(local).toHaveTextContent("24 more European languages, 465 MB");
@@ -130,13 +133,16 @@ describe("speech step on a fresh install", () => {
   it("offers only the model choice: no radio group for an online engine on either side", async () => {
     await freshInstall();
     render(<STTSetupStep />);
-    await screen.findByRole("region", { name: /On this PC/ });
+    const local = await screen.findByRole("region", { name: /On this PC/ });
+    expect(screen.queryAllByRole("radiogroup")).toHaveLength(0);
+    fireEvent.click(within(local).getByRole("button", { name: "Other options" }));
     expect(screen.getAllByRole("radiogroup")).toHaveLength(1);
   });
 
   it("choosing the smaller model puts both sides on it", async () => {
     await freshInstall();
     render(<STTSetupStep />);
+    fireEvent.click(await screen.findByRole("button", { name: "Other options" }));
     fireEvent.click(await screen.findByRole("radio", { name: "Light version: English only" }));
     const cfg = useConfigStore.getState().meetingAudioConfig!;
     expect([cfg.you.local_model_id, cfg.them.local_model_id]).toEqual([SMALL, SMALL]);
@@ -147,7 +153,10 @@ describe("speech step on a fresh install", () => {
   it("has help on every control and no accessibility violations", async () => {
     await freshInstall();
     const { container } = render(<STTSetupStep />);
-    await screen.findByRole("region", { name: /On this PC/ });
+    const local = await screen.findByRole("region", { name: /On this PC/ });
+    expectHelpOnEveryControl(container);
+    await expectNoAxeViolations(container);
+    fireEvent.click(within(local).getByRole("button", { name: "Other options" }));
     expectHelpOnEveryControl(container);
     await expectNoAxeViolations(container);
   });

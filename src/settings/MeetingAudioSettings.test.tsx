@@ -217,10 +217,13 @@ describe("You: the source is one list of microphones and outputs", () => {
   });
 });
 
-describe("the wizard's audio source selection (unchanged)", () => {
+describe("the wizard's audio source selection (under Other options)", () => {
   it.each(["you", "them"] as const)("keeps the %s input and output distinct when their names match", async (party) => {
     const user = userEvent.setup();
     render(<AudioSetupStep />);
+    // The devices are already chosen: the lists to change them are under "Other options", closed at first.
+    expect(screen.queryByRole("group", { name: "Speakers / Output" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Other options" }));
     const group = await screen.findAllByRole("group", { name: "Speakers / Output" });
     const output = within(group[party === "you" ? 0 : 1]).getByRole<HTMLOptionElement>("option");
     const select = output.closest("select")!;

@@ -92,6 +92,8 @@ export interface WorkspaceHeaderProps {
   width: number;
   /** The collapsing kind: an overlay that condenses as the chat scrolls. Otherwise the full header sits in the flow. */
   collapsing: boolean;
+  /** The three steps sit right under the full header and hold Start and its hint: the header does not repeat them. */
+  stepsBelow?: boolean;
   mode: HeaderMode;
   pinned: boolean;
   /** Pixels the full block is taller than the bar (the overlay's room). */
@@ -272,11 +274,12 @@ export function WorkspaceHeader(p: WorkspaceHeaderProps) {
         </div>
         <div className="flex flex-col items-end gap-1.5">
           <div className="flex items-start gap-2">
-            <AddRecordingButton iconOnly={nameOnly} />
-            <StartButton starting={p.starting} onStart={p.onStart} />
+            <AddRecordingButton iconOnly={nameOnly} small={p.stepsBelow} />
+            {!p.stepsBelow && <StartButton starting={p.starting} onStart={p.onStart} />}
           </div>
           {/* What to do before pressing Start, in plain words; the keyboard way under it. */}
-          <p className="ui-body max-w-[24rem] text-right text-foreground">{t("header.startBefore")}</p>
+          {!p.stepsBelow && <p className="ui-body max-w-[24rem] text-right text-foreground">{t("header.startBefore")}</p>}
+{!p.stepsBelow && (
           <Tooltip
             content={
               remembered
@@ -288,6 +291,7 @@ export function WorkspaceHeader(p: WorkspaceHeaderProps) {
               {t("header.orPress", { shortcut: formatShortcut("CmdOrCtrl+M") })}
             </span>
           </Tooltip>
+          )}
         </div>
       </div>
 
@@ -308,7 +312,7 @@ export function WorkspaceHeader(p: WorkspaceHeaderProps) {
                 }
               />
             </>
-          ) : (
+          ) : p.stepsBelow ? null : (
             <p className="ui-body max-w-xl text-muted-foreground">{t("header.noMeetings")}</p>
           )}
         </div>

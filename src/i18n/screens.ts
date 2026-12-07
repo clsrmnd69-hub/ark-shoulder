@@ -37,6 +37,8 @@ export const SCREENS = {
       "settings-sources",
       "audio",
       "overlay",
+      // The three steps of the home: the ChatGPT card says its own words.
+      "settings-llm",
     ],
   },
   overlay: {

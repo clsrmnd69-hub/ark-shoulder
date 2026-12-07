@@ -7,7 +7,7 @@
       "welcome": "欢迎",
       "audio": "音频",
       "stt": "语音转文字",
-      "llm": "你的 AI",
+      "llm": "ChatGPT",
       "ready": "就绪"
     },
     "back": "返回",
@@ -17,11 +17,13 @@
     "next": "下一步",
     "nextHelp": "保存这一步并继续。",
     "downloadNext": "下载并继续",
-    "downloadNextHelp": "开始下载转写程序并进入下一步。下载会在后台继续。"
+    "downloadNextHelp": "开始下载转写程序并进入下一步。下载会在后台继续。",
+    "later": "稍后再做",
+    "laterHelp": "不连接 ChatGPT 继续。连接之前不会有回答：之后可以在主界面的第 1 步连接。"
   },
   "stt": {
     "title": "语音转文字",
-    "intro": "选择把会议中说的话转成文字的方式。一切都在这台电脑上完成：声音不会上网。",
+    "intro": "为了记录会议中说的话，ARK Shoulder 会下载一次组件。之后它在这台电脑上工作：声音不会上网。按下方的红色按钮。",
     "local": {
       "heading": "在此电脑上（推荐）",
       "recommended": "推荐",
@@ -67,7 +69,10 @@
       "progress": "{{done}}/{{total}}",
       "progressLabel": "下载进度",
       "keepsGoing": "你可以继续下一步。下载会继续进行，完成后“开始”按钮会解锁。",
-      "downloadTime": "网络正常时只需几分钟。"
+      "downloadTime": "网络正常时只需几分钟。",
+      "more": "其他选项",
+      "moreHint": "轻量版，仅英语，适合旧电脑",
+      "moreHelp": "打开要下载的版本选择。已选的版本能听懂 25 种语言，适合几乎所有人：保持关闭即可。"
     },
     "online": {
       "heading": "或者把音频发送到在线服务",
@@ -114,21 +119,19 @@
   },
   "ready": {
     "title": "一切就绪！",
-    "subtitle": "ARK Shoulder 已准备好成为你的 AI 会议助手。",
+    "subtitle": "主界面上有三步：ChatGPT、你的文档（可选）和“开始会议”。",
     "consent": "告诉其他人你在转写，并确认通话中允许这样做。",
-    "audioHeading": "声音如何转写",
+    "audioHeading": "当前设置",
     "you": "你的声音：",
     "them": "其他人：",
     "onThisPc": "在这台电脑上转写",
     "online": "在线转写（{{name}}）",
     "needsSetup": "需要设置",
-    "start": "开始会议",
+    "start": "我已在通话中：立即开始会议",
     "startHelp": "立即用上面设置的音频开始你的第一场会议。",
     "startBlockedHelp": "在每一方都有可运行的语音引擎之前，“开始”不可用。下方的提示会说明缺少什么。",
     "launcher": "前往主界面",
     "launcherHelp": "完成设置并打开主界面。你随时可以从那里开始会议。",
-    "resume": "添加有用的文档（例如简历），获得更贴合你的回答",
-    "resumeHelp": "完成设置，然后打开“设置”，以便添加你的简历或其他文档。",
     "blocked": {
       "model": "在下载好“{{sides}}”的语音模型之前，无法开始。",
       "other": "在“{{sides}}”的语音引擎可以运行之前，无法开始。",
@@ -163,11 +166,19 @@
     "keys": {
       "space": "空格"
     },
-    "showAllHelp": "显示或隐藏全部键盘快捷键。之后可以在设置中修改。"
+    "showAllHelp": "显示或隐藏全部键盘快捷键。之后可以在设置中修改。",
+    "titleAlmost": "就快好了",
+    "subtitleAlmost": "还缺一点东西：见下方。可以现在完成，也可以稍后在主界面完成。",
+    "ai": "回答：",
+    "aiChatGpt": "由 ChatGPT 来写，已连接",
+    "aiOther": "由你选择的 AI 来写",
+    "aiMissing": "ChatGPT 尚未连接",
+    "aiFix": "返回连接 ChatGPT",
+    "aiFixHelp": "打开连接 ChatGPT 账号的那一步。"
   },
   "audio": {
-    "title": "音频设置",
-    "intro": "选择 ARK Shoulder 从哪里听你和其他人说话。",
+    "title": "麦克风和扬声器",
+    "intro": "已经选好你平常使用的设备：什么都不用做。愿意的话先试一下，然后按“下一步”。",
     "smartDetect": "自动选择（推荐）",
     "smartDetectHelp": "对每个设备各听一会儿，并选出有声音的设备。它只在此电脑上收听，不保留任何内容。",
     "scanning": "正在扫描设备…",
@@ -204,11 +215,15 @@
     "heardThem": "能听到电脑的声音",
     "notHeardThem": "什么也没听到：确认有声音在播放，或换一个扬声器",
     "youSourceHelp": "收录你自己声音的麦克风。对大多数人来说，默认麦克风就是正确的选择。",
-    "themSourceHelp": "其他人的声音来自哪里。默认输出可以采集电脑播放的声音，例如通话，无需麦克风。"
+    "themSourceHelp": "其他人的声音来自哪里。默认输出可以采集电脑播放的声音，例如通话，无需麦克风。",
+    "chosenHeading": "将使用这些设备",
+    "more": "其他选项",
+    "moreHint": "选择其他麦克风或扬声器",
+    "moreHelp": "打开列表以更换麦克风或扬声器，例如使用耳机时。如果上面的测试正常，保持关闭即可。"
   },
   "llm": {
-    "title": "由谁给你建议",
-    "intro": "选择在会议中提示你说什么、回答你问题的 AI。",
+    "title": "连接 ChatGPT",
+    "intro": "会议中要说的回答由 ChatGPT 来写。按红色按钮：会打开 ChatGPT 页面，用你的账号登录后回到这里。",
     "localProviders": "在你的电脑上（私密、免费）",
     "cloudProviders": "在线服务（付费，需要 API 密钥）",
     "recommended": "推荐",
@@ -272,34 +287,33 @@
     "connected": "连接成功",
     "connectionFailed": "连接失败",
     "switchFailed": "无法切换提供商",
-    "compareLocalName": "在你的电脑上：",
-    "compareLocal": "私密且免费，稍慢一些。",
-    "compareChatGptName": "ChatGPT：",
-    "compareChatGpt": "更快更准，使用你的订阅，需要联网。",
     "localName": "电脑上的 AI",
     "localDesc": "私密且免费。你的问题不会离开这台电脑。",
     "localDescNamed": "私密且免费，通过 {{app}}。",
-    "advanced": "其他服务和高级选项",
-    "advancedHint": "Claude、Grok 等，使用你自己的 API 密钥（付费）",
+    "advanced": "其他选项",
+    "advancedHint": "不使用 ChatGPT 时：这台电脑上的 AI 或其他付费服务",
     "chosen": "已选择",
     "chosenRecommended": "已选择（推荐）",
     "selectModelHint": "选一个即可完成这一步。拿不准就选列表第一个。",
-    "advancedHelp": "打开需要你自己 API 密钥的服务和连接测试。如果使用 ChatGPT 或电脑上的 AI，就不需要这些。"
+    "advancedHelp": "打开不使用 ChatGPT 时的选项。如果你用 ChatGPT，保持关闭即可：用不到它们。",
+    "doneTitle": "ChatGPT 已连接。",
+    "doneBody": "不需要再选择别的：按“下一步”。"
   },
   "welcome": {
     "title": "欢迎使用 ARK Shoulder",
-    "intro": "我们来设置你的 AI 会议助手，只需一分钟。",
+    "intro": "三步即可准备好，只需几分钟。",
     "microphones_other": "{{count}} 个麦克风",
     "speakers_other": "{{count}} 个扬声器",
     "audioSummary": "{{microphones}}，{{speakers}}",
-    "localFound": "助手没有网络也能使用。",
-    "noLocal": "电脑上没有找到 AI。第 4 步可以连接你的 ChatGPT 订阅。",
     "audioRow": "麦克风和扬声器",
-    "localAi": "电脑上的 AI",
-    "localReady": "已找到：没有网络也能用",
-    "localMissing": "未找到：没关系，第 4 步再选择",
     "noMic": "找不到麦克风。请接上耳机，然后点“重试”。",
     "retry": "重试",
-    "retryHelp": "重新查找麦克风和扬声器，例如接上耳机之后。"
+    "retryHelp": "重新查找麦克风和扬声器，例如接上耳机之后。",
+    "plan": {
+      "title": "接下来要做的事",
+      "one": "连接你的 ChatGPT 账号：由它写出你可以说的回答。",
+      "two": "一起检查麦克风和扬声器：已经选好了。",
+      "three": "下载一次转写组件：它会记录所说的内容。"
+    }
   }
 }

@@ -201,7 +201,9 @@
     "recordAudio": "Record Audio",
     "recordHint": "Save as file for playback",
     "recordAudioLabel": "Record audio",
-    "remember": "Remember these settings for next time"
+    "remember": "Remember these settings for next time",
+    "plain": "ARK Shoulder starts listening to your voice and the others' voices, and writes down what is said. Make sure you are already in the call, and tell the others you are transcribing.",
+    "moreOptions": "Other options"
   },
   "stealth": {
     "name": "Hide from screen share",
@@ -237,20 +239,20 @@
     "title": "How to use ARK Shoulder",
     "intro": "Five things to know, in order.",
     "one": {
-      "title": "Open your meeting",
-      "body": "First open Zoom, Teams, Meet or WhatsApp and join the call, as you always do."
+      "title": "Connect ChatGPT (only once)",
+      "body": "On the main screen, at step 1, press \"Sign in with ChatGPT\" and sign in with your account. When the green check appears it is done."
     },
     "two": {
-      "title": "Press Start meeting",
-      "body": "It is the red button on the main screen. ARK Shoulder starts listening and writing down what is said."
+      "title": "Add your documents, if you like",
+      "body": "At step 2 press \"Add documents\" and choose the files (PDF, Word and more). The AI uses them to answer. They stay on this PC. You can skip this step."
     },
     "three": {
-      "title": "Look at the panel over the meeting",
-      "body": "A see-through panel opens with the transcript and the suggestions. With \"Hidden when sharing\" on, people who see your screen don't see it."
+      "title": "Open the call and press Start meeting",
+      "body": "First open Zoom, Teams, Meet or WhatsApp and join the call, as you always do. Then press the red \"Start meeting\" button at step 3. ARK Shoulder starts listening and writing down what is said."
     },
     "four": {
-      "title": "Ask for a suggestion",
-      "body": "During the meeting press the key shown below: the AI suggests what to answer."
+      "title": "Read the answer in the panel",
+      "body": "A panel opens over the call. When the other person asks you a question, the answer to say appears on the right. You can also ask for it with the key shown below. With \"Hidden when sharing\" on, people who see your screen do not see the panel."
     },
     "five": {
       "title": "Afterwards, read it again and ask",
@@ -295,7 +297,7 @@
       },
       "documents": {
         "q": "How do I let the AI read my documents?",
-        "a": "In the right column, under Library, press “Add documents”. It reads PDF, Word, Excel, PowerPoint, OpenDocument, text, CSV, saved web pages and RTF. The files stay on this PC."
+        "a": "On the main screen, at step 2, press “Add documents” (the same button is in the right column, under Library). It reads PDF, Word, Excel, PowerPoint, OpenDocument, text, CSV, saved web pages and RTF. The files stay on this PC."
       },
       "whereMeetings": {
         "q": "Where are my meetings?",

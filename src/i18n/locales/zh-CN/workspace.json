@@ -500,5 +500,30 @@
   },
   "store": {
     "setupFailed": "无法设置工作区。"
+  },
+  "steps": {
+    "label": "三个步骤",
+    "optional": "（可选）",
+    "ai": {
+      "title": "连接 ChatGPT",
+      "checking": "正在检查…",
+      "done": "已完成：回答由 ChatGPT 来写。",
+      "other": "已完成：回答由你在设置中选择的 AI 来写。",
+      "missing": "要获得回答就需要它。只需做一次。",
+      "signInHelp": "在浏览器中打开 ChatGPT 页面：用你的账号登录后回到这里。",
+      "dialogBody": "按下按钮：会打开 ChatGPT 页面，用你的账号登录后回到这里。"
+    },
+    "docs": {
+      "title": "你的文档",
+      "none": "愿意的话，把你的资料（PDF、Word 等）交给 AI：它会用来回答。文件留在这台电脑上。",
+      "count_other": "{{count}} 个文档：AI 会用它们来回答。"
+    },
+    "start": {
+      "title": "开始会议",
+      "downloading": "正在下载转写组件：{{percent}}%。下载完成后即可开始。",
+      "needsSpeech": "缺少转写组件：需要下载一次。",
+      "download": "立即下载",
+      "downloadHelp": "下载一次用于记录所说内容的组件（465 MB）。之后无需联网即可使用。"
+    }
   }
 }

@@ -103,8 +103,11 @@ impl ContextBuilder {
             }
         }
 
-        // Detected question (controlled by `includeDetectedQuestion` per-action toggle)
-        if include_question {
+        // Detected question (controlled by `includeDetectedQuestion` per-action toggle).
+        // Left out when it is the question just written above (an automatic answer sends the
+        // detected question as the typed one): the same words twice only make the prompt longer.
+        let already_asked = custom_question.is_some_and(|c| !c.is_empty() && question.is_some_and(|q| q.text == c));
+        if include_question && !already_asked {
             if let Some(q) = question {
                 user_parts.push(format!(
                     "## Detected Question (confidence: {:.0}%)\n{}\n",
@@ -157,6 +160,16 @@ mod tests {
             with_none,
             "## Meeting Transcript (Recent)\n[00:01] Them: Why this role?\n\n## User's Question\nWhy this role?\n"
         );
+    }
+
+    #[test]
+    fn a_question_is_written_once() {
+        // an automatic answer: the detected question is also the one to answer
+        let same = user_message("", Some("Why this role?"), Some(&detected()), true);
+        assert!(same.contains("## User's Question\nWhy this role?") && !same.contains("## Detected Question"), "{same}");
+        // a typed question that differs keeps the detected one next to it
+        let other = user_message("", Some("And the salary?"), Some(&detected()), true);
+        assert!(other.contains("## User's Question\nAnd the salary?") && other.contains("## Detected Question"), "{other}");
     }
 
     #[test]

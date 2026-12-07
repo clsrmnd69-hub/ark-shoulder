@@ -14,34 +14,55 @@ Dentro il programma la stessa guida, in breve, è sempre a portata di mano: in a
 2. Se Windows mostra «Windows ha protetto il PC», premi **Ulteriori informazioni** e poi **Esegui comunque**. Succede perché il programma non ha ancora una firma digitale: non è un errore.
 3. Segui l'installazione fino alla fine. Il programma si apre da solo e trovi l'icona nel menu Start.
 
+## In breve: le tre cose da fare
+
+Nella schermata principale ci sono tre riquadri numerati. Sono tutto quello che serve.
+
+1. **Collega ChatGPT.** Premi **Accedi con ChatGPT** ed entra con il tuo account. Si fa una volta sola: quando compare la spunta verde è fatto.
+2. **I tuoi documenti (facoltativo).** Premi **Aggiungi documenti** e scegli i file che l'AI deve conoscere. Puoi saltarlo.
+3. **Avvia la riunione.** Entra nella chiamata come fai sempre, poi premi il pulsante rosso **Avvia riunione**. Quando l'altra persona ti fa una domanda, nel pannello compare la risposta da dire.
+
+Il pulsante rosso è sempre la prossima cosa da fare. Tutto il resto (impostazioni, spazi di lavoro, statistiche) resta dov'è e non serve per cominciare.
+
 ## 2. Il primo avvio (5 passi)
 
-Al primo avvio una configurazione guidata ti accompagna in cinque passi. In alto vedi sempre a che passo sei.
+Al primo avvio una configurazione guidata ti accompagna in cinque passi. In alto vedi sempre a che passo sei. Non devi scegliere niente di tecnico: è già tutto impostato, in italiano.
 
-1. **Benvenuto**: scegli la lingua del programma.
-2. **Audio**: scegli il **microfono** (la tua voce) e le **casse o cuffie** da cui senti la chiamata (la voce degli altri). Parla e guarda la barra del livello: se si muove, va bene.
-3. **Trascrizione**: scegli come la voce diventa testo. La scelta consigliata è **Su questo PC**: scarichi il modello una volta e l'audio non esce mai dal computer.
-4. **L'AI**: scegli chi ti dà i suggerimenti (vedi il punto 3 qui sotto).
-5. **Pronto**: un riepilogo di quello che hai scelto.
+1. **Benvenuto**: ti dice cosa farete e controlla microfono e altoparlanti. Premi **Avanti**.
+2. **Collega ChatGPT**: premi il pulsante rosso **Accedi con ChatGPT**, entra con il tuo account nella pagina che si apre e torna al programma. Quando leggi «ChatGPT è collegato» premi **Avanti**. Se vuoi farlo più tardi premi **Lo faccio dopo**: lo ritrovi nella schermata principale, al passo 1.
+3. **Microfono e altoparlanti**: sono già scelti quelli che usi di solito. Se vuoi, premi **Prova la mia voce** e parla: la barra deve muoversi. Poi **Avanti**.
+4. **Trascrizione**: premi **Scarica e vai avanti**. Il programma scarica una volta sola il componente che scrive quello che si dice (465 MB); poi lavora sul PC e l'audio non va su internet. Lo scaricamento continua da solo.
+5. **Pronto**: un riepilogo. Premi **Vai alla schermata principale**.
+
+In ogni passo **Altre opzioni** apre le scelte per chi vuole cambiare qualcosa (un altro microfono, un'AI diversa da ChatGPT, la versione leggera della trascrizione). Se non sai cosa sono, lasciale chiuse.
 
 Puoi rifare tutto quando vuoi: **Impostazioni**, in basso a sinistra **Configurazione guidata**. Le impostazioni attuali restano finché non le cambi.
 
 ## 3. Collegare l'AI
 
-L'AI è quella che scrive i suggerimenti, i riassunti e risponde alle tue domande. Si sceglie in **Impostazioni > Intelligenza artificiale**.
+L'AI è quella che scrive le risposte da dire, i riassunti e risponde alle tue domande. La strada più semplice è **ChatGPT**, con il tuo account:
 
-- **ChatGPT**: usi il tuo abbonamento ChatGPT, senza chiave. Premi **Accedi con ChatGPT**, accedi nella pagina che si apre e torna al programma. Se il browser non si apre, premi **Copia link** nel riquadro che compare e incolla il link nel browser. L'accesso resta salvato solo su questo PC, nel portachiavi di Windows.
+- nel primo avvio, al passo 2, oppure
+- nella schermata principale, nel riquadro **1 Collega ChatGPT**.
+
+Premi **Accedi con ChatGPT**, accedi nella pagina che si apre e torna al programma. Non devi scegliere altro: il programma usa da solo la versione migliore del tuo abbonamento. Se il browser non si apre, premi **Copia link** nel riquadro che compare e incolla il link nel browser. L'accesso resta salvato solo su questo PC, nel portachiavi di Windows.
+
+Chi non usa ChatGPT trova le altre scelte in **Impostazioni > Intelligenza artificiale**:
+
 - **Claude, Google Gemini**: serve la **chiave di accesso** del servizio. La crei sul sito del servizio e la incolli nel campo che compare.
 - **Ollama**: modelli che girano sul tuo PC, gratis e privati. Va installato a parte; è facoltativo.
 - **Altri servizi (avanzate)**: OpenAI con chiave, Groq, xAI Grok, OpenRouter, LM Studio o un tuo indirizzo.
 
-Dopo la scelta premi **Verifica che funzioni**. Il riquadro in alto dice sempre se l'AI è pronta e, se non lo è, cosa manca.
+Lì, dopo la scelta, premi **Verifica che funzioni**. Il riquadro in alto dice sempre se l'AI è pronta e, se non lo è, cosa manca.
 
 ## 4. La tua prima riunione
 
-1. Apri Zoom, Teams, Meet o WhatsApp ed entra nella chiamata, come fai sempre.
-2. In ARK Shoulder premi il pulsante rosso **Avvia riunione** (oppure **Ctrl+M**). Se il programma riconosce la chiamata, compare anche un avviso con **Avvia l'ascolto**: fa la stessa cosa.
-3. **Avvisa sempre gli altri che stai trascrivendo la riunione.**
+1. Se vuoi che l'AI conosca i tuoi testi, nel riquadro **2 I tuoi documenti** premi **Aggiungi documenti** e scegli i file (PDF, Word e altri). Restano sul PC.
+2. Apri Zoom, Teams, Meet o WhatsApp ed entra nella chiamata, come fai sempre.
+3. In ARK Shoulder, nel riquadro **3 Avvia la riunione**, premi il pulsante rosso **Avvia riunione** (oppure **Ctrl+M**). Si apre una finestrella: premi di nuovo **Avvia riunione**. **Altre opzioni**, lì sotto, serve solo a chi vuole cambiare il tipo di riunione o registrare l'audio. Se il programma riconosce la chiamata, compare anche un avviso con **Avvia l'ascolto**: fa la stessa cosa.
+4. **Avvisa sempre gli altri che stai trascrivendo la riunione.**
+
+Se nel riquadro 3 leggi «Manca la trascrizione», premi **Scarica ora** e aspetta che finisca: succede solo se nel primo avvio hai saltato lo scaricamento.
 
 Quando ARK Shoulder ascolta, in alto compare **In ascolto** con la luce rossa. Senza una riunione avviata da te non ascolta mai.
 
@@ -50,7 +71,7 @@ Quando ARK Shoulder ascolta, in alto compare **In ascolto** con la luce rossa. S
 Si apre un **pannello** sopra la chiamata, diviso in due:
 
 - **Trascrizione** (a sinistra): quello che si dice, con **Tu** per la tua voce e il nome o il ruolo degli altri. Puoi cercare una parola nel campo in alto.
-- **Assistente** (a destra): quando qualcuno ti fa una domanda, compare in alto. Premi **Suggeriscimi la risposta** o uno dei pulsanti qui sotto.
+- **Assistente** (a destra): quando qualcuno ti fa una domanda, compare in alto e sotto arriva la risposta da dire. Puoi chiederla anche tu con **Suggeriscimi la risposta** o con uno dei pulsanti qui sotto.
 
 | Pulsante | Tasto | Cosa fa |
 |---|---|---|
@@ -89,7 +110,7 @@ Gli **spazi di lavoro** tengono separate le riunioni di argomenti diversi, per e
 
 Ogni spazio ha, nella colonna a destra:
 
-- **Libreria**: documenti e appunti che l'AI può usare. Premi **Aggiungi documenti**. Legge PDF, Word, Excel, PowerPoint, OpenDocument (OpenOffice e LibreOffice), testo, CSV, pagine web salvate e RTF. I file restano sul PC e all'AI va solo il pezzo che serve.
+- **Libreria**: documenti e appunti che l'AI può usare. Premi **Aggiungi documenti** (è lo stesso pulsante del riquadro 2 al centro). Legge PDF, Word, Excel, PowerPoint, OpenDocument (OpenOffice e LibreOffice), testo, CSV, pagine web salvate e RTF. I file restano sul PC e all'AI va solo il pezzo che serve.
 - **Istruzioni**: come deve rispondere l'AI, per esempio «Rispondi in breve, in italiano».
 - **Punti da toccare**: le cose da dire in riunione. Durante la chiamata le hai sott'occhio.
 - **Memoria**: le cose che l'AI ricorda di te e del tuo lavoro. Puoi aggiungerle tu o farti proporre cosa ricordare dopo ogni riunione.
@@ -138,7 +159,7 @@ Accanto a molte voci c'è il simbolo **ⓘ**: passaci sopra con il mouse per una
 
 **Non vedo le mie parole.** In Impostazioni > Audio scegli il microfono che usi in chiamata e parla: la barra del livello deve muoversi.
 
-**L'AI non risponde.** In Impostazioni > Intelligenza artificiale il riquadro in alto dice cosa manca: l'accesso a ChatGPT o la chiave di accesso. Poi premi **Verifica che funzioni**.
+**L'AI non risponde.** Guarda il riquadro **1 Collega ChatGPT** nella schermata principale: se non c'è la spunta verde, premi **Accedi con ChatGPT**. Se usi un'altra AI, in Impostazioni > Intelligenza artificiale il riquadro in alto dice cosa manca: l'accesso a ChatGPT o la chiave di accesso. Poi premi **Verifica che funzioni**.
 
 **Premo «Accedi con ChatGPT» e il browser non si apre.** Sotto il pulsante compare il link di accesso: premi **Copia link**, apri il browser e incolla il link nella barra degli indirizzi. Se cambi idea, premi **Annulla**.
 

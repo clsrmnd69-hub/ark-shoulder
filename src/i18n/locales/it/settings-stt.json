@@ -275,7 +275,7 @@
       }
     },
     "flux": {
-      "main": "Flux dice ad ARK Shoulder quando ogni persona ha finito di parlare, così la risposta automatica arriva subito invece di aspettare 1,5 s, e può partire quando la frase sembra finita.",
+      "main": "Flux dice ad ARK Shoulder quando ogni persona ha finito di parlare, così la risposta automatica arriva subito invece di aspettare 0,8 s, e può partire quando la frase sembra finita.",
       "caveat": "Non distingue chi parla. ARK Shoulder gli manda anche il silenzio, quindi i momenti di silenzio contano nel consumo di Deepgram. Il tempo con il microfono spento invece no: spegnere il microfono chiude il collegamento."
     },
     "smartFormat": {

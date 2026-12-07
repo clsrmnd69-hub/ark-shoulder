@@ -24,6 +24,9 @@ vi.mock("../lib/ipc", async (importOriginal) => ({
 }));
 
 import { AUTO_TRIGGER_DELAY_MS, QuestionDetector, QuestionPanel, lastSentence, looksLikeQuestion } from "./QuestionDetector";
+import { packList } from "../lib/italianQuestions";
+import italianPack from "../../src-tauri/resources/question-packs/it.toml?raw";
+import italianCases from "../../src-tauri/resources/question-packs/it.cases.tsv?raw";
 import { runUserAction } from "../lib/userAction";
 import { cancelGeneration } from "../lib/ipc";
 import { useStreamStore } from "../stores/streamStore";
@@ -448,6 +451,45 @@ describe("QuestionDetector", () => {
       expect(looksLikeQuestion(s), s).toBe(false);
     }
     expect(lastSentence("Quanto costa la versione completa? Vero?")).toBe("Quanto costa la versione completa?");
+  });
+
+  it("finds psychology questions as a speech engine writes them, and leaves the rest alone", () => {
+    for (const q of [
+      "cos'è il rinforzo negativo", "eh allora cos'è il rinforzo negativo", "mi spiega la differenza tra ansia e paura",
+      "vorrei capire come funziona la terapia cognitivo comportamentale", "le chiedo cosa ne pensa di freud",
+      "secondo lei l'intelligenza è ereditaria", "e invece per quanto riguarda l'attaccamento", "e nei bambini",
+      "e nei bambini?", "perché?", "in che senso", "sì sì ho capito grazie e invece cos'è il rinforzo negativo",
+      "Senta, qual è la differenza tra empatia e simpatia", "perché si sogna", "si può guarire dalla depressione",
+    ]) {
+      expect(looksLikeQuestion(q), q).toBe(true);
+    }
+    for (const s of [
+      "mi sente", "si vede lo schermo?", "Può ripetere?", "aspetti un attimo", "allora le faccio una domanda",
+      "grazie mille", "buonasera, tutto bene?", "perché mia madre era molto ansiosa", "prima perché ero stanco",
+      "come dicevo prima ho letto un libro su jung", "ecco questo è quello che volevo sapere", "mi dica",
+      "quando ero piccolo avevo paura del buio", "sa mia sorella fa la psicologa", "la domanda è questa",
+    ]) {
+      expect(looksLikeQuestion(s), s).toBe(false);
+    }
+  });
+
+  it("reads the Italian lists of the engine's pack, and agrees with the pack's own cases", () => {
+    for (const list of ["starters", "patterns", "not_questions", "tags", "lead_ins"]) {
+      expect(packList(italianPack, list).length, list).toBeGreaterThan(30);
+    }
+    expect(packList(italianPack, "starters")).toContain("cos'è");
+    // Every case of it.cases.tsv the engine gets right, the window gets right too (the engine finds a
+    // question in any sentence of a case; the window checks each sentence as it becomes the newest one).
+    const wrong: string[] = [];
+    for (const line of italianCases.split("\n")) {
+      if (!line.trim() || line.startsWith("#")) continue;
+      const [kind, text, mark] = line.split("\t");
+      if (mark === "known-miss") continue;
+      const sentences = text.match(/[^.?!]+[.?!]*/gu) ?? [text];
+      const found = sentences.some((sentence) => looksLikeQuestion(sentence));
+      if (found !== (kind === "q")) wrong.push(`${kind} ${text}`);
+    }
+    expect(wrong).toEqual([]);
   });
 
   it("looks past a trailing tag for the question before it", () => {

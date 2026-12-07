@@ -53,7 +53,7 @@ q	Ogni quanto fate la manutenzione
 q	Ha esperienza con la normativa sulla privacy
 q	Mi racconti come avete risolto il problema dell'anno scorso
 q	Allora, mi sa dire quanto costerebbe la versione completa
-q	Senta, ci sono novità sulla pratica	known-miss
+q	Senta, ci sono novità sulla pratica
 q	Il sopralluogo lo fate voi o dobbiamo organizzarlo noi	known-miss
 n	Come ho detto prima, il prezzo resta invariato.
 n	Come le dicevo, la consegna è prevista per marzo.
@@ -95,3 +95,553 @@ n	Avevamo già parlato di questo punto la volta scorsa.
 n	Il pagamento è a trenta giorni data fattura.
 n	Mi scusi, ho perso la connessione un attimo.
 n	Condivido lo schermo.
+# Psychology questions as a speech engine writes them in a lesson, an interview or a consultation: lowercase,
+# often with no question mark, with "eh", "cioè", "allora", and short follow-ups ("e nei bambini?").
+# The known misses are questions with no question word at all ("lo stress fa venire le malattie"), or with it
+# after the subject ("e i bambini come imparano a parlare"): only a question mark from the engine finds them.
+q	cos'è il rinforzo negativo
+q	che cos'è la dissonanza cognitiva
+q	cosa si intende per attaccamento insicuro
+q	cosa significa transfert
+q	cosa vuol dire resilienza in psicologia
+q	qual è la differenza tra ansia e paura
+q	che differenza c'è tra psicologo e psichiatra
+q	quali sono le fasi dello sviluppo secondo piaget
+q	quali sono i sintomi della depressione
+q	come funziona la terapia cognitivo comportamentale
+q	come si cura un disturbo ossessivo compulsivo
+q	come si riconosce un attacco di panico
+q	come nasce una fobia
+q	perché le persone procrastinano
+q	perché si sogna
+q	perché alcuni bambini sono più timidi di altri
+q	quanto dura in media una psicoterapia
+q	quando è il caso di rivolgersi a uno psicologo
+q	chi era carl rogers
+q	chi ha inventato il condizionamento operante
+q	a cosa serve il test di rorschach
+q	in cosa consiste la desensibilizzazione sistematica
+q	da cosa dipende l'autostima
+q	cosa succede nel cervello quando abbiamo paura
+q	cos'è l'inconscio secondo freud
+q	com'è strutturata una seduta
+q	dove nasce il senso di colpa
+q	eh allora cos'è il rinforzo negativo
+q	allora, che cos'è esattamente il condizionamento classico
+q	ecco, cosa si intende per meccanismo di difesa
+q	e cos'è invece la punizione positiva
+q	senta, qual è la differenza tra empatia e simpatia
+q	allora come funziona la memoria a breve termine
+q	ma come si fa a capire se uno è depresso
+q	quindi cosa cambia tra nevrosi e psicosi
+q	eh, cioè, come si distingue la tristezza dalla depressione
+q	ok e quali sono le cause dell'ansia
+q	e allora perché si parla tanto di narcisismo
+q	ma perché succede questa cosa
+q	mi spiega la differenza tra ansia e paura
+q	mi spieghi cos'è il disturbo borderline
+q	mi può spiegare come funziona la terapia di gruppo
+q	potrebbe spiegarmi cosa sono i bias cognitivi
+q	vorrei capire come funziona la terapia cognitivo comportamentale
+q	vorrei sapere cosa pensa della psicoanalisi
+q	volevo chiederle una cosa sul lutto
+q	le chiedo cosa ne pensa di freud
+q	le volevo chiedere come si gestisce la rabbia
+q	mi chiedevo se l'ipnosi funziona davvero
+q	mi sa dire qualcosa sulla teoria dell'attaccamento
+q	mi parli un po' della piramide di maslow
+q	mi dica cosa pensa dei test della personalità
+q	mi fa un esempio di rinforzo positivo
+q	mi può fare un esempio di dissonanza cognitiva
+q	ci può dire qualcosa in più sull'effetto placebo
+q	secondo lei l'intelligenza è ereditaria
+q	secondo lei è più importante la genetica o l'ambiente
+q	secondo lei quanto conta l'infanzia
+q	lei cosa pensa della mindfulness
+q	lei come spiegherebbe l'effetto alone
+q	lei come la vede questa cosa dei social e degli adolescenti
+q	che ne pensa della terapia online
+q	e invece per quanto riguarda l'attaccamento?
+q	e invece per quanto riguarda l'attaccamento
+q	e per quanto riguarda gli adolescenti
+q	e riguardo ai farmaci cosa mi dice
+q	e nei bambini?
+q	e negli anziani?
+q	perché?
+q	in che senso?
+q	in che senso
+q	come mai?
+q	come mai
+q	e quindi?
+q	cioè?
+q	per esempio?
+q	tipo?
+q	e poi?
+q	davvero funziona?
+q	e nei bambini come si manifesta
+q	e nel caso degli adulti cosa cambia
+q	e come si cura
+q	e quanto dura
+q	e chi l'ha scoperto
+q	e questo vale anche per gli adulti?
+q	può fare un esempio
+q	può farmi un esempio concreto
+q	mi fa un esempio
+q	può ripetere la definizione
+q	me lo può spiegare con parole semplici
+q	me lo spiega meglio
+q	ma è vero che usiamo solo il dieci per cento del cervello
+q	è vero che i traumi si trasmettono ai figli
+q	è normale avere paura di parlare in pubblico
+q	è possibile guarire dall'ansia
+q	esiste una cura per il disturbo bipolare
+q	esistono differenze tra uomini e donne nell'empatia
+q	si può guarire dalla depressione
+q	si può misurare l'intelligenza
+q	c'è differenza tra stress e ansia
+q	c'è un modo per migliorare la memoria
+q	ci sono studi che lo dimostrano
+q	sa dirmi chi ha fatto l'esperimento della prigione di stanford
+q	conosce l'esperimento di milgram
+q	ha mai sentito parlare dell'effetto dunning kruger
+q	sì sì ho capito grazie e invece cos'è il rinforzo negativo
+q	ok chiaro allora le chiedo un'altra cosa come funziona il condizionamento operante
+q	va bene. Allora le faccio un'altra domanda. Qual è la differenza tra psicosi e nevrosi
+q	Interessante. E secondo lei perché succede?
+q	bene passiamo alla prossima che cosa si intende per memoria di lavoro
+q	un'altra domanda quali sono i principali stili di attaccamento
+q	la domanda è questa cosa distingue un disturbo da un semplice disagio
+q	mi interessa capire come si forma un'abitudine
+q	mi piacerebbe sapere cosa pensa dei sogni
+q	sarei curioso di sapere come nasce un pregiudizio
+q	ho una domanda sull'effetto placebo come funziona esattamente	known-miss
+q	non ho capito bene cos'è il rinforzo negativo me lo rispiega
+q	non mi è chiaro cosa si intende per transfert
+q	potrebbe approfondire il concetto di sé
+q	potrebbe definire la motivazione intrinseca
+q	può parlarmi della teoria di erikson
+q	mi parla della teoria dell'attaccamento di bowlby
+q	parliamo dell'effetto spettatore di cosa si tratta
+q	di cosa si occupa la psicologia sociale
+q	in che modo lo stress influisce sul corpo
+q	in che cosa consiste il metodo scientifico in psicologia
+q	a che età si sviluppa la teoria della mente
+q	che ruolo ha la famiglia nei disturbi alimentari
+q	che rapporto c'è tra sonno e memoria
+q	che tipo di terapia consiglia per l'insonnia
+q	quanti tipi di memoria esistono
+q	quante sedute servono di solito
+q	quando si parla di disturbo e quando di semplice tristezza	known-miss
+q	come definirebbe l'intelligenza emotiva
+q	come spiegherebbe a un bambino cos'è l'ansia
+q	come mai i ricordi cambiano col tempo
+q	cosa consiglia a chi soffre di insonnia
+q	cosa ne pensa degli psicofarmaci
+q	cosa farebbe lei in questo caso
+q	lei è d'accordo con questa teoria?
+q	quindi il rinforzo negativo non è una punizione?
+q	e questo secondo lei dipende dall'educazione
+q	Il rinforzo negativo è la stessa cosa della punizione	known-miss
+q	mi dice due parole sul comportamentismo
+q	e freud cosa diceva su questo
+q	e jung invece	known-miss
+q	ma funziona anche con i bambini
+q	la psicoanalisi è ancora attuale secondo lei
+q	potrebbe dirmi quali sono i limiti di questa teoria
+q	mi saprebbe dire la differenza tra emozione e sentimento
+q	secondo lei è giusto così
+q	senta dottore ma l'ansia è una malattia	known-miss
+q	cosa posso fare quando mi viene un attacco di panico
+q	come faccio a capire se ho bisogno di aiuto
+q	ma lei come fa a non portarsi a casa i problemi dei pazienti
+q	qual è secondo lei l'età più difficile
+q	che cosa pensava freud dei sogni
+q	quanti anni ci vogliono per diventare psicologo
+q	mi può dire in due parole cos'è il comportamentismo
+q	eh senta una cosa ma i test di intelligenza sono affidabili	known-miss
+q	e la differenza tra psicoterapeuta e psicologo qual è	known-miss
+q	dunque lei prima parlava di rinforzo mi fa capire meglio
+q	cosa c'entra l'infanzia con i problemi da adulti
+q	allora la domanda è perché ci arrabbiamo
+q	perché ci arrabbiamo
+q	perché dimentichiamo i sogni
+q	come mai certe persone non riescono a dire di no
+q	che cos'è un trauma
+q	un trauma che cos'è esattamente
+q	come si diventa resilienti
+q	esiste un modo per smettere di rimuginare
+q	lei cosa consiglierebbe a un genitore
+q	mi tolga una curiosità gli psicologi vanno dallo psicologo
+q	quale approccio usa lei
+q	e a livello di cervello cosa succede
+q	e questo come si spiega
+q	in pratica come si fa
+q	da dove viene la parola psicologia
+q	mi faccia un esempio di meccanismo di difesa
+q	potrebbe spiegare cosa intende per schema
+q	vorrei sapere se la timidezza si può superare
+q	si nasce ansiosi o lo si diventa
+q	lo stress fa venire le malattie	known-miss
+q	è vero che gli opposti si attraggono
+q	che differenza passa tra carattere e personalità
+q	mi parli dell'esperimento del piccolo albert
+q	e pavlov che c'entra
+q	sa spiegarmi il concetto di locus of control
+q	conosce la teoria di kohlberg
+q	secondo lei i social fanno male ai ragazzi
+q	e per chi soffre di insonnia
+q	cosa sono i neuroni specchio
+q	che cos'è l'effetto pigmalione
+q	come si chiama la paura degli spazi aperti
+q	quanti tipi di intelligenza ci sono secondo gardner
+q	dove ha sede la memoria nel cervello
+q	chi ha fondato la psicologia della gestalt
+q	allora dottore la prima domanda cos'è la psicologia
+q	benissimo e adesso mi dica cosa sono le emozioni primarie
+q	ah ecco e quanto tempo ci vuole per vedere i risultati
+q	senta e l'ipnosi a cosa serve
+q	mi spiega perché ci affezioniamo agli animali
+q	mi direbbe la differenza tra introverso e timido
+q	potrebbe farmi capire cosa si intende per empatia
+q	lei che ne pensa dei libri di auto aiuto
+q	lei come si spiega questo fenomeno
+q	a suo parere la psicoterapia funziona per tutti
+q	a suo avviso qual è la scoperta più importante
+q	secondo freud da dove vengono i sogni
+q	per quale motivo si diventa dipendenti dal telefono
+q	in che modo i genitori influenzano l'autostima
+q	e nel caso di un lutto
+q	e con gli anziani come ci si comporta
+q	e quindi la rabbia va sfogata o no
+q	ma quindi lo stress fa sempre male
+q	e questo vale per tutti?
+q	può esistere una persona senza emozioni
+q	è possibile cambiare carattere da adulti
+q	esiste davvero l'inconscio
+q	ha senso parlare di normalità in psicologia
+q	che vuol dire somatizzare
+q	cosa vuol dire quando uno sogna di cadere
+q	mi sa dire come nasce un'ossessione
+q	vorrei chiederle un parere sulla meditazione
+q	volevo sapere se i gemelli hanno la stessa personalità
+q	mi interesserebbe capire il legame tra cibo ed emozioni
+q	parlando di memoria perché ricordiamo meglio le cose brutte
+q	lei prima ha detto condizionamento cosa intendeva	known-miss
+q	tornando all'ansia quali sono i rimedi	known-miss
+q	un'ultima cosa come si sceglie uno psicologo
+q	e i bambini come imparano a parlare	known-miss
+q	cos'è la psicosomatica
+q	quali sono i disturbi d'ansia più comuni
+q	come agiscono gli antidepressivi
+q	come mai sbadigliamo quando vediamo sbadigliare
+q	quanto incide la genetica sul carattere
+q	perché si prova vergogna
+q	perché alcune persone hanno paura di volare
+q	dottore cos'è la sindrome dell'impostore
+q	ok adesso qual è la differenza tra stress e burnout
+q	senta ma come si fa a smettere di preoccuparsi
+q	allora mi parli del complesso di edipo
+q	mi spiega in parole povere cos'è la proiezione
+q	mi direbbe cosa sono i pensieri intrusivi
+q	sarei curioso di capire come funziona la terapia emdr
+q	volevo chiederle se i sogni hanno un significato
+q	le chiedo come si riconosce un narcisista
+q	a suo avviso si può cambiare davvero
+q	lei cosa suggerisce per dormire meglio
+q	lei crede nell'ipnosi
+q	e a livello pratico
+q	e negli adolescenti cambia qualcosa
+q	e per quanto riguarda la scuola
+q	ma allora la timidezza è un difetto
+q	ma quindi piangere fa bene
+q	la memoria peggiora con l'età o sbaglio
+q	conta di più la natura o l'educazione
+q	esistono persone senza empatia
+q	si può imparare a essere ottimisti
+q	c'è un legame tra creatività e follia
+q	è normale parlare da soli
+q	ha senso fare terapia di coppia
+q	di cosa parla la psicologia positiva
+q	in cosa consiste il training autogeno
+q	mi toglie una curiosità perché ci mordiamo le unghie
+q	tornando a prima che cosa intendeva con rinforzo
+q	mi può dire da dove nasce la gelosia
+q	potrebbe farmi un esempio di profezia che si autoavvera
+q	che effetto ha la musica sull'umore
+q	chi ha scoperto i riflessi condizionati
+q	i bambini capiscono quando mentiamo	known-miss
+q	cosa provoca gli attacchi di panico
+q	che cosa sono i disturbi dell'umore
+q	come si misura il quoziente intellettivo
+q	quali sono i segnali di un esaurimento
+q	perché si dice che il lutto ha cinque fasi
+q	quanto è diffusa la depressione in italia
+q	dottoressa come nasce una dipendenza
+q	allora quali sono le emozioni di base
+q	scusi cos'è il condizionamento
+q	mi spieghi il concetto di rinforzo intermittente
+q	mi può parlare del disturbo post traumatico
+q	le vorrei chiedere cosa pensa della terapia breve
+q	mi interessa sapere se l'ansia è ereditaria
+q	secondo lei a che età bisogna preoccuparsi
+q	lei consiglia la terapia di gruppo
+q	e nelle donne è diverso
+q	e in pratica come funziona una seduta
+q	e questo perché succede
+q	ma allora i farmaci servono
+q	si guarisce dagli attacchi di panico
+q	c'è una spiegazione per i déjà vu
+q	è vero che dormire poco fa male alla memoria
+q	è più importante il quoziente intellettivo o l'intelligenza emotiva
+q	conviene parlarne in famiglia
+q	a cosa servono i sogni
+q	da cosa dipende la timidezza
+q	mi fa un esempio di bias di conferma
+q	in che senso l'ansia è utile
+q	chi era pavlov
+q	la psicologia è una scienza	known-miss
+# What the other person says that asks nothing: the call itself ("mi sente", "si vede lo schermo"), thanks,
+# stories, a question announced and not asked yet ("allora le faccio una domanda").
+n	mi sente
+n	mi sente bene
+n	si vede lo schermo?
+n	si vede lo schermo
+n	riesce a sentirmi
+n	mi vede?
+n	aspetti un attimo
+n	aspetti un attimo che sistemo il microfono
+n	un momento solo
+n	allora le faccio una domanda
+n	allora adesso le faccio una domanda
+n	le faccio un'altra domanda
+n	ho una domanda per lei
+n	volevo farle una domanda
+n	passiamo alla prossima domanda
+n	grazie mille
+n	grazie, molto chiaro
+n	perfetto grazie
+n	ah ok ho capito
+n	sì sì certo
+n	va bene
+n	d'accordo
+n	interessante
+n	molto interessante questa cosa
+n	chiarissimo
+n	ah ecco
+n	buongiorno dottore
+n	buongiorno come sta
+n	buonasera, tutto bene?
+n	arrivederci e grazie ancora
+n	ci sentiamo la settimana prossima
+n	a me è successo una volta di avere un attacco di panico in macchina
+n	mia figlia ha avuto un periodo difficile a scuola
+n	ieri ho letto un articolo sulla memoria
+n	io ho sempre pensato che freud esagerasse un po'
+n	secondo me dipende molto dalla persona
+n	perché io ho studiato un po' queste cose da giovane
+n	perché mia madre era molto ansiosa
+n	come dicevo prima ho letto un libro su jung
+n	come sa sono un appassionato di psicologia
+n	quando ero piccolo avevo paura del buio
+n	quando ho tempo leggo qualcosa di psicologia
+n	quello che dice mi torna
+n	questo non lo sapevo
+n	non lo sapevo
+n	non ci avevo mai pensato
+n	ho capito la differenza tra ansia e paura
+n	adesso mi è chiaro cos'è il rinforzo
+n	allora cominciamo
+n	allora, oggi parliamo di attaccamento
+n	oggi vorrei parlare della memoria
+n	prendo appunti
+n	sto scrivendo un attimo
+n	scusi è caduta la linea
+n	mi scusi ho il microfono spento
+n	la sento a scatti
+n	non la sento bene
+n	adesso condivido lo schermo
+n	ecco ora dovrebbe vedersi
+n	ok, ora la sento
+n	come ha detto?
+n	può ripetere?
+n	può ripetere che non ho sentito
+n	non ho sentito l'ultima parte
+n	mi è piaciuta molto la sua spiegazione
+n	è stato chiarissimo
+n	mi ha tolto un dubbio
+n	ho preso nota di tutto
+n	il mio medico mi aveva detto la stessa cosa
+n	anche mia moglie dice così
+n	può darsi che sia come dice lei
+n	potrebbe essere una questione di carattere
+n	chi lo sa
+n	come vuole lei
+n	quanto prima le mando il materiale
+n	è vero, ha ragione
+n	esatto proprio così
+n	me lo segno
+n	allora ci vediamo giovedì alla stessa ora
+n	bene, direi che per oggi può bastare
+n	un attimo che cerco il foglio con le domande
+n	eh allora vediamo
+n	dunque
+n	sì
+n	no no va bene così
+n	ci penso e le faccio sapere
+n	le mando una mail con le domande
+n	mi faccia pensare
+n	mi dica
+n	prego mi dica pure
+n	ecco questo è quello che volevo sapere
+n	quando vuole possiamo cominciare
+n	dove eravamo rimasti
+n	io da ragazzo ero molto timido
+n	allora io le racconto un po' la mia situazione
+n	mia moglie dice che mi preoccupo troppo
+n	guardi le dico la verità non ci ho mai creduto
+n	ho letto che freud era fissato con i sogni
+n	me l'aveva detto anche il mio medico
+n	ah questa cosa del rinforzo mi piace
+n	sì sì la seguo
+n	un secondo che mi suonano alla porta
+n	scusi mi era partito il microfono
+n	ecco adesso ho capito cosa intendeva
+n	bella spiegazione complimenti
+n	allora passo alla prossima
+n	aspetti che la scrivo
+n	ho qui un elenco di domande
+n	gliele leggo una alla volta
+n	perfetto andiamo avanti
+n	la prossima volta parliamo di memoria
+n	questo me lo devo ricordare
+n	mi sembra molto logico
+n	in effetti a me capita spesso
+n	quando mi arrabbio poi mi sento in colpa
+n	come diceva lei prima dipende dalla persona
+n	chi ha studiato queste cose lo sa meglio di me
+n	cosa vuole che le dica ha ragione
+n	quanto mi piace questa materia
+n	dove abito io non c'è nemmeno uno psicologo
+n	sa io sono in pensione e ho tempo per leggere
+n	può darsi che mi sbagli
+n	si può dire che ho imparato qualcosa oggi
+n	è vero ci avevo pensato anch'io
+n	c'è un po' di ritardo nell'audio
+n	ci sono un po' di rumori qui scusi
+n	le chiedo scusa per il ritardo
+n	volevo ringraziarla per la disponibilità
+n	mi dica lei quando è pronto
+n	allora a giovedì
+n	buona giornata dottore
+n	mi fa piacere sentirlo
+n	non ho capito scusi
+n	cosa bellissima quella che ha detto
+n	come immaginavo è una questione di abitudine
+n	come le ho scritto nella mail ho preparato dieci domande
+n	quanto tempo è passato dall'ultima volta
+n	dove andremo a finire
+n	chi l'avrebbe mai detto
+n	sa che non ci avevo mai pensato
+n	può essere che abbia ragione lei
+n	è possibile che mi sia spiegato male
+n	si può dire che è andata bene
+n	c'è da dire che io non sono un esperto
+n	ci sono cose che non capirò mai
+n	mi spiego meglio
+n	mi spiego meglio io sono un semplice curioso
+n	le spiego perché le faccio queste domande
+n	le dico subito che non ho studiato psicologia
+n	io la penso come lei
+n	secondo me freud aveva ragione
+n	quali che siano le cause è un bel problema
+n	perché sa io ho fatto il ragioniere tutta la vita
+n	perché mi interessa molto l'argomento
+n	e quindi mi sono messo a leggere
+n	e poi ho smesso di fumare
+n	e nel mio caso è stato proprio così
+n	invece mio fratello è tutto il contrario
+n	ma guardi è una cosa che mi ha sempre incuriosito
+n	allora dottore buongiorno
+n	bene bene
+n	ho finito le domande
+n	questa era l'ultima domanda
+n	la domanda successiva è un po' più lunga
+n	non ho altre domande grazie
+n	mi segno la risposta
+n	ripeto a voce alta così me lo ricordo
+n	aspetti che giro la pagina
+n	scusi il cane
+n	mi è tornato in mente un episodio di quando ero bambino
+n	questo spiega tante cose
+n	quindi avevo capito bene
+n	giusto giusto
+n	cosa da non credere
+n	come dico sempre ai miei nipoti l'importante è la salute
+n	come lei sa io non sono del mestiere
+n	quanto mi sarebbe piaciuto studiare queste cose
+n	dove vivevo prima c'era un consultorio
+n	chi si accontenta gode
+n	sa cosa le dico che ha proprio ragione
+n	potrebbe darsi che mi sbagli
+n	è normale alla mia età credo
+n	si può fare
+n	c'è poco da dire è così
+n	ci sono rimasto male quando l'ho letto
+n	mi spiego
+n	le dico come la vedo io
+n	le racconto cosa mi è successo ieri
+n	ho capito cosa intende
+n	ora ho capito come funziona grazie
+n	adesso so qual è la differenza
+n	mi ha spiegato bene quali sono i sintomi
+n	bisogna dire che lei è molto chiaro
+n	conviene che mi scriva tutto
+n	perché vede io ho avuto un periodo brutto
+n	perché le dico la verità non dormo bene
+n	e quando sono andato in pensione ho cominciato a leggere
+n	e se non le dispiace prendo appunti
+n	e per oggi mi fermo qui
+n	e nel frattempo ho comprato un libro
+n	invece io pensavo il contrario
+n	allora ho capito bene
+n	quindi è come pensavo
+n	ok mi segno tutto
+n	un attimo che bevo un sorso d'acqua
+n	la linea va e viene
+n	non si sente niente
+n	mi ripete l'ultima frase
+n	scusi non ho sentito
+n	sto cercando la domanda successiva
+n	eccola qua
+n	grazie dottore alla prossima
+n	arrivederci
+n	come si dice sbagliando si impara
+n	quanto ha ragione dottore
+n	dove sto io prende male
+n	cosa strana ieri mi è successo proprio questo
+n	chi non ha mai avuto un po' d'ansia
+n	sa mia sorella fa la psicologa
+n	può andare bene così
+n	è meglio se alzo il volume
+n	si deve dire che è un argomento affascinante
+n	ci sono anch'io
+n	mi fa piacere averla conosciuta
+n	le chiedo scusa mi ero distratto
+n	ho capito perché succede
+n	adesso mi torna tutto
+n	secondo me dipende dal carattere
+n	io credo che conti molto la famiglia
+n	e per me è stato lo stesso
+n	e quando ero giovane non se ne parlava
+n	allora scrivo ansia uguale paura senza oggetto
+n	quindi riassumendo ci sono tre tipi
+n	ok questa l'ho capita
+n	passiamo oltre
+n	mi lasci controllare gli appunti
+n	torno subito
+n	la vedo un po' sfocata
+n	adesso va meglio
+n	grazie della pazienza
+n	a presto dottore
+n	me lo sono scritto
+n	che bello

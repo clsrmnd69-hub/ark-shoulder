@@ -20,9 +20,13 @@ interface Props {
   onSignedOut?: () => void;
   /** Switches the screen to the OpenAI API key provider. */
   onUseApiKey?: () => void;
+  /** Every time the card learns whether the plan is connected (on opening, after a sign-in or "Esci"). */
+  onStatus?: (signedIn: boolean) => void;
+  /** The plain form for the first run and the main screen: no heading, no word about quotas or access keys. */
+  plain?: boolean;
 }
 
-export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey }: Props) {
+export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey, onStatus, plain = false }: Props) {
   const t = useT("settings-llm");
   const [status, setStatus] = useState<SiwcStatus | null>(null);
   const [waiting, setWaiting] = useState(false);
@@ -120,9 +124,15 @@ export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey }: Props
   };
 
   const connected = !!status?.signed_in;
+  const signedIn = status ? !!status.signed_in : null;
+  const onStatusRef = useRef(onStatus);
+  onStatusRef.current = onStatus;
+  useEffect(() => {
+    if (signedIn !== null) onStatusRef.current?.(signedIn);
+  }, [signedIn]);
 
   return (
-    <SettingsSection title={t("chatgpt.title")}>
+    <SettingsSection title={plain ? undefined : t("chatgpt.title")}>
       <div data-help-row="" className="space-y-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -198,14 +208,16 @@ export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey }: Props
           </div>
         )}
         <p className="ui-body text-muted-foreground">{t("chatgpt.privacy")}</p>
-        <p className="ui-body text-muted-foreground">
-          {t("chatgpt.quotaHint")}{" "}
-          {onUseApiKey && (
-            <button type="button" onClick={onUseApiKey} className="ui-focus text-foreground underline-offset-2 hover:underline">
-              {t("chatgpt.useApiKey")}
-            </button>
-          )}
-        </p>
+        {!plain && (
+          <p className="ui-body text-muted-foreground">
+            {t("chatgpt.quotaHint")}{" "}
+            {onUseApiKey && (
+              <button type="button" onClick={onUseApiKey} className="ui-focus text-foreground underline-offset-2 hover:underline">
+                {t("chatgpt.useApiKey")}
+              </button>
+            )}
+          </p>
+        )}
       </div>
     </SettingsSection>
   );

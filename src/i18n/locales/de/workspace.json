@@ -520,5 +520,31 @@
   },
   "store": {
     "setupFailed": "Die Arbeitsbereiche konnten nicht eingerichtet werden."
+  },
+  "steps": {
+    "label": "Die drei Schritte",
+    "optional": "(optional)",
+    "ai": {
+      "title": "ChatGPT verbinden",
+      "checking": "Wird geprüft…",
+      "done": "Erledigt: ChatGPT schreibt die Antworten.",
+      "other": "Erledigt: Die Antworten schreibt die KI, die Sie in den Einstellungen gewählt haben.",
+      "missing": "Das brauchen Sie, um Antworten zu erhalten. Es ist nur einmal nötig.",
+      "signInHelp": "Öffnet die ChatGPT-Seite im Browser: Sie melden sich mit Ihrem Konto an und kommen hierher zurück.",
+      "dialogBody": "Drücken Sie die Schaltfläche: Die ChatGPT-Seite öffnet sich, Sie melden sich mit Ihrem Konto an und kommen hierher zurück."
+    },
+    "docs": {
+      "title": "Ihre Dokumente",
+      "none": "Wenn Sie möchten, geben Sie der KI Ihre Texte (PDF, Word und weitere): Sie nutzt sie für die Antworten. Sie bleiben auf diesem PC.",
+      "count_one": "{{count}} Dokument: Die KI nutzt es für die Antworten.",
+      "count_other": "{{count}} Dokumente: Die KI nutzt sie für die Antworten."
+    },
+    "start": {
+      "title": "Meeting starten",
+      "downloading": "Die Transkription wird heruntergeladen: {{percent}}%. Starten funktioniert, sobald sie fertig ist.",
+      "needsSpeech": "Die Transkription fehlt: Sie muss einmal heruntergeladen werden.",
+      "download": "Jetzt herunterladen",
+      "downloadHelp": "Lädt einmalig die Komponente herunter, die mitschreibt, was gesagt wird (465 MB). Danach funktioniert sie ohne Internet."
+    }
   }
 }

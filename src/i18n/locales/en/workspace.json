@@ -520,5 +520,31 @@
   },
   "store": {
     "setupFailed": "Workspaces could not be set up."
+  },
+  "steps": {
+    "label": "The three steps",
+    "optional": "(optional)",
+    "ai": {
+      "title": "Connect ChatGPT",
+      "checking": "Checking…",
+      "done": "Done: ChatGPT writes the answers.",
+      "other": "Done: the answers are written by the AI you chose in Settings.",
+      "missing": "You need it to get the answers. You do it only once.",
+      "signInHelp": "Opens the ChatGPT page in the browser: you sign in with your account and come back here.",
+      "dialogBody": "Press the button: the ChatGPT page opens, you sign in with your account and come back here."
+    },
+    "docs": {
+      "title": "Your documents",
+      "none": "If you like, give the AI your texts (PDF, Word and more): it uses them to answer. They stay on this PC.",
+      "count_one": "{{count}} document: the AI uses it to answer.",
+      "count_other": "{{count}} documents: the AI uses them to answer."
+    },
+    "start": {
+      "title": "Start the meeting",
+      "downloading": "Downloading the transcription: {{percent}}%. Start works when it is done.",
+      "needsSpeech": "The transcription is missing: it has to be downloaded once.",
+      "download": "Download now",
+      "downloadHelp": "Downloads, once, the component that writes down what is said (465 MB). After that it works offline."
+    }
   }
 }

@@ -7,7 +7,7 @@
       "welcome": "Bienvenida",
       "audio": "Audio",
       "stt": "Reconocimiento de voz",
-      "llm": "Tu IA",
+      "llm": "ChatGPT",
       "ready": "Listo"
     },
     "back": "Atrás",
@@ -17,11 +17,13 @@
     "next": "Siguiente",
     "nextHelp": "Guarda este paso y continúa.",
     "downloadNext": "Descargar y continuar",
-    "downloadNextHelp": "Empieza a descargar el programa de transcripción y pasa al siguiente paso. La descarga sigue sola."
+    "downloadNextHelp": "Empieza a descargar el programa de transcripción y pasa al siguiente paso. La descarga sigue sola.",
+    "later": "Lo hago después",
+    "laterHelp": "Sigue sin conectar ChatGPT. Hasta que lo conectes no recibes respuestas: puedes hacerlo después en la pantalla principal, en el paso 1."
   },
   "stt": {
     "title": "Reconocimiento de voz",
-    "intro": "Elige dónde se convierte en texto lo que se dice en la reunión. Todo ocurre en este PC: el audio no va a internet.",
+    "intro": "Para escribir lo que se dice en la reunión, ARK Shoulder descarga un componente una sola vez. Después trabaja en este PC: el audio no va a internet. Pulsa el botón rojo de abajo.",
     "local": {
       "heading": "En este PC (recomendado)",
       "recommended": "Recomendado",
@@ -67,7 +69,10 @@
       "progress": "{{done}} de {{total}}",
       "progressLabel": "Progreso de la descarga",
       "keepsGoing": "Puedes pasar al siguiente paso. La descarga sigue en marcha e Iniciar se desbloquea cuando termine.",
-      "downloadTime": "Con una conexión normal tarda unos minutos."
+      "downloadTime": "Con una conexión normal tarda unos minutos.",
+      "more": "Otras opciones",
+      "moreHint": "Versión ligera, solo inglés, para un PC antiguo",
+      "moreHelp": "Abre la elección de la versión que se descarga. La ya elegida entiende 25 idiomas y sirve para casi todos: déjalas cerradas."
     },
     "online": {
       "heading": "O envía el audio a un servicio en línea",
@@ -114,21 +119,19 @@
   },
   "ready": {
     "title": "¡Todo listo!",
-    "subtitle": "ARK Shoulder está listo para ser tu asistente de reuniones con IA.",
+    "subtitle": "En la pantalla principal encuentras los tres pasos: ChatGPT, tus documentos (si quieres) e Iniciar reunión.",
     "consent": "avisa a los demás de que estás transcribiendo y comprueba que esté permitido en tu llamada.",
-    "audioHeading": "Cómo se transcribe el audio",
+    "audioHeading": "Cómo está configurado",
     "you": "Tu voz:",
     "them": "Los demás:",
     "onThisPc": "transcrita en este PC",
     "online": "transcrita en línea ({{name}})",
     "needsSetup": "Requiere configuración",
-    "start": "Iniciar reunión",
+    "start": "Ya estoy en una llamada: iniciar la reunión ahora",
     "startHelp": "Inicia ahora tu primera reunión con el audio establecido arriba.",
     "startBlockedHelp": "Iniciar está desactivado hasta que cada lado tenga un motor de voz que pueda ejecutarse. La nota de abajo dice qué falta.",
     "launcher": "Ir a la pantalla principal",
     "launcherHelp": "Termina la configuración y abre la pantalla principal. Desde allí inicias una reunión cuando quieras.",
-    "resume": "Añade documentos útiles (por ejemplo tu currículum) para respuestas a tu medida",
-    "resumeHelp": "Termina la configuración y abre Configuración para que puedas agregar tu currículum u otros documentos.",
     "blocked": {
       "model": "Iniciar está desactivado hasta que se descargue el modelo de voz de {{sides}}.",
       "other": "Iniciar está desactivado hasta que pueda ejecutarse el motor de voz de {{sides}}.",
@@ -163,11 +166,19 @@
     "keys": {
       "space": "Espacio"
     },
-    "showAllHelp": "Muestra u oculta todos los atajos de teclado. Puedes cambiarlos más tarde en Ajustes."
+    "showAllHelp": "Muestra u oculta todos los atajos de teclado. Puedes cambiarlos más tarde en Ajustes.",
+    "titleAlmost": "Ya casi está",
+    "subtitleAlmost": "Todavía falta algo: lo ves aquí abajo. Puedes terminar ahora o después, desde la pantalla principal.",
+    "ai": "Las respuestas:",
+    "aiChatGpt": "las escribe ChatGPT, conectado",
+    "aiOther": "las escribe la IA que elegiste",
+    "aiMissing": "ChatGPT aún no está conectado",
+    "aiFix": "Volver a conectar ChatGPT",
+    "aiFixHelp": "Abre el paso donde conectas tu cuenta de ChatGPT."
   },
   "audio": {
-    "title": "Configuración de audio",
-    "intro": "Elige desde dónde ARK Shoulder te oye a ti y a los demás.",
+    "title": "Micrófono y altavoces",
+    "intro": "Ya hemos elegido los que usas normalmente: no tienes que hacer nada. Si quieres, haz una prueba y luego pulsa Siguiente.",
     "smartDetect": "Elegir automáticamente (recomendado)",
     "smartDetectHelp": "Escucha cada dispositivo un momento y elige los que tienen sonido. Solo escucha en este PC y no conserva nada.",
     "scanning": "Examinando dispositivos…",
@@ -204,11 +215,15 @@
     "heardThem": "Oigo el sonido del PC",
     "notHeardThem": "No he oído nada: comprueba que algo esté sonando o elige otros altavoces",
     "youSourceHelp": "El micrófono que capta tu propia voz. El micrófono predeterminado es lo adecuado para la mayoría.",
-    "themSourceHelp": "De dónde vienen las voces de las demás personas. La salida predeterminada capta el sonido que reproduce tu PC, como una llamada, sin micrófono."
+    "themSourceHelp": "De dónde vienen las voces de las demás personas. La salida predeterminada capta el sonido que reproduce tu PC, como una llamada, sin micrófono.",
+    "chosenHeading": "Usaremos estos",
+    "more": "Otras opciones",
+    "moreHint": "Elige otro micrófono u otros altavoces",
+    "moreHelp": "Abre las listas para cambiar el micrófono o los altavoces, por ejemplo si usas auriculares. Si la prueba de arriba va bien, déjalas cerradas."
   },
   "llm": {
-    "title": "Quién te da las sugerencias",
-    "intro": "Elige la IA que te sugiere qué decir y responde a tus preguntas durante la reunión.",
+    "title": "Conecta ChatGPT",
+    "intro": "ChatGPT escribe las respuestas que puedes decir durante la reunión. Pulsa el botón rojo: se abre la página de ChatGPT, entras con tu cuenta y vuelves aquí.",
     "localProviders": "En tu PC (privada, gratis)",
     "cloudProviders": "Servicios en línea (de pago, con clave API)",
     "recommended": "Recomendado",
@@ -272,23 +287,21 @@
     "connected": "Conectado correctamente",
     "connectionFailed": "Error de conexión",
     "switchFailed": "No se pudo cambiar de proveedor",
-    "compareLocalName": "En tu PC:",
-    "compareLocal": "privada y gratis, algo más lenta.",
-    "compareChatGptName": "ChatGPT:",
-    "compareChatGpt": "más rápida y precisa, usa tu suscripción y pasa por internet.",
     "localName": "IA en tu PC",
     "localDesc": "Privada y gratis. Tus preguntas no salen del PC.",
     "localDescNamed": "Privada y gratis, con {{app}}.",
-    "advanced": "Otros servicios y opciones avanzadas",
-    "advancedHint": "Claude, Grok y otros, con tu propia clave API (de pago)",
+    "advanced": "Otras opciones",
+    "advancedHint": "Para quien no usa ChatGPT: una IA en este PC u otro servicio de pago",
     "chosen": "Elegida",
     "chosenRecommended": "Elegida (recomendada)",
     "selectModelHint": "Elige una para terminar este paso. Si no sabes cuál, sirve la primera de la lista.",
-    "advancedHelp": "Abre los servicios que piden tu propia clave API y la prueba de conexión. No los necesitas si usas ChatGPT o la IA de tu PC."
+    "advancedHelp": "Abre las opciones para quien no usa ChatGPT. Si usas ChatGPT, déjalas cerradas: no las necesitas.",
+    "doneTitle": "ChatGPT está conectado.",
+    "doneBody": "No tienes que elegir nada más: pulsa Siguiente."
   },
   "welcome": {
     "title": "Te damos la bienvenida a ARK Shoulder",
-    "intro": "Vamos a configurar tu asistente de reuniones con IA. Solo llevará un minuto.",
+    "intro": "Lo dejamos listo en tres pasos. Son solo unos minutos.",
     "microphones_one": "{{count}} micrófono",
     "microphones_many": "{{count}} de micrófonos",
     "microphones_other": "{{count}} micrófonos",
@@ -296,14 +309,15 @@
     "speakers_many": "{{count}} de altavoces",
     "speakers_other": "{{count}} altavoces",
     "audioSummary": "{{microphones}}, {{speakers}}",
-    "localFound": "El asistente funciona también sin internet.",
-    "noLocal": "No se encontró ninguna IA en este PC. En el paso 4 podrás conectar tu suscripción de ChatGPT.",
     "audioRow": "Micrófono y altavoces",
-    "localAi": "IA en tu PC",
-    "localReady": "Encontrada: funciona también sin internet",
-    "localMissing": "No encontrada: no pasa nada, eliges en el paso 4",
     "noMic": "No encuentro ningún micrófono. Conecta los auriculares y pulsa Reintentar.",
     "retry": "Reintentar",
-    "retryHelp": "Vuelve a buscar micrófonos y altavoces, por ejemplo después de conectar los auriculares."
+    "retryHelp": "Vuelve a buscar micrófonos y altavoces, por ejemplo después de conectar los auriculares.",
+    "plan": {
+      "title": "Qué vamos a hacer",
+      "one": "Conectas tu cuenta de ChatGPT: es quien escribe las respuestas que puedes decir.",
+      "two": "Comprobamos juntos el micrófono y los altavoces: ya están elegidos.",
+      "three": "Descargas una sola vez la transcripción, que escribe lo que se dice."
+    }
   }
 }

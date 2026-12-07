@@ -202,7 +202,9 @@
     "recordAudio": "Gravar áudio",
     "recordHint": "Salvar como arquivo para reprodução",
     "recordAudioLabel": "Gravar áudio",
-    "remember": "Lembrar estas configurações para a próxima vez"
+    "remember": "Lembrar estas configurações para a próxima vez",
+    "plain": "O ARK Shoulder começa a ouvir a sua voz e a dos outros, e escreve o que é dito. Confira se você já está na chamada e avise os outros de que está transcrevendo.",
+    "moreOptions": "Outras opções"
   },
   "stealth": {
     "name": "Ocultar no compartilhamento de tela",
@@ -238,20 +240,20 @@
     "title": "Como usar o ARK Shoulder",
     "intro": "Cinco coisas para saber, em ordem.",
     "one": {
-      "title": "Abra sua reunião",
-      "body": "Primeiro abra o Zoom, Teams, Meet ou WhatsApp e entre na chamada, como sempre."
+      "title": "Conecte o ChatGPT (uma única vez)",
+      "body": "Na tela principal, no passo 1, clique em “Sign in with ChatGPT” e entre com sua conta. Quando aparecer a marca verde, está pronto."
     },
     "two": {
-      "title": "Clique em Iniciar reunião",
-      "body": "É o botão vermelho da tela principal. O ARK Shoulder começa a ouvir e a escrever o que é dito."
+      "title": "Adicione seus documentos, se quiser",
+      "body": "No passo 2 clique em “Escolher arquivos” e escolha os arquivos (PDF, Word e outros). A IA vai usá-los para responder. Eles ficam neste PC. Você pode pular este passo."
     },
     "three": {
-      "title": "Olhe o painel sobre a reunião",
-      "body": "Abre-se um painel transparente com a transcrição e as sugestões. Com \"Oculto ao compartilhar\", quem vê sua tela não o vê."
+      "title": "Abra a chamada e clique em Iniciar reunião",
+      "body": "Primeiro abra o Zoom, Teams, Meet ou WhatsApp e entre na chamada, como sempre. Depois clique no botão vermelho “Iniciar reunião” no passo 3. O ARK Shoulder começa a ouvir e a escrever o que é dito."
     },
     "four": {
-      "title": "Peça uma sugestão",
-      "body": "Durante a reunião pressione a tecla indicada abaixo: a IA sugere o que responder."
+      "title": "Leia a resposta no painel",
+      "body": "Abre-se um painel sobre a chamada. Quando a outra pessoa faz uma pergunta, a resposta para dizer aparece à direita. Você também pode pedi-la com a tecla indicada abaixo. Com \"Oculto ao compartilhar\", quem vê sua tela não vê o painel."
     },
     "five": {
       "title": "No final, releia e pergunte",
@@ -296,7 +298,7 @@
       },
       "documents": {
         "q": "Como faço a IA ler meus documentos?",
-        "a": "Na coluna da direita, em Biblioteca, toque em “Escolher arquivos”. Ela lê PDF, Word, Excel, PowerPoint, OpenDocument, texto, CSV, páginas web salvas e RTF. Os arquivos ficam neste PC."
+        "a": "Na tela principal, no passo 2, toque em “Escolher arquivos” (o mesmo botão está na coluna da direita, em Biblioteca). Ela lê PDF, Word, Excel, PowerPoint, OpenDocument, texto, CSV, páginas web salvas e RTF. Os arquivos ficam neste PC."
       },
       "whereMeetings": {
         "q": "Onde estão minhas reuniões?",

@@ -55,6 +55,8 @@ interface LLMSetupStepProps {
   ollamaModels: string[];
   lmStudioRunning: boolean;
   lmStudioModels: string[];
+  /** Tells the wizard whether an AI is connected, so its footer can say "Next" or "I'll do it later". */
+  onReadyChange?: (ready: boolean) => void;
 }
 
 type ConnectionStatus = "idle" | "testing" | "success" | "error";
@@ -99,6 +101,7 @@ export function LLMSetupStep({
   ollamaModels,
   lmStudioRunning,
   lmStudioModels,
+  onReadyChange,
 }: LLMSetupStepProps) {
   const t = useT("wizard");
   const secretStore = useSecretStore();
@@ -115,13 +118,16 @@ export function LLMSetupStep({
   // ARK Shoulder: external CLI agents (Claude Code, Codex, Antigravity, OpenCode) are never detected nor started.
   const installedAgents = CLI_AGENTS.filter(() => false);
 
-  const [selectedProvider, setSelectedProvider] = useState<LLMProviderType>(
-    hasLocalLLM
-      ? ollamaRunning
-        ? "ollama"
-        : "lm_studio"
-      : "chatgpt_plan"
-  );
+  // The main way, already chosen: the person's own ChatGPT account. Everything else is under "Other options".
+  const [selectedProvider, setSelectedProvider] = useState<LLMProviderType>("chatgpt_plan");
+  /** Is the ChatGPT plan connected (null: not known yet). */
+  const [planSignedIn, setPlanSignedIn] = useState<boolean | null>(null);
+  /** Another AI was made the one in use from "Other options" on this visit. */
+  const [activatedOther, setActivatedOther] = useState(false);
+  const ready = planSignedIn === true || activatedOther;
+  useEffect(() => {
+    onReadyChange?.(ready);
+  }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
   const [selectedModel, setSelectedModel] = useState(llmModel || "");
   const [apiKey, setApiKeyValue] = useState("");
   const [showApiKey, setShowApiKey] = useState(false);
@@ -179,6 +185,7 @@ export function LLMSetupStep({
     if (!isCliAgent(selectedProvider)) return;
     try {
       await activateLLMProvider(selectedProvider);
+      setActivatedOther(true);
     } catch (err) {
       setConnectionStatus("error");
       setConnectionMessage(err instanceof Error ? err.message : t("llm.agent.switchFailed", { name: cliAgentInfo(selectedProvider).name }));
@@ -272,6 +279,7 @@ export function LLMSetupStep({
     try {
       // Choosing a model is the explicit confirm: activate the provider now.
       await activateLLMProvider(selectedProvider, { model: modelId, providerConfig: buildProviderConfig() });
+      if (modelId && selectedProvider !== "chatgpt_plan") setActivatedOther(true);
     } catch (err) {
       setConnectionStatus("error");
       setConnectionMessage(err instanceof Error ? err.message : t("llm.switchFailed"));
@@ -296,54 +304,18 @@ export function LLMSetupStep({
       </div>
 
       <div className="w-full max-w-lg space-y-6">
-        {/* The practical difference between the two main choices, in two lines. */}
-        <div className="space-y-1 rounded-xl border border-border bg-secondary/20 px-5 py-3.5 text-sm leading-relaxed">
-          <p className="text-foreground">
-            <span className="font-semibold">{t("llm.compareLocalName")}</span> {t("llm.compareLocal")}
-          </p>
-          <p className="text-foreground">
-            <span className="font-semibold">{t("llm.compareChatGptName")}</span> {t("llm.compareChatGpt")}
-          </p>
-        </div>
-
-        {/* The assistant on this PC: one plain name; the program behind it is in its help. */}
-        {hasLocalLLM && (
-          <div className="space-y-2">
-            <p className="text-sm font-semibold text-foreground">
-              {t("llm.localProviders")}
-            </p>
-            <div className="grid gap-2">
-              {ollamaRunning && (
-                <ProviderButton
-                  label={t("llm.localName")}
-                  description={lmStudioRunning ? t("llm.localDescNamed", { app: "Ollama" }) : t("llm.localDesc")}
-                  icon={<Server className="h-5 w-5" />}
-                  selected={selectedProvider === "ollama"}
-                  recommended
-                  help={t("llm.help.ollama", { n: ollamaModels.length })}
-                  onClick={() => handleProviderSelect("ollama")}
-                />
-              )}
-              {lmStudioRunning && (
-                <ProviderButton
-                  label={t("llm.localName")}
-                  description={ollamaRunning ? t("llm.localDescNamed", { app: "LM Studio" }) : t("llm.localDesc")}
-                  icon={<Server className="h-5 w-5" />}
-                  selected={selectedProvider === "lm_studio"}
-                  recommended={!ollamaRunning}
-                  help={t("llm.help.lm_studio", { n: lmStudioModels.length })}
-                  onClick={() => handleProviderSelect("lm_studio")}
-                />
-              )}
-            </div>
-          </div>
-        )}
-
         {/* ARK Shoulder: "Accedi con ChatGPT", the user's own plan: the first and easiest way */}
-        <ChatGptPlanCard
-          onConnected={() => void handleChatGptConnected()}
-          onUseApiKey={() => void handleProviderSelect("openai")}
-        />
+        <ChatGptPlanCard plain onConnected={() => void handleChatGptConnected()} onStatus={setPlanSignedIn} />
+
+        {/* Connected: say that this step is done and what to press. */}
+        {planSignedIn && (
+          <p role="status" className="flex items-start gap-2.5 rounded-xl border border-success/30 bg-success/5 px-5 py-3.5 text-sm leading-relaxed text-foreground">
+            <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+            <span>
+              <span className="font-semibold">{t("llm.doneTitle")}</span> {t("llm.doneBody")}
+            </span>
+          </p>
+        )}
 
         {/* Other services (an API key, a paid account): closed at first, opened by a choice that needs them. */}
         <div className="rounded-xl border border-border">
@@ -365,6 +337,37 @@ export function LLMSetupStep({
           </Tooltip>
           {showAdvanced && (
         <div id="wizard-llm-advanced" className="space-y-6 border-t border-border px-5 py-5">
+        {/* The assistant on this PC: one plain name; the program behind it is in its help. */}
+        {hasLocalLLM && (
+          <div className="space-y-2">
+            <p className="text-sm font-semibold text-foreground">
+              {t("llm.localProviders")}
+            </p>
+            <div className="grid gap-2">
+              {ollamaRunning && (
+                <ProviderButton
+                  label={t("llm.localName")}
+                  description={lmStudioRunning ? t("llm.localDescNamed", { app: "Ollama" }) : t("llm.localDesc")}
+                  icon={<Server className="h-5 w-5" />}
+                  selected={selectedProvider === "ollama"}
+                  help={t("llm.help.ollama", { n: ollamaModels.length })}
+                  onClick={() => handleProviderSelect("ollama")}
+                />
+              )}
+              {lmStudioRunning && (
+                <ProviderButton
+                  label={t("llm.localName")}
+                  description={ollamaRunning ? t("llm.localDescNamed", { app: "LM Studio" }) : t("llm.localDesc")}
+                  icon={<Server className="h-5 w-5" />}
+                  selected={selectedProvider === "lm_studio"}
+                  help={t("llm.help.lm_studio", { n: lmStudioModels.length })}
+                  onClick={() => handleProviderSelect("lm_studio")}
+                />
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Subscription (local CLI): the agents found on this PC (never in ARK Shoulder) */}
         {installedAgents.length > 0 && (
           <div className="space-y-2">
@@ -656,10 +659,6 @@ export function LLMSetupStep({
             )}
           </div>
         )}
-        </div>
-          )}
-        </div>
-
         {/* Model Selection */}
         {!isCliProvider && models.length > 0 && (
           <div data-help-row="" className="space-y-2">
@@ -685,6 +684,10 @@ export function LLMSetupStep({
             <p className="text-sm text-muted-foreground">{t("llm.selectModelHint")}</p>
           </div>
         )}
+        </div>
+          )}
+        </div>
+
       </div>
     </div>
   );

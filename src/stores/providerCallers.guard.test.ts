@@ -1,6 +1,6 @@
 // Guard: the app's AI provider (and its model) change only when the user says
-// so (footer picker, Settings, the first-run wizard, the CLI agents' "Use"
-// button) and when a window loads its saved settings. No workspace, chat,
+// so (footer picker, Settings, the first-run wizard, "Sign in with ChatGPT" on
+// the main screen through lib/planConnect.ts, the CLI agents' "Use" button) and when a window loads its saved settings. No workspace, chat,
 // notes, brief, meeting or model-refresh code may call these. A new caller
 // has to be added here on purpose.
 
@@ -29,6 +29,7 @@ describe("who may change the global AI provider or model", () => {
       "components/ServiceStatusBar.tsx",
       "components/wizard/LLMSetupStep.tsx",
       "lib/ipc.ts",
+      "lib/planConnect.ts",
       "settings/CliAgentSettings.tsx",
       "settings/LLMSettings.tsx",
       "stores/configStore.ts",

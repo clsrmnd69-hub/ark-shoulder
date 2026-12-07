@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { useConfigStore } from "../../stores/configStore";
 import { useMeetingStore } from "../../stores/meetingStore";
+import { cn } from "../../lib/utils";
 import { WelcomeStep } from "./WelcomeStep";
 import { AudioSetupStep } from "./AudioSetupStep";
 import { STTSetupStep } from "./STTSetupStep";
@@ -12,9 +13,12 @@ import { useT } from "../../i18n";
 import { Tooltip } from "../../ui";
 
 const STEP_COUNT = 5;
-const STEP_KEYS = ["welcome", "audio", "stt", "llm", "ready"] as const;
+// ChatGPT comes right after the welcome: it is the one thing the person has to do; the rest is already chosen.
+const STEP_KEYS = ["welcome", "llm", "audio", "stt", "ready"] as const;
+/** The step where ChatGPT is connected ("Go back and connect ChatGPT" on the last screen leads here). */
+const LLM_STEP = 1;
 /** The speech step, where "Go back to the speech step" on the last screen leads. */
-const STT_STEP = 2;
+const STT_STEP = 3;
 
 interface DetectionData {
   ollamaRunning: boolean;
@@ -27,7 +31,6 @@ export function FirstRunWizard() {
   const t = useT("wizard");
   const setFirstRunCompleted = useConfigStore((s) => s.setFirstRunCompleted);
   const startMeetingFlow = useMeetingStore((s) => s.startMeetingFlow);
-  const setSettingsOpen = useMeetingStore((s) => s.setSettingsOpen);
 
   const [currentStep, setCurrentStep] = useState(0);
   const localModel = useLocalModel();
@@ -37,6 +40,8 @@ export function FirstRunWizard() {
     scrollRef.current?.scrollTo?.({ top: 0 });
   }, [currentStep]);
   const [detectionComplete, setDetectionComplete] = useState(false);
+  /** An AI is connected (ChatGPT, or another one from "Other options"): the AI step can say "Next". */
+  const [aiReady, setAiReady] = useState(false);
   const [slideDirection, setSlideDirection] = useState<"left" | "right">("right");
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -111,15 +116,6 @@ export function FirstRunWizard() {
     setFirstRunCompleted(true);
   }, [setFirstRunCompleted]);
 
-  const handleOpenContext = useCallback(() => {
-    // Complete the wizard and open settings where the context panel is accessible
-    setFirstRunCompleted(true);
-    // Small delay so the launcher renders, then open settings
-    setTimeout(() => {
-      setSettingsOpen(true);
-    }, 100);
-  }, [setFirstRunCompleted, setSettingsOpen]);
-
   // On the speech step, while the model is not on this PC, the main action downloads it and moves on
   // (the download keeps going in the background; Start waits for it on the last step).
   const downloadAndNext = currentStep === STT_STEP && localModel.needsDownload;
@@ -127,6 +123,9 @@ export function FirstRunWizard() {
     if (downloadAndNext) localModel.start();
     handleNext();
   };
+
+  // On the AI step with nothing connected, going on is "I'll do it later" (quiet), not the red "Next".
+  const later = currentStep === LLM_STEP && !aiReady;
 
   // Can proceed from step 0 only after detection is complete
   const canNext =
@@ -199,22 +198,23 @@ export function FirstRunWizard() {
             {currentStep === 0 && (
               <WelcomeStep onDetectionComplete={handleDetectionComplete} />
             )}
-            {currentStep === 1 && <AudioSetupStep />}
-            {currentStep === 2 && <STTSetupStep />}
-            {currentStep === 3 && (
+            {currentStep === LLM_STEP && (
               <LLMSetupStep
                 ollamaRunning={detection.ollamaRunning}
                 ollamaModels={detection.ollamaModels}
                 lmStudioRunning={detection.lmStudioRunning}
                 lmStudioModels={detection.lmStudioModels}
+                onReadyChange={setAiReady}
               />
             )}
+            {currentStep === 2 && <AudioSetupStep />}
+            {currentStep === STT_STEP && <STTSetupStep />}
             {currentStep === 4 && (
               <ReadyStep
                 onStartMeeting={handleStartMeeting}
                 onGoToLauncher={handleGoToLauncher}
-                onOpenContext={handleOpenContext}
                 onFixSetup={() => animateToStep(STT_STEP)}
+                onFixAi={() => animateToStep(LLM_STEP)}
               />
             )}
           </div>
@@ -240,7 +240,7 @@ export function FirstRunWizard() {
 
         <div className="flex items-center gap-3">
           {/* Skip button — available on steps 1-3 */}
-          {currentStep > 0 && currentStep < STEP_COUNT - 1 && (
+          {currentStep > 0 && currentStep < STEP_COUNT - 1 && !later && (
             <Tooltip content={t("chrome.skipHelp")}>
               <button
                 type="button"
@@ -255,15 +255,21 @@ export function FirstRunWizard() {
 
           {/* Next button — not shown on last step (it has its own actions) */}
           {currentStep < STEP_COUNT - 1 && (
-            <Tooltip content={downloadAndNext ? t("chrome.downloadNextHelp") : t("chrome.nextHelp")}>
+            <Tooltip content={later ? t("chrome.laterHelp") : downloadAndNext ? t("chrome.downloadNextHelp") : t("chrome.nextHelp")}>
               <button
                 type="button"
                 onClick={onNext}
                 disabled={!canNext}
-                className="ui-focus inline-flex items-center gap-1.5 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-sm outline-none transition-all hover:bg-primary/90 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+                className={cn(
+                  "ui-focus inline-flex items-center gap-1.5 rounded-xl px-5 py-2 text-sm font-semibold outline-none transition-all disabled:cursor-not-allowed disabled:opacity-50",
+                  // While ChatGPT is not connected the one red button of the screen is "Accedi con ChatGPT".
+                  later
+                    ? "border border-[hsl(var(--control-edge))] text-muted-foreground hover:bg-accent hover:text-foreground"
+                    : "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 hover:shadow-md",
+                )}
               >
                 {downloadAndNext && <Download className="h-4 w-4" aria-hidden="true" />}
-                {downloadAndNext ? t("chrome.downloadNext") : t("chrome.next")}
+                {later ? t("chrome.later") : downloadAndNext ? t("chrome.downloadNext") : t("chrome.next")}
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </Tooltip>

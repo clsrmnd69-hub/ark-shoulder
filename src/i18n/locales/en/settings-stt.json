@@ -274,7 +274,7 @@
       }
     },
     "flux": {
-      "main": "Flux tells ARK Shoulder when each speaker has finished, so Auto-Answer replies right away instead of waiting 1.5 s, and can start on a likely finish.",
+      "main": "Flux tells ARK Shoulder when each speaker has finished, so Auto-Answer replies right away instead of waiting 0.8 s, and can start on a likely finish.",
       "caveat": "It doesn't tell speakers apart. ARK Shoulder streams silence to it, so quiet time counts toward Deepgram usage. Muted time doesn't: muting closes the stream."
     },
     "smartFormat": {

@@ -11,6 +11,7 @@ export const PROVIDER_LABELS: Record<string, string> = {
   groq: "Groq",
   gemini: "Gemini",
   openrouter: "OpenRouter",
+  chatgpt_plan: "ChatGPT",
   // A getter: read when drawn, so a language switch shows in the next render.
   get custom() {
     return i18n.t("app:models.customServer");

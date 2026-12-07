@@ -40,8 +40,9 @@ const LOGGED_IN: ClaudeCliStatus = {
   npm_only: false, required_version: null,
 };
 
-// ARK Shoulder: CLI agents (Claude Code, Codex, Antigravity, OpenCode) removed from the wizard; its
-// first and easiest way is "Sign in with ChatGPT", next to the providers with an API key.
+// ARK Shoulder: CLI agents (Claude Code, Codex, Antigravity, OpenCode) removed from the wizard. Its
+// main way, already chosen, is "Sign in with ChatGPT": the model is picked by the app. Every other
+// provider (and the model list) is under "Other options", closed at first.
 describe("LLMSetupStep (first-run wizard)", () => {
   const activate = vi.fn(async () => {});
   const wizard = () => render(<LLMSetupStep ollamaRunning={false} ollamaModels={[]} lmStudioRunning={false} lmStudioModels={[]} />);
@@ -61,25 +62,52 @@ describe("LLMSetupStep (first-run wizard)", () => {
 
   afterEach(() => cleanup());
 
-  it("Sign in with ChatGPT uses the plan, lists its models, and one pick activates it through the shared action", async () => {
+  it("Sign in with ChatGPT is the whole step: the plan is activated with its best model, with no choice to make", async () => {
     siwc.siwcSignIn.mockResolvedValue({ signed_in: true, account: "me@example.com" });
-    ipc.listModels.mockResolvedValue([{ id: "gpt-5", name: "GPT-5", provider: "chatgpt_plan" }]);
-    wizard();
+    ipc.listModels.mockResolvedValue([
+      { id: "gpt-5-mini", name: "GPT-5 mini", provider: "chatgpt_plan" },
+      { id: "gpt-5", name: "GPT-5", provider: "chatgpt_plan" },
+    ]);
+    const onReady = vi.fn();
+    render(<LLMSetupStep ollamaRunning={false} ollamaModels={[]} lmStudioRunning={false} lmStudioModels={[]} onReadyChange={onReady} />);
+    // Nothing technical on the screen before the sign-in: no model list, no provider, no API key.
+    expect(screen.queryByLabelText("AI version to use")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("API key")).not.toBeInTheDocument();
     fireEvent.click(await screen.findByRole("button", { name: "Sign in with ChatGPT" }));
     expect(await screen.findByText("Connected as me@example.com")).toBeInTheDocument();
     await waitFor(() => expect(ipc.listModels).toHaveBeenCalledWith(JSON.stringify({ provider_type: "chatgpt_plan" })));
-    const model = (await screen.findByLabelText("AI version to use")) as HTMLSelectElement;
-    fireEvent.change(model, { target: { value: "gpt-5" } });
     await waitFor(() =>
       expect(activate).toHaveBeenCalledWith("chatgpt_plan", { model: "gpt-5", providerConfig: JSON.stringify({ provider_type: "chatgpt_plan" }) }),
     );
+    // The step says it is done, and tells the wizard so (its footer turns to the red "Next").
+    expect(await screen.findByText("ChatGPT is connected.")).toBeInTheDocument();
+    expect(onReady).toHaveBeenLastCalledWith(true);
+    // The model can still be changed, under "Other options".
+    expect(screen.queryByLabelText("AI version to use")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Other options" }));
+    expect(((await screen.findByLabelText("AI version to use")) as HTMLSelectElement).value).toBe("gpt-5");
+  });
+
+  it("without a sign-in the step is not ready, and a local AI found on this PC is not chosen in its place", async () => {
+    const onReady = vi.fn();
+    render(<LLMSetupStep ollamaRunning ollamaModels={["llama3.2"]} lmStudioRunning={false} lmStudioModels={[]} onReadyChange={onReady} />);
+    await screen.findByRole("button", { name: "Sign in with ChatGPT" });
+    expect(onReady).toHaveBeenLastCalledWith(false);
+    expect(activate).not.toHaveBeenCalled();
+    // The AI on this PC is offered under "Other options", not on the main screen of the step.
+    expect(screen.queryByRole("button", { name: /^AI on your PC/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Other options" }));
+    expect(screen.getByRole("button", { name: /^AI on your PC/ })).toHaveAttribute("aria-pressed", "false");
   });
 
   it("an API key provider is activated through the shared activation action once a model is picked", async () => {
     ipc.listModels.mockResolvedValue([{ id: "gpt-4o", name: "GPT-4o", provider: "openai" }]);
     wizard();
-    // The ChatGPT card's own link switches to the OpenAI API key.
-    fireEvent.click(await screen.findByRole("button", { name: "Use an OpenAI access key" }));
+    // The first run says nothing about access keys: the OpenAI API key is under "Other options".
+    await screen.findByRole("button", { name: "Sign in with ChatGPT" });
+    expect(screen.queryByRole("button", { name: "Use an OpenAI access key" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Other options" }));
+    fireEvent.click(screen.getByRole("button", { name: /^OpenAI/ }));
     expect(screen.getByRole("button", { name: /^OpenAI/ })).toHaveAttribute("aria-pressed", "true");
     fireEvent.change(screen.getByLabelText("API key"), { target: { value: "sk-test" } });
     fireEvent.click(screen.getByRole("button", { name: "Load models" }));
@@ -93,9 +121,9 @@ describe("LLMSetupStep (first-run wizard)", () => {
   it("offers Grok and the other API key providers, and no CLI agent even when one is installed and logged in", async () => {
     wizard();
     expect(await screen.findByRole("button", { name: "Sign in with ChatGPT" })).toBeInTheDocument();
-    // The API key services sit under "Other services", closed at first.
+    // The API key services sit under "Other options", closed at first.
     expect(screen.queryByRole("button", { name: /^Anthropic/ })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Other services and advanced options" }));
+    fireEvent.click(screen.getByRole("button", { name: "Other options" }));
     for (const name of [/^Anthropic/, /^OpenAI/, /^xAI Grok/, /^Groq/]) {
       expect(screen.getByRole("button", { name })).toBeInTheDocument();
     }
@@ -108,7 +136,7 @@ describe("LLMSetupStep (first-run wizard)", () => {
     const { container } = render(<LLMSetupStep ollamaRunning lmStudioRunning ollamaModels={["llama3.2"]} lmStudioModels={[]} />);
     await screen.findByRole("button", { name: "Sign in with ChatGPT" });
     expect(controlsWithoutHelp(container), "local").toEqual([]);
-    fireEvent.click(screen.getByRole("button", { name: "Other services and advanced options" }));
+    fireEvent.click(screen.getByRole("button", { name: "Other options" }));
     fireEvent.click(screen.getByRole("button", { name: /^OpenAI/ }));
     expect(controlsWithoutHelp(container), "online").toEqual([]);
   });

@@ -540,5 +540,32 @@
   },
   "store": {
     "setupFailed": "Non è stato possibile preparare gli spazi di lavoro."
+  },
+  "steps": {
+    "label": "I tre passi",
+    "optional": "(facoltativo)",
+    "ai": {
+      "title": "Collega ChatGPT",
+      "checking": "Controllo…",
+      "done": "Fatto: le risposte le scrive ChatGPT.",
+      "other": "Fatto: le risposte le scrive l'AI che hai scelto nelle Impostazioni.",
+      "missing": "Serve per avere le risposte. Si fa una volta sola.",
+      "signInHelp": "Apre la pagina di ChatGPT nel browser: entri con il tuo account e torni qui.",
+      "dialogBody": "Premi il pulsante: si apre la pagina di ChatGPT, entri con il tuo account e torni qui."
+    },
+    "docs": {
+      "title": "I tuoi documenti",
+      "none": "Se vuoi, dai all'AI i tuoi testi (PDF, Word e altri): li userà per rispondere. Restano sul PC.",
+      "count_one": "{{count}} documento: l'AI lo usa per rispondere.",
+      "count_many": "{{count}} documenti: l'AI li usa per rispondere.",
+      "count_other": "{{count}} documenti: l'AI li usa per rispondere."
+    },
+    "start": {
+      "title": "Avvia la riunione",
+      "downloading": "Sto scaricando la trascrizione: {{percent}}%. Avvia funziona quando ha finito.",
+      "needsSpeech": "Manca la trascrizione: va scaricata una volta.",
+      "download": "Scarica ora",
+      "downloadHelp": "Scarica una volta sola il componente che scrive quello che si dice (465 MB). Poi funziona senza internet."
+    }
   }
 }

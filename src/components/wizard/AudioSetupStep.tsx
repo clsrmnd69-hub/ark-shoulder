@@ -10,7 +10,7 @@ import {
 import { useAudioLevel } from "../../hooks/useAudioLevel";
 import { freshInstallAudioConfig } from "../../lib/freshInstall";
 import { useT } from "../../i18n";
-import { Button, HelpTip } from "../../ui";
+import { Button, HelpTip, Tooltip } from "../../ui";
 import type { AudioDevice, AudioDeviceList, MeetingAudioConfig } from "../../lib/types";
 import {
   Mic,
@@ -20,6 +20,7 @@ import {
   AlertCircle,
   Loader2,
   Wand2,
+  ChevronDown,
 } from "lucide-react";
 import { TruncatedText } from "../../ui/TruncatedText";
 
@@ -53,6 +54,8 @@ export function AudioSetupStep() {
   const [scanResults, setScanResults] = useState<
     { device: AudioDevice; hasAudio: boolean }[]
   >([]);
+  /** "Other options": choosing another microphone or other speakers. Closed at first: what is chosen is usually right. */
+  const [moreOpen, setMoreOpen] = useState(false);
   const [testing, setTesting] = useState<Side | null>(null);
   const [testCountdown, setTestCountdown] = useState(0);
   const [results, setResults] = useState<Partial<Record<Side, TestResult>>>({});
@@ -213,6 +216,15 @@ export function AudioSetupStep() {
     [testing, config, stopTest],
   );
 
+  /** The chosen device of a side, by the name Windows gives it. */
+  const nameOf = (side: Side) => {
+    const id = config[side].device_id;
+    const list = [...devices.inputs, ...devices.outputs];
+    const found = list.find((d) => d.id === id);
+    if (found) return found.name;
+    return side === "you" ? t("audio.defaultMic") : t("audio.defaultOutput");
+  };
+
   const deviceOptions = (list: AudioDevice[]) =>
     list.map((d) => (
       <option key={d.id} value={JSON.stringify([d.is_input, d.id])}>
@@ -229,6 +241,76 @@ export function AudioSetupStep() {
       </div>
 
       <div className="w-full max-w-lg space-y-6">
+        {/* What is already chosen, in two lines: nothing to decide. */}
+        <div className="space-y-2.5 rounded-xl border border-border bg-secondary/20 p-5">
+          <p className="text-sm font-semibold text-foreground">{t("audio.chosenHeading")}</p>
+          <div className="flex items-start gap-2.5 text-sm">
+            <Mic className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span className="min-w-0">
+              <span className="font-medium text-foreground">{t("audio.youLabel")}:</span>{" "}
+              <span className="text-muted-foreground">{loadingDevices ? t("audio.detecting") : nameOf("you")}</span>
+            </span>
+          </div>
+          <div className="flex items-start gap-2.5 text-sm">
+            <Volume2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span className="min-w-0">
+              <span className="font-medium text-foreground">{t("audio.themLabel")}:</span>{" "}
+              <span className="text-muted-foreground">{loadingDevices ? t("audio.detecting") : nameOf("them")}</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Live Audio Tests */}
+        <div className="space-y-5 rounded-xl border border-border bg-secondary/20 p-5">
+          <p className="text-sm font-semibold text-foreground">{t("audio.testHeading")}</p>
+          <LevelTest
+            side="you"
+            label={t("audio.mic")}
+            buttonLabel={t("audio.test")}
+            help={t("audio.testHelp")}
+            level={micLevel}
+            peak={micPeak}
+            testing={testing}
+            countdown={testCountdown}
+            result={results.you}
+            disabled={!config.you.device_id}
+            onTest={() => void handleLiveTest("you")}
+          />
+          <LevelTest
+            side="them"
+            label={t("audio.meetingSound")}
+            buttonLabel={t("audio.testThem")}
+            help={t("audio.testThemHelp")}
+            level={systemLevel}
+            peak={systemPeak}
+            testing={testing}
+            countdown={testCountdown}
+            result={results.them}
+            disabled={!config.them.device_id}
+            onTest={() => void handleLiveTest("them")}
+          />
+        </div>
+
+        {/* Other options: another microphone or other speakers. Closed at first. */}
+        <div className="rounded-xl border border-border">
+          <Tooltip content={t("audio.moreHelp")}>
+            <button
+              type="button"
+              onClick={() => setMoreOpen((o) => !o)}
+              aria-expanded={moreOpen}
+              aria-controls="wizard-audio-more"
+              aria-describedby="wizard-audio-more-hint"
+              className="ui-focus flex w-full items-center justify-between gap-3 rounded-xl px-5 py-3.5 text-left outline-none hover:bg-accent/40"
+            >
+              <span>
+                <span className="block text-sm font-semibold text-foreground">{t("audio.more")}</span>
+                <span id="wizard-audio-more-hint" aria-hidden="true" className="block text-sm text-muted-foreground">{t("audio.moreHint")}</span>
+              </span>
+              <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${moreOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+            </button>
+          </Tooltip>
+          {moreOpen && (
+            <div id="wizard-audio-more" className="space-y-6 border-t border-border px-5 py-5">
         {/* Smart Scan Button */}
         <div data-help-row="" className="flex items-center gap-1">
           <button
@@ -348,35 +430,8 @@ export function AudioSetupStep() {
           <HelpTip label={t("audio.refresh")} body={t("audio.refreshHelp")} />
         </div>
 
-        {/* Live Audio Tests */}
-        <div className="space-y-5 rounded-xl border border-border bg-secondary/20 p-5">
-          <p className="text-sm font-semibold text-foreground">{t("audio.testHeading")}</p>
-          <LevelTest
-            side="you"
-            label={t("audio.mic")}
-            buttonLabel={t("audio.test")}
-            help={t("audio.testHelp")}
-            level={micLevel}
-            peak={micPeak}
-            testing={testing}
-            countdown={testCountdown}
-            result={results.you}
-            disabled={!config.you.device_id}
-            onTest={() => void handleLiveTest("you")}
-          />
-          <LevelTest
-            side="them"
-            label={t("audio.meetingSound")}
-            buttonLabel={t("audio.testThem")}
-            help={t("audio.testThemHelp")}
-            level={systemLevel}
-            peak={systemPeak}
-            testing={testing}
-            countdown={testCountdown}
-            result={results.them}
-            disabled={!config.them.device_id}
-            onTest={() => void handleLiveTest("them")}
-          />
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -625,6 +625,67 @@ impl ContextManager {
         self.capped_blocks(ctx, max_chars, false, true)
     }
 
+    /// The documents for an answer to `question` when retrieval found nothing. Documents that fit
+    /// `max_chars` are given whole, as [`documents_context_capped_for`](Self::documents_context_capped_for)
+    /// does. Longer ones would be cut after their first pages, so the passages that share words
+    /// with the question are given instead: in the order of the text, each document in its own
+    /// fence, with a note that the rest is left out. `recent` (the last words of the transcript)
+    /// adds its words when the question has fewer than two of its own ("and in children?").
+    /// No word in common: the first pages, as before.
+    pub fn documents_context_for_question(&self, ctx: &ScopedContext, max_chars: usize, question: &str, recent: &str) -> Option<String> {
+        let blocks = self.document_blocks(&ctx.scope);
+        let total: usize = blocks.iter().map(|b| b.text.len()).sum();
+        // the question's own words count three times the ones around it
+        let mut stems: Vec<(String, usize)> = question_stems(question).into_iter().map(|s| (s, 3)).collect();
+        if stems.len() < 2 {
+            for stem in question_stems(recent) {
+                if !stems.iter().any(|(s, _)| *s == stem) {
+                    stems.push((stem, 1));
+                }
+            }
+        }
+        if total <= max_chars || stems.is_empty() {
+            return self.documents_context_capped_for(ctx, max_chars);
+        }
+        // room is left for the fences and the note
+        let budget = (max_chars / 4 * 3).min(QUESTION_PASSAGES_CHARS);
+        // (score, document, place in the document, passage)
+        let mut found: Vec<(usize, usize, usize, &str)> = Vec::new();
+        for (doc, block) in blocks.iter().enumerate() {
+            for (place, passage) in passages(block.text, PASSAGE_CHARS).into_iter().enumerate() {
+                let score = passage_score(passage, &stems);
+                if score > 0 {
+                    found.push((score, doc, place, passage));
+                }
+            }
+        }
+        found.sort_by_key(|f| (std::cmp::Reverse(f.0), f.1, f.2));
+        let mut used = 0usize;
+        let mut kept: Vec<(usize, usize, &str)> = Vec::new();
+        for (_, doc, place, passage) in found {
+            let len = passage.chars().count();
+            if used + len > budget {
+                break;
+            }
+            used += len;
+            kept.push((doc, place, passage));
+        }
+        if kept.is_empty() {
+            return self.documents_context_capped_for(ctx, max_chars);
+        }
+        kept.sort_by_key(|k| (k.0, k.1));
+        let nonce = document_nonce(&ctx.scope);
+        let mut out: Vec<String> = Vec::new();
+        for (doc, block) in blocks.iter().enumerate() {
+            let parts: Vec<&str> = kept.iter().filter(|k| k.0 == doc).map(|k| k.2.trim()).collect();
+            if !parts.is_empty() {
+                let text = format!("{PASSAGES_NOTE}\n{}", parts.join("\n[…]\n"));
+                out.push(crate::prompt_data::wrap_block(&nonce, block.label, &block.attrs, &text));
+            }
+        }
+        Some(out.join("\n"))
+    }
+
     /// Only the scope's talking points marked as context, in at most
     /// `max_chars`: their reserved share, which no document can take.
     pub fn points_context_capped_for(&self, ctx: &ScopedContext, max_chars: usize) -> Option<String> {
@@ -843,6 +904,78 @@ fn fit_block(nonce: &str, b: &RawBlock, room: usize) -> Option<String> {
     }
 }
 
+/// The size (characters) of the pieces a long document is read in when the passages about a
+/// question are looked for.
+const PASSAGE_CHARS: usize = 1_200;
+/// Most document text (characters) given as passages about a question: a few pages, quick to read.
+const QUESTION_PASSAGES_CHARS: usize = 12_000;
+const PASSAGES_NOTE: &str = "[Only the passages that share words with the question; the rest of this text is left out]";
+
+/// Words of a question that say nothing about its subject (Italian and English).
+const QUESTION_FILLER: &[&str] = &[
+    "cosa", "come", "dove", "quando", "quale", "quali", "quanto", "quanti", "perché", "perche", "sono", "dice", "dicono",
+    "spiega", "spiegare", "parla", "parlami", "puoi", "anche", "secondo", "differenza", "della", "dello", "delle", "degli",
+    "dell", "dalla", "dall", "nella", "nelle", "negli", "nell", "sulla", "sulle", "sugli", "sull", "alla", "alle", "agli",
+    "questo", "questa", "questi", "queste", "what", "when", "where", "which", "does", "about", "that", "this", "with",
+    "from", "have", "your", "would", "could", "explain", "tell", "difference", "between",
+];
+
+/// The words of `text` worth looking for in a document, lowercase, cut to their first six
+/// characters so that a plural or another ending still matches. Each once, in order.
+fn question_stems(text: &str) -> Vec<String> {
+    let lower = text.to_lowercase();
+    let mut stems: Vec<String> = Vec::new();
+    for word in lower.split(|c: char| !c.is_alphanumeric()) {
+        if word.chars().count() < 4 || QUESTION_FILLER.contains(&word) {
+            continue;
+        }
+        let stem: String = word.chars().take(6).collect();
+        if !stems.contains(&stem) {
+            stems.push(stem);
+        }
+    }
+    stems
+}
+
+/// `text` in pieces of about `size` characters, each a slice of it: cut at a line end where
+/// there is one, else at a space, else anywhere.
+fn passages(text: &str, size: usize) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut start = 0usize;
+    let mut count = 0usize;
+    for (at, c) in text.char_indices() {
+        count += 1;
+        let cut = (count >= size && c == '\n') || (count >= size + size / 2 && c.is_whitespace()) || count >= size * 2;
+        if cut {
+            let end = at + c.len_utf8();
+            out.push(&text[start..end]);
+            start = end;
+            count = 0;
+        }
+    }
+    if start < text.len() {
+        out.push(&text[start..]);
+    }
+    out
+}
+
+/// How much `passage` has to do with the question: each word found counts by its weight, a little
+/// more when it comes back several times. 0 when none is there.
+fn passage_score(passage: &str, stems: &[(String, usize)]) -> usize {
+    let lower = passage.to_lowercase();
+    stems
+        .iter()
+        .map(|(stem, weight)| {
+            let hits = lower.matches(stem.as_str()).count();
+            if hits == 0 {
+                0
+            } else {
+                *weight * (10 + hits.min(5))
+            }
+        })
+        .sum()
+}
+
 fn point_blocks(ctx: &ScopedContext) -> Vec<RawBlock<'_>> {
     ctx.points
         .iter()
@@ -1009,6 +1142,39 @@ mod tests {
         // no points: nothing; no documents in scope: nothing
         assert!(m.points_context_capped_for(&scoped(&["a"], "", &[]), 2_000).is_none());
         assert!(m.documents_context_capped_for(&scoped(&[], "", &[("T", "x")]), 2_000).is_none());
+    }
+
+    #[test]
+    fn a_long_document_gives_the_passages_about_the_question_not_only_its_first_pages() {
+        let filler = "Lorem ipsum dolor sit amet consectetur.\n".repeat(400);
+        let text = format!("{filler}Bowlby descrive l'attaccamento come un legame CANARY_BOWLBY.\n{filler}");
+        let m = manager_with(&[("a", &text)]);
+        let ctx = scoped(&["a"], "", &[]);
+        // cut after its first pages, the passage is lost
+        assert!(!m.documents_context_capped_for(&ctx, 8_000).unwrap().contains("CANARY_BOWLBY"));
+        let picked = m.documents_context_for_question(&ctx, 8_000, "Cosa dice Bowlby sull'attaccamento?", "").unwrap();
+        assert!(picked.contains("CANARY_BOWLBY") && picked.contains("a.txt"), "{picked}");
+        assert!(picked.chars().count() <= 8_000);
+        // a short follow-up takes its subject from the last words said
+        let follow = m.documents_context_for_question(&ctx, 8_000, "E nei bambini?", "parlavamo di Bowlby").unwrap();
+        assert!(follow.contains("CANARY_BOWLBY"), "{follow}");
+        // no word in common, or a document that fits whole: as before
+        assert_eq!(
+            m.documents_context_for_question(&ctx, 8_000, "Quanto costa il servizio?", ""),
+            m.documents_context_capped_for(&ctx, 8_000)
+        );
+        let small = manager_with(&[("a", "short text about Bowlby")]);
+        assert_eq!(small.documents_context_for_question(&ctx, 8_000, "Bowlby?", ""), small.documents_context_capped_for(&ctx, 8_000));
+    }
+
+    #[test]
+    fn passages_are_slices_of_the_text_and_lose_nothing() {
+        let text = format!("{}\n{}", "è".repeat(3_000), "parola ".repeat(500));
+        let pieces = passages(&text, 1_200);
+        assert_eq!(pieces.concat(), text);
+        assert!(pieces.iter().all(|p| p.chars().count() <= 2_400));
+        assert_eq!(question_stems("Cosa dice Bowlby sull'attaccamento nei bambini?"), ["bowlby", "attacc", "bambin"]);
+        assert_eq!(passage_score("Niente qui.", &[("bowlby".to_string(), 3)]), 0);
     }
 
     #[test]

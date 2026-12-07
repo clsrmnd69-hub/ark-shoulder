@@ -21,12 +21,17 @@ import { AskedBy, AskerDot } from "./AskedBy";
 import { askerDisplayName, askerKeyOf, resolveAsker } from "../lib/questionAsker";
 import { remoteSpeakerId } from "../lib/speakerLabels";
 import { useSpeakerStore } from "../stores/speakerStore";
+import { isItalianQuestion, ITALIAN_LEAD_INS, ITALIAN_TAGS, normalized, wordsOf } from "../lib/italianQuestions";
 
 /**
  * Quiet time after the other party's last words before Auto-Trigger answers
  * their question, so a question still being asked isn't answered half-way.
+ * It comes on top of the pause the speech engine waits for before it closes a
+ * line (0.3 to 0.8 s), so the 1.5 s it used to be made the answer start about
+ * 2.5 s after the question. A line that grows into another question still
+ * replaces the answer it got too early.
  */
-export const AUTO_TRIGGER_DELAY_MS = 1500;
+export const AUTO_TRIGGER_DELAY_MS = 800;
 
 const isOtherParty = (speaker: string) => speaker === "Them" || speaker === "Interviewer";
 
@@ -42,63 +47,22 @@ const CHINESE_NON_QUESTION_PHRASES = [
 const JAPANESE_QUESTION_ENDINGS = ["ですか", "ますか", "ませんか", "でしたか", "ましたか", "でしょうか", "ましょうか", "のか", "ないか"];
 
 // A tag on its own ("Right?", "You know?", "Mi sente?") asks nothing the AI could answer.
-// The Italian entries are kept in step with src-tauri/resources/question-packs/it.toml.
+// The Italian ones come from src-tauri/resources/question-packs/it.toml (see lib/italianQuestions).
 const TAG_QUESTIONS = new Set([
   "right", "okay", "ok", "yeah", "yep", "yes", "no", "nope", "sure", "correct", "true", "really",
   "agreed", "alright", "all right", "huh", "hmm", "hm", "eh", "see", "you see", "you know",
   "isn't it", "sorry", "pardon", "hello", "cool", "good",
-  "vero", "giusto", "sì", "si", "certo", "d'accordo", "capito", "chiaro", "davvero", "sul serio", "ah", "mh",
-  "scusi", "scusa", "pronto", "come", "cosa", "prego", "esatto", "non è vero", "dico bene", "mi sente",
-  "mi senti", "mi sentite", "ci sente", "ci sei", "ci siete", "si sente", "mi vede", "mi vedete", "va bene",
-  "tutto chiaro", "tutto bene", "chiaro no",
+  ...ITALIAN_TAGS,
 ]);
 const TAG_LEAD_INS = new Set([
   "and", "so", "but", "well", "oh", "um", "uh", "okay", "ok", "yeah", "yes", "no",
-  "e", "ma", "allora", "quindi", "dunque", "sì", "senta", "senti", "scusi", "scusa", "ecco", "beh", "eh", "ah",
-  "bene", "però", "comunque", "perfetto", "ottimo",
+  ...ITALIAN_LEAD_INS,
 ]);
 
-// Italian openings of a question said without a question mark, and the
-// phrases where they don't ask ("come dicevo", "quanto al prezzo"). A short
-// copy of src-tauri/resources/question-packs/it.toml: the Rust detector reads
-// the full lists, this one only decides on the lines it checks itself.
-const ITALIAN_OPENERS = [
-  "cosa ", "che cosa ", "come si ", "come funziona", "come pensa", "come pensate", "come posso",
-  "come possiamo", "come avete", "come fate", "come sta", "come gestite", "come procediamo", "dove ", "chi ", "quale ", "quali ", "qual è", "qual'è", "quanto ", "quanta ",
-  "quanti ", "quante ", "per quale ", "in che ", "a che ", "che tipo ", "che ne pensa", "che ne pensi",
-  "da quando", "entro quando", "ogni quanto", "può ", "potrebbe ", "potete ", "puoi ", "sa ", "sai ",
-  "sapete ", "avete mai", "avete già", "ha mai", "ha già", "è possibile", "sarebbe possibile", "vi risulta",
-  "le risulta", "mi conferma", "ci conferma", "mi può", "ci può", "mi potrebbe", "ci potrebbe", "mi sa ",
-  "ci sa ", "secondo lei", "secondo voi", "mi spieghi", "mi spiega", "ci spiega", "mi dica", "ci dica",
-  "mi racconti", "ci racconti", "vorrei sapere", "volevo sapere", "volevo chiederle", "mi chiedevo",
-];
-const ITALIAN_ANYWHERE = [
-  "mi può dire", "ci può dire", "può spiegare", "potrebbe spiegare", "mi sa dire", "ci sa dire",
-  "cosa ne pensa", "che ne pensa", "come mai", "per quale motivo", "quanto costa", "quanto costerebbe",
-  "vorrei sapere", "volevo sapere", "volevo chiederle", "mi chiedevo se",
-];
-const ITALIAN_NOT_QUESTIONS = [
-  "come ho detto", "come dicevo", "come detto", "come le dicevo", "come anticipato", "come sapete", "come sa ",
-  "come vede", "come vedete", "come previsto", "come d'accordo", "come sempre", "come concordato", "come vuole",
-  "come preferisce", "quanto a ", "quanto al ", "quanto alla ", "quanto ai ", "quanto alle ", "quanto prima",
-  "quanto possibile", "chi vuole", "chi lo desidera", "può darsi", "può essere", "potrebbe essere",
-];
-
-function isItalianQuestion(lower: string): boolean {
-  let body = lower.replace(/[’]/gu, "'");
-  if (ITALIAN_ANYWHERE.some((phrase) => body.includes(phrase))) return true;
-  // "Allora, cosa..." and "Senta, può...": the opening comes after a lead-in.
-  for (;;) {
-    const m = body.match(/^([\p{L}']+)[\s,]+/u);
-    if (!m || !TAG_LEAD_INS.has(m[1])) break;
-    body = body.slice(m[0].length);
-  }
-  if (ITALIAN_NOT_QUESTIONS.some((phrase) => body.startsWith(phrase))) return false;
-  return ITALIAN_OPENERS.some((opener) => body.startsWith(opener));
-}
-
 function isTagQuestion(sentence: string): boolean {
-  const words = sentence.toLowerCase().split(/[\s,.?？!…]+/u).filter(Boolean);
+  const words = wordsOf(normalized(sentence));
+  // Also as it stands: "allora" leads into a tag and is one on its own.
+  if (TAG_QUESTIONS.has(words.join(" "))) return true;
   while (words.length > 1 && TAG_LEAD_INS.has(words[0])) words.shift();
   return TAG_QUESTIONS.has(words.join(" "));
 }

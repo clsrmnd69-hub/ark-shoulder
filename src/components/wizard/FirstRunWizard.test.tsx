@@ -98,6 +98,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const START_NOW = "I am already in a call: start the meeting now";
+
 /** Presses a footer button until the wanted step is the current one (a press during the slide is ignored). */
 const goTo = async (step: number, button: string | RegExp = /^(Next|Download and continue)$/) => {
   const dot = () => screen.getByRole("button", { name: new RegExp("^Step " + step + ":") });
@@ -121,11 +123,17 @@ describe("the first run, from empty app data", () => {
 
     // 1 Welcome: detection finishes (only this PC is asked: Ollama and LM Studio on localhost)
     await goTo(2);
-    // 2 Audio
-    await goTo(3);
+    // 2 ChatGPT: the one red button is "Sign in with ChatGPT". Not connected: the footer has no red "Next"
+    // and no "Skip", only a quiet "I'll do it later".
+    expect(await screen.findByRole("button", { name: "Sign in with ChatGPT" })).toBeEnabled();
+    expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Skip" })).toBeNull();
+    await goTo(3, "I'll do it later");
+    // 3 Audio: already chosen, nothing to decide
+    await goTo(4);
     // The speech step's main action says it downloads (the model is not on this PC yet)
     expect(await screen.findByRole("button", { name: "Download and continue" })).toBeEnabled();
-    // 3 Speech: on this PC leads, both sides already on Parakeet, nothing downloaded or sent
+    // 4 Speech: on this PC leads, both sides already on Parakeet, nothing downloaded or sent
     const local = await screen.findByRole("region", { name: /On this PC \(recommended\)/ });
     expect(local).toHaveTextContent("Transcribes both you and the others.");
     expect(net.download).not.toHaveBeenCalled();
@@ -134,16 +142,22 @@ describe("the first run, from empty app data", () => {
 
     // Skip keeps "needs setup": the last step names it and Start is off, with the reason
     await goTo(5, "Skip");
-    const start = await screen.findByRole("button", { name: "Start meeting" }, { timeout: 4000 });
+    const start = await screen.findByRole("button", { name: START_NOW }, { timeout: 4000 });
     expect(start).toBeDisabled();
+    // The last step is honest: "Almost there", and the red button goes to the main screen (the three steps are there).
+    expect(screen.getByRole("heading", { name: "Almost there" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Go to the main screen" })).toBeEnabled();
     const why = await screen.findByText("Start is off until the speech model for You and Them is downloaded.");
     expect(start).toHaveAttribute("aria-describedby", why.closest("[role=status]")!.id);
-    expect(screen.getAllByText("Needs setup")).toHaveLength(2);
+    // You, Them, and the answers (ChatGPT was left for later).
+    expect(screen.getAllByText("Needs setup")).toHaveLength(3);
+    expect(screen.getByText("ChatGPT is not connected yet")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Go back and connect ChatGPT" })).toBeInTheDocument();
     fireEvent.click(start);
     expect(startMeeting).not.toHaveBeenCalled();
 
     // Back to the speech step from the note, download it, and the last step unlocks
-    await goTo(3, "Go back to the speech step");
+    await goTo(4, "Go back to the speech step");
     fireEvent.click(await screen.findByRole("button", { name: "Download 465 MB" }, { timeout: 4000 }));
     await waitFor(() => expect(net.download).toHaveBeenCalledWith("parakeet_tdt", LARGE));
     await emit({ engine: "parakeet_tdt", model_id: LARGE, downloaded_bytes: 100 * 1024 * 1024, total_bytes: 487_587_840, percent: 21, status: "downloading" });
@@ -153,9 +167,10 @@ describe("the first run, from empty app data", () => {
     expect(await screen.findByText("Downloaded and ready. Works offline.")).toBeInTheDocument();
 
     await goTo(5);
-    const ready = await screen.findByRole("button", { name: "Start meeting" }, { timeout: 4000 });
+    const ready = await screen.findByRole("button", { name: START_NOW }, { timeout: 4000 });
     await waitFor(() => expect(ready).toBeEnabled());
-    expect(screen.queryByText("Needs setup")).toBeNull();
+    // Only the answers still need setup: both voices are ready.
+    expect(screen.getAllByText("Needs setup")).toHaveLength(1);
     fireEvent.click(ready);
     await waitFor(() => expect(startMeeting).toHaveBeenCalledTimes(1));
     expect(useConfigStore.getState().firstRunCompleted).toBe(true);
@@ -175,7 +190,7 @@ describe("the first run, from empty app data", () => {
     const { container } = render(<FirstRunWizard />);
     await goTo(2);
     expect(controlsWithoutHelp(container), "step 2").toEqual([]);
-    await goTo(3);
+    await goTo(3, "I'll do it later");
     expect(controlsWithoutHelp(container), "step 3").toEqual([]);
     expectHelpOnEveryControl(container);
     await goTo(4);

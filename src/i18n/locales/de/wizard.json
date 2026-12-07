@@ -7,7 +7,7 @@
       "welcome": "Willkommen",
       "audio": "Audio",
       "stt": "Spracherkennung",
-      "llm": "Ihre KI",
+      "llm": "ChatGPT",
       "ready": "Bereit"
     },
     "back": "Zurück",
@@ -17,11 +17,13 @@
     "next": "Weiter",
     "nextHelp": "Speichert diesen Schritt und macht weiter.",
     "downloadNext": "Herunterladen und weiter",
-    "downloadNextHelp": "Startet den Download des Transkriptionsprogramms und geht zum nächsten Schritt. Der Download läuft von selbst weiter."
+    "downloadNextHelp": "Startet den Download des Transkriptionsprogramms und geht zum nächsten Schritt. Der Download läuft von selbst weiter.",
+    "later": "Später erledigen",
+    "laterHelp": "Weiter, ohne ChatGPT zu verbinden. Solange es nicht verbunden ist, erhalten Sie keine Antworten: Sie können das später im Hauptfenster bei Schritt 1 nachholen."
   },
   "stt": {
     "title": "Spracherkennung",
-    "intro": "Wählen Sie, wo das Gesagte der Besprechung in Text umgewandelt wird. Alles geschieht auf diesem PC: Der Ton geht nicht ins Internet.",
+    "intro": "Um mitzuschreiben, was im Meeting gesagt wird, lädt ARK Shoulder einmalig eine Komponente herunter. Danach arbeitet sie auf diesem PC: Der Ton geht nicht ins Internet. Drücken Sie unten die rote Schaltfläche.",
     "local": {
       "heading": "Auf diesem PC (empfohlen)",
       "recommended": "Empfohlen",
@@ -67,7 +69,10 @@
       "progress": "{{done}} von {{total}}",
       "progressLabel": "Downloadfortschritt",
       "keepsGoing": "Sie können zum nächsten Schritt gehen. Der Download läuft weiter, und Start wird freigegeben, sobald er fertig ist.",
-      "downloadTime": "Mit einer normalen Verbindung dauert es wenige Minuten."
+      "downloadTime": "Mit einer normalen Verbindung dauert es wenige Minuten.",
+      "more": "Weitere Optionen",
+      "moreHint": "Eine leichtere Version, nur Englisch, für einen alten PC",
+      "moreHelp": "Öffnet die Auswahl der Version zum Herunterladen. Die bereits gewählte versteht 25 Sprachen und passt für fast alle: Lassen Sie sie geschlossen."
     },
     "online": {
       "heading": "Oder Audio an einen Onlinedienst senden",
@@ -114,21 +119,19 @@
   },
   "ready": {
     "title": "Alles bereit!",
-    "subtitle": "ARK Shoulder ist bereit, Ihr KI-Meeting-Assistent zu sein.",
+    "subtitle": "Im Hauptfenster finden Sie die drei Schritte: ChatGPT, Ihre Dokumente (wenn Sie möchten) und Meeting starten.",
     "consent": "Sagen Sie den anderen, dass Sie transkribieren, und prüfen Sie, ob das in Ihrem Anruf erlaubt ist.",
-    "audioHeading": "So wird der Ton transkribiert",
+    "audioHeading": "So ist es eingerichtet",
     "you": "Ihre Stimme:",
     "them": "Die anderen:",
     "onThisPc": "auf diesem PC transkribiert",
     "online": "online transkribiert ({{name}})",
     "needsSetup": "Einrichtung erforderlich",
-    "start": "Meeting starten",
+    "start": "Ich bin schon im Anruf: Meeting jetzt starten",
     "startHelp": "Startet jetzt Ihr erstes Meeting mit dem oben eingestellten Audio.",
     "startBlockedHelp": "Start ist deaktiviert, bis jede Seite eine Spracherkennungs-Engine hat, die laufen kann. Der Hinweis unten sagt, was fehlt.",
     "launcher": "Zum Hauptbildschirm",
     "launcherHelp": "Schließen Sie die Einrichtung ab und öffnen Sie das Hauptfenster. Von dort starten Sie ein Meeting, wann immer Sie möchten.",
-    "resume": "Nützliche Dokumente hinzufügen (zum Beispiel Ihren Lebenslauf) für passende Antworten",
-    "resumeHelp": "Schließt die Einrichtung ab und öffnet die Einstellungen, damit Sie Ihren Lebenslauf oder andere Dokumente hinzufügen können.",
     "blocked": {
       "model": "Start ist deaktiviert, bis das Sprachmodell für {{sides}} heruntergeladen ist.",
       "other": "Start ist deaktiviert, bis die Spracherkennungs-Engine für {{sides}} laufen kann.",
@@ -163,11 +166,19 @@
     "keys": {
       "space": "Leertaste"
     },
-    "showAllHelp": "Zeigt oder verbirgt alle Tastenkürzel. Sie können sie später in den Einstellungen ändern."
+    "showAllHelp": "Zeigt oder verbirgt alle Tastenkürzel. Sie können sie später in den Einstellungen ändern.",
+    "titleAlmost": "Fast fertig",
+    "subtitleAlmost": "Es fehlt noch etwas: Sie sehen es unten. Sie können es jetzt abschließen oder später im Hauptfenster.",
+    "ai": "Die Antworten:",
+    "aiChatGpt": "schreibt ChatGPT, verbunden",
+    "aiOther": "schreibt die von Ihnen gewählte KI",
+    "aiMissing": "ChatGPT ist noch nicht verbunden",
+    "aiFix": "Zurück und ChatGPT verbinden",
+    "aiFixHelp": "Öffnet den Schritt, in dem Sie Ihr ChatGPT-Konto verbinden."
   },
   "audio": {
-    "title": "Audioeinrichtung",
-    "intro": "Wählen Sie, wo ARK Shoulder Sie und die anderen hört.",
+    "title": "Mikrofon und Lautsprecher",
+    "intro": "Wir haben bereits die ausgewählt, die Sie normalerweise verwenden: Sie müssen nichts tun. Wenn Sie möchten, machen Sie einen Test und drücken Sie dann Weiter.",
     "smartDetect": "Automatisch wählen (empfohlen)",
     "smartDetectHelp": "Hört kurz auf jedes Gerät und wählt die mit Ton. Es hört nur auf diesem PC zu und behält nichts.",
     "scanning": "Geräte werden gesucht…",
@@ -204,11 +215,15 @@
     "heardThem": "Ich höre den Ton des PCs",
     "notHeardThem": "Nichts gehört: Prüfen Sie, ob etwas abgespielt wird, oder wählen Sie andere Lautsprecher",
     "youSourceHelp": "Das Mikrofon, das Ihre eigene Stimme aufnimmt. Das Standardmikrofon passt für die meisten.",
-    "themSourceHelp": "Woher die Stimmen der anderen Personen kommen. Die Standardausgabe nimmt den Ton auf, den Ihr PC wiedergibt, etwa ein Gespräch, ohne Mikrofon."
+    "themSourceHelp": "Woher die Stimmen der anderen Personen kommen. Die Standardausgabe nimmt den Ton auf, den Ihr PC wiedergibt, etwa ein Gespräch, ohne Mikrofon.",
+    "chosenHeading": "Diese werden verwendet",
+    "more": "Weitere Optionen",
+    "moreHint": "Ein anderes Mikrofon oder andere Lautsprecher wählen",
+    "moreHelp": "Öffnet die Listen, um Mikrofon oder Lautsprecher zu ändern, zum Beispiel wenn Sie ein Headset verwenden. Wenn der Test oben funktioniert, lassen Sie sie geschlossen."
   },
   "llm": {
-    "title": "Wer Ihnen Vorschläge gibt",
-    "intro": "Wählen Sie die KI, die Ihnen während der Besprechung vorschlägt, was Sie sagen können, und Ihre Fragen beantwortet.",
+    "title": "ChatGPT verbinden",
+    "intro": "ChatGPT schreibt die Antworten, die Sie im Meeting sagen können. Drücken Sie die rote Schaltfläche: Die ChatGPT-Seite öffnet sich, Sie melden sich mit Ihrem Konto an und kommen hierher zurück.",
     "localProviders": "Auf Ihrem PC (privat, kostenlos)",
     "cloudProviders": "Online-Dienste (kostenpflichtig, mit API-Schlüssel)",
     "recommended": "Empfohlen",
@@ -272,36 +287,35 @@
     "connected": "Erfolgreich verbunden",
     "connectionFailed": "Verbindung fehlgeschlagen",
     "switchFailed": "Der Anbieter konnte nicht gewechselt werden",
-    "compareLocalName": "Auf Ihrem PC:",
-    "compareLocal": "privat und kostenlos, etwas langsamer.",
-    "compareChatGptName": "ChatGPT:",
-    "compareChatGpt": "schneller und genauer, nutzt Ihr Abo und läuft über das Internet.",
     "localName": "KI auf Ihrem PC",
     "localDesc": "Privat und kostenlos. Ihre Fragen verlassen diesen PC nie.",
     "localDescNamed": "Privat und kostenlos, über {{app}}.",
-    "advanced": "Weitere Dienste und erweiterte Optionen",
-    "advancedHint": "Claude, Grok und andere, mit Ihrem eigenen API-Schlüssel (kostenpflichtig)",
+    "advanced": "Weitere Optionen",
+    "advancedHint": "Für alle, die ChatGPT nicht nutzen: eine KI auf diesem PC oder ein anderer kostenpflichtiger Dienst",
     "chosen": "Gewählt",
     "chosenRecommended": "Gewählt (empfohlen)",
     "selectModelHint": "Wählen Sie eine, um diesen Schritt abzuschließen. Im Zweifel passt die erste der Liste.",
-    "advancedHelp": "Öffnet die Dienste, die Ihren eigenen API-Schlüssel brauchen, und den Verbindungstest. Mit ChatGPT oder der KI auf Ihrem PC brauchen Sie sie nicht."
+    "advancedHelp": "Öffnet die Auswahl für alle, die ChatGPT nicht nutzen. Wenn Sie ChatGPT nutzen, lassen Sie sie geschlossen: Sie brauchen sie nicht.",
+    "doneTitle": "ChatGPT ist verbunden.",
+    "doneBody": "Sie müssen nichts weiter auswählen: Drücken Sie Weiter."
   },
   "welcome": {
     "title": "Willkommen bei ARK Shoulder",
-    "intro": "Richten wir Ihren KI-Meeting-Assistenten ein. Das dauert nur eine Minute.",
+    "intro": "Wir richten alles in drei Schritten ein. Das dauert nur wenige Minuten.",
     "microphones_one": "{{count}} Mikrofon",
     "microphones_other": "{{count}} Mikrofone",
     "speakers_one": "{{count}} Lautsprecher",
     "speakers_other": "{{count}} Lautsprecher",
     "audioSummary": "{{microphones}}, {{speakers}}",
-    "localFound": "Der Assistent funktioniert auch ohne Internet.",
-    "noLocal": "Keine KI auf diesem PC gefunden. In Schritt 4 können Sie Ihr ChatGPT-Abo verbinden.",
     "audioRow": "Mikrofon und Lautsprecher",
-    "localAi": "KI auf Ihrem PC",
-    "localReady": "Gefunden: funktioniert auch ohne Internet",
-    "localMissing": "Nicht gefunden: kein Problem, Sie wählen in Schritt 4",
     "noMic": "Kein Mikrofon gefunden. Schließen Sie Ihr Headset an und klicken Sie auf Erneut versuchen.",
     "retry": "Erneut versuchen",
-    "retryHelp": "Sucht erneut nach Mikrofonen und Lautsprechern, zum Beispiel nachdem Sie ein Headset angeschlossen haben."
+    "retryHelp": "Sucht erneut nach Mikrofonen und Lautsprechern, zum Beispiel nachdem Sie ein Headset angeschlossen haben.",
+    "plan": {
+      "title": "Was wir tun",
+      "one": "Sie verbinden Ihr ChatGPT-Konto: Es schreibt die Antworten, die Sie sagen können.",
+      "two": "Wir prüfen gemeinsam Mikrofon und Lautsprecher: Sie sind bereits ausgewählt.",
+      "three": "Sie laden einmalig die Transkription herunter: Sie schreibt mit, was gesagt wird."
+    }
   }
 }

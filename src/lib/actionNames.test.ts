@@ -126,12 +126,13 @@ describe.each(["v3.1.0", "v3.3.0"])("a config saved by %s", (version) => {
     disk.saved = saved;
   });
 
-  it("keeps every saved name, writes nothing on load, and shows built-ins translated and typed names as typed", async () => {
+  it("keeps every saved name, saves only the one-time defaults upgrade, and shows built-ins translated and typed names as typed", async () => {
     const before = structuredClone(disk.saved) as AllActionConfigs;
     await useAIActionsStore.getState().loadConfigs();
     const { actions } = useAIActionsStore.getState().configs;
     for (const [id, saved] of Object.entries(before.actions)) expect(actions[id].name).toBe(saved.name);
-    expect(disk.writes).toEqual([]);
+    // settings older than the new defaults are saved once, with the names untouched
+    expect(disk.writes).toEqual(["ai_action_configs"]);
 
     await setLanguage("en-XA");
     expect(actionDisplayName(actions.Assist, t)).toBe(pseudoize("Assist"));

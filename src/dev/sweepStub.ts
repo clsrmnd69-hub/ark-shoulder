@@ -11,6 +11,7 @@
 //   &you=mic2                 You on the USB microphone instead of the default one
 //   &fresh=1                  first use: no meetings, only an empty General workspace, no chats, no statistics,
 //                             no documents, no calendar (overrides &ctx and &star)
+//   &chatgpt=1|0              the ChatGPT plan is the AI: connected (1) or not connected yet (0, as on a first run)
 //   window.__nexqEmit(event, payload)   deliver a Tauri event to the page's listeners
 
 type Json = Record<string, unknown>;
@@ -405,6 +406,11 @@ export function installSweepStub(): void {
   const ctx = params.get("ctx");
   const state = { store: { ...SWEEP_STORE } as Record<string, unknown>, star: params.get("star") === "1", ctx: (["empty", "folders", "note", "both", "chat", "chatfull"].includes(ctx ?? "") ? ctx : null) as CtxMode | null, fresh: params.get("fresh") === "1", created: [] as Json[] };
   if (params.get("wizard") === "1") state.store.firstRunCompleted = false;
+  const chatgpt = params.get("chatgpt");
+  if (chatgpt === "1" || chatgpt === "0") {
+    state.store.llmProvider = "chatgpt_plan";
+    state.store.llmModel = chatgpt === "1" ? "gpt-5" : "";
+  }
   const them = params.get("them");
   if (them || params.get("you")) {
     const youMic = params.get("you") === "mic2" ? SWEEP_INPUTS[1].id : "default";
@@ -438,6 +444,7 @@ export function installSweepStub(): void {
         listeners.set(ev, (listeners.get(ev) ?? []).filter((l) => l.id !== args.eventId));
         return null;
       }
+      if (cmd === "siwc_status") return { signed_in: chatgpt === "1", account: chatgpt === "1" ? "mario.rossi@example.com" : null };
       return handler(cmd, args, state);
     },
     transformCallback: (fn) => {

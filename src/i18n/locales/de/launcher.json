@@ -201,7 +201,9 @@
     "recordAudio": "Audio aufnehmen",
     "recordHint": "Als Datei zum Abspielen speichern",
     "recordAudioLabel": "Audio aufnehmen",
-    "remember": "Diese Einstellungen für das nächste Mal merken"
+    "remember": "Diese Einstellungen für das nächste Mal merken",
+    "plain": "ARK Shoulder beginnt, Ihre Stimme und die der anderen zu hören, und schreibt mit, was gesagt wird. Achten Sie darauf, dass Sie bereits im Anruf sind, und sagen Sie den anderen, dass Sie transkribieren.",
+    "moreOptions": "Weitere Optionen"
   },
   "stealth": {
     "name": "Bei Bildschirmfreigabe ausblenden",
@@ -237,20 +239,20 @@
     "title": "So verwenden Sie ARK Shoulder",
     "intro": "Fünf Dinge, die Sie wissen sollten, der Reihe nach.",
     "one": {
-      "title": "Öffnen Sie Ihre Besprechung",
-      "body": "Öffnen Sie zuerst Zoom, Teams, Meet oder WhatsApp und treten Sie dem Anruf bei, wie immer."
+      "title": "ChatGPT verbinden (nur einmal)",
+      "body": "Drücken Sie im Hauptfenster bei Schritt 1 auf „Sign in with ChatGPT“ und melden Sie sich mit Ihrem Konto an. Wenn der grüne Haken erscheint, ist es erledigt."
     },
     "two": {
-      "title": "Drücken Sie Besprechung starten",
-      "body": "Das ist die rote Schaltfläche im Hauptfenster. ARK Shoulder beginnt zuzuhören und schreibt mit, was gesagt wird."
+      "title": "Fügen Sie Ihre Dokumente hinzu, wenn Sie möchten",
+      "body": "Drücken Sie bei Schritt 2 auf „Dateien auswählen“ und wählen Sie die Dateien (PDF, Word und weitere). Die KI nutzt sie für die Antworten. Sie bleiben auf diesem PC. Sie können diesen Schritt überspringen."
     },
     "three": {
-      "title": "Sehen Sie auf das Fenster über der Besprechung",
-      "body": "Ein durchsichtiges Fenster mit dem Transkript und den Vorschlägen öffnet sich. Mit „Beim Teilen verborgen“ sehen es Personen, die Ihren Bildschirm sehen, nicht."
+      "title": "Öffnen Sie den Anruf und drücken Sie Meeting starten",
+      "body": "Öffnen Sie zuerst Zoom, Teams, Meet oder WhatsApp und treten Sie dem Anruf bei, wie immer. Drücken Sie dann bei Schritt 3 die rote Schaltfläche „Meeting starten“. ARK Shoulder beginnt zuzuhören und schreibt mit, was gesagt wird."
     },
     "four": {
-      "title": "Bitten Sie um einen Vorschlag",
-      "body": "Drücken Sie während der Besprechung die unten genannte Taste: Die KI schlägt vor, was Sie antworten können."
+      "title": "Lesen Sie die Antwort im Fenster",
+      "body": "Über dem Anruf öffnet sich ein Fenster. Wenn die andere Person Ihnen eine Frage stellt, erscheint rechts die Antwort, die Sie sagen können. Sie können sie auch mit der unten genannten Taste anfordern. Mit „Beim Teilen verborgen“ sehen Personen, die Ihren Bildschirm sehen, das Fenster nicht."
     },
     "five": {
       "title": "Danach nachlesen und fragen",
@@ -295,7 +297,7 @@
       },
       "documents": {
         "q": "Wie lasse ich die KI meine Dokumente lesen?",
-        "a": "Drücken Sie in der rechten Spalte unter Bibliothek auf „Dateien auswählen“. Gelesen werden PDF, Word, Excel, PowerPoint, OpenDocument, Text, CSV, gespeicherte Webseiten und RTF. Die Dateien bleiben auf diesem PC."
+        "a": "Drücken Sie im Hauptfenster bei Schritt 2 auf „Dateien auswählen“ (dieselbe Schaltfläche finden Sie in der rechten Spalte unter Bibliothek). Gelesen werden PDF, Word, Excel, PowerPoint, OpenDocument, Text, CSV, gespeicherte Webseiten und RTF. Die Dateien bleiben auf diesem PC."
       },
       "whereMeetings": {
         "q": "Wo sind meine Meetings?",

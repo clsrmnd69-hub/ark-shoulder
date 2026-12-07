@@ -15,6 +15,8 @@ const boardReview = {
 } as ScenarioTemplate;
 
 const start = () => fireEvent.click(screen.getByRole("button", { name: "Start Meeting" }));
+/** With one workspace and nothing remembered the dialog is one sentence and Start: the choices are under "Other options". */
+const moreOptions = () => fireEvent.click(screen.getByRole("button", { name: "Other options" }));
 
 function remember(scenario: AIScenario) {
   useConfigStore.setState({ rememberedMeetingSetup: { audioMode: "online", scenario } });
@@ -39,10 +41,21 @@ describe("MeetingSetupModal scenarios", () => {
   it("offers custom scenarios and starts the chosen one", () => {
     const onStart = vi.fn();
     render(<MeetingSetupModal open onStart={onStart} onCancel={() => {}} />);
+    moreOptions();
     fireEvent.click(screen.getByRole("button", { name: "Team Meeting" }));
     fireEvent.click(screen.getByRole("button", { name: /Board review/ }));
     start();
     expect(onStart).toHaveBeenCalledWith("online", "custom_1", { workspaceId: "general", borrowed: [] });
+  });
+
+  it("with one workspace and nothing remembered it is one sentence and Start: nothing to choose", () => {
+    const onStart = vi.fn();
+    render(<MeetingSetupModal open onStart={onStart} onCancel={() => {}} />);
+    expect(screen.getByText(/Make sure you are already in the call/)).toBeInTheDocument();
+    expect(screen.queryByText("Scenario")).toBeNull();
+    expect(screen.queryByText("Audio mode")).toBeNull();
+    start();
+    expect(onStart).toHaveBeenCalledWith("online", "team_meeting", { workspaceId: "general", borrowed: [] });
   });
 
   it("shows a remembered custom scenario by name", () => {

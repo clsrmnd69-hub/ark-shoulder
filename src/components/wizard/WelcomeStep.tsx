@@ -5,7 +5,6 @@ import { useT } from "../../i18n";
 import { Button, Tooltip } from "../../ui";
 import {
   Mic,
-  Cpu,
   CheckCircle,
   AlertCircle,
   MinusCircle,
@@ -137,7 +136,6 @@ export function WelcomeStep({ onDetectionComplete }: WelcomeStepProps) {
 
   const inputCount = result.audioDevices?.inputs.length ?? 0;
   const outputCount = result.audioDevices?.outputs.length ?? 0;
-  const localFound = result.ollamaRunning || result.lmStudioRunning;
 
   const phaseIndex = (
     { starting: 0, audio: 1, ollama: 2, lmstudio: 3, complete: 4 } as Record<
@@ -151,7 +149,7 @@ export function WelcomeStep({ onDetectionComplete }: WelcomeStepProps) {
   return (
     <div className="flex flex-col items-center text-center">
       {/* Welcome header: the logo alone, no box */}
-      <div className="mb-10">
+      <div className="mb-8">
         <img src="/ark-shoulder-logo.png" alt="" aria-hidden="true" className="ark-logo-breath mx-auto mb-5 h-14 w-14" />
         <h2 className="text-2xl font-semibold text-foreground">
           {t("welcome.title")}
@@ -161,7 +159,21 @@ export function WelcomeStep({ onDetectionComplete }: WelcomeStepProps) {
         </p>
       </div>
 
-      {/* What we check: the audio, and whether an assistant already runs on this PC */}
+      {/* What comes next, in three plain lines: the person knows the whole way before starting. */}
+      <div className="mb-4 w-full max-w-md rounded-xl border border-border bg-secondary/20 px-5 py-4 text-left">
+        <p className="text-sm font-semibold text-foreground">{t("welcome.plan.title")}</p>
+        <ol className="mt-3 space-y-2.5">
+          {(["one", "two", "three"] as const).map((k, i) => (
+            <li key={k} className="flex items-start gap-3 text-sm leading-relaxed text-foreground">
+              <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-primary/50 text-xs font-semibold text-foreground">
+                {i + 1}
+              </span>
+              <span>{t(`welcome.plan.${k}`)}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      {/* What we check and show: the audio. (An assistant already on this PC is looked for too, quietly: it is offered under "Other options".) */}
       <div className="w-full max-w-md space-y-3">
         <DetectionRow
           icon={<Mic className="h-5 w-5" aria-hidden="true" />}
@@ -191,26 +203,8 @@ export function WelcomeStep({ onDetectionComplete }: WelcomeStepProps) {
           }
         />
 
-        {/* One row for the assistant on this PC, whatever program runs it (the names are in Settings). */}
-        <DetectionRow
-          icon={<Cpu className="h-5 w-5" aria-hidden="true" />}
-          label={t("welcome.localAi")}
-          status={phaseIndex < 2 ? "pending" : phaseIndex <= 3 ? "detecting" : "done"}
-          detail={phaseIndex > 3 ? (localFound ? t("welcome.localReady") : t("welcome.localMissing")) : undefined}
-          found={phaseIndex > 3 && localFound}
-        />
       </div>
 
-      {/* Summary */}
-      {phase === "complete" && (
-        <div className="mt-8 w-full max-w-md animate-in fade-in slide-in-from-bottom-2 duration-300">
-          <div className="rounded-xl border border-border bg-secondary/20 px-5 py-4">
-            <p className="text-sm text-foreground leading-relaxed">
-              {localFound ? t("welcome.localFound") : t("welcome.noLocal")}
-            </p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

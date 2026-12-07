@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Mic, Keyboard, Home, ArrowRight, FileText, CheckCircle, Volume2, ChevronDown, ShieldAlert } from "lucide-react";
+import { Mic, Keyboard, Home, ArrowRight, CheckCircle, Volume2, ChevronDown, ShieldAlert, Sparkles } from "lucide-react";
+import { useAiConnection } from "../../lib/planConnect";
 import { useConfigStore } from "../../stores/configStore";
 import { formatShortcut } from "../../lib/shortcutLabel";
 import { STT_LABELS } from "../ServiceStatusBar";
@@ -14,9 +15,10 @@ import type { STTProviderType } from "../../lib/types";
 interface ReadyStepProps {
   onStartMeeting: () => void;
   onGoToLauncher: () => void;
-  onOpenContext: () => void;
   /** Takes the person back to the speech step ("Go back to the speech step"). */
   onFixSetup?: () => void;
+  /** Takes the person back to the step where ChatGPT is connected. */
+  onFixAi?: () => void;
 }
 
 /** Key names said in the reader's language ("Space" is a word on the key, not a symbol). */
@@ -47,12 +49,13 @@ function useShortcuts(t: ReturnType<typeof useT>) {
   ];
 }
 
-export function ReadyStep({ onStartMeeting, onGoToLauncher, onOpenContext, onFixSetup }: ReadyStepProps) {
+export function ReadyStep({ onStartMeeting, onGoToLauncher, onFixSetup, onFixAi }: ReadyStepProps) {
   const t = useT("wizard");
   const SHORTCUTS = useShortcuts(t);
   const [allShortcuts, setAllShortcuts] = useState(false);
   const meetingAudioConfig = useConfigStore((s) => s.meetingAudioConfig);
   const issues = useSttSetupIssues();
+  const ai = useAiConnection();
   const byKey = useLocalDownloadStore((s) => s.byKey);
 
   // A side that cannot run (no model yet, or an engine that cannot hear that audio): Start says why.
@@ -75,30 +78,40 @@ export function ReadyStep({ onStartMeeting, onGoToLauncher, onOpenContext, onFix
   const needsSetup = (
     <span className="rounded-md border border-warning/30 bg-warning/10 px-1.5 py-0.5 text-xs font-semibold text-warning">{t("ready.needsSetup")}</span>
   );
+  // Something is still missing (ChatGPT not connected, or the speech download not finished): say "almost".
+  const incomplete = blocked || ai.state === "missing";
   const shown = allShortcuts ? SHORTCUTS : SHORTCUTS.filter((s) => s.main);
 
   return (
     <div className="flex flex-col items-center">
       {/* Success header */}
       <div className="mb-6 text-center">
-        <CheckCircle className="mx-auto mb-4 h-10 w-10 text-success" aria-hidden="true" />
-        <h2 className="text-2xl font-semibold text-foreground">{t("ready.title")}</h2>
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground">{t("ready.subtitle")}</p>
+        <CheckCircle className={`mx-auto mb-4 h-10 w-10 ${incomplete ? "text-muted-foreground" : "text-success"}`} aria-hidden="true" />
+        <h2 className="text-2xl font-semibold text-foreground">{incomplete ? t("ready.titleAlmost") : t("ready.title")}</h2>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">{incomplete ? t("ready.subtitleAlmost") : t("ready.subtitle")}</p>
       </div>
 
       <div className="w-full max-w-lg space-y-5">
-        {/* The law: say it where it is seen, not in small grey print. */}
-        <div role="note" className="flex items-start gap-3 rounded-xl border border-[hsl(var(--control-edge))] bg-secondary/30 px-4 py-3">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-          <p className="text-sm leading-relaxed text-foreground">
-            <span className="font-semibold">{t("ready.consentTitle")}</span> {t("ready.consent")}
-          </p>
-        </div>
-
         {/* Configured Parties Summary */}
         {meetingAudioConfig && (
           <div className="space-y-2.5 rounded-xl border border-border bg-secondary/20 p-4">
             <p className="text-sm font-semibold text-foreground">{t("ready.audioHeading")}</p>
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <Sparkles className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              <span className="font-medium text-foreground">{t("ready.ai")}</span>
+              <span className="text-muted-foreground">
+                {ai.state === "chatgpt" ? t("ready.aiChatGpt") : ai.state === "other" ? t("ready.aiOther") : ai.state === "missing" ? t("ready.aiMissing") : "…"}
+              </span>
+              {ai.state === "missing" && needsSetup}
+              {ai.state === "missing" && onFixAi && (
+                <span data-help-row="" className="inline-flex items-center">
+                  <Button variant="quiet" size="sm" onClick={onFixAi}>
+                    {t("ready.aiFix")}
+                  </Button>
+                  <HelpTip label={t("ready.aiFix")} body={t("ready.aiFixHelp")} className="ml-0.5" />
+                </span>
+              )}
+            </div>
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <Mic className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
               <span className="font-medium text-foreground">{t("ready.you")}</span>
@@ -113,6 +126,60 @@ export function ReadyStep({ onStartMeeting, onGoToLauncher, onOpenContext, onFix
             </div>
           </div>
         )}
+
+        {/* Why Start is off */}
+        {blocked && (
+          <div id="wizard-start-blocked" role="status" className="rounded-xl border border-warning/30 bg-warning/5 px-4 py-3 text-sm leading-relaxed text-foreground">
+            <p>{running ? t("ready.blocked.downloading", { percent: Math.round(running.percent) }) : t(`ready.blocked.${reason}`, { sides })}</p>
+            {onFixSetup && (
+              <span data-help-row="" className="mt-2 inline-flex items-center">
+                <Button variant="quiet" size="sm" onClick={onFixSetup}>
+                  {t("ready.blocked.fix")}
+                </Button>
+                <HelpTip label={t("ready.blocked.fix")} body={t("ready.blocked.fixHelp")} className="ml-0.5" />
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* The two ways out. The red one goes to the main screen, where the three steps are; starting at once is the quiet one. */}
+        <div className="flex flex-col gap-3">
+          <Tooltip content={t("ready.launcherHelp")}>
+            <button
+              type="button"
+              onClick={onGoToLauncher}
+              className="ui-focus group flex w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-5 py-3.5 text-base font-semibold text-primary-foreground shadow-md shadow-primary/20 outline-none transition-all duration-200 hover:bg-primary/90"
+            >
+              <Home className="h-5 w-5" aria-hidden="true" />
+              {t("ready.launcher")}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </button>
+          </Tooltip>
+          {/* The bubble sits on a wrapper: the button keeps its own description (why Start is off), and a disabled button still shows the help. */}
+          <Tooltip content={blocked ? t("ready.startBlockedHelp") : t("ready.startHelp")}>
+            <span className="block">
+            <button
+              type="button"
+              onClick={onStartMeeting}
+              disabled={blocked}
+              aria-describedby={blocked ? "wizard-start-blocked" : undefined}
+              className="ui-focus flex w-full items-center justify-center gap-2.5 rounded-xl border border-[hsl(var(--control-edge))] bg-transparent px-5 py-3 text-sm font-semibold text-foreground outline-none transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Mic className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              {t("ready.start")}
+            </button>
+            </span>
+          </Tooltip>
+        </div>
+
+        {/* The law: say it where it is seen, not in small grey print. */}
+        <div role="note" className="flex items-start gap-3 rounded-xl border border-[hsl(var(--control-edge))] bg-secondary/30 px-4 py-3">
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+          <p className="text-sm leading-relaxed text-foreground">
+            <span className="font-semibold">{t("ready.consentTitle")}</span> {t("ready.consent")}
+          </p>
+        </div>
+
 
         {/* Keyboard shortcuts: the two to remember, the others one click away */}
         <div className="overflow-hidden rounded-xl border border-border bg-secondary/20">
@@ -149,63 +216,6 @@ export function ReadyStep({ onStartMeeting, onGoToLauncher, onOpenContext, onFix
           </Tooltip>
         </div>
 
-        {/* Why Start is off */}
-        {blocked && (
-          <div id="wizard-start-blocked" role="status" className="rounded-xl border border-warning/30 bg-warning/5 px-4 py-3 text-sm leading-relaxed text-foreground">
-            <p>{running ? t("ready.blocked.downloading", { percent: Math.round(running.percent) }) : t(`ready.blocked.${reason}`, { sides })}</p>
-            {onFixSetup && (
-              <span data-help-row="" className="mt-2 inline-flex items-center">
-                <Button variant="quiet" size="sm" onClick={onFixSetup}>
-                  {t("ready.blocked.fix")}
-                </Button>
-                <HelpTip label={t("ready.blocked.fix")} body={t("ready.blocked.fixHelp")} className="ml-0.5" />
-              </span>
-            )}
-          </div>
-        )}
-
-        {/* The two ways out: start a meeting now (the one red action), or go to the main screen. */}
-        <div className="flex flex-col gap-3">
-          {/* The bubble sits on a wrapper: the button keeps its own description (why Start is off), and a disabled button still shows the help. */}
-          <Tooltip content={blocked ? t("ready.startBlockedHelp") : t("ready.startHelp")}>
-            <span className="block">
-            <button
-              type="button"
-              onClick={onStartMeeting}
-              disabled={blocked}
-              aria-describedby={blocked ? "wizard-start-blocked" : undefined}
-              className="ui-focus group flex w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-5 py-3.5 text-base font-semibold text-primary-foreground shadow-md shadow-primary/20 outline-none transition-all duration-200 hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
-            >
-              <Mic className="h-5 w-5" aria-hidden="true" />
-              {t("ready.start")}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </button>
-            </span>
-          </Tooltip>
-          <Tooltip content={t("ready.launcherHelp")}>
-            <button
-              type="button"
-              onClick={onGoToLauncher}
-              className="ui-focus flex w-full items-center justify-center gap-2.5 rounded-xl border border-[hsl(var(--control-edge))] bg-transparent px-5 py-3.5 text-base font-semibold text-foreground outline-none transition-colors hover:bg-accent"
-            >
-              <Home className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-              {t("ready.launcher")}
-            </button>
-          </Tooltip>
-        </div>
-
-        {/* Add documents (a resume, notes) for answers that fit: a text link, the quietest action */}
-        <div data-help-row="" className="flex items-center justify-center gap-1 text-center">
-          <button
-            type="button"
-            onClick={onOpenContext}
-            className="ui-focus inline-flex items-center gap-1.5 rounded text-sm text-muted-foreground underline-offset-2 outline-none transition-colors hover:text-foreground hover:underline"
-          >
-            <FileText className="h-4 w-4" aria-hidden="true" />
-            {t("ready.resume")}
-          </button>
-          <HelpTip label={t("ready.resume")} body={t("ready.resumeHelp")} />
-        </div>
       </div>
     </div>
   );

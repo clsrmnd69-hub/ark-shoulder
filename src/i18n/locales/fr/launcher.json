@@ -202,7 +202,9 @@
     "recordAudio": "Enregistrer l'audio",
     "recordHint": "Enregistrer dans un fichier pour la relecture",
     "recordAudioLabel": "Enregistrer l'audio",
-    "remember": "Mémoriser ces paramètres pour la prochaine fois"
+    "remember": "Mémoriser ces paramètres pour la prochaine fois",
+    "plain": "ARK Shoulder commence à écouter votre voix et celle des autres, et écrit ce qui se dit. Assurez-vous d'être déjà dans l'appel et prévenez les autres que vous transcrivez.",
+    "moreOptions": "Autres options"
   },
   "stealth": {
     "name": "Masquer lors du partage d'écran",
@@ -238,20 +240,20 @@
     "title": "Comment utiliser ARK Shoulder",
     "intro": "Cinq choses à savoir, dans l'ordre.",
     "one": {
-      "title": "Ouvrez votre réunion",
-      "body": "Ouvrez d'abord Zoom, Teams, Meet ou WhatsApp et rejoignez l'appel, comme d'habitude."
+      "title": "Connectez ChatGPT (une seule fois)",
+      "body": "Sur l'écran principal, à l'étape 1, appuyez sur « Sign in with ChatGPT » et connectez-vous avec votre compte. Quand la coche verte apparaît, c'est fait."
     },
     "two": {
-      "title": "Appuyez sur Démarrer la réunion",
-      "body": "C'est le bouton rouge de l'écran principal. ARK Shoulder commence à écouter et à écrire ce qui se dit."
+      "title": "Ajoutez vos documents, si vous voulez",
+      "body": "À l'étape 2, appuyez sur « Choisir des fichiers » et choisissez les fichiers (PDF, Word et autres). L'IA s'en servira pour répondre. Ils restent sur ce PC. Vous pouvez passer cette étape."
     },
     "three": {
-      "title": "Regardez le panneau au-dessus de la réunion",
-      "body": "Un panneau transparent s'ouvre avec la transcription et les suggestions. Avec « Masqué au partage », ceux qui voient votre écran ne le voient pas."
+      "title": "Ouvrez l'appel et appuyez sur Démarrer la réunion",
+      "body": "Ouvrez d'abord Zoom, Teams, Meet ou WhatsApp et rejoignez l'appel, comme d'habitude. Puis appuyez sur le bouton rouge « Démarrer la réunion » à l'étape 3. ARK Shoulder commence à écouter et à écrire ce qui se dit."
     },
     "four": {
-      "title": "Demandez une suggestion",
-      "body": "Pendant la réunion, appuyez sur la touche indiquée ci-dessous : l'IA vous propose quoi répondre."
+      "title": "Lisez la réponse dans le panneau",
+      "body": "Un panneau s'ouvre au-dessus de l'appel. Quand l'autre personne vous pose une question, la réponse à dire apparaît à droite. Vous pouvez aussi la demander avec la touche indiquée ci-dessous. Avec « Masqué au partage », ceux qui voient votre écran ne voient pas le panneau."
     },
     "five": {
       "title": "À la fin, relisez et posez vos questions",
@@ -296,7 +298,7 @@
       },
       "documents": {
         "q": "Comment faire lire mes documents à l'IA ?",
-        "a": "Dans la colonne de droite, sous Bibliothèque, appuyez sur « Choisir des fichiers ». Elle lit PDF, Word, Excel, PowerPoint, OpenDocument, texte, CSV, pages web enregistrées et RTF. Les fichiers restent sur ce PC."
+        "a": "Sur l'écran principal, à l'étape 2, appuyez sur « Choisir des fichiers » (le même bouton se trouve dans la colonne de droite, sous Bibliothèque). Elle lit PDF, Word, Excel, PowerPoint, OpenDocument, texte, CSV, pages web enregistrées et RTF. Les fichiers restent sur ce PC."
       },
       "whereMeetings": {
         "q": "Où sont mes réunions ?",
