@@ -1,4 +1,5 @@
 import { Tooltip } from "../ui/Tooltip";
+import { Button, Kbd, Menu, type MenuItemSpec } from "../ui";
 import { useT } from "../i18n";
 import { actionDisplayName } from "../lib/actionNames";
 import { liveActionName } from "./liveActionNames";
@@ -9,7 +10,9 @@ import { useAIActionsStore } from "../stores/aiActionsStore";
 import { useConfigStore } from "../stores/configStore";
 import { useMeetingStore } from "../stores/meetingStore";
 import { cancelGeneration } from "../lib/ipc";
-import { runYourAction, useAutoAnswerRunning } from "../lib/autoAnswer";
+import { isRefused, runYourAction, useAutoAnswerRunning } from "../lib/autoAnswer";
+import { askAgain, suggestAnswer, useAnswerFocus } from "./answerFocus";
+import { SIGN_IN_CODES } from "./AIResponsePanel";
 import { AskImageChips, askPlaceholder, useAskImages } from "./AskImages";
 import { imageRefusal } from "../lib/imageAttachments";
 import { SCREENSHOT_EVENT, takePendingScreenshots } from "../lib/screenCapture";
@@ -24,7 +27,6 @@ import { localizeKeys } from "../lib/shortcutLabel";
 import { askAboutSelection, SELECTION_MODES } from "../lib/transcriptSelection";
 import { useTranscriptStore } from "../stores/transcriptStore";
 import {
-  Loader2,
   Sparkles,
   MessageSquare,
   Scissors,
@@ -34,6 +36,10 @@ import {
   Wand2,
   Send,
   X,
+  Square,
+  RotateCcw,
+  ChevronDown,
+  LogIn,
 } from "lucide-react";
 
 // Icon mapping for built-in modes
@@ -64,6 +70,12 @@ export function ModeButtons() {
   const hotkeys = useConfigStore((s) => s.hotkeys);
   const [askInputText, setAskInputText] = useState("");
   const [askInputVisible, setAskInputVisible] = useState(false);
+  // The transcript-scope chip and the source pills: advanced, so behind "More actions" until asked for
+  // (or until a scope other than the default is in use, which must stay in sight).
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+  const focus = useAnswerFocus();
+  const errorCode = useStreamStore((s) => s.errorCode);
+  const runId = useStreamStore((s) => s.pendingRequestId ?? s.streamRequestId);
 
   // The Ask hotkey (Settings > Hotkeys) fires this event to toggle the ask input
   useEffect(() => {
@@ -110,15 +122,29 @@ export function ModeButtons() {
     return result;
   }, [actions, hotkeys, t]);
 
+  // A request that could not start says why in the answer panel; only "another answer is still running" is a toast.
+  const refusedToast = useCallback(
+    (err: unknown) => {
+      if (isRefused(err)) showToast(t("questions.stillRunning"), "error");
+    },
+    [t],
+  );
+
+  /** Stop: the answer being written, or the request still on its way. */
+  const handleStop = useCallback(() => {
+    const store = useStreamStore.getState();
+    const pending = store.pendingRequestId;
+    (runId ? cancelGeneration(runId) : cancelGeneration())
+      .then(() => {
+        // Stopped before it started: no end event will come to settle the progress.
+        if (pending) useStreamStore.getState().clearPending(pending);
+      })
+      .catch(() => showToast(t("modeButtons.cancelFailed"), "error"));
+  }, [runId, t]);
+
   const handleClick = useCallback(
     (mode: string) => {
-      if (isStreaming) {
-        if (streaming && currentMode === mode) {
-          cancelGeneration().catch(() => showToast(t("modeButtons.cancelFailed"), "error"));
-          return;
-        }
-        if (locked) return;
-      }
+      if (isStreaming && locked) return;
       // AskQuestion mode: toggle ask input instead of direct generation
       if (mode === "AskQuestion") {
         setAskInputVisible((v) => !v);
@@ -128,8 +154,32 @@ export function ModeButtons() {
       if ((SELECTION_MODES as readonly string[]).includes(mode) && askAboutSelection(mode)) return;
       runYourAction(mode).catch((err) => showToast(err instanceof Error ? err.message : t("modeButtons.generateFailed"), "error"));
     },
-    [isStreaming, locked, streaming, currentMode, t]
+    [isStreaming, locked, t]
   );
+
+  /** The main button: the answer to the question that waits (or the newest one), else a suggestion on what was just said. */
+  const handleSuggest = useCallback(() => {
+    if (locked) return;
+    if (askAboutSelection("Assist")) return;
+    suggestAnswer().catch(refusedToast);
+  }, [locked, refusedToast]);
+
+  /** Again: the same action on the same question (after an answer, or after a failure). */
+  const handleAgain = useCallback(() => {
+    if (locked) return;
+    const mode = currentMode ?? "Assist";
+    if (mode === "AskQuestion") {
+      setAskInputVisible(true);
+      return;
+    }
+    const subject = focus.subject ?? (mode === "Assist" ? focus.newest?.text ?? null : null);
+    askAgain(mode, subject).catch(refusedToast);
+  }, [locked, currentMode, focus.subject, focus.newest, refusedToast]);
+
+  const handleShorter = useCallback(() => {
+    if (locked) return;
+    askAgain("Shorten", focus.subject).catch(refusedToast);
+  }, [locked, focus.subject, refusedToast]);
 
   const {
     images: askImages,
@@ -212,45 +262,141 @@ export function ModeButtons() {
     setAskInputVisible(false);
   }, [askInputText, askImages, askSending, locked, removeSentImages, setAskSending, t]);
 
+  const scopeInUse = contextScope.kind !== "default";
+  const signIn = focus.failed && !!errorCode && SIGN_IN_CODES.has(errorCode);
+  const shortcutOf = (mode: string) => visibleModes.find((m) => m.mode === mode)?.shortcut ?? "";
+
+  // Every action by name, behind one button: the meeting needs one thing in sight, the answer.
+  const moreItems: MenuItemSpec[] = [
+    ...visibleModes.map(({ mode, label, shortcut, isCustom }): MenuItemSpec => {
+      const hint = scopeHint(contextScope, label);
+      return {
+        id: mode,
+        label: hint ? `${label} · ${hint}` : label,
+        hint: shortcut ? <Kbd>{localizeKeys(shortcut)}</Kbd> : undefined,
+        help: isCustom ? t("modeButtons.help.custom") : t(`modeButtons.help.${mode}`, { defaultValue: t("modeButtons.help.custom") }),
+        disabled: locked,
+        checked: mode === "AskQuestion" && askInputVisible && !isStreaming ? true : undefined,
+        onSelect: () => handleClick(mode),
+      };
+    }),
+    {
+      id: "advanced",
+      label: t("modeButtons.advanced"),
+      help: t("modeButtons.help.advanced"),
+      checked: advancedOpen || scopeInUse,
+      disabled: scopeInUse,
+      separatorBefore: true,
+      onSelect: () => setAdvancedOpen((v) => !v),
+    },
+  ];
+
+  const suggestTip = <ActionTip name={t("modeButtons.suggest")} shortcut={shortcutOf("Assist")} help={t("modeButtons.help.suggest")} />;
+  let main: React.ReactNode;
+  if (focus.running) {
+    main = (
+      <>
+        {!locked && focus.waiting && (
+          <Tooltip content={<ActionTip name={t("modeButtons.answerNew")} help={t("modeButtons.help.answerNew")} />}>
+            <Button variant="primary" size="lg" onClick={handleSuggest}>
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              {t("modeButtons.answerNew")}
+            </Button>
+          </Tooltip>
+        )}
+        <Tooltip content={<ActionTip name={t("modeButtons.stop")} help={t("modeButtons.help.stop")} />}>
+          <Button variant="quiet" size="lg" onClick={handleStop}>
+            <Square className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+            {t("modeButtons.stop")}
+          </Button>
+        </Tooltip>
+      </>
+    );
+  } else if (signIn) {
+    main = (
+      <>
+        <Tooltip content={<ActionTip name={t("modeButtons.connect")} help={t("modeButtons.help.connect")} />}>
+          <Button variant="primary" size="lg" onClick={() => useMeetingStore.getState().openSettings("llm")}>
+            <LogIn className="h-4 w-4" aria-hidden="true" />
+            {t("modeButtons.connect")}
+          </Button>
+        </Tooltip>
+        <Tooltip content={<ActionTip name={t("modeButtons.retry")} help={t("modeButtons.help.retry")} />}>
+          <Button variant="quiet" size="lg" onClick={handleAgain}>
+            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            {t("modeButtons.retry")}
+          </Button>
+        </Tooltip>
+      </>
+    );
+  } else if (focus.failed) {
+    main = (
+      <Tooltip content={<ActionTip name={t("modeButtons.retry")} help={t("modeButtons.help.retry")} />}>
+        <Button variant="primary" size="lg" onClick={handleAgain}>
+          <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          {t("modeButtons.retry")}
+        </Button>
+      </Tooltip>
+    );
+  } else if (focus.hasAnswer && !focus.waiting) {
+    // The answer is there: nothing needs pressing. Two quiet ways to change it.
+    main = (
+      <>
+        <Tooltip content={<ActionTip name={t("modeButtons.shorter")} shortcut={shortcutOf("Shorten")} help={t("modeButtons.help.Shorten")} />}>
+          <Button variant="quiet" size="lg" onClick={handleShorter}>
+            <Scissors className="h-4 w-4" aria-hidden="true" />
+            {t("modeButtons.shorter")}
+          </Button>
+        </Tooltip>
+        <Tooltip content={<ActionTip name={t("modeButtons.redo")} help={t("modeButtons.help.redo")} />}>
+          <Button variant="quiet" size="lg" onClick={handleAgain}>
+            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            {t("modeButtons.redo")}
+          </Button>
+        </Tooltip>
+      </>
+    );
+  } else {
+    // A question waits for a press: the one lit button. It stays quiet while the answer is about to start by
+    // itself, and with nothing asked yet (there for when an answer did not start).
+    const needed = focus.waiting ? !focus.answersItself : !!focus.newest;
+    main = (
+      <Tooltip content={suggestTip}>
+        <Button variant={needed ? "primary" : "quiet"} size="lg" onClick={handleSuggest}>
+          <Sparkles className="h-4 w-4" aria-hidden="true" />
+          {t("modeButtons.suggest")}
+        </Button>
+      </Tooltip>
+    );
+  }
+
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-1">
-      <div className="flex flex-wrap items-center gap-0.5">
-        {visibleModes.map(({ mode, label, shortcut, icon: Icon, isCustom }) => {
-          const isActive = currentMode === mode && isStreaming;
-          const isAskActive = mode === "AskQuestion" && askInputVisible && !isStreaming;
-          const hint = scopeHint(contextScope, label);
-          const name = hint ? `${label} · ${hint}` : label;
-          const help = isActive
-            ? t("modeButtons.help.stop")
-            : isCustom
-              ? t("modeButtons.help.custom")
-              : t(`modeButtons.help.${mode}`, { defaultValue: t("modeButtons.help.custom") });
-          return (
-            <Tooltip key={mode} content={<ActionTip name={name} shortcut={shortcut} help={help} />}>
-            <button
-              onClick={() => handleClick(mode)}
-              disabled={locked && !isActive}
-              aria-label={shortcut ? `${name} (${localizeKeys(shortcut)})` : name}
-              aria-pressed={isActive || isAskActive}
-              className={`flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium transition-all duration-150 cursor-pointer ${
-                isActive
-                  ? "bg-primary/20 text-primary ring-1 ring-primary/30 shadow-sm shadow-primary/10"
-                  : isAskActive
-                    ? "bg-accent text-foreground ring-1 ring-border/50"
-                    : isCustom
-                      ? "text-foreground/75 hover:bg-accent/50 hover:text-foreground border border-border/30"
-                      : "text-foreground/75 hover:bg-accent/50 hover:text-foreground"
-              } ${locked && !isActive ? "opacity-40 cursor-not-allowed" : ""}`}
-            >
-              {isActive ? <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" /> : <Icon className="h-3 w-3" aria-hidden="true" />}
-              <span>{label}</span>
-            </button>
-            </Tooltip>
-          );
-        })}
-        <ContextScopePicker />
-        <SourcePills scope="live" />
+    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t("modeButtons.group")}>
+        {main}
+        <div className="ml-auto">
+          <Menu
+            label={t("modeButtons.more")}
+            align="end"
+            prefer="above"
+            items={moreItems}
+            renderTrigger={(props, { open }) => (
+              <Tooltip content={<ActionTip name={t("modeButtons.more")} help={t("modeButtons.help.more")} />}>
+                <Button {...props} variant="ghost" size="lg" className={`px-3 ${open ? "bg-accent text-foreground" : ""}`}>
+                  {t("modeButtons.more")}
+                  <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                </Button>
+              </Tooltip>
+            )}
+          />
+        </div>
       </div>
+      {(advancedOpen || scopeInUse) && (
+        <div className="flex flex-wrap items-center gap-1">
+          <ContextScopePicker />
+          <SourcePills scope="live" />
+        </div>
+      )}
 
       {/* Inline Ask input */}
       {askInputVisible && !locked && (

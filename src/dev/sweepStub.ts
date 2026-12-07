@@ -12,6 +12,9 @@
 //   &fresh=1                  first use: no meetings, only an empty General workspace, no chats, no statistics,
 //                             no documents, no calendar (overrides &ctx and &star)
 //   &chatgpt=1|0              the ChatGPT plan is the AI: connected (1) or not connected yet (0, as on a first run)
+//   &ai=slow|login|quota|off  how a live answer goes (default: a sample answer arrives in about two seconds):
+//                             slow = the words take longer / login = ChatGPT is not connected (refused before it starts) /
+//                             quota = the ChatGPT plan's quota ran out (an error after the start) / off = nothing ever answers
 //   window.__nexqEmit(event, payload)   deliver a Tauri event to the page's listeners
 
 type Json = Record<string, unknown>;
@@ -398,6 +401,73 @@ function handler(cmd: string, args: Json, state: { store: Record<string, unknown
   }
 }
 
+// A live answer, in the shape the Assist prompt asks for: the sentence to say first, then the key points.
+const SAMPLE_ANSWERS: Array<[RegExp, string]> = [
+  [/attaccamento/i, "La teoria dell'attaccamento dice che il legame con chi si prende cura di noi da piccoli diventa il modello con cui viviamo le relazioni da adulti.\n\n- Bowlby: il bisogno di una base sicura\n- Ainsworth: sicuro, evitante, ambivalente\n- Si può cambiare con nuove relazioni e con la terapia"],
+  [/ansia|panico/i, "Con l'ansia lavoro prima sulla comprensione di cosa la mantiene, poi su tecniche concrete per ridurre l'evitamento un passo alla volta.\n\n- Psicoeducazione: come funziona l'ansia\n- Esposizione graduale\n- Respirazione e attenzione al corpo"],
+  [/riassum|riepilog/i, "Finora abbiamo parlato di attaccamento e di come si lavora sull'ansia in seduta.\n\n- Attaccamento: base sicura, tre stili\n- Ansia: capire cosa la mantiene, poi esposizione graduale"],
+];
+const SAMPLE_DEFAULT = "Direi che dipende dalla persona: prima ascolto la sua storia, poi scelgo insieme a lei il metodo più adatto.\n\n- Prima il colloquio, poi il metodo\n- Obiettivi concordati\n- Verifica periodica dei risultati";
+const SAMPLE_SHORT = "In breve: il legame con chi ci ha cresciuti diventa il modello delle nostre relazioni da adulti.";
+
+type Answering = { id: string | null; stop: (() => void) | null };
+
+/** Plays `generate_assist` as the backend would: start, words, end (or the failure asked for with &ai=). */
+function fakeAnswer(args: Json, emit: (event: string, payload: unknown) => void, how: string | null, running: Answering): Promise<null> {
+  const requestId = (args.requestId as string) ?? null;
+  const mode = (args.mode as string) ?? "Assist";
+  if (how === "off") return new Promise(() => {});
+  if (how === "login") {
+    return new Promise((_, reject) => window.setTimeout(() => reject({ code: "siwc.notSignedIn", params: {}, message: "ChatGPT is not connected yet." }), 300));
+  }
+  if (running.id) return Promise.reject({ code: "ai.generationRunning", params: {}, message: "An answer is already being written." });
+  const asked = `${(args.customQuestion as string) ?? ""}`;
+  let lastHeard = "";
+  try {
+    const lines = JSON.parse((args.transcriptSegments as string) ?? "[]") as Array<{ text: string; speaker: string }>;
+    lastHeard = lines.filter((l) => l.speaker !== "User").map((l) => l.text).slice(-1)[0] ?? "";
+  } catch {
+    lastHeard = "";
+  }
+  const about = mode === "Recap" ? "riassumi" : asked || lastHeard;
+  const text = mode === "Shorten" ? SAMPLE_SHORT : (SAMPLE_ANSWERS.find(([re]) => re.test(about))?.[1] ?? SAMPLE_DEFAULT);
+  const words = text.split(/(?<= )/);
+  const step = how === "slow" ? 260 : 45;
+  const firstWords = how === "slow" ? 1500 : 500;
+  return new Promise((resolve) => {
+    const timers: number[] = [];
+    const release = () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      running.id = null;
+      running.stop = null;
+    };
+    const finish = (cancelled: boolean) => {
+      release();
+      emit("llm_stream_end", { total_tokens: words.length, latency_ms: 400, request_id: requestId, cancelled });
+      resolve(null);
+    };
+    running.id = requestId;
+    running.stop = () => finish(true);
+    timers.push(window.setTimeout(() => {
+      emit("llm_stream_start", {
+        mode, model: "gpt-5", provider: "chatgpt_plan", system_prompt: "", user_prompt: asked, include_transcript: true, include_rag: false,
+        include_instructions: false, include_question: true, temperature: 0.3, rag_query: null, rag_chunks: [], rag_chunks_filtered: 0,
+        rag_total_candidates: 0, transcript_window_seconds: 120, transcript_segments_count: 3, transcript_segments_total: 3, request_id: requestId,
+      });
+      if (how === "quota") {
+        timers.push(window.setTimeout(() => {
+          release();
+          emit("llm_stream_error", { message: "ChatGPT plan quota exceeded.", request_id: requestId, code: "siwc.quotaExceeded", params: {} });
+          resolve(null);
+        }, 500));
+        return;
+      }
+      words.forEach((word, i) => timers.push(window.setTimeout(() => emit("llm_stream_token", { token: word, request_id: requestId }), firstWords + i * step)));
+      timers.push(window.setTimeout(() => finish(false), firstWords + words.length * step + 60));
+    }, how === "slow" ? 1200 : 350));
+  });
+}
+
 export function installSweepStub(): void {
   const w = window as unknown as Record<string, unknown> & { __TAURI_INTERNALS__?: Internals };
   if (w.__TAURI_INTERNALS__) return;
@@ -424,6 +494,7 @@ export function installSweepStub(): void {
     if (them === "app") state.store.themAudioSource = { mode: "app", exe: "chrome.exe", name: "Google Chrome" };
     if (them === "auto") state.store.themAudioSource = { mode: "call_app_auto" };
   }
+  const answering: Answering = { id: null, stop: null };
   let cb = 0;
   const callbacks = new Map<number, (e: unknown) => void>();
   const listeners = new Map<string, Array<{ id: number; handler: number }>>();
@@ -442,6 +513,11 @@ export function installSweepStub(): void {
       if (cmd === "plugin:event|unlisten") {
         const ev = args.event as string;
         listeners.set(ev, (listeners.get(ev) ?? []).filter((l) => l.id !== args.eventId));
+        return null;
+      }
+      if (cmd === "generate_assist") return fakeAnswer(args, (e, p) => (w.__nexqEmit as (e: string, p: unknown) => void)(e, p), params.get("ai"), answering);
+      if (cmd === "cancel_generation") {
+        if (answering.stop && (!args.requestId || args.requestId === answering.id)) answering.stop();
         return null;
       }
       if (cmd === "siwc_status") return { signed_in: chatgpt === "1", account: chatgpt === "1" ? "mario.rossi@example.com" : null };

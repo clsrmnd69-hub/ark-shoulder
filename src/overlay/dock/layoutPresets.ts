@@ -10,12 +10,17 @@ export const S = (p: PanelId[], o: { a?: PanelId; c?: boolean } = {}): Tpl => ({
 export const R = (...k: [Tpl, number][]): Tpl => ({ t: "r", k });
 export const C = (...k: [Tpl, number][]): Tpl => ({ t: "c", k });
 
-export const PRESET_IDS = ["classic", "focus", "notes", "presenter", "everything"] as const;
+export const PRESET_IDS = ["answer", "classic", "focus", "notes", "presenter", "everything"] as const;
 export type PresetId = (typeof PRESET_IDS)[number];
+/** The layout a meeting window starts with, and the one "reset" goes back to. */
+export const DEFAULT_PRESET: PresetId = "answer";
 /** The preset's name in the UI language (looked up when drawn, so a language switch shows at once). */
 export const presetName = (id: PresetId): string => i18n.t(`overlay:dock.presets.${id}`);
 
 export const TEMPLATES: Record<PresetId, Tpl> = {
+  // The answer first: the assistant takes the top two thirds at the window's full width (the meeting
+  // window opens narrow), the transcript runs under it.
+  answer: C([S(["assistant"]), 0.66], [S(["transcript"]), 0.34]),
   // Today's window: transcript left, assistant right, equal columns.
   classic: R([S(["transcript"]), 0.5], [S(["assistant"]), 0.5]),
   focus: R([S(["transcript"], { c: true }), 0.25], [S(["assistant"]), 0.75]),
@@ -78,7 +83,12 @@ export function presetLayout(preset: PresetId, known: PanelId[], locked = false)
   return normalizeLayout(l);
 }
 
+/** A fresh dock arranged as `preset`, with no saved layouts. */
+export function presetDockState(preset: PresetId, known: PanelId[] = DEFAULT_PANELS): DockState {
+  return { layout: presetLayout(preset, known), custom: [], customSeq: 0, drags: 0 };
+}
+
 export function initialDockState(known: PanelId[] = DEFAULT_PANELS): DockState {
-  return { layout: presetLayout("classic", known), custom: [], customSeq: 0, drags: 0 };
+  return presetDockState(DEFAULT_PRESET, known);
 }
 

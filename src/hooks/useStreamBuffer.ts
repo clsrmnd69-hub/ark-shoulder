@@ -158,7 +158,7 @@ export function useStreamBuffer() {
           cancelAnimationFrame(rafId.current);
           rafId.current = null;
         }
-        setError(event.message);
+        setError(event.message, event.code ?? null);
       })
     );
 

@@ -10,6 +10,7 @@ import { useDemoStore } from "../demo/demoStore";
 import { useAIActionsStore } from "../stores/aiActionsStore";
 import { isQuitPending } from "../lib/ipc";
 import { runYourAction } from "../lib/autoAnswer";
+import { suggestAnswer } from "../overlay/answerFocus";
 import { TOGGLE_SETTINGS_EVENT, isOverlayVisible, isWindowShown, meetingShortcutAction, showLauncherWindow, showMeetingOverlay, switchShortcutTarget } from "../lib/windows";
 import { endMeetingFromThisWindow } from "./useUpdater";
 import i18n from "../i18n";
@@ -122,7 +123,7 @@ export function useGlobalShortcut() {
         await register(key, (event) => {
           if (event.state !== "Pressed") return;
           const visible = useAIActionsStore.getState().configs.actions["Assist"]?.visible !== false;
-          if (visible && !askAboutSelection("Assist")) runYourAction("Assist").catch(() => {});
+          if (visible && !askAboutSelection("Assist")) suggestAnswer().catch(() => {});
         });
         registered = true;
         // The meeting ended (or the key changed) while registering.
@@ -310,7 +311,7 @@ export function useGlobalShortcut() {
         // Transcript lines picked in the overlay are the subject of Assist, Say and F/U
         // (like a clicked question card): they go by id, and the request takes them over.
         if ((SELECTION_MODES as readonly string[]).includes(mode) && askAboutSelection(mode)) return;
-        runYourAction(mode).catch(() => {});
+        (mode === "Assist" ? suggestAnswer() : runYourAction(mode)).catch(() => {});
       }
     }
 

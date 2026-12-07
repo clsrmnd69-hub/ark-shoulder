@@ -167,8 +167,10 @@
   opacity: 1;
 }
 .nq-dock-extra {
-  /* the tabs keep their room: the extras (meters) shrink first, down to nothing */
-  flex: 0 100 8.5rem;
+  /* the tabs keep their room: the extras (meters) shrink first, down to nothing.
+     8.5rem of content: the right padding is not part of what the container query below measures
+     (with it inside the 8.5rem, the content was always under 8.4rem and the meters never showed) */
+  flex: 0 100 calc(8.5rem + 4px);
   min-width: 0;
   overflow: hidden;
   container-type: inline-size;

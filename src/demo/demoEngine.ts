@@ -13,6 +13,7 @@ import { useContextStore } from '../stores/contextStore';
 import { useRagStore } from '../stores/ragStore';
 import { useQuestionStore } from '../stores/questionStore';
 import { useConfigStore } from '../stores/configStore';
+import { useAnswerSubjectStore } from '../overlay/answerFocus';
 
 // ---------------------------------------------------------------------------
 // Module-level state
@@ -66,6 +67,8 @@ function restoreStores() {
   // each transcript line) must not outlive it. clear() also empties the
   // panel's module-level line memory, which setState cannot reach.
   useQuestionStore.getState().clear();
+  // Nor which question the demo's answer was for.
+  useAnswerSubjectStore.getState().reset();
   for (const { store, key } of storesToSnapshot) {
     const snapshot = storeSnapshots[key];
     if (snapshot) {

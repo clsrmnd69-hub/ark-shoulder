@@ -46,6 +46,8 @@ export interface MenuProps {
   /** Render the button; spread `props` on it. */
   renderTrigger: (props: MenuTriggerProps, state: { open: boolean }) => ReactNode;
   align?: "start" | "end";
+  /** Where the menu opens when both sides have room: under its button (default) or over it (a button at the bottom of a panel). */
+  prefer?: "below" | "above";
   className?: string;
 }
 
@@ -53,7 +55,7 @@ export interface MenuProps {
  * A menu button: roving focus (Up, Down, Home, End), typeahead, Enter or Space
  * to choose, Escape to close and give focus back. Opens in the window's root.
  */
-export function Menu({ items, label, renderTrigger, align = "start", className }: MenuProps) {
+export function Menu({ items, label, renderTrigger, align = "start", prefer = "below", className }: MenuProps) {
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState<Anchor | null>(null);
   const [active, setActive] = useState(0);
@@ -147,7 +149,7 @@ export function Menu({ items, label, renderTrigger, align = "start", className }
     }
   };
 
-  const pos = anchor ? placeBox(anchor, size, { align }) : { left: 0, top: 0 };
+  const pos = anchor ? placeBox(anchor, size, { align, prefer }) : { left: 0, top: 0 };
 
   const triggerProps: MenuTriggerProps = {
     ref: triggerRef,

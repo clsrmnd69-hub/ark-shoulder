@@ -7,7 +7,7 @@ import { createDebouncedSaver } from "./layoutStorage";
 import {
   dockReducer,
   findStackOf,
-  initialDockState,
+  presetDockState,
   leaves,
   panelsOf,
   type DockAction,
@@ -48,10 +48,10 @@ function defs(): Record<string, DockPanelDef> {
 }
 
 let dispatchRef: (a: DockAction) => void = () => undefined;
-let stateRef: DockState = initialDockState(IDS);
+let stateRef: DockState = presetDockState("classic", IDS);
 
 function Harness({ size = { w: 900, h: 600 }, opacity }: { size?: { w: number; h: number }; opacity?: number }) {
-  const [state, dispatch] = useReducer(dockReducer, IDS, (k) => initialDockState(k));
+  const [state, dispatch] = useReducer(dockReducer, IDS, (k) => presetDockState("classic", k));
   dispatchRef = dispatch;
   stateRef = state;
   const panels = defs();
@@ -383,7 +383,7 @@ describe("Dock: pointer drag (no HTML5 drag)", () => {
 describe("LayoutMenu", () => {
   it("lists presets drawn from the tree, panels, lock and reset, and dispatches", () => {
     const calls: DockAction[] = [];
-    const state = initialDockState(IDS);
+    const state = presetDockState("classic", IDS);
     render(
       <LayoutMenu
         state={state}
@@ -391,7 +391,7 @@ describe("LayoutMenu", () => {
         panels={{ transcript: { title: "Transcript" }, assistant: { title: "Assistant", canHide: false }, notes: { title: "Notes" }, brief: { title: "Brief" } }}
       />,
     );
-    expect(screen.getAllByRole("img").length).toBe(5);
+    expect(screen.getAllByRole("img").length).toBe(6);
     fireEvent.click(screen.getAllByText("Notes")[0]);
     expect(calls[calls.length - 1]).toEqual({ type: "preset", preset: "notes" });
     expect((screen.getByRole("checkbox", { name: "Assistant" }) as HTMLButtonElement).disabled).toBe(true);
@@ -402,7 +402,7 @@ describe("LayoutMenu", () => {
     fireEvent.change(screen.getByLabelText("Name for the new layout"), { target: { value: "Interview" } });
     fireEvent.click(screen.getByText("Save"));
     expect(calls[calls.length - 1]).toEqual({ type: "saveLayout", name: "Interview" });
-    fireEvent.click(screen.getByText("Reset to Classic"));
+    fireEvent.click(screen.getByText("Back to the starting layout"));
     expect(calls[calls.length - 1]).toEqual({ type: "reset" });
   });
 });

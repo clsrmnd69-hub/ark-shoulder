@@ -1,13 +1,6 @@
 {
   "aiResponse": {
-    "tabsLabel": "Schede delle risposte",
-    "current": "Attuale",
     "contentLabel": "Testo della risposta",
-    "historyLabel_one": "Cronologia, {{count}} risposta",
-    "historyLabel_other": "Cronologia, {{count}} risposte",
-    "historyLabel_many": "Cronologia, {{count}} risposte",
-    "history": "Cronologia ·",
-    "emptyHint": "Per un aiuto premi <k>{{key}}</k> oppure uno dei pulsanti dell'Assistente",
     "typeset": {
       "title": "Risposte dell'assistente",
       "smaller": "Testo più piccolo",
@@ -18,7 +11,6 @@
       "marginLess": "Riduci il margine",
       "marginMore": "Aumenta il margine"
     },
-    "firstWords": "prime parole {{time}}",
     "showLines": "Mostra queste righe nella trascrizione",
     "about": "Riguardo a {{lines}}",
     "copy": "Copia negli appunti",
@@ -150,7 +142,8 @@
       "focus": "Concentrata",
       "notes": "Note",
       "presenter": "Presentazione",
-      "everything": "Tutto"
+      "everything": "Tutto",
+      "answer": "Risposta in primo piano"
     },
     "preview": {
       "groups_one": "{{count}} gruppo di riquadri",
@@ -172,14 +165,14 @@
       "save": "Salva",
       "locked": "Disposizione bloccata",
       "lock": "Blocca la disposizione",
-      "reset": "Torna alla Classica",
+      "reset": "Torna alla disposizione di partenza",
       "panels": "Riquadri",
       "help": {
         "button": "Apre il menu della disposizione: scegline una, salva la tua e mostra o nascondi i riquadri.",
         "preset": "Sistema i riquadri della riunione con questa disposizione. Le tue disposizioni restano salvate.",
         "lock": "Evita di trascinare o ridimensionare i riquadri per sbaglio. Premi di nuovo per sbloccare.",
         "unlock": "Ti fa di nuovo trascinare e ridimensionare i riquadri.",
-        "reset": "Rimette i riquadri nella disposizione Classica: trascrizione a sinistra, assistente a destra.",
+        "reset": "Rimette i riquadri come all'inizio di una riunione: sopra l'assistente con la risposta, sotto la trascrizione.",
         "rename": "Cambia il nome di questa disposizione salvata.",
         "delete": "Elimina questa disposizione salvata. Puoi annullare finché non chiudi il menu."
       }
@@ -229,9 +222,16 @@
       "Recap": "Riassume la riunione fin qui: argomenti, decisioni e cose da fare.",
       "AskQuestion": "Apre una casella dove scrivi tu una domanda all'assistente. Puoi anche incollare o allegare una schermata.",
       "custom": "Esegue la tua azione sulla riunione fin qui.",
-      "stop": "Fai di nuovo clic per fermare questa risposta.",
+      "stop": "Ferma la risposta in preparazione. Quello che è già scritto resta.",
       "send": "Manda all'AI la tua domanda e le eventuali schermate allegate. Premi Invio per inviare.",
-      "close": "Chiude la casella della domanda senza inviare. Premi Esc."
+      "close": "Chiude la casella della domanda senza inviare. Premi Esc.",
+      "suggest": "Scrive la risposta all'ultima domanda, pronta da dire. Se non c'è una domanda, suggerisce cosa dire sull'ultima cosa detta.",
+      "retry": "Chiede di nuovo la risposta che non è arrivata.",
+      "redo": "Scrive una nuova risposta alla stessa domanda.",
+      "answerNew": "Lascia la risposta in corso e risponde all'ultima domanda.",
+      "connect": "Apre le Impostazioni alla pagina dell'intelligenza artificiale, dove accedi con ChatGPT. La riunione continua.",
+      "more": "Le altre cose che l'assistente sa fare, ognuna con il suo nome: cosa dire, domande da fare, riassunto fin qui, scrivere una domanda.",
+      "advanced": "Mostra altri due comandi sotto i pulsanti: quanta parte della riunione guardano le risposte, e le tue fonti personali. Puoi lasciarli come sono."
     },
     "label": {
       "Assist": "Suggerimento",
@@ -240,7 +240,17 @@
       "FollowUp": "Domande da fare",
       "Recap": "Riassunto fin qui",
       "AskQuestion": "Scrivi una domanda"
-    }
+    },
+    "group": "Cosa puoi fare adesso",
+    "suggest": "Suggeriscimi la risposta",
+    "stop": "Ferma",
+    "retry": "Riprova",
+    "redo": "Rifai la risposta",
+    "shorter": "Più breve",
+    "answerNew": "Rispondi alla nuova domanda",
+    "connect": "Collega ChatGPT",
+    "more": "Altre azioni",
+    "advanced": "Opzioni avanzate"
   },
   "focusTooltip": {
     "split": "Solo pannello AI",
@@ -276,7 +286,11 @@
       "transparency": "Trasparenza: {{percent}}% (cambia)",
       "layout": "Disposizione dei riquadri…",
       "appearance": "Aspetto del testo…",
-      "stealth": "Nascondi dalla condivisione dello schermo"
+      "stealth": "Nascondi dalla condivisione dello schermo",
+      "bookmark": "Metti un segnalibro adesso",
+      "translation": "Traduci la trascrizione in {{language}}",
+      "translationNoLanguage": "Traduci la trascrizione",
+      "services": "Mostra i servizi in uso"
     },
     "settings": "Impostazioni",
     "minimize": {
@@ -319,7 +333,9 @@
       "bookmark": "Segna questo momento della riunione, così lo ritrovi dopo in Segnalibri salvati.",
       "translateNew": "Traduce le nuove frasi della trascrizione man mano che arrivano.",
       "textSize": "Cambia insieme la grandezza di trascrizione, traduzione e risposte. Altre regolazioni in Altro, Aspetto del testo.",
-      "appearance": "Grandezza, colore, spazio tra le righe e allineamento dei testi di questa finestra."
+      "appearance": "Grandezza, colore, spazio tra le righe e allineamento dei testi di questa finestra.",
+      "translationSwitch": "È spenta finché non la accendi tu. Da accesa, ogni nuova frase della trascrizione compare anche tradotta, e qui in alto appare il pulsante Traduzione con le sue opzioni. La lingua si sceglie in Impostazioni, Traduzione.",
+      "services": "Mostra in basso una barra con l'AI e i servizi di ascolto in uso, la lingua ascoltata per ciascun lato e da dove arriva l'audio degli altri. Serve quando c'è qualcosa da cambiare; altrimenti può restare nascosta."
     },
     "listening": "In ascolto",
     "notListening": "Non sto ascoltando",
@@ -328,8 +344,6 @@
     "micOff": "Microfono spento",
     "them": "Audio altri",
     "themOff": "Audio altri spento",
-    "bookmark": "Segnalibro",
-    "bookmarkAria": "Aggiungi un segnalibro adesso",
     "translationMenu": "Traduzione",
     "translationOn": "Traduzione: {{language}}",
     "translationOff": "Traduzione: spenta",
@@ -400,14 +414,14 @@
   },
   "responseProgress": {
     "phase": {
-      "sending": "Invio…",
-      "waiting": "In attesa delle prime parole…",
-      "thinking": "Sta pensando…",
-      "writing": "Sta scrivendo…"
+      "sending": "Preparo la risposta…",
+      "waiting": "Preparo la risposta…",
+      "thinking": "Ci sto pensando…",
+      "writing": "La risposta sta arrivando…"
     },
     "loadingSources": "Caricamento delle tue fonti",
-    "answer": "Risposta",
-    "statusLabel": "{{label}}: {{phase}}"
+    "slow": "Ci sta mettendo più del solito. Puoi aspettare, oppure premere «{{button}}» e riprovare.",
+    "elapsed": "{{seconds}} s"
   },
   "selectionBar": {
     "group": "Righe della trascrizione selezionate",
@@ -500,7 +514,7 @@
   },
   "transcriptPanel": {
     "capturing": "Sto ascoltando",
-    "capturingHint": "Appena qualcuno parla, qui compare quello che dice. Le barre qui sotto si muovono quando arriva il suono.",
+    "capturingHint": "Appena qualcuno parla, qui compare quello che dice. Le due barrette del livello si muovono quando arriva il suono.",
     "empty": "Avvia una riunione per vedere la trascrizione",
     "searchPlaceholder": "Cerca nella trascrizione…",
     "search": "Cerca nella trascrizione",
@@ -534,6 +548,40 @@
       "left": "A sinistra",
       "center": "Al centro",
       "right": "A destra"
+    }
+  },
+  "answer": {
+    "asked": "Ti hanno chiesto",
+    "say": "Da dire",
+    "points": "Punti chiave",
+    "newQuestion": "Nuova domanda",
+    "newQuestionSoon": "La risposta parte da sola tra un attimo.",
+    "newQuestionPress": "Per la risposta premi «{{button}}» qui sotto.",
+    "newQuestionAfter": "Per rispondere a questa premi «{{button}}».",
+    "previousAnswer": "Risposta alla domanda di prima",
+    "noAnswer": "Per questa domanda non c'è una risposta sullo schermo. Premi «{{button}}» qui sotto.",
+    "backToNow": "Torna alla risposta di adesso",
+    "empty": {
+      "title": "La risposta compare qui",
+      "auto": "Quando ti fanno una domanda, la risposta da dire compare qui da sola.",
+      "manual": "Quando ti fanno una domanda la vedi qui. Per la risposta premi «{{button}}» qui sotto.",
+      "fallback": "Se non parte, premi «{{button}}» qui sotto.",
+      "themMuted": "L'audio degli altri è spento, quindi le domande non si sentono. Riaccendilo con «{{button}}» in alto.",
+      "noVoice": "Non ho ancora sentito l'altra persona. Se sta già parlando, controlla che la sua voce esca dalle casse o dalle cuffie di questo PC."
+    },
+    "error": {
+      "title": "La risposta non è arrivata",
+      "login": "ChatGPT non è collegato, oppure l'accesso è scaduto. Premi «{{button}}» qui sotto: si aprono le Impostazioni, e lì premi «Accedi con ChatGPT». Poi torna qui e riprova.",
+      "quota": "Per ora hai finito le risposte comprese nel tuo abbonamento ChatGPT. Aspetta un po', poi premi «{{button}}» qui sotto.",
+      "other": "{{reason}} Premi «{{button}}» qui sotto."
+    },
+    "aboutMode": {
+      "Assist": "Suggerimento sull'ultima cosa detta",
+      "WhatToSay": "Cosa puoi dire adesso",
+      "Shorten": "Versione più breve",
+      "FollowUp": "Domande che puoi fare tu",
+      "Recap": "Riassunto della riunione fin qui",
+      "AskQuestion": "Risposta alla domanda che hai scritto"
     }
   }
 }

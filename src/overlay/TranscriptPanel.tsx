@@ -510,7 +510,7 @@ export function TranscriptTabMeters() {
           onClick={m.toggle}
           aria-pressed={m.muted}
           aria-label={m.muted ? t("statusBar.unmute", { who: m.label }) : t("statusBar.mute", { who: m.label })}
-          className="flex items-center gap-1 rounded px-1 text-[10px] font-medium text-muted-foreground/70 hover:text-foreground"
+          className="flex items-center gap-1 rounded px-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
         >
           <span>{m.label}</span>
           <span className="h-1 w-8 overflow-hidden rounded-full bg-muted/30" role="meter" aria-label={t("transcriptPanel.level", { who: m.label })} aria-valuenow={m.muted ? 0 : Math.round(m.level)} aria-valuemin={0} aria-valuemax={100}>

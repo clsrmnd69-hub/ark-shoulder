@@ -253,7 +253,7 @@
     },
     "four": {
       "title": "Leggi la risposta nel pannello",
-      "body": "Sopra la chiamata si apre un pannello. Quando l'altra persona ti fa una domanda, a destra compare la risposta da dire. Puoi chiederla anche tu con il tasto indicato qui sotto. Con «Nascosto in condivisione» chi guarda il tuo schermo non vede il pannello."
+      "body": "Sopra la chiamata si apre un pannello. Quando l'altra persona ti fa una domanda, la vedi in alto e subito sotto compare da sola la risposta da dire. Se non parte, premi «Suggeriscimi la risposta». Con «Nascosto in condivisione» chi guarda il tuo schermo non vede il pannello."
     },
     "five": {
       "title": "Alla fine, rileggi e fai domande",
@@ -261,7 +261,7 @@
     },
     "keysTitle": "Tasti utili",
     "keyStart": "Avvia o termina la riunione",
-    "keyAssist": "Chiedi un suggerimento (durante la riunione)",
+    "keyAssist": "Suggeriscimi la risposta (durante la riunione)",
     "keyPanel": "Passa dal pannello della riunione alla finestra principale e viceversa",
     "keySettings": "Apri le impostazioni",
     "keySpace": "Spazio",

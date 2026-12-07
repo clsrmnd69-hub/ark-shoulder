@@ -1,11 +1,6 @@
 {
   "aiResponse": {
-    "tabsLabel": "AI 回答选项卡",
-    "current": "当前",
     "contentLabel": "AI 回答内容",
-    "historyLabel_other": "历史记录，{{count}} 条回答",
-    "history": "历史记录 ·",
-    "emptyHint": "需要帮助时，按 <k>{{key}}</k> 或点击助手的任一按钮",
     "typeset": {
       "title": "助手的回答",
       "smaller": "缩小 AI 文本",
@@ -16,7 +11,6 @@
       "marginLess": "减小边距",
       "marginMore": "增大边距"
     },
-    "firstWords": "首字 {{time}}",
     "showLines": "在转录文本中显示这些行",
     "about": "涉及 {{lines}}",
     "copy": "复制到剪贴板",
@@ -148,7 +142,8 @@
       "focus": "专注",
       "notes": "笔记",
       "presenter": "演讲者",
-      "everything": "全部"
+      "everything": "全部",
+      "answer": "回答优先"
     },
     "preview": {
       "groups_other": "{{count}} 个面板组"
@@ -168,14 +163,14 @@
       "save": "保存",
       "locked": "布局已锁定",
       "lock": "锁定布局",
-      "reset": "重置为经典",
+      "reset": "恢复初始布局",
       "panels": "面板",
       "help": {
         "button": "打开布局菜单：选择布局、保存你自己的布局，以及显示或隐藏面板。",
         "preset": "把会议面板重新排列为此布局。你自己的布局仍会保留。",
         "lock": "防止面板被意外拖动或调整大小。再按一次即可解锁。",
         "unlock": "重新允许你拖动面板和调整面板大小。",
-        "reset": "把面板恢复为经典布局：转录文本在左，助手在右。",
+        "reset": "把面板恢复为会议开始时的样子：上方是带回答的助手，下方是转写内容。",
         "rename": "更改这个已保存布局的名称。",
         "delete": "删除这个已保存的布局。关闭菜单之前，你都可以撤销。"
       }
@@ -223,9 +218,16 @@
       "Recap": "总结到目前为止的会议：主题、决定和行动项。",
       "AskQuestion": "打开一个输入框，你可以自己向助手提问。也可以粘贴或附上截图。",
       "custom": "对到目前为止的会议运行你自己的操作。",
-      "stop": "再次点击即可停止此回答。",
+      "stop": "停止正在准备的回答。已经写出的内容会保留。",
       "send": "把你的问题和附加的截图发送给 AI。按 Enter 发送。",
-      "close": "不发送并关闭提问框。按 Esc。"
+      "close": "不发送并关闭提问框。按 Esc。",
+      "suggest": "写出最新问题的回答，可以直接说出来。没有问题时，会针对刚才所说的内容给出建议。",
+      "retry": "重新请求没有送达的回答。",
+      "redo": "为同一个问题写一个新的回答。",
+      "answerNew": "放下正在写的回答，改为回答最新的问题。",
+      "connect": "打开设置中的 AI 页面，在那里使用 ChatGPT 登录。会议会继续。",
+      "more": "助手还能做的其他事情，各有名称：说什么、可以提的问题、目前为止的摘要、写一个问题。",
+      "advanced": "在按钮下方再显示两个控件：回答要看会议的多少内容，以及你自己的资料来源。保持原样也可以。"
     },
     "label": {
       "Assist": "建议",
@@ -234,7 +236,17 @@
       "FollowUp": "可以问的问题",
       "Recap": "目前小结",
       "AskQuestion": "输入问题"
-    }
+    },
+    "group": "现在可以做什么",
+    "suggest": "给我回答建议",
+    "stop": "停止",
+    "retry": "再试一次",
+    "redo": "重新回答",
+    "shorter": "更短",
+    "answerNew": "回答新问题",
+    "connect": "连接 ChatGPT",
+    "more": "更多操作",
+    "advanced": "高级选项"
   },
   "focusTooltip": {
     "split": "聚焦 AI 面板",
@@ -270,7 +282,11 @@
       "transparency": "透明度：{{percent}}%（点击循环切换）",
       "layout": "面板布局…",
       "appearance": "文字外观…",
-      "stealth": "共享屏幕时隐藏"
+      "stealth": "共享屏幕时隐藏",
+      "bookmark": "现在添加书签",
+      "translation": "翻译转写内容：{{language}}",
+      "translationNoLanguage": "翻译转写内容",
+      "services": "显示正在使用的服务"
     },
     "settings": "设置",
     "minimize": {
@@ -313,7 +329,9 @@
       "bookmark": "标记会议的这一时刻，之后可在“已保存的书签”中找到。",
       "translateNew": "转录出现新句子时随即翻译。",
       "textSize": "同时调整转录、译文和回答的文字大小。更多设置见“更多”中的“文字外观”。",
-      "appearance": "此窗口中文字的大小、颜色、行距和对齐方式。"
+      "appearance": "此窗口中文字的大小、颜色、行距和对齐方式。",
+      "translationSwitch": "在你打开之前保持关闭。打开后，转写的每一行新内容都会同时显示译文，上方会出现“翻译”按钮及其选项。语言在“设置”的“翻译”中选择。",
+      "services": "在底部显示一条栏：正在使用的 AI 和语音服务、每一方聆听的语言，以及对方声音的来源。需要更改时才用得上，平时可以保持隐藏。"
     },
     "listening": "正在聆听",
     "notListening": "未在聆听",
@@ -322,8 +340,6 @@
     "micOff": "麦克风已关",
     "them": "对方音频",
     "themOff": "对方音频已关",
-    "bookmark": "书签",
-    "bookmarkAria": "现在添加书签",
     "translationMenu": "翻译",
     "translationOn": "翻译：{{language}}",
     "translationOff": "翻译：关闭",
@@ -390,14 +406,14 @@
   },
   "responseProgress": {
     "phase": {
-      "sending": "正在发送…",
-      "waiting": "正在等待首字…",
-      "thinking": "思考中…",
-      "writing": "正在撰写…"
+      "sending": "正在准备回答…",
+      "waiting": "正在准备回答…",
+      "thinking": "正在思考…",
+      "writing": "回答正在显示…"
     },
     "loadingSources": "正在加载你的来源",
-    "answer": "回答",
-    "statusLabel": "{{label}}：{{phase}}"
+    "slow": "这次比平时慢。你可以继续等，或者按“{{button}}”后再试一次。",
+    "elapsed": "{{seconds}} 秒"
   },
   "selectionBar": {
     "group": "所选的转录行",
@@ -488,7 +504,7 @@
   },
   "transcriptPanel": {
     "capturing": "正在聆听",
-    "capturingHint": "有人说话时，内容会显示在这里。收到声音时，下方的条会跳动。",
+    "capturingHint": "有人说话时，内容会显示在这里。收到声音时，两条音量条会跳动。",
     "empty": "开始一场会议即可查看转录文本",
     "searchPlaceholder": "搜索转录文本…",
     "search": "搜索转录文本",
@@ -520,6 +536,40 @@
       "left": "左",
       "center": "居中",
       "right": "右"
+    }
+  },
+  "answer": {
+    "asked": "对方问",
+    "say": "可以这样说",
+    "points": "要点",
+    "newQuestion": "新问题",
+    "newQuestionSoon": "回答马上会自动开始。",
+    "newQuestionPress": "要看回答，请按下方的“{{button}}”。",
+    "newQuestionAfter": "要改为回答这个问题，请按“{{button}}”。",
+    "previousAnswer": "上一个问题的回答",
+    "noAnswer": "屏幕上没有这个问题的回答。请按下方的“{{button}}”。",
+    "backToNow": "回到当前的回答",
+    "empty": {
+      "title": "回答会显示在这里",
+      "auto": "有人向你提问时，可以说的回答会自动显示在这里。",
+      "manual": "有人向你提问时，问题会显示在这里。要看回答，请按下方的“{{button}}”。",
+      "fallback": "如果没有开始，请按下方的“{{button}}”。",
+      "themMuted": "对方的音频已关闭，所以听不到问题。请用上方的“{{button}}”重新打开。",
+      "noVoice": "还没有听到对方的声音。如果对方已经在说话，请检查对方的声音是否从这台电脑的扬声器或耳机播放。"
+    },
+    "error": {
+      "title": "回答没有送达",
+      "login": "ChatGPT 未连接，或登录已过期。请按下方的“{{button}}”：会打开设置，在那里按“使用 ChatGPT 登录”。然后回到这里再试一次。",
+      "quota": "你的 ChatGPT 订阅所含的回答暂时用完了。请稍等一会儿，然后按下方的“{{button}}”。",
+      "other": "{{reason}} 请按下方的“{{button}}”。"
+    },
+    "aboutMode": {
+      "Assist": "针对刚才所说内容的建议",
+      "WhatToSay": "现在可以说什么",
+      "Shorten": "更短的版本",
+      "FollowUp": "你可以提的问题",
+      "Recap": "到目前为止的会议摘要",
+      "AskQuestion": "对你所写问题的回答"
     }
   }
 }

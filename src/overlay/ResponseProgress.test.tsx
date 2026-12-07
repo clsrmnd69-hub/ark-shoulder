@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AgentSessionStatus } from "../lib/types";
 
@@ -7,7 +7,7 @@ vi.mock("@tauri-apps/plugin-store", () => ({
   load: async () => ({ set: async () => {}, get: async () => undefined, onKeyChange: async () => () => {} }),
 }));
 
-import { ResponseProgress } from "./ResponseProgress";
+import { ResponseProgress, SLOW_AFTER_MS } from "./ResponseProgress";
 import { useStreamStore } from "../stores/streamStore";
 import { agentSessionKey, useAgentStore } from "../stores/agentStore";
 import { EMPTY_USAGE } from "../lib/agentUsage";
@@ -50,12 +50,33 @@ describe("ResponseProgress and your sources", () => {
     expect(screen.getByText("Loading your sources")).toBeInTheDocument();
   });
 
-  it("says Sending when the answer asked for no sources", () => {
+  it("says it is preparing the answer when the answer asked for no sources", () => {
     setSession(sourcesSession("starting"));
     useStreamStore.getState().setPending("Assist", "r1", { library: false, tools: false });
     render(<ResponseProgress />);
     expect(screen.queryByText("Loading your sources")).toBeNull();
-    expect(screen.getByText("Sending…")).toBeInTheDocument();
+    expect(screen.getByText("Preparing the answer…")).toBeInTheDocument();
+  });
+
+  it("names no model and no provider, and after a long wait says what one can do", () => {
+    vi.useFakeTimers();
+    try {
+      useStreamStore.getState().setPending("Assist", "r1");
+      useStreamStore.getState().startStream("Assist", "gpt-5", "chatgpt_plan", { requestId: "r1", newLines: 3 });
+      const { container } = render(<ResponseProgress />);
+      expect(container.textContent).not.toMatch(/gpt-5|chatgpt_plan|transcript line/);
+      expect(screen.queryByText(/longer than usual/)).toBeNull();
+      act(() => {
+        vi.advanceTimersByTime(SLOW_AFTER_MS + 600);
+      });
+      expect(screen.getByText("It is taking longer than usual. You can wait, or press “Stop” and try again.")).toBeInTheDocument();
+      // Once the words arrive it is not slow any more.
+      act(() => useStreamStore.getState().appendToken("Hello"));
+      expect(screen.queryByText(/longer than usual/)).toBeNull();
+      expect(screen.getByText("The answer is arriving…")).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("goes back to the normal wording once the session is ready", () => {

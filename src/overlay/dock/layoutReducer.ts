@@ -1,6 +1,6 @@
 import { Dir, DockState, Layout, LayoutNode, MAX_CUSTOM, PanelId, Place, SavedLayout, Side, Zone, allPanels, clone, findNode, findStackOf, leaves, newId, newStack, normalizeLayout, panelsOf, parentOf, replaceNode, violations } from "./layoutTree";
 import i18n from "../../i18n";
-import { PresetId, presetLayout } from "./layoutPresets";
+import { DEFAULT_PRESET, PresetId, presetLayout } from "./layoutPresets";
 import { sanitizeLayout } from "./layoutSanitize";
 import { dropLabel } from "./dropLabel";
 
@@ -264,7 +264,7 @@ export function step(state: DockState, a: DockAction): DockState {
       break;
     }
     case "reset":
-      layout = presetLayout("classic", allPanels(l), l.locked);
+      layout = presetLayout(DEFAULT_PRESET, allPanels(l), l.locked);
       changed = true;
       break;
     case "preset":

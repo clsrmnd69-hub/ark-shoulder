@@ -19,6 +19,7 @@ import { cliTierLabel, isCliAgent } from "../lib/cliAgents";
 import { ThinkingSettings } from "./ThinkingSettings";
 import { ChatGptPlanCard } from "./ChatGptPlanCard";
 import { pickChatGptModel } from "../lib/chatgptModel";
+import { pickOpenAiKeyModel } from "../lib/openaiKeyModel";
 import { siwcStatus } from "../lib/siwc";
 import { ProviderCard, type StatusTone } from "./ProviderCard";
 import { SettingsSection } from "./SettingsSection";
@@ -393,6 +394,16 @@ export function LLMSettings() {
         setModels(chatModels);
         if (chatModels.length === 0) {
           setModelsError(modelList.length > 0 ? t("model.noChatModels") : t("model.noModels"));
+        }
+        // An OpenAI key with no model chosen or remembered: a fast one for live answers, so nobody has to pick a name.
+        if (
+          selectedProvider === "openai" &&
+          selectedRef.current === "openai" &&
+          !selectedModel &&
+          !useConfigStore.getState().lastModelByProvider.openai
+        ) {
+          const fast = pickOpenAiKeyModel(chatModels);
+          if (fast) void handleModelSelect(fast);
         }
       }
     } catch (err) {

@@ -69,6 +69,8 @@ pub(crate) fn build_chat_body(
     if let Some(max_tok) = params.max_tokens {
         body["max_tokens"] = json!(max_tok);
     }
+    // OpenAI's reasoning models (gpt-5 and later, o-series) refuse both as sent above.
+    thinking::fit_openai_reasoning(&mut body, provider, model);
 
     let sent = with_thinking && thinking::apply_openai_compat(&mut body, provider, model, thinking);
     if let Some(extra) = extra {
@@ -110,7 +112,8 @@ impl LLMProvider for OpenAICompatClient {
 
     async fn tool_completion(&self, req: &super::tool_calls::ToolRequest) -> Result<super::tool_calls::ToolTurn, LLMError> {
         use super::tool_calls as tc;
-        let body = tc::openai_request(req, self.options.extra_request().as_ref());
+        let mut body = tc::openai_request(req, self.options.extra_request().as_ref());
+        thinking::fit_openai_reasoning(&mut body, &self.config.provider_name, &req.model);
         let request = self.apply_auth(self.client.post(format!("{}/chat/completions", self.config.base_url)));
         let (status, text) = tc::send_json(request, &body, &tc::cancel_params(req)).await?;
         tc::finish("Completion", status, &text, tc::openai_turn)
@@ -385,6 +388,42 @@ mod thinking_tests {
             assert_eq!(b["temperature"], 0.3);
             assert_eq!(b["max_tokens"], 50);
             assert_eq!(b["stream"], true);
+        }
+    }
+
+    #[test]
+    fn openai_reasoning_models_get_a_body_they_accept() {
+        // Auto: the fastest effort, no temperature, max_completion_tokens.
+        for (model, effort) in [("gpt-5", "minimal"), ("gpt-5-mini", "minimal"), ("gpt-5.1", "none"), ("o4-mini", "low")] {
+            let b = body("openai", model, Auto);
+            assert_eq!(b["reasoning_effort"], effort, "{model}");
+            assert!(b.get("temperature").is_none(), "{model}");
+            assert!(b.get("max_tokens").is_none(), "{model}");
+            assert_eq!(b["max_completion_tokens"], 50, "{model}");
+            assert_eq!(b["stream"], true, "{model}");
+        }
+        // The user's own choice still wins.
+        let b = body("openai", "gpt-5", High);
+        assert_eq!(b["reasoning_effort"], "high");
+        assert!(b.get("temperature").is_none());
+
+        // The retry after a refusal: no effort, and still nothing the model refuses.
+        let params = GenerationParams { temperature: Some(0.3), max_tokens: Some(50), ..Default::default() };
+        let (b, sent) = build_chat_body("openai", &user(), "gpt-5", &params, Auto, None, false);
+        assert!(!sent);
+        assert!(b.get("reasoning_effort").is_none());
+        assert!(b.get("temperature").is_none());
+        assert_eq!(b["max_completion_tokens"], 50);
+    }
+
+    #[test]
+    fn other_models_and_providers_keep_their_request() {
+        for (provider, model) in [("openai", "gpt-4.1"), ("openai", "gpt-4o-mini"), ("groq", "gpt-5"), ("openrouter", "openai/gpt-5"), ("lm_studio", "o4-mini")] {
+            let b = body(provider, model, Auto);
+            assert!(b.get("reasoning_effort").is_none(), "{provider} {model}");
+            assert!(b.get("max_completion_tokens").is_none(), "{provider} {model}");
+            assert_eq!(b["temperature"], 0.3, "{provider} {model}");
+            assert_eq!(b["max_tokens"], 50, "{provider} {model}");
         }
     }
 

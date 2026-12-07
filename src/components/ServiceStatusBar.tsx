@@ -298,7 +298,7 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
   return (
     <div
       ref={setBar}
-      className={`flex items-center ${compact ? "flex-nowrap gap-1 overflow-hidden" : "flex-wrap gap-2.5"} ${narrow ? "px-2 py-2" : compact ? "px-3 py-2" : "px-5 py-2.5"}`}
+      className={`flex items-center ${compact ? (llmShrinks ? "flex-wrap gap-x-1 gap-y-0.5" : "flex-nowrap gap-1 overflow-hidden") : "flex-wrap gap-2.5"} ${narrow ? "px-2 py-2" : compact ? "px-3 py-2" : "px-5 py-2.5"}`}
     >
       {/* LLM — always interactive */}
       <div className={`relative ${compact ? (llmShrinks ? "min-w-0 shrink" : "shrink-0") : ""}`}>

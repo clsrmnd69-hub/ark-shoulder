@@ -196,12 +196,59 @@ pub(crate) fn off_effort(model: &str) -> &'static str {
     }
 }
 
+/// OpenAI's own reasoning models reached with an API key (provider "openai"):
+/// the o-series and gpt-5 or later. They refuse `temperature` (only the
+/// default is allowed) and `max_tokens`.
+pub(crate) fn openai_reasoning_model(provider: &str, model: &str) -> bool {
+    if provider != "openai" {
+        return false;
+    }
+    let m = model.to_ascii_lowercase();
+    if ["o1", "o3", "o4"].iter().any(|p| m.starts_with(p)) {
+        return true;
+    }
+    m.strip_prefix("gpt-")
+        .map(|rest| rest.chars().take_while(|c| c.is_ascii_digit()).collect::<String>())
+        .and_then(|major| major.parse::<u32>().ok())
+        .is_some_and(|major| major >= 5)
+}
+
+/// The `reasoning_effort` sent when the setting is Auto. Only for OpenAI's
+/// reasoning models: their own default thinks for seconds before the first
+/// word, and an answer in a live meeting is waited for, so Auto asks for the
+/// fastest effort the model has (as the ChatGPT plan does). The "-chat" ids
+/// take no effort of their own, so nothing is sent for them.
+pub(crate) fn auto_effort(provider: &str, model: &str) -> Option<&'static str> {
+    if openai_reasoning_model(provider, model) && !model.to_ascii_lowercase().contains("chat") {
+        Some(off_effort(model))
+    } else {
+        None
+    }
+}
+
+/// Makes a `/chat/completions` body acceptable to OpenAI's reasoning models:
+/// no `temperature`, and `max_completion_tokens` in place of `max_tokens`.
+/// Every other provider and model is left as it is.
+pub(crate) fn fit_openai_reasoning(body: &mut Value, provider: &str, model: &str) {
+    if !openai_reasoning_model(provider, model) {
+        return;
+    }
+    let Some(map) = body.as_object_mut() else { return };
+    map.remove("temperature");
+    if let Some(max) = map.remove("max_tokens") {
+        map.insert("max_completion_tokens".to_string(), max);
+    }
+}
+
 /// OpenAI-compatible `/chat/completions` (OpenAI, Groq, LM Studio, custom):
 /// `reasoning_effort`. OpenRouter has its own unified `reasoning` object.
-/// Returns whether anything was added.
+/// Auto adds nothing, except for OpenAI's reasoning models (see
+/// `auto_effort`). Returns whether anything was added.
 pub fn apply_openai_compat(body: &mut Value, provider: &str, model: &str, setting: ThinkingSetting) -> bool {
     if setting.is_auto() {
-        return false;
+        let Some(effort) = auto_effort(provider, model) else { return false };
+        body["reasoning_effort"] = json!(effort);
+        return true;
     }
     if provider == "openrouter" {
         body["reasoning"] = match setting {
@@ -306,7 +353,7 @@ pub fn remember_unsupported(provider: &str, endpoint: &str, model: &str) {
 
 /// Whether the thinking parameter should be built into this request at all.
 pub fn should_send(provider: &str, endpoint: &str, model: &str, setting: ThinkingSetting) -> bool {
-    !setting.is_auto() && !is_known_unsupported(provider, endpoint, model)
+    (!setting.is_auto() || auto_effort(provider, model).is_some()) && !is_known_unsupported(provider, endpoint, model)
 }
 
 /// Words a 400 names when it refuses a thinking parameter.
@@ -483,7 +530,7 @@ mod tests {
     #[test]
     fn openai_compat_fields() {
         let mut b = json!({});
-        assert!(!apply_openai_compat(&mut b, "openai", "gpt-5.1", Auto));
+        assert!(!apply_openai_compat(&mut b, "openai", "gpt-4.1", Auto));
         assert_eq!(b, json!({}), "Auto sends nothing");
         let cases = [
             ("openai", "gpt-5.1", Off, "none"),
@@ -501,6 +548,64 @@ mod tests {
             assert_eq!(b["reasoning_effort"], want, "{provider} {model} {setting:?}");
             assert!(b.get("reasoning").is_none());
         }
+    }
+
+    #[test]
+    fn openai_reasoning_models_are_told_apart() {
+        for model in ["gpt-5", "gpt-5-mini", "gpt-5.1", "GPT-5.2-chat-latest", "gpt-6.2-sol", "o1", "o3-mini", "o4-mini"] {
+            assert!(openai_reasoning_model("openai", model), "{model}");
+        }
+        for model in ["gpt-4.1", "gpt-4.1-mini", "gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo", "gpt-oss-20b", "omni-moderation-latest", ""] {
+            assert!(!openai_reasoning_model("openai", model), "{model}");
+        }
+        // Only OpenAI's own API: the same names elsewhere keep their request.
+        for provider in ["groq", "openrouter", "lm_studio", "custom", "grok"] {
+            assert!(!openai_reasoning_model(provider, "gpt-5"), "{provider}");
+            assert_eq!(auto_effort(provider, "gpt-5"), None, "{provider}");
+        }
+    }
+
+    #[test]
+    fn auto_asks_openai_reasoning_models_for_the_fastest_effort() {
+        assert_eq!(auto_effort("openai", "gpt-5"), Some("minimal"));
+        assert_eq!(auto_effort("openai", "gpt-5-mini"), Some("minimal"));
+        assert_eq!(auto_effort("openai", "gpt-5.1"), Some("none"));
+        assert_eq!(auto_effort("openai", "o4-mini"), Some("low"));
+        assert_eq!(auto_effort("openai", "gpt-4.1"), None);
+        assert_eq!(auto_effort("openai", "gpt-5-chat-latest"), None);
+
+        let mut b = json!({});
+        assert!(apply_openai_compat(&mut b, "openai", "gpt-5-mini", Auto));
+        assert_eq!(b, json!({ "reasoning_effort": "minimal" }));
+        let mut b = json!({});
+        assert!(!apply_openai_compat(&mut b, "openai", "gpt-5-chat-latest", Auto));
+        assert_eq!(b, json!({}));
+
+        let url = "http://auto-effort-test:1/v1";
+        assert!(should_send("openai", url, "gpt-5", Auto));
+        assert!(!should_send("openai", url, "gpt-4.1", Auto));
+        assert!(!should_send("groq", url, "gpt-5", Auto));
+        remember_unsupported("openai", url, "gpt-5");
+        assert!(!should_send("openai", url, "gpt-5", Auto), "a refusal is remembered for Auto too");
+    }
+
+    #[test]
+    fn reasoning_models_lose_temperature_and_get_max_completion_tokens() {
+        let mut b = json!({ "model": "gpt-5", "temperature": 0.3, "max_tokens": 50, "stream": true });
+        fit_openai_reasoning(&mut b, "openai", "gpt-5");
+        assert_eq!(b, json!({ "model": "gpt-5", "max_completion_tokens": 50, "stream": true }));
+
+        let mut b = json!({ "model": "o4-mini", "temperature": 0.3 });
+        fit_openai_reasoning(&mut b, "openai", "o4-mini");
+        assert_eq!(b, json!({ "model": "o4-mini" }));
+
+        let untouched = json!({ "model": "gpt-4.1", "temperature": 0.3, "max_tokens": 50 });
+        let mut b = untouched.clone();
+        fit_openai_reasoning(&mut b, "openai", "gpt-4.1");
+        assert_eq!(b, untouched);
+        let mut b = untouched.clone();
+        fit_openai_reasoning(&mut b, "groq", "gpt-5");
+        assert_eq!(b, untouched);
     }
 
     #[test]

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { computeGeometry } from "./layoutGeometry";
-import { DEFAULT_PANELS, dockReducer, initialDockState } from "./layoutModel";
+import { DEFAULT_PANELS, dockReducer, presetDockState } from "./layoutModel";
 
 // Classic with Notes shown: transcript | assistant | notes.
-const three = dockReducer(initialDockState(DEFAULT_PANELS), { type: "show", panel: "notes" }).layout;
+const three = dockReducer(presetDockState("classic", DEFAULT_PANELS), { type: "show", panel: "notes" }).layout;
 
 /** "transcript@12,10,476x231 | assistant+notes@..." for reading what a size does. */
 function describeAt(w: number, h: number): string[] {

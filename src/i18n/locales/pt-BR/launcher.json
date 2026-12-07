@@ -253,7 +253,7 @@
     },
     "four": {
       "title": "Leia a resposta no painel",
-      "body": "Abre-se um painel sobre a chamada. Quando a outra pessoa faz uma pergunta, a resposta para dizer aparece à direita. Você também pode pedi-la com a tecla indicada abaixo. Com \"Oculto ao compartilhar\", quem vê sua tela não vê o painel."
+      "body": "Abre-se um painel sobre a chamada. Quando a outra pessoa faz uma pergunta, ela aparece no alto e logo abaixo surge sozinha a resposta para dizer. Se não começar, pressione \"Sugerir a resposta\". Com \"Oculto ao compartilhar\", quem vê sua tela não vê o painel."
     },
     "five": {
       "title": "No final, releia e pergunte",
@@ -261,7 +261,7 @@
     },
     "keysTitle": "Teclas úteis",
     "keyStart": "Iniciar ou encerrar a reunião",
-    "keyAssist": "Pedir uma sugestão (durante a reunião)",
+    "keyAssist": "Sugerir a resposta (durante a reunião)",
     "keyPanel": "Alternar entre o painel da reunião e a janela principal",
     "keySettings": "Abrir as configurações",
     "keySpace": "Espaço",

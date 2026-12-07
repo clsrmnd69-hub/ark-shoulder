@@ -10,6 +10,7 @@ vi.mock("../lib/windows", async () => {
 import { OverlayView } from "./OverlayView";
 import { useConfigStore } from "../stores/configStore";
 import { useMeetingStore } from "../stores/meetingStore";
+import { useTranslationStore } from "../stores/translationStore";
 import { useDemoStore } from "../demo/demoStore";
 import { SCREENSHOT_EVENT } from "../lib/screenCapture";
 import {
@@ -55,7 +56,7 @@ const moreItem = (name: string | RegExp) => {
   fireEvent.click(it);
 };
 const headerBtn = (name: string) => moreItem(name);
-const isAsk = (b: HTMLElement) => b.getAttribute("aria-label")?.startsWith("Type a question");
+const isAsk = (b: HTMLElement) => b.textContent?.startsWith("Suggest the answer");
 
 beforeAll(() => {
   mockWindows("overlay");
@@ -94,10 +95,11 @@ afterEach(() => {
 });
 
 describe("the meeting window's dock", () => {
-  it("starts as Classic: transcript and assistant side by side, the rest hidden", () => {
+  it("starts with the answer first: the assistant above the transcript, the rest hidden", () => {
     renderOverlay();
     expect(shown("transcript")).toBe(true);
     expect(shown("assistant")).toBe(true);
+    expect(initialDockState(DEFAULT_PANELS).layout.root).toMatchObject({ kind: "split", dir: "col", children: [{ panels: ["assistant"] }, { panels: ["transcript"] }] });
     for (const p of ["notes", "brief", "points", "bookmarks", "stats", "calllog", "devlog"]) {
       expect(shown(p)).toBe(false);
     }
@@ -106,17 +108,18 @@ describe("the meeting window's dock", () => {
   it("keeps header, status bar and the controls outside the dock, the essentials named and in order", () => {
     renderOverlay();
     const dock = screen.getByRole("group", { name: "Meeting panels" });
-    for (const name of ["Mute mic (You)", "Mute them", "Add a bookmark now", "More", "End meeting"]) {
+    for (const name of ["Mute mic (You)", "Mute them", "More", "End meeting"]) {
       const b = screen.getByRole("button", { name });
       expect(dock.contains(b)).toBe(false);
     }
     const names = screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"));
     const at = (n: string) => names.findIndex((x) => x?.startsWith(n));
     expect(at("Mute mic")).toBeLessThan(at("Mute them"));
-    expect(at("Mute them")).toBeLessThan(at("Add a bookmark"));
-    expect(at("Add a bookmark")).toBeLessThan(at("Translation"));
-    expect(at("Translation")).toBeLessThan(at("More"));
+    expect(at("Mute them")).toBeLessThan(at("More"));
     expect(at("More")).toBeLessThan(at("End meeting"));
+    // Off by default, so out of the header: translation and the services bar are switched on under More.
+    expect(at("Translation")).toBe(-1);
+    expect(screen.queryByRole("button", { name: /^AI:/ })).toBeNull();
     // The rest is in More, by name, in this order.
     fireEvent.click(screen.getByRole("button", { name: "More" }));
     const items = [...screen.getAllByRole("menuitem"), ...screen.getAllByRole("menuitemcheckbox")]
@@ -124,6 +127,8 @@ describe("the meeting window's dock", () => {
       .map((i) => i.textContent ?? "");
     const pos = (n: string) => items.findIndex((x) => x.startsWith(n));
     for (const [a, b] of [
+      ["Add a bookmark now", "Translate the transcript"],
+      ["Translate the transcript", "Focus AI panel"],
       ["Focus AI panel", "Panel layout"],
       ["Panel layout", "Text appearance"],
       ["Text appearance", "Speaker stats"],
@@ -131,7 +136,8 @@ describe("the meeting window's dock", () => {
       ["Saved bookmarks", "Requests sent to the AI"],
       ["Requests sent to the AI", "Hide from screen sharing"],
       ["Hide from screen sharing", "Transparency"],
-      ["Transparency", "Settings"],
+      ["Transparency", "Show the services in use"],
+      ["Show the services in use", "Settings"],
       ["Settings", "Technical log"],
     ]) {
       expect(pos(a), a).toBeGreaterThanOrEqual(0);
@@ -334,15 +340,19 @@ describe("a narrow header", () => {
     Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 500 });
     try {
       renderOverlay();
+      // At the width the meeting window opens with, the essentials keep their names written.
       const mic = screen.getByRole("button", { name: "Mute mic (You)" });
-      expect(mic.textContent).toBe("");
-      for (const name of ["Mute them", "Add a bookmark now", "More", "End meeting"]) {
+      expect(mic.textContent).toBe("Microphone");
+      for (const name of ["Mute them", "More", "End meeting"]) {
         expect(screen.getByRole("button", { name })).toBeTruthy();
       }
+      // The chips that only inform, and the text-size pair, leave the header (text size is in More).
+      expect(screen.queryByText(/^Type: /)).toBeNull();
+      expect(screen.queryByRole("button", { name: "Larger text" })).toBeNull();
       fireEvent.click(screen.getByRole("button", { name: "More" }));
       const items = screen.getAllByRole("menuitem").concat(screen.getAllByRole("menuitemcheckbox"));
       const names = items.map((i) => i.textContent);
-      for (const n of ["Speaker stats", "Saved bookmarks", "Requests sent to the AI", "Technical log", "Transparency", "Focus AI panel", "Settings"]) {
+      for (const n of ["Add a bookmark now", "Larger text", "Smaller text", "Speaker stats", "Saved bookmarks", "Requests sent to the AI", "Technical log", "Transparency", "Focus AI panel", "Settings"]) {
         expect(names.some((t) => t?.includes(n)), n).toBe(true);
       }
       fireEvent.click(screen.getByRole("menuitemcheckbox", { name: /Speaker stats/ }));
@@ -436,6 +446,41 @@ describe("persistence", () => {
     expect(setTransient).toHaveBeenLastCalledWith(["stats"]);
     key("Escape");
     expect(setTransient).toHaveBeenLastCalledWith([]);
+  });
+});
+
+describe("off by default, behind More", () => {
+  it("the services bar shows only when asked for", () => {
+    renderOverlay();
+    expect(screen.queryByRole("button", { name: /^AI:/ })).toBeNull();
+    moreItem("Show the services in use");
+    expect(screen.getByRole("button", { name: /^AI:/ })).toBeTruthy();
+    moreItem("Show the services in use");
+    expect(screen.queryByRole("button", { name: /^AI:/ })).toBeNull();
+  });
+
+  it("translation is off and out of the header; switched on under More, its control appears", () => {
+    useTranslationStore.setState({ autoTranslateActive: false, targetLang: "es" });
+    renderOverlay();
+    expect(screen.queryByRole("button", { name: /^Translation/ })).toBeNull();
+    moreItem("Translate the transcript into Spanish");
+    expect(useTranslationStore.getState().autoTranslateActive).toBe(true);
+    expect(screen.getByRole("button", { name: "Translation: Spanish" })).toBeTruthy();
+    act(() => useTranslationStore.setState({ autoTranslateActive: false }));
+  });
+});
+
+describe("the question engine", () => {
+  it("runs unseen in a meeting (the answer panel shows the question), and not at all in a demo", () => {
+    const first = renderOverlay();
+    const engine = screen.getByTestId("question-engine");
+    expect(engine.hidden).toBe(true);
+    expect(engine.querySelector('[role="region"]')).toBeTruthy();
+    first.unmount();
+
+    useDemoStore.setState({ isDemoActive: true });
+    renderOverlay();
+    expect(screen.queryByTestId("question-engine")).toBeNull();
   });
 });
 

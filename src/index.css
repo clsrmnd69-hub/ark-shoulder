@@ -1056,6 +1056,36 @@ fieldset:disabled { opacity: 0.65; }
 /* The streaming caret is lit too. */
 .ark-caret { background: hsl(var(--glow, 355 90% 55%) / 0.85); }
 
+/* The answer in the meeting window: the words to say stand out (larger, brighter), the key points sit under
+   them as a real list. Sizes are relative to the answer's own text size, so "larger text" grows both. */
+.ark-answer-label {
+  margin: 0 0 0.15rem;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+.ark-md > :first-child { margin-top: 0; }
+.ark-md > :last-child { margin-bottom: 0; }
+.ark-md p { margin: 0.45em 0; }
+.ark-md ul { list-style: disc; padding-left: 1.2em; margin: 0.3em 0; }
+.ark-md ol { list-style: decimal; padding-left: 1.4em; margin: 0.3em 0; }
+.ark-md li { margin: 0.2em 0; padding-left: 0.1em; }
+.ark-md li::marker { color: hsl(var(--glow, 355 90% 55%)); }
+.ark-md strong { font-weight: 600; color: hsl(var(--foreground)); }
+.ark-md a { text-decoration: underline; text-underline-offset: 2px; }
+.ark-md code { font-size: 0.9em; }
+.ark-say .ark-md { color: hsl(var(--foreground)); font-weight: 500; }
+.ark-say .ark-md > p:first-child { font-size: 1.25em; line-height: 1.4; font-weight: 600; }
+
+/* A question that has no answer yet: lit, so the eye goes there. */
+.ark-new-question {
+  background: hsl(var(--glow, 355 90% 55%) / 0.07);
+  box-shadow: inset 0 0 0 1px hsl(var(--glow, 355 90% 55%) / 0.35), 0 0 18px -8px hsl(var(--glow, 355 90% 55%) / 0.6);
+}
+
 /* The pressed/active control: its edge lights up (the fill stays dark). */
 [aria-pressed="true"].ui-focus,
 [role="radio"][aria-checked="true"].ui-focus:not(.ui-chosen),

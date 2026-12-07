@@ -252,7 +252,7 @@
     },
     "four": {
       "title": "Lesen Sie die Antwort im Fenster",
-      "body": "Über dem Anruf öffnet sich ein Fenster. Wenn die andere Person Ihnen eine Frage stellt, erscheint rechts die Antwort, die Sie sagen können. Sie können sie auch mit der unten genannten Taste anfordern. Mit „Beim Teilen verborgen“ sehen Personen, die Ihren Bildschirm sehen, das Fenster nicht."
+      "body": "Über dem Anruf öffnet sich ein Fenster. Wenn die andere Person Ihnen eine Frage stellt, sehen Sie sie oben, und direkt darunter erscheint von selbst die Antwort, die Sie sagen können. Falls sie nicht startet, drücken Sie „Antwort vorschlagen“. Mit „Beim Teilen verborgen“ sehen Personen, die Ihren Bildschirm sehen, das Fenster nicht."
     },
     "five": {
       "title": "Danach nachlesen und fragen",
@@ -260,7 +260,7 @@
     },
     "keysTitle": "Nützliche Tasten",
     "keyStart": "Besprechung starten oder beenden",
-    "keyAssist": "Um einen Vorschlag bitten (während der Besprechung)",
+    "keyAssist": "Antwort vorschlagen (während der Besprechung)",
     "keyPanel": "Zwischen dem Besprechungsfenster und dem Hauptfenster wechseln",
     "keySettings": "Einstellungen öffnen",
     "keySpace": "Leertaste",

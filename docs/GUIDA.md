@@ -68,23 +68,50 @@ Quando ARK Shoulder ascolta, in alto compare **In ascolto** con la luce rossa. S
 
 ## 5. Durante la riunione
 
-Si apre un **pannello** sopra la chiamata, diviso in due:
+Si apre un **pannello** sopra la chiamata. Ha due parti, una sopra l'altra:
 
-- **Trascrizione** (a sinistra): quello che si dice, con **Tu** per la tua voce e il nome o il ruolo degli altri. Puoi cercare una parola nel campo in alto.
-- **Assistente** (a destra): quando qualcuno ti fa una domanda, compare in alto e sotto arriva la risposta da dire. Puoi chiederla anche tu con **Suggeriscimi la risposta** o con uno dei pulsanti qui sotto.
+- **Assistente** (sopra, la parte grande): è quello che guardi. Quando l'altra persona ti fa una domanda, in alto compare la domanda e subito sotto la risposta:
+  - **Da dire**: la frase pronta, scritta in grande. La leggi o la dici con parole tue.
+  - **Punti chiave**: due o tre cose brevi da aggiungere se c'è tempo.
+- **Trascrizione** (sotto): quello che si dice, con **Tu** per la tua voce e **Altri** (o il nome) per gli altri. Accanto alla scritta Trascrizione due barrette si muovono quando arriva la voce.
 
-| Pulsante | Tasto | Cosa fa |
+Di solito non devi premere niente: la risposta parte da sola un attimo dopo la domanda. Sotto la risposta c'è sempre una riga di pulsanti, e quello acceso di rosso è l'unico che serve in quel momento:
+
+| Cosa vedi | Cosa fare |
+|---|---|
+| **Suggeriscimi la risposta** | La risposta non è partita da sola, oppure c'è una **Nuova domanda** in attesa: premilo. Funziona anche se non ti hanno fatto una domanda: ti suggerisce cosa dire sull'ultima cosa detta. |
+| **Ferma** | La risposta sta arrivando. Premilo solo se vuoi interromperla. |
+| **Rispondi alla nuova domanda** | Ti hanno fatto un'altra domanda mentre arrivava la risposta di prima: premilo per passare a quella nuova. |
+| **Più breve** e **Rifai la risposta** | La risposta è arrivata. Non serve premere niente; se la vuoi più corta o diversa, usa questi. |
+| **Riprova** | La risposta non è arrivata: il riquadro sopra dice perché. |
+| **Collega ChatGPT** | ChatGPT non è collegato o l'accesso è scaduto: apre le Impostazioni, dove premi **Accedi con ChatGPT**. Poi torna al pannello e premi **Riprova**. |
+
+Se arriva una domanda nuova mentre stai ancora guardando la risposta di prima, la domanda nuova va in alto con la scritta **Nuova domanda**, e la risposta vecchia resta sotto, più spenta, con scritto a quale domanda rispondeva. Con **Tutte le risposte** rivedi quelle date fin lì.
+
+**Altre azioni** (a destra dei pulsanti) apre il resto, ognuno con il suo tasto:
+
+| Voce | Tasto | Cosa fa |
 |---|---|---|
-| Suggerimento | Spazio | Ti propone cosa rispondere adesso |
+| Suggerimento | Spazio | Ti propone cosa dire adesso, sull'ultima cosa detta |
 | Cosa dire | 1 | Una frase pronta da dire |
-| Accorcia la risposta | 2 | Rende più breve l'ultimo suggerimento |
+| Accorcia la risposta | 2 | Rende più breve l'ultima risposta (come **Più breve**) |
 | Domande da fare | 3 | Domande utili da fare agli altri |
 | Riassunto fin qui | 4 | Riassume la riunione fino a questo momento |
 | Scrivi una domanda | 5 | Fai tu una domanda all'AI |
+| Opzioni avanzate | | Mostra due comandi in più (quanta riunione guardano le risposte, le tue fonti). Puoi ignorarli. |
 
 I tasti funzionano quando una finestra di ARK Shoulder è in primo piano e non stai scrivendo in un campo. Si cambiano in **Impostazioni > Tasti rapidi**.
 
-In alto nel pannello trovi anche: **Microfono** e **Audio altri** (spegni o riaccendi un lato), **Segnalibro** (segna un momento importante), **Traduzione** (traduce mentre le persone parlano), i pulsanti per ingrandire o rimpicciolire il testo e **Altro**.
+In alto nel pannello trovi **Microfono** e **Audio altri** (spegni o riaccendi un lato: se **Audio altri** è spento le domande non si sentono), **Altro** e **Termina e salva**. Se allarghi la finestra compaiono anche i due pulsanti per ingrandire o rimpicciolire il testo e il tipo di riunione.
+
+In **Altro** c'è tutto il resto, spento finché non lo chiedi tu:
+
+- **Metti un segnalibro adesso**: segna un momento importante.
+- **Traduci la trascrizione**: mostra ogni frase anche tradotta. Di base è spenta; quando la accendi, in alto compare il pulsante **Traduzione** con le sue opzioni.
+- **Testo più grande** e **Testo più piccolo**, **Aspetto del testo**, **Disposizione dei riquadri** (per esempio trascrizione e assistente affiancati; **Torna alla disposizione di partenza** rimette tutto com'era).
+- **Mostra i servizi in uso**: una barra in basso con l'AI, l'ascolto e le lingue. Serve solo se devi cambiare qualcosa.
+
+**Se non senti arrivare le domande.** Se nel pannello leggi «Non ho ancora sentito l'altra persona», controlla che la sua voce esca dalle casse o dalle cuffie di questo PC. Se compare «Nessun audio da Zoom» (o dal programma che usi), premi **Usa tutto il suono di questo PC**.
 
 **Il pannello e la condivisione dello schermo.** Finché in alto nella finestra principale c'è **Nascosto in condivisione**, chi guarda il tuo schermo condiviso non vede il pannello. Premi quel pulsante per cambiarlo. **Ctrl+B** passa dal pannello alla finestra principale e viceversa.
 
@@ -178,7 +205,7 @@ Windows > **Impostazioni** > **App** > **App installate**, cerca **ARK Shoulder*
 | Tasto | Cosa fa |
 |---|---|
 | Ctrl+M | Avvia o termina la riunione |
-| Spazio | Chiedi un suggerimento (durante la riunione) |
+| Spazio | Suggeriscimi la risposta (durante la riunione, con il pannello in primo piano) |
 | 1 – 5 | Le altre azioni dell'assistente (vedi il punto 5) |
 | Ctrl+B | Passa dal pannello della riunione alla finestra principale e viceversa |
 | Ctrl+, | Apre le impostazioni |

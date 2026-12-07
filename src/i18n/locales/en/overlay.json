@@ -1,12 +1,6 @@
 {
   "aiResponse": {
-    "tabsLabel": "AI response tabs",
-    "current": "Current",
     "contentLabel": "AI response content",
-    "historyLabel_one": "History, {{count}} answer",
-    "historyLabel_other": "History, {{count}} answers",
-    "history": "History ·",
-    "emptyHint": "For help, press <k>{{key}}</k> or one of the Assistant's buttons",
     "typeset": {
       "title": "Assistant's answers",
       "smaller": "Smaller AI text",
@@ -17,7 +11,6 @@
       "marginLess": "Decrease margin",
       "marginMore": "Increase margin"
     },
-    "firstWords": "first words {{time}}",
     "showLines": "Show these lines in the transcript",
     "about": "About {{lines}}",
     "copy": "Copy to clipboard",
@@ -149,7 +142,8 @@
       "focus": "Focus",
       "notes": "Notes",
       "presenter": "Presenter",
-      "everything": "Everything"
+      "everything": "Everything",
+      "answer": "Answer first"
     },
     "preview": {
       "groups_one": "{{count}} panel group",
@@ -170,14 +164,14 @@
       "save": "Save",
       "locked": "Layout locked",
       "lock": "Lock layout",
-      "reset": "Reset to Classic",
+      "reset": "Back to the starting layout",
       "panels": "Panels",
       "help": {
         "button": "Opens the layout menu: pick a layout, save your own, and show or hide panels.",
         "preset": "Rearranges the meeting panels into this layout. Your own layouts stay saved.",
         "lock": "Stops panels from being dragged or resized by accident. Press again to unlock.",
         "unlock": "Lets you drag and resize panels again.",
-        "reset": "Puts the panels back in the Classic layout: transcript on the left, assistant on the right.",
+        "reset": "Puts the panels back as a meeting starts: the assistant with the answer on top, the transcript under it.",
         "rename": "Changes the name of this saved layout.",
         "delete": "Deletes this saved layout. You can undo it until you close the menu."
       }
@@ -226,9 +220,16 @@
       "Recap": "Summarizes the meeting so far: topics, decisions and action items.",
       "AskQuestion": "Opens a box where you type your own question to the assistant. You can also paste or attach a screenshot.",
       "custom": "Runs your own action on the meeting so far.",
-      "stop": "Click again to stop this answer.",
+      "stop": "Stops the answer being prepared. What is already written stays.",
       "send": "Sends your question, and any attached screenshots, to the AI. Press Enter to send.",
-      "close": "Closes the question box without sending. Press Esc."
+      "close": "Closes the question box without sending. Press Esc.",
+      "suggest": "Writes the answer to the newest question, ready to say. With no question, it suggests what to say about what was just said.",
+      "retry": "Asks again for the answer that did not arrive.",
+      "redo": "Writes a new answer to the same question.",
+      "answerNew": "Leaves the answer being written and answers the newest question.",
+      "connect": "Opens Settings on the AI page, where you sign in with ChatGPT. The meeting keeps going.",
+      "more": "The other things the assistant can do, each by name: what to say, questions to ask, the meeting so far, write a question.",
+      "advanced": "Shows two more controls under the buttons: how much of the meeting the answers look at, and your own sources. You can leave them as they are."
     },
     "label": {
       "Assist": "Suggestion",
@@ -237,7 +238,17 @@
       "FollowUp": "Questions to ask",
       "Recap": "Recap so far",
       "AskQuestion": "Type a question"
-    }
+    },
+    "group": "What you can do now",
+    "suggest": "Suggest the answer",
+    "stop": "Stop",
+    "retry": "Try again",
+    "redo": "Redo the answer",
+    "shorter": "Shorter",
+    "answerNew": "Answer the new question",
+    "connect": "Connect ChatGPT",
+    "more": "More actions",
+    "advanced": "Advanced options"
   },
   "focusTooltip": {
     "split": "Focus AI panel",
@@ -273,7 +284,11 @@
       "transparency": "Transparency: {{percent}}% (cycle)",
       "layout": "Panel layout…",
       "appearance": "Text appearance…",
-      "stealth": "Hide from screen sharing"
+      "stealth": "Hide from screen sharing",
+      "bookmark": "Add a bookmark now",
+      "translation": "Translate the transcript into {{language}}",
+      "translationNoLanguage": "Translate the transcript",
+      "services": "Show the services in use"
     },
     "settings": "Settings",
     "minimize": {
@@ -316,7 +331,9 @@
       "bookmark": "Marks this moment of the meeting so you find it again later in Saved bookmarks.",
       "translateNew": "Translates new transcript lines as they come in.",
       "textSize": "Changes the size of the transcript, the translation and the answers at once. More settings under More, Text appearance.",
-      "appearance": "Size, colour, line spacing and alignment of the texts in this window."
+      "appearance": "Size, colour, line spacing and alignment of the texts in this window.",
+      "translationSwitch": "Off unless you switch it on. When on, each new line of the transcript is also shown translated, and a Translation button appears up here with its options. The language is chosen in Settings, Translation.",
+      "services": "Shows a bar at the bottom with the AI and the speech services in use, the language heard on each side and where the others' sound comes from. For when something needs changing; otherwise it can stay hidden."
     },
     "listening": "Listening",
     "notListening": "Not listening",
@@ -325,8 +342,6 @@
     "micOff": "Microphone off",
     "them": "Others' audio",
     "themOff": "Others' audio off",
-    "bookmark": "Bookmark",
-    "bookmarkAria": "Add a bookmark now",
     "translationMenu": "Translation",
     "translationOn": "Translation: {{language}}",
     "translationOff": "Translation: off",
@@ -395,14 +410,14 @@
   },
   "responseProgress": {
     "phase": {
-      "sending": "Sending…",
-      "waiting": "Waiting for the first words…",
-      "thinking": "Thinking…",
-      "writing": "Writing…"
+      "sending": "Preparing the answer…",
+      "waiting": "Preparing the answer…",
+      "thinking": "Thinking it over…",
+      "writing": "The answer is arriving…"
     },
     "loadingSources": "Loading your sources",
-    "answer": "Answer",
-    "statusLabel": "{{label}}: {{phase}}"
+    "slow": "It is taking longer than usual. You can wait, or press “{{button}}” and try again.",
+    "elapsed": "{{seconds}} s"
   },
   "selectionBar": {
     "group": "Selected transcript lines",
@@ -494,7 +509,7 @@
   },
   "transcriptPanel": {
     "capturing": "Listening",
-    "capturingHint": "As soon as someone speaks, what they say appears here. The bars below move when sound comes in.",
+    "capturingHint": "As soon as someone speaks, what they say appears here. The two level bars move when sound comes in.",
     "empty": "Start a meeting to see the transcript",
     "searchPlaceholder": "Search transcript…",
     "search": "Search transcript",
@@ -527,6 +542,40 @@
       "left": "Left",
       "center": "Centre",
       "right": "Right"
+    }
+  },
+  "answer": {
+    "asked": "You were asked",
+    "say": "Say this",
+    "points": "Key points",
+    "newQuestion": "New question",
+    "newQuestionSoon": "The answer starts by itself in a moment.",
+    "newQuestionPress": "For the answer, press “{{button}}” below.",
+    "newQuestionAfter": "To answer this one instead, press “{{button}}”.",
+    "previousAnswer": "Answer to the question before",
+    "noAnswer": "There is no answer on screen for this question. Press “{{button}}” below.",
+    "backToNow": "Back to the answer of now",
+    "empty": {
+      "title": "The answer appears here",
+      "auto": "When someone asks you a question, the answer to say appears here by itself.",
+      "manual": "When someone asks you a question, you see it here. For the answer, press “{{button}}” below.",
+      "fallback": "If it does not start, press “{{button}}” below.",
+      "themMuted": "The others' audio is off, so no question can be heard. Switch it back on with “{{button}}” at the top.",
+      "noVoice": "Nothing has been heard from the other person yet. If they are already talking, check that their voice comes out of this PC's speakers or headphones."
+    },
+    "error": {
+      "title": "The answer did not arrive",
+      "login": "ChatGPT is not connected, or the sign-in has expired. Press “{{button}}” below: Settings open, and there you press “Sign in with ChatGPT”. Then come back here and try again.",
+      "quota": "For now you have used up the answers included in your ChatGPT plan. Wait a while, then press “{{button}}” below.",
+      "other": "{{reason}} Press “{{button}}” below."
+    },
+    "aboutMode": {
+      "Assist": "Suggestion on what was just said",
+      "WhatToSay": "What you can say now",
+      "Shorten": "Shorter version",
+      "FollowUp": "Questions you can ask",
+      "Recap": "The meeting so far",
+      "AskQuestion": "Answer to what you wrote"
     }
   }
 }

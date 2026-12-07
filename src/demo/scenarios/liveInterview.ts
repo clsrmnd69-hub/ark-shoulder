@@ -1,9 +1,10 @@
 import type { DemoScenario } from './types';
-import type { TranscriptSegment, Speaker, TranslationResult, LogEntry } from '../../lib/types';
+import type { TranscriptSegment, Speaker, LogEntry } from '../../lib/types';
 import { useMeetingStore } from '../../stores/meetingStore';
 import { useSpeakerStore } from '../../stores/speakerStore';
 import { useTranscriptStore } from '../../stores/transcriptStore';
-import { useTranslationStore } from '../../stores/translationStore';
+import { useQuestionStore } from '../../stores/questionStore';
+import { useAnswerSubjectStore } from '../../overlay/answerFocus';
 import { useStreamStore } from '../../stores/streamStore';
 import { useCallLogStore } from '../../stores/callLogStore';
 
@@ -64,69 +65,6 @@ const SEGMENTS: { id: string; speaker: Speaker; speakerId: string; ms: number; t
 ];
 
 // ---------------------------------------------------------------------------
-// Chinese translations
-// ---------------------------------------------------------------------------
-
-const TRANSLATIONS: TranslationResult[] = [
-  {
-    segment_id: 'demo-seg-101',
-    original_text: SEGMENTS[0].text,
-    translated_text: '让我们进入技术环节。你能给我讲讲你会如何设计一个实时数据管道吗？',
-    source_lang: 'en',
-    target_lang: 'zh',
-    provider: 'microsoft',
-  },
-  {
-    segment_id: 'demo-seg-102',
-    original_text: SEGMENTS[1].text,
-    translated_text: '当然。我会从一个以Kafka作为消息代理的事件驱动架构开始。',
-    source_lang: 'en',
-    target_lang: 'zh',
-    provider: 'microsoft',
-  },
-  {
-    segment_id: 'demo-seg-103',
-    original_text: SEGMENTS[2].text,
-    translated_text: '很好。如果消费者跟不上，你会如何处理背压？',
-    source_lang: 'en',
-    target_lang: 'zh',
-    provider: 'microsoft',
-  },
-  {
-    segment_id: 'demo-seg-104',
-    original_text: SEGMENTS[3].text,
-    translated_text: '我会实现消费者组扩展，并结合死信队列来处理失败。',
-    source_lang: 'en',
-    target_lang: 'zh',
-    provider: 'microsoft',
-  },
-  {
-    segment_id: 'demo-seg-105',
-    original_text: SEGMENTS[4].text,
-    translated_text: '那精确一次交付保证呢？你会怎么实现？',
-    source_lang: 'en',
-    target_lang: 'zh',
-    provider: 'microsoft',
-  },
-  {
-    segment_id: 'demo-seg-106',
-    original_text: SEGMENTS[5].text,
-    translated_text: 'Kafka支持幂等生产者和事务性写入。结合同一事务内的消费者偏移量提交，可以实现端到端的精确一次语义。',
-    source_lang: 'en',
-    target_lang: 'zh',
-    provider: 'microsoft',
-  },
-  {
-    segment_id: 'demo-seg-107',
-    original_text: SEGMENTS[6].text,
-    translated_text: '在生产环境中，你如何监控这种管道的健康状况？',
-    source_lang: 'en',
-    target_lang: 'zh',
-    provider: 'microsoft',
-  },
-];
-
-// ---------------------------------------------------------------------------
 // AI response content
 // ---------------------------------------------------------------------------
 
@@ -160,6 +98,25 @@ function makeSegment(data: (typeof SEGMENTS)[number], meetingStartMs: number): T
     is_final: true,
     confidence: 0.95,
   };
+}
+
+/** The newest sentence of a line when it asks something (the demo's own, simple test). */
+function questionOf(text: string): string | null {
+  const sentences = text.match(/[^.?!]+[.?!]*/g) ?? [];
+  const last = (sentences[sentences.length - 1] ?? '').trim();
+  return last.endsWith('?') ? last : null;
+}
+
+const lastQuestion = (): string => questionOf(SEGMENTS[SEGMENTS.length - 1].text) ?? '';
+
+/** A question of the other party goes to the question list, as the detector would put it there. */
+function hearQuestion(data: (typeof SEGMENTS)[number], meetingStartMs: number, answered = true): void {
+  const text = data.speaker === 'Interviewer' ? questionOf(data.text) : null;
+  if (!text) return;
+  const store = useQuestionStore.getState();
+  store.checkLine(data.id, data.text);
+  store.addQuestion({ text, confidence: 0.9, timestamp_ms: meetingStartMs + data.ms, source: data.speaker, speakerKey: null }, data.id);
+  if (answered) useQuestionStore.getState().markAssisted(0);
 }
 
 function makeLogEntry(): LogEntry {
@@ -247,13 +204,9 @@ function populate(): void {
     appendSegment(makeSegment(seg, now - 180000));
   }
 
-  // 4. Translation
-  useTranslationStore.setState({
-    autoTranslateActive: true,
-    targetLang: 'zh',
-    displayMode: 'inline',
-  });
-  useTranslationStore.getState().addTranslations(TRANSLATIONS);
+  // 4. The questions heard, each already answered: the demo never asks the real AI.
+  for (const seg of SEGMENTS) hearQuestion(seg, now - 180000);
+  useAnswerSubjectStore.setState({ byRequest: {}, byResponse: { '': lastQuestion() }, last: null, next: null });
 
   // 5. AI response
   useStreamStore.setState({
@@ -316,6 +269,7 @@ function play(): () => void {
   // 0.5s — First Them line
   schedule(() => {
     appendSegment(makeSegment(SEGMENTS[0], now - 134000));
+    hearQuestion(SEGMENTS[0], now - 134000);
     useSpeakerStore.getState().updateStats('them', 18, 8000);
     useMeetingStore.setState({ elapsedMs: 142000 });
   }, 500);
@@ -330,6 +284,7 @@ function play(): () => void {
   // 3.5s — Second Them line
   schedule(() => {
     appendSegment(makeSegment(SEGMENTS[2], now - 134000));
+    hearQuestion(SEGMENTS[2], now - 134000);
     useSpeakerStore.getState().updateStats('them', 12, 5000);
     useMeetingStore.setState({ elapsedMs: 158000 });
   }, 3500);
@@ -341,42 +296,33 @@ function play(): () => void {
     useMeetingStore.setState({ elapsedMs: 167000 });
   }, 5000);
 
-  // 6.5s — Enable translation and add translations for existing 4 segments
-  schedule(() => {
-    useTranslationStore.setState({
-      autoTranslateActive: true,
-      targetLang: 'zh',
-      displayMode: 'inline',
-    });
-    useTranslationStore.getState().addTranslations(TRANSLATIONS.slice(0, 4));
-  }, 6500);
-
-  // 8s — Third Them line (with translation)
+  // 8s — Third Them line
   schedule(() => {
     appendSegment(makeSegment(SEGMENTS[4], now - 134000));
+    hearQuestion(SEGMENTS[4], now - 134000);
     useSpeakerStore.getState().updateStats('them', 12, 5000);
     useMeetingStore.setState({ elapsedMs: 175000 });
-    useTranslationStore.getState().addTranslation(TRANSLATIONS[4]);
   }, 8000);
 
-  // 9.5s — Third You line (with translation)
+  // 9.5s — Third You line
   schedule(() => {
     appendSegment(makeSegment(SEGMENTS[5], now - 134000));
     useSpeakerStore.getState().updateStats('you', 22, 7000);
     useMeetingStore.setState({ elapsedMs: 184000 });
-    useTranslationStore.getState().addTranslation(TRANSLATIONS[5]);
   }, 9500);
 
-  // 11s — Final Them question (with translation)
+  // 11s — Final Them question
   schedule(() => {
     appendSegment(makeSegment(SEGMENTS[6], now - 134000));
+    hearQuestion(SEGMENTS[6], now - 134000, false);
     useSpeakerStore.getState().updateStats('them', 12, 5000);
     useMeetingStore.setState({ elapsedMs: 186000 });
-    useTranslationStore.getState().addTranslation(TRANSLATIONS[6]);
   }, 11000);
 
   // 11.5s — Show question detection via stream store "thinking" state
   schedule(() => {
+    useAnswerSubjectStore.setState({ byRequest: { '': lastQuestion() }, byResponse: {}, last: lastQuestion(), next: null });
+    useQuestionStore.getState().markAssisted(0);
     useStreamStore.getState().startStream('Assist', 'gpt-4o', 'openai');
   }, 11500);
 

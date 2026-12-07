@@ -1,13 +1,6 @@
 {
   "aiResponse": {
-    "tabsLabel": "Onglets de réponse de l'IA",
-    "current": "Actuelle",
     "contentLabel": "Contenu de la réponse de l'IA",
-    "historyLabel_one": "Historique, {{count}} réponse",
-    "historyLabel_many": "Historique, {{count}} de réponses",
-    "historyLabel_other": "Historique, {{count}} réponses",
-    "history": "Historique ·",
-    "emptyHint": "Pour de l'aide, appuyez sur <k>{{key}}</k> ou sur un des boutons de l'Assistant",
     "typeset": {
       "title": "Réponses de l'assistant",
       "smaller": "Texte de l'IA plus petit",
@@ -18,7 +11,6 @@
       "marginLess": "Réduire la marge",
       "marginMore": "Augmenter la marge"
     },
-    "firstWords": "premiers mots {{time}}",
     "showLines": "Afficher ces lignes dans la transcription",
     "about": "À propos de {{lines}}",
     "copy": "Copier dans le Presse-papiers",
@@ -150,7 +142,8 @@
       "focus": "Concentration",
       "notes": "Notes",
       "presenter": "Présentateur",
-      "everything": "Tout"
+      "everything": "Tout",
+      "answer": "Réponse d'abord"
     },
     "preview": {
       "groups_one": "{{count}} groupe de panneaux",
@@ -172,14 +165,14 @@
       "save": "Enregistrer",
       "locked": "Disposition verrouillée",
       "lock": "Verrouiller la disposition",
-      "reset": "Revenir à Classique",
+      "reset": "Revenir à la disposition de départ",
       "panels": "Panneaux",
       "help": {
         "button": "Ouvre le menu des dispositions : choisissez une disposition, enregistrez la vôtre, et affichez ou masquez des panneaux.",
         "preset": "Réorganise les panneaux de réunion selon cette disposition. Vos propres dispositions restent enregistrées.",
         "lock": "Empêche de déplacer ou de redimensionner les panneaux par accident. Appuyez de nouveau pour déverrouiller.",
         "unlock": "Vous permet de nouveau de déplacer et de redimensionner les panneaux.",
-        "reset": "Remet les panneaux dans la disposition Classique : transcription à gauche, assistant à droite.",
+        "reset": "Remet les panneaux comme au début d'une réunion : l'assistant avec la réponse en haut, la transcription en dessous.",
         "rename": "Change le nom de cette disposition enregistrée.",
         "delete": "Supprime cette disposition enregistrée. Vous pouvez annuler tant que vous n'avez pas fermé le menu."
       }
@@ -229,9 +222,16 @@
       "Recap": "Résume la réunion jusqu'ici : sujets, décisions et tâches.",
       "AskQuestion": "Ouvre une zone où vous écrivez votre propre question à l'assistant. Vous pouvez aussi coller ou joindre une capture d'écran.",
       "custom": "Lance votre propre action sur la réunion jusqu'ici.",
-      "stop": "Cliquez de nouveau pour arrêter cette réponse.",
+      "stop": "Arrête la réponse en préparation. Ce qui est déjà écrit reste.",
       "send": "Envoie votre question, et les captures d'écran jointes, à l'IA. Appuyez sur Enter pour envoyer.",
-      "close": "Ferme la zone de question sans l'envoyer. Appuyez sur Esc."
+      "close": "Ferme la zone de question sans l'envoyer. Appuyez sur Esc.",
+      "suggest": "Écrit la réponse à la dernière question, prête à dire. Sans question, propose quoi dire sur ce qui vient d'être dit.",
+      "retry": "Redemande la réponse qui n'est pas arrivée.",
+      "redo": "Écrit une nouvelle réponse à la même question.",
+      "answerNew": "Abandonne la réponse en cours et répond à la dernière question.",
+      "connect": "Ouvre les Paramètres à la page de l'IA, où vous vous connectez avec ChatGPT. La réunion continue.",
+      "more": "Les autres choses que l'assistant sait faire, chacune par son nom : quoi dire, questions à poser, résumé jusqu'ici, écrire une question.",
+      "advanced": "Affiche deux commandes de plus sous les boutons : quelle partie de la réunion les réponses regardent, et vos sources personnelles. Vous pouvez les laisser telles quelles."
     },
     "label": {
       "Assist": "Suggestion",
@@ -240,7 +240,17 @@
       "FollowUp": "Questions à poser",
       "Recap": "Résumé jusqu'ici",
       "AskQuestion": "Écrire une question"
-    }
+    },
+    "group": "Ce que vous pouvez faire maintenant",
+    "suggest": "Suggérer la réponse",
+    "stop": "Arrêter",
+    "retry": "Réessayer",
+    "redo": "Refaire la réponse",
+    "shorter": "Plus court",
+    "answerNew": "Répondre à la nouvelle question",
+    "connect": "Connecter ChatGPT",
+    "more": "Autres actions",
+    "advanced": "Options avancées"
   },
   "focusTooltip": {
     "split": "Panneau IA seul",
@@ -276,7 +286,11 @@
       "transparency": "Transparence : {{percent}} % (alterner)",
       "layout": "Disposition des panneaux…",
       "appearance": "Apparence du texte…",
-      "stealth": "Masquer lors du partage d'écran"
+      "stealth": "Masquer lors du partage d'écran",
+      "bookmark": "Ajouter un signet maintenant",
+      "translation": "Traduire la transcription : {{language}}",
+      "translationNoLanguage": "Traduire la transcription",
+      "services": "Afficher les services utilisés"
     },
     "settings": "Paramètres",
     "minimize": {
@@ -319,7 +333,9 @@
       "bookmark": "Marque ce moment de la réunion pour le retrouver plus tard dans Signets enregistrés.",
       "translateNew": "Traduit les nouvelles phrases de la transcription au fur et à mesure.",
       "textSize": "Change d'un coup la taille de la transcription, de la traduction et des réponses. D'autres réglages dans Plus, Apparence du texte.",
-      "appearance": "Taille, couleur, interligne et alignement des textes de cette fenêtre."
+      "appearance": "Taille, couleur, interligne et alignement des textes de cette fenêtre.",
+      "translationSwitch": "Désactivée tant que vous ne l'activez pas. Activée, chaque nouvelle phrase de la transcription s'affiche aussi traduite, et le bouton Traduction apparaît ici en haut avec ses options. La langue se choisit dans Paramètres, Traduction.",
+      "services": "Affiche en bas une barre avec l'IA et les services d'écoute utilisés, la langue écoutée de chaque côté et d'où vient le son des autres. Utile quand il faut changer quelque chose ; sinon elle peut rester masquée."
     },
     "listening": "À l'écoute",
     "notListening": "Pas d'écoute",
@@ -328,8 +344,6 @@
     "micOff": "Micro coupé",
     "them": "Son des autres",
     "themOff": "Son des autres coupé",
-    "bookmark": "Signet",
-    "bookmarkAria": "Ajouter un signet maintenant",
     "translationMenu": "Traduction",
     "translationOn": "Traduction : {{language}}",
     "translationOff": "Traduction : désactivée",
@@ -400,14 +414,14 @@
   },
   "responseProgress": {
     "phase": {
-      "sending": "Envoi…",
-      "waiting": "En attente des premiers mots…",
-      "thinking": "Réflexion…",
-      "writing": "Rédaction…"
+      "sending": "Préparation de la réponse…",
+      "waiting": "Préparation de la réponse…",
+      "thinking": "Réflexion en cours…",
+      "writing": "La réponse arrive…"
     },
     "loadingSources": "Chargement de vos sources",
-    "answer": "Réponse",
-    "statusLabel": "{{label}} : {{phase}}"
+    "slow": "C'est plus long que d'habitude. Vous pouvez attendre, ou appuyer sur « {{button}} » et réessayer.",
+    "elapsed": "{{seconds}} s"
   },
   "selectionBar": {
     "group": "Lignes de transcription sélectionnées",
@@ -500,7 +514,7 @@
   },
   "transcriptPanel": {
     "capturing": "À l'écoute",
-    "capturingHint": "Dès que quelqu'un parle, ce qu'il dit apparaît ici. Les barres ci-dessous bougent quand le son arrive.",
+    "capturingHint": "Dès que quelqu'un parle, ce qu'il dit apparaît ici. Les deux barres de niveau bougent quand le son arrive.",
     "empty": "Démarrez une réunion pour voir la transcription",
     "searchPlaceholder": "Rechercher dans la transcription…",
     "search": "Rechercher dans la transcription",
@@ -534,6 +548,40 @@
       "left": "À gauche",
       "center": "Au centre",
       "right": "À droite"
+    }
+  },
+  "answer": {
+    "asked": "On vous a demandé",
+    "say": "À dire",
+    "points": "Points clés",
+    "newQuestion": "Nouvelle question",
+    "newQuestionSoon": "La réponse démarre toute seule dans un instant.",
+    "newQuestionPress": "Pour la réponse, appuyez sur « {{button}} » ci-dessous.",
+    "newQuestionAfter": "Pour répondre à celle-ci, appuyez sur « {{button}} ».",
+    "previousAnswer": "Réponse à la question précédente",
+    "noAnswer": "Il n'y a pas de réponse à l'écran pour cette question. Appuyez sur « {{button}} » ci-dessous.",
+    "backToNow": "Revenir à la réponse actuelle",
+    "empty": {
+      "title": "La réponse s'affiche ici",
+      "auto": "Quand on vous pose une question, la réponse à dire s'affiche ici toute seule.",
+      "manual": "Quand on vous pose une question, vous la voyez ici. Pour la réponse, appuyez sur « {{button}} » ci-dessous.",
+      "fallback": "Si elle ne démarre pas, appuyez sur « {{button}} » ci-dessous.",
+      "themMuted": "Le son des autres est coupé, donc aucune question n'est entendue. Réactivez-le avec « {{button}} » en haut.",
+      "noVoice": "Rien n'a encore été entendu de l'autre personne. Si elle parle déjà, vérifiez que sa voix sort bien des haut-parleurs ou du casque de ce PC."
+    },
+    "error": {
+      "title": "La réponse n'est pas arrivée",
+      "login": "ChatGPT n'est pas connecté, ou la connexion a expiré. Appuyez sur « {{button}} » ci-dessous : les Paramètres s'ouvrent, et là vous appuyez sur « Se connecter avec ChatGPT ». Revenez ensuite ici et réessayez.",
+      "quota": "Pour l'instant, vous avez épuisé les réponses comprises dans votre abonnement ChatGPT. Attendez un peu, puis appuyez sur « {{button}} » ci-dessous.",
+      "other": "{{reason}} Appuyez sur « {{button}} » ci-dessous."
+    },
+    "aboutMode": {
+      "Assist": "Suggestion sur ce qui vient d'être dit",
+      "WhatToSay": "Ce que vous pouvez dire maintenant",
+      "Shorten": "Version plus courte",
+      "FollowUp": "Questions que vous pouvez poser",
+      "Recap": "Résumé de la réunion jusqu'ici",
+      "AskQuestion": "Réponse à la question que vous avez écrite"
     }
   }
 }

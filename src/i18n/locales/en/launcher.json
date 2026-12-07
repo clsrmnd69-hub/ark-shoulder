@@ -252,7 +252,7 @@
     },
     "four": {
       "title": "Read the answer in the panel",
-      "body": "A panel opens over the call. When the other person asks you a question, the answer to say appears on the right. You can also ask for it with the key shown below. With \"Hidden when sharing\" on, people who see your screen do not see the panel."
+      "body": "A panel opens over the call. When the other person asks you a question, you see it at the top and the answer to say appears right under it, by itself. If it does not start, press \"Suggest the answer\". With \"Hidden when sharing\" on, people who see your screen do not see the panel."
     },
     "five": {
       "title": "Afterwards, read it again and ask",
@@ -260,7 +260,7 @@
     },
     "keysTitle": "Useful keys",
     "keyStart": "Start or end the meeting",
-    "keyAssist": "Ask for a suggestion (during the meeting)",
+    "keyAssist": "Suggest the answer (during the meeting)",
     "keyPanel": "Switch between the meeting panel and the main window",
     "keySettings": "Open the settings",
     "keySpace": "Space",

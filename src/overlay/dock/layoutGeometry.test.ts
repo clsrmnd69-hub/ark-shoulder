@@ -16,6 +16,7 @@ import {
   PRESET_IDS,
   dockReducer,
   initialDockState,
+  presetDockState,
   leaves,
   presetLayout,
   allPanels,
@@ -164,7 +165,7 @@ describe("never overlaps or overflows", () => {
   });
 
   it("collapsed strips keep their thickness", () => {
-    let s = initialDockState();
+    let s = presetDockState("classic");
     const t = leaves(s.layout.root)[0];
     s = dockReducer(s, { type: "collapse", stackId: t.id });
     const g = computeGeometry(s.layout, { w: 900, h: 600 }, METAS);

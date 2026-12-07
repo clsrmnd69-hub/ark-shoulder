@@ -3,7 +3,7 @@ import { Pin, X } from "lucide-react";
 import type { AIResponse } from "../lib/types";
 import { liveAnswerName } from "./liveActionNames";
 import { useAIActionsStore } from "../stores/aiActionsStore";
-import { formatAnswerTime, formatDuration, previewLine } from "./responseFormat";
+import { formatAnswerTime, previewLine } from "./responseFormat";
 import { useT } from "../i18n";
 import { Tooltip } from "../ui";
 import { TruncatedText } from "../ui/TruncatedText";
@@ -17,6 +17,7 @@ export function ResponseHistoryList({
   pinnedIds,
   selectedId,
   meetingStart,
+  subjects = {},
   onSelect,
   onClose,
 }: {
@@ -24,6 +25,8 @@ export function ResponseHistoryList({
   pinnedIds: Set<string>;
   selectedId: string | null;
   meetingStart: number | null;
+  /** Answer id -> the question it answered, for the answers that were about one. */
+  subjects?: Record<string, string>;
   onSelect: (id: string) => void;
   onClose: () => void;
 }) {
@@ -74,7 +77,7 @@ export function ResponseHistoryList({
       onKeyDown={onKeyDown}
     >
       <div className="flex shrink-0 items-center justify-between px-1 pb-1.5">
-        <span className="text-[0.6rem] font-medium uppercase tracking-widest text-muted-foreground/50">
+        <span className="text-xs font-semibold text-muted-foreground">
           {t("responseHistory.title", { count: responses.length })}
         </span>
         <Tooltip content={t("responseHistory.close")}>
@@ -91,7 +94,10 @@ export function ResponseHistoryList({
       <ul className="min-h-0 flex-1 space-y-0.5 overflow-y-auto pr-0.5">
         {responses.map((r, idx) => {
           const selected = r.id === selectedId;
-          const timing = r.total_ms || r.latency_ms;
+          const name = liveAnswerName(actions, r.mode, t);
+          const question = subjects[r.id];
+          // "the question" for a plain answer to it, "Shorter · the question" for another action on it, else the action.
+          const title = question ? (r.mode === "Assist" ? `“${question}”` : `${name} · “${question}”`) : name;
           return (
             <li key={r.id}>
               <button
@@ -106,16 +112,13 @@ export function ResponseHistoryList({
                 }`}
               >
                 <span className="flex items-center gap-2">
-                  <span className={`text-meta font-semibold ${selected ? "text-primary" : "text-foreground/80"}`}>
-                    {liveAnswerName(actions, r.mode, t)}
-                  </span>
-                  {pinnedIds.has(r.id) && <Pin className="h-2.5 w-2.5 text-warning/70" aria-label={t("responseHistory.pinned")} />}
-                  <span className="ml-auto shrink-0 font-mono text-meta tabular-nums text-muted-foreground/50">
+                  <TruncatedText text={title} className={`min-w-0 text-xs font-semibold ${selected ? "text-foreground" : "text-foreground/85"}`} />
+                  {pinnedIds.has(r.id) && <Pin className="h-2.5 w-2.5 shrink-0 text-warning/70" aria-label={t("responseHistory.pinned")} />}
+                  <span className="ml-auto shrink-0 text-xs tabular-nums text-muted-foreground">
                     {formatAnswerTime(r.timestamp, meetingStart)}
-                    {timing ? ` · ${formatDuration(timing)}` : ""}
                   </span>
                 </span>
-                <TruncatedText text={previewLine(r.content)} className="mt-0.5 block text-xs text-muted-foreground/70" />
+                <TruncatedText text={previewLine(r.content)} className="mt-0.5 block text-xs text-muted-foreground" />
               </button>
             </li>
           );

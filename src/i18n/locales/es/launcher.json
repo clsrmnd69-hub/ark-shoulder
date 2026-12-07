@@ -253,7 +253,7 @@
     },
     "four": {
       "title": "Lee la respuesta en el panel",
-      "body": "Sobre la llamada se abre un panel. Cuando la otra persona te hace una pregunta, a la derecha aparece la respuesta que puedes decir. También puedes pedirla con la tecla indicada abajo. Con «Oculto al compartir», quien ve tu pantalla no ve el panel."
+      "body": "Sobre la llamada se abre un panel. Cuando la otra persona te hace una pregunta, la ves arriba y justo debajo aparece sola la respuesta que puedes decir. Si no empieza, pulsa «Sugiéreme la respuesta». Con «Oculto al compartir», quien ve tu pantalla no ve el panel."
     },
     "five": {
       "title": "Al final, relee y pregunta",
@@ -261,7 +261,7 @@
     },
     "keysTitle": "Teclas útiles",
     "keyStart": "Iniciar o terminar la reunión",
-    "keyAssist": "Pedir una sugerencia (durante la reunión)",
+    "keyAssist": "Sugiéreme la respuesta (durante la reunión)",
     "keyPanel": "Cambiar entre el panel de la reunión y la ventana principal",
     "keySettings": "Abrir los ajustes",
     "keySpace": "Espacio",

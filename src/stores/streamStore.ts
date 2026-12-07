@@ -50,6 +50,8 @@ interface StreamState {
   /** Quiet lines about sources that were not used, or only partly. */
   currentNotices: string[];
   error: string | null;
+  /** The backend's code for `error` ("siwc.notSignedIn"), when it sent one: the panel offers the fitting way out. */
+  errorCode: string | null;
   latencyMs: number | null;
 
   // Progress of the current request
@@ -97,7 +99,7 @@ interface StreamState {
    */
   addActivity: (requestId: string | null, activity: SourceActivity) => void;
   endStream: (latencyMs: number) => void;
-  setError: (error: string | null) => void;
+  setError: (error: string | null, code?: string | null) => void;
   clearCurrent: () => void;
   pinResponse: (id: string) => void;
   unpinResponse: (id: string) => void;
@@ -152,6 +154,7 @@ export const useStreamStore = create<StreamState>((set, get) => ({
   currentSources: [],
   ...NO_ACTIVITY,
   error: null,
+  errorCode: null,
   latencyMs: null,
   ...IDLE_PROGRESS,
   currentId: null,
@@ -195,6 +198,7 @@ export const useStreamStore = create<StreamState>((set, get) => ({
       ...NO_ACTIVITY,
       currentId: null,
       error: null,
+      errorCode: null,
     });
   },
 
@@ -235,6 +239,7 @@ export const useStreamStore = create<StreamState>((set, get) => ({
       currentSources: [],
       ...activity,
       error: null,
+      errorCode: null,
       latencyMs: null,
       phase: "waiting",
       requestStartedAt: fromClick ? state.requestStartedAt : Date.now(),
@@ -310,7 +315,7 @@ export const useStreamStore = create<StreamState>((set, get) => ({
     }));
   },
 
-  setError: (error) => set({ error, isStreaming: false, ...IDLE_PROGRESS }),
+  setError: (error, code = null) => set({ error, errorCode: error ? code : null, isStreaming: false, ...IDLE_PROGRESS }),
   clearCurrent: () =>
     set({
       currentContent: "",
@@ -321,6 +326,7 @@ export const useStreamStore = create<StreamState>((set, get) => ({
       currentSources: [],
       ...NO_ACTIVITY,
       error: null,
+      errorCode: null,
       latencyMs: null,
       currentId: null,
       ...IDLE_PROGRESS,

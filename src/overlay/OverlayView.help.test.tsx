@@ -62,7 +62,7 @@ describe("overlay header help", () => {
   it("every header control has hover help", () => {
     const { container } = renderOverlay();
     const bar = header(container);
-    expect(bar.querySelectorAll("button").length).toBeGreaterThan(8);
+    expect(bar.querySelectorAll("button").length).toBeGreaterThan(5);
     expectHelpOnEveryControl(bar);
   });
 

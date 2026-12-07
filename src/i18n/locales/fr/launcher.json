@@ -253,7 +253,7 @@
     },
     "four": {
       "title": "Lisez la réponse dans le panneau",
-      "body": "Un panneau s'ouvre au-dessus de l'appel. Quand l'autre personne vous pose une question, la réponse à dire apparaît à droite. Vous pouvez aussi la demander avec la touche indiquée ci-dessous. Avec « Masqué au partage », ceux qui voient votre écran ne voient pas le panneau."
+      "body": "Un panneau s'ouvre au-dessus de l'appel. Quand l'autre personne vous pose une question, vous la voyez en haut et la réponse à dire s'affiche juste en dessous, toute seule. Si elle ne démarre pas, appuyez sur « Suggérer la réponse ». Avec « Masqué au partage », ceux qui voient votre écran ne voient pas le panneau."
     },
     "five": {
       "title": "À la fin, relisez et posez vos questions",
@@ -261,7 +261,7 @@
     },
     "keysTitle": "Touches utiles",
     "keyStart": "Démarrer ou terminer la réunion",
-    "keyAssist": "Demander une suggestion (pendant la réunion)",
+    "keyAssist": "Suggérer la réponse (pendant la réunion)",
     "keyPanel": "Basculer entre le panneau de la réunion et la fenêtre principale",
     "keySettings": "Ouvrir les paramètres",
     "keySpace": "Espace",

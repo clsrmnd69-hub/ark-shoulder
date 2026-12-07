@@ -9,7 +9,8 @@ import { useTranslationStore } from "../stores/translationStore";
 import { showToast } from "../stores/toastStore";
 import { translateBatch } from "../lib/ipc";
 import { TranscriptPanel } from "./TranscriptPanel";
-import { QuestionPanel } from "./QuestionDetector";
+import { QuestionDetector } from "./QuestionDetector";
+import { useAIActionsStore } from "../stores/aiActionsStore";
 import { AIResponsePanel } from "./AIResponsePanel";
 import { ModeButtons } from "./ModeButtons";
 import { ServiceStatusBar } from "../components/ServiceStatusBar";
@@ -48,7 +49,6 @@ import { PointsPanel } from "./panels/PointsPanel";
 import {
   AArrowDown,
   AArrowUp,
-  BookmarkPlus,
   ChevronDown,
   GripHorizontal,
   Square,
@@ -74,8 +74,10 @@ import i18n from "../i18n";
 const DemoExitChip = lazy(() => import("../demo/DemoBadge").then((m) => ({ default: m.DemoExitChip })));
 
 /** Panels the header buttons and keys open on the fly; Escape closes the last of them. */
-/** Below this header width the essential buttons show their icon only (the name stays in the tooltip). */
-const COMPACT_HEADER_PX = 900;
+/** Below this header width the chips that only inform (meeting type, folder) and the text-size pair leave the header. */
+const COMPACT_HEADER_PX = 720;
+/** Below this header width the microphone and audio buttons show their icon only (the name stays in the tooltip). */
+const ICONS_ONLY_PX = 440;
 const AUXILIARY: PanelId[] = ["stats", "bookmarks", "calllog", "devlog"];
 /** Raised by the Ask key (useGlobalShortcut): the Ask box must be on screen. */
 const ASK_TOGGLE_EVENT = "nexq:toggle-ask-input";
@@ -338,6 +340,12 @@ export function OverlayView() {
   // A narrow window keeps the essentials as icons (their names stay in the tooltips and for screen readers).
   const [headerRef, headerSize] = useElementSize<HTMLDivElement>();
   const compactHeader = headerSize.w > 0 && headerSize.w < COMPACT_HEADER_PX;
+  const iconsOnly = headerSize.w > 0 && headerSize.w < ICONS_ONLY_PX;
+  // The services bar (which AI, which speech engine, the languages heard): advanced, so off until asked for under More.
+  const [servicesOpen, setServicesOpen] = useState(false);
+  // The question engine (detection and Auto-Answer) runs unseen: the answer panel shows the question with its answer.
+  // A demo plays its own questions and answers, so nothing must ask the real AI then.
+  const questionDetection = useAIActionsStore((s) => s.configs.globalDefaults.questionDetection);
   const opacityPercent = Math.round(overlayOpacity * 100);
 
   // Listening: the meeting runs and at least one side is heard.
@@ -368,10 +376,26 @@ export function OverlayView() {
       : t("header.minimize.tray")
     : t("header.minimize.dashboard");
 
+  const translationLanguage = translationLanguageName(targetLang);
+  const translationOn = autoTranslateActive;
   const moreItems: MenuItemSpec[] = [
-    { id: "focus", label: focusTooltip(mode), help: t("header.help.focus"), onSelect: cycleLayout },
+    { id: "bookmark", label: t("header.menu.bookmark"), hint: <Kbd>B</Kbd>, help: t("header.help.bookmark"), onSelect: () => { addBookmarkAtNow(); } },
+    {
+      id: "translation",
+      label: translationLanguage ? t("header.menu.translation", { language: translationLanguage }) : t("header.menu.translationNoLanguage"),
+      help: t("header.help.translationSwitch"),
+      checked: translationOn,
+      onSelect: () => setAutoTranslateActive(!translationOn),
+    },
+    { id: "focus", label: focusTooltip(mode), help: t("header.help.focus"), separatorBefore: true, onSelect: cycleLayout },
     { id: "layout", label: t("header.menu.layout"), help: t("dock.menu.help.button"), onSelect: () => setLayoutOpen(true) },
     { id: "appearance", label: t("header.menu.appearance"), help: t("header.help.appearance"), onSelect: () => setAppearanceOpen(true) },
+    ...(compactHeader
+      ? [
+          { id: "textLarger", label: t("header.textLarger"), help: t("header.help.textSize"), onSelect: () => bumpTextSize(1) },
+          { id: "textSmaller", label: t("header.textSmaller"), help: t("header.help.textSize"), onSelect: () => bumpTextSize(-1) },
+        ]
+      : []),
     { id: "stats", label: t("header.menu.stats"), hint: <Kbd>S</Kbd>, help: t("header.help.stats"), checked: statsOpen, separatorBefore: true, onSelect: () => togglePanel("stats") },
     { id: "bookmarks", label: t("header.menu.bookmarks"), hint: <Kbd>K</Kbd>, help: t("header.help.bookmarks"), checked: bookmarksOpen, onSelect: () => togglePanel("bookmarks") },
     { id: "calllog", label: t("header.menu.callLog"), help: t("header.help.callLog"), checked: logOpen, onSelect: () => togglePanel("calllog") },
@@ -385,11 +409,11 @@ export function OverlayView() {
       onSelect: () => { toggleStealthMode().catch(() => {}); },
     },
     { id: "opacity", label: t("header.menu.transparency", { percent: opacityPercent }), help: t("header.help.transparency"), onSelect: cycleOpacity },
+    { id: "services", label: t("header.menu.services"), help: t("header.help.services"), checked: servicesOpen, separatorBefore: true, onSelect: () => setServicesOpen((v) => !v) },
     {
       id: "settings",
       label: t("header.settings"),
       help: t("header.help.settings"),
-      separatorBefore: true,
       onSelect: () => { returnFocusToSettings = true; setCurrentView("settings"); },
     },
     { id: "minimize", label: minimizeName, hint: <Kbd>{backKeys}</Kbd>, help: stealthHide ? t("header.help.minimizeStealth") : t("header.help.minimize"), onSelect: () => { void handleMinimizeToDashboard(); } },
@@ -434,13 +458,19 @@ export function OverlayView() {
       reading: true,
       minH: 124,
       node: (
-        <div ref={assistantRef} className="flex min-h-0 flex-1 flex-col gap-2 p-2.5">
-          <QuestionPanel />
-          <div className="flex shrink-0 items-center gap-1 border-b border-border/20 pb-1.5">
-            <ModeButtons />
-          </div>
+        <div ref={assistantRef} className="flex min-h-0 flex-1 flex-col gap-2 p-3">
+          {questionDetection && !demoActive && (
+            <div hidden aria-hidden="true" data-testid="question-engine">
+              <QuestionDetector />
+            </div>
+          )}
+          {/* The question and its answer: the centre of the window. */}
           <div className="flex min-h-0 flex-1 flex-col">
             <AIResponsePanel short={shortAssistant} />
+          </div>
+          {/* What can be pressed, always in the same place: under the answer. */}
+          <div className="flex shrink-0 items-center border-t border-border/20 pt-2">
+            <ModeButtons />
           </div>
         </div>
       ),
@@ -488,7 +518,7 @@ export function OverlayView() {
           <GripHorizontal className="h-3 w-3 text-muted-foreground/40" />
           <TruncatedText text={meetingTitle} className="text-[13px] font-semibold text-foreground max-w-[240px]" />
           {/* Always says whether the meeting is being heard, next to its clock. */}
-          <Tooltip content={<ActionTip name={listening ? t("header.listening") : t("header.notListening")} help={listening ? t("header.help.listening") : t("header.help.notListening")} />}>
+          <Tooltip content={<ActionTip name={listening ? t("header.listening") : t("header.notListening")} help={`${listening ? t("header.help.listening") : t("header.help.notListening")} ${t("header.scenario", { name: scenarioName })}.`} />}>
             <span
               role="status"
               tabIndex={0}
@@ -512,12 +542,14 @@ export function OverlayView() {
             </Tooltip>
           )}
           {/* Meeting type, with how it is heard (online or in the room) on hover */}
-          <Tooltip content={<ActionTip name={t("header.scenario", { name: scenarioName })} help={audioMode === "online" ? t("header.online") : t("header.inPerson")} />}>
-            <span tabIndex={0} className="rounded bg-white/5 px-1.5 py-0.5 text-xs text-muted-foreground ui-focus">
-              {t("header.scenario", { name: scenarioName })}
-            </span>
-          </Tooltip>
-          {meetingId && <MeetingWorkspaceChip meetingId={meetingId} />}
+          {!compactHeader && (
+            <Tooltip content={<ActionTip name={t("header.scenario", { name: scenarioName })} help={audioMode === "online" ? t("header.online") : t("header.inPerson")} />}>
+              <span tabIndex={0} className="rounded bg-white/5 px-1.5 py-0.5 text-xs text-muted-foreground ui-focus">
+                {t("header.scenario", { name: scenarioName })}
+              </span>
+            </Tooltip>
+          )}
+          {meetingId && !compactHeader && <MeetingWorkspaceChip meetingId={meetingId} />}
           {/* A demo says so here, in the header, where it covers nothing. */}
           {demoActive && (
             <Suspense fallback={null}>
@@ -531,7 +563,7 @@ export function OverlayView() {
           <LabeledBtn
             icon={mutedYou ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
             text={mutedYou ? t("header.micOff") : t("header.mic")}
-            hideText={compactHeader}
+            hideText={iconsOnly}
             onClick={toggleMuteYou}
             label={muteYouLabel}
             pressed={mutedYou}
@@ -541,24 +573,15 @@ export function OverlayView() {
           <LabeledBtn
             icon={mutedThem ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
             text={mutedThem ? t("header.themOff") : t("header.them")}
-            hideText={compactHeader}
+            hideText={iconsOnly}
             onClick={toggleMuteThem}
             label={muteThemLabel}
             pressed={mutedThem}
             warn={mutedThem}
             tip={<ActionTip name={muteThemLabel} help={mutedThem ? t("header.help.unmuteThem") : t("header.help.muteThem")} />}
           />
-          <LabeledBtn
-            icon={<BookmarkPlus className="h-3.5 w-3.5" />}
-            text={t("header.bookmark")}
-            hideText={compactHeader}
-            onClick={() => { addBookmarkAtNow(); }}
-            label={t("header.bookmarkAria")}
-            tip={<ActionTip name={t("header.bookmark")} shortcut="B" help={t("header.help.bookmark")} />}
-          />
-
-          {/* Translation: one control that says its state, the options inside. */}
-          <Menu
+          {/* Translation: off by default and then out of the way (it is switched on under More); while on, one control that says its state. */}
+          {(autoTranslateActive || isBatchTranslating) && <Menu
             label={t("header.translationMenu")}
             align="end"
             items={translationItems}
@@ -573,18 +596,20 @@ export function OverlayView() {
                   }`}
                 >
                   <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                  {compactHeader ? null : <span>{translationText}</span>}
+                  {iconsOnly ? null : <span>{translationText}</span>}
                   <ChevronDown className="h-3 w-3 opacity-70" aria-hidden="true" />
                 </button>
               </Tooltip>
             )}
-          />
+          />}
 
           {/* Text size: the only typesetting left in the meeting view (the rest is under More, Appearance). */}
-          <div className="flex items-center" role="group" aria-label={t("header.textSize")}>
-            <HeaderBtn icon={<AArrowDown className="h-4 w-4" />} onClick={() => bumpTextSize(-1)} label={t("header.textSmaller")} tip={<ActionTip name={t("header.textSmaller")} help={t("header.help.textSize")} />} />
-            <HeaderBtn icon={<AArrowUp className="h-4 w-4" />} onClick={() => bumpTextSize(1)} label={t("header.textLarger")} tip={<ActionTip name={t("header.textLarger")} help={t("header.help.textSize")} />} />
-          </div>
+          {!compactHeader && (
+            <div className="flex items-center" role="group" aria-label={t("header.textSize")}>
+              <HeaderBtn icon={<AArrowDown className="h-4 w-4" />} onClick={() => bumpTextSize(-1)} label={t("header.textSmaller")} tip={<ActionTip name={t("header.textSmaller")} help={t("header.help.textSize")} />} />
+              <HeaderBtn icon={<AArrowUp className="h-4 w-4" />} onClick={() => bumpTextSize(1)} label={t("header.textLarger")} tip={<ActionTip name={t("header.textLarger")} help={t("header.help.textSize")} />} />
+            </div>
+          )}
 
           {/* Everything else, by name, in More. */}
           <Menu
@@ -646,10 +671,12 @@ export function OverlayView() {
       {/* Bookmark toast (manages its own visibility) */}
       <BookmarkToast />
 
-      {/* ═══ FOOTER: Service Status ═══ */}
-      <div className="border-t border-border/20">
-        <ServiceStatusBar compact />
-      </div>
+      {/* ═══ FOOTER: the services in use, shown on request (More) ═══ */}
+      {servicesOpen && (
+        <div className="border-t border-border/20">
+          <ServiceStatusBar compact />
+        </div>
+      )}
     </div>
   );
 }

@@ -12,6 +12,7 @@ import type { ImageAttachment, SelectionAbout, SourceToggles } from "./types";
 import { useConfigStore } from "../stores/configStore";
 import { useStreamStore } from "../stores/streamStore";
 import { useAIActionsStore } from "../stores/aiActionsStore";
+import { backendCode, isBackendCode } from "./backendMessage";
 
 /** The name the action row shows for `mode` ("F/U", a custom action's name...), in the interface language. */
 export function actionLabel(mode: string): string {
@@ -63,11 +64,17 @@ export async function runUserAction(
     });
   } catch (err) {
     const store = useStreamStore.getState();
+    const neverStarted = store.pendingRequestId === requestId;
+    const message = typeof err === "string" ? err : err instanceof Error ? err.message : "Request failed";
     store.clearPending(requestId);
     // The request failed after its stream started, and the backend's error event
     // didn't end it: don't leave the answer panel streaming forever.
     if (store.isStreaming && store.streamRequestId === requestId) {
-      store.setError(typeof err === "string" ? err : err instanceof Error ? err.message : "Request failed");
+      store.setError(message, backendCode(err));
+    } else if (neverStarted && !isBackendCode(err, "ai.generationRunning") && !isBackendCode(err, "ai.cancelled")) {
+      // It could not even start (the AI is not connected, the quota ran out...). An automatic answer
+      // has no button that could say so: the reason goes where the answer would have been.
+      useStreamStore.getState().setError(message, backendCode(err));
     }
     throw err;
   }

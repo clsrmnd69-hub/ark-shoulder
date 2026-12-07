@@ -34,3 +34,15 @@ export function linesLabel(newLines: number | null, sessionKey: string | null): 
   }
   return i18n.t("overlay:responseFormat.lines", { count: newLines });
 }
+
+/**
+ * An answer as the panel shows it: the words to say first (`say`), then the key points (`points`, the
+ * first list and what follows it). An answer without a list, or that starts with one, is all `say`.
+ */
+export function splitAnswer(content: string): { say: string; points: string } {
+  const lines = content.split("\n");
+  const first = lines.findIndex((line) => /^\s*(?:[-*+•]|\d+[.)])\s+\S/.test(line));
+  const say = first > 0 ? lines.slice(0, first).join("\n").trim() : "";
+  if (!say) return { say: content, points: "" };
+  return { say, points: lines.slice(first).join("\n") };
+}

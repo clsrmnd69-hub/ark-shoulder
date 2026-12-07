@@ -1,12 +1,6 @@
 {
   "aiResponse": {
-    "tabsLabel": "Registerkarten der KI-Antworten",
-    "current": "Aktuell",
     "contentLabel": "Inhalt der KI-Antwort",
-    "historyLabel_one": "Verlauf, {{count}} Antwort",
-    "historyLabel_other": "Verlauf, {{count}} Antworten",
-    "history": "Verlauf ·",
-    "emptyHint": "Für Hilfe drücken Sie <k>{{key}}</k> oder eine der Schaltflächen des Assistenten",
     "typeset": {
       "title": "Antworten des Assistenten",
       "smaller": "Kleinerer KI-Text",
@@ -17,7 +11,6 @@
       "marginLess": "Rand verringern",
       "marginMore": "Rand erhöhen"
     },
-    "firstWords": "erste Wörter {{time}}",
     "showLines": "Diese Zeilen im Transkript anzeigen",
     "about": "Zu {{lines}}",
     "copy": "In die Zwischenablage kopieren",
@@ -149,7 +142,8 @@
       "focus": "Fokus",
       "notes": "Notizen",
       "presenter": "Präsentation",
-      "everything": "Alles"
+      "everything": "Alles",
+      "answer": "Antwort zuerst"
     },
     "preview": {
       "groups_one": "{{count}} Bereichsgruppe",
@@ -170,14 +164,14 @@
       "save": "Speichern",
       "locked": "Layout gesperrt",
       "lock": "Layout sperren",
-      "reset": "Auf Klassisch zurücksetzen",
+      "reset": "Zurück zum Ausgangslayout",
       "panels": "Bereiche",
       "help": {
         "button": "Öffnet das Layoutmenü: Wählen Sie ein Layout, speichern Sie ein eigenes und zeigen oder verbergen Sie Bereiche.",
         "preset": "Ordnet die Meeting-Bereiche nach diesem Layout neu an. Ihre eigenen Layouts bleiben gespeichert.",
         "lock": "Verhindert, dass Bereiche versehentlich gezogen oder in der Größe geändert werden. Erneut drücken zum Entsperren.",
         "unlock": "Erlaubt wieder, Bereiche zu ziehen und in der Größe zu ändern.",
-        "reset": "Stellt die Bereiche im klassischen Layout wieder her: Transkript links, Assistent rechts.",
+        "reset": "Ordnet die Bereiche wieder wie zu Beginn einer Besprechung an: oben der Assistent mit der Antwort, darunter das Transkript.",
         "rename": "Ändert den Namen dieses gespeicherten Layouts.",
         "delete": "Löscht dieses gespeicherte Layout. Sie können es rückgängig machen, bis Sie das Menü schließen."
       }
@@ -226,9 +220,16 @@
       "Recap": "Fasst das Meeting bisher zusammen: Themen, Entscheidungen und Aufgaben.",
       "AskQuestion": "Öffnet ein Feld, in das Sie selbst eine Frage an den Assistenten schreiben. Sie können auch einen Screenshot einfügen oder anhängen.",
       "custom": "Führt Ihre eigene Aktion für das Meeting bisher aus.",
-      "stop": "Erneut klicken, um diese Antwort zu beenden.",
+      "stop": "Stoppt die Antwort, die gerade vorbereitet wird. Was schon geschrieben ist, bleibt.",
       "send": "Sendet Ihre Frage und alle angehängten Screenshots an die KI. Drücken Sie Enter zum Senden.",
-      "close": "Schließt das Fragefeld, ohne zu senden. Drücken Sie Esc."
+      "close": "Schließt das Fragefeld, ohne zu senden. Drücken Sie Esc.",
+      "suggest": "Schreibt die Antwort auf die neueste Frage, fertig zum Sagen. Ohne Frage schlägt es vor, was Sie zum zuletzt Gesagten sagen können.",
+      "retry": "Fordert die Antwort, die nicht angekommen ist, erneut an.",
+      "redo": "Schreibt eine neue Antwort auf dieselbe Frage.",
+      "answerNew": "Verlässt die laufende Antwort und beantwortet die neueste Frage.",
+      "connect": "Öffnet die Einstellungen auf der KI-Seite, wo Sie sich mit ChatGPT anmelden. Die Besprechung läuft weiter.",
+      "more": "Was der Assistent sonst noch kann, jeweils mit Namen: was Sie sagen können, Fragen zum Stellen, Zusammenfassung bis hierher, eine Frage schreiben.",
+      "advanced": "Zeigt zwei weitere Bedienelemente unter den Schaltflächen: wie viel der Besprechung die Antworten berücksichtigen, und Ihre eigenen Quellen. Sie können sie lassen, wie sie sind."
     },
     "label": {
       "Assist": "Vorschlag",
@@ -237,7 +238,17 @@
       "FollowUp": "Mögliche Fragen",
       "Recap": "Zusammenfassung bisher",
       "AskQuestion": "Frage schreiben"
-    }
+    },
+    "group": "Was Sie jetzt tun können",
+    "suggest": "Antwort vorschlagen",
+    "stop": "Stoppen",
+    "retry": "Erneut versuchen",
+    "redo": "Antwort neu erstellen",
+    "shorter": "Kürzer",
+    "answerNew": "Neue Frage beantworten",
+    "connect": "ChatGPT verbinden",
+    "more": "Weitere Aktionen",
+    "advanced": "Erweiterte Optionen"
   },
   "focusTooltip": {
     "split": "KI-Bereich fokussieren",
@@ -273,7 +284,11 @@
       "transparency": "Transparenz: {{percent}} % (wechseln)",
       "layout": "Anordnung der Bereiche…",
       "appearance": "Textdarstellung…",
-      "stealth": "Beim Bildschirmteilen ausblenden"
+      "stealth": "Beim Bildschirmteilen ausblenden",
+      "bookmark": "Jetzt ein Lesezeichen setzen",
+      "translation": "Transkript übersetzen: {{language}}",
+      "translationNoLanguage": "Transkript übersetzen",
+      "services": "Verwendete Dienste anzeigen"
     },
     "settings": "Einstellungen",
     "minimize": {
@@ -316,7 +331,9 @@
       "bookmark": "Markiert diesen Moment der Besprechung, damit Sie ihn später unter Gespeicherte Lesezeichen wiederfinden.",
       "translateNew": "Übersetzt neue Zeilen des Transkripts, sobald sie ankommen.",
       "textSize": "Ändert die Größe von Transkript, Übersetzung und Antworten auf einmal. Weitere Einstellungen unter Mehr, Textdarstellung.",
-      "appearance": "Größe, Farbe, Zeilenabstand und Ausrichtung der Texte in diesem Fenster."
+      "appearance": "Größe, Farbe, Zeilenabstand und Ausrichtung der Texte in diesem Fenster.",
+      "translationSwitch": "Aus, bis Sie sie einschalten. Eingeschaltet erscheint jede neue Zeile des Transkripts auch übersetzt, und hier oben erscheint die Schaltfläche Übersetzung mit ihren Optionen. Die Sprache wählen Sie in Einstellungen, Übersetzung.",
+      "services": "Zeigt unten eine Leiste mit der KI und den verwendeten Sprachdiensten, der gehörten Sprache je Seite und der Quelle des Tons der anderen. Für den Fall, dass etwas geändert werden muss; sonst kann sie ausgeblendet bleiben."
     },
     "listening": "Hört zu",
     "notListening": "Hört nicht zu",
@@ -325,8 +342,6 @@
     "micOff": "Mikrofon aus",
     "them": "Ton der anderen",
     "themOff": "Ton der anderen aus",
-    "bookmark": "Lesezeichen",
-    "bookmarkAria": "Jetzt ein Lesezeichen setzen",
     "translationMenu": "Übersetzung",
     "translationOn": "Übersetzung: {{language}}",
     "translationOff": "Übersetzung: aus",
@@ -395,14 +410,14 @@
   },
   "responseProgress": {
     "phase": {
-      "sending": "Wird gesendet…",
-      "waiting": "Warten auf die ersten Wörter…",
-      "thinking": "Denkt nach…",
-      "writing": "Schreibt…"
+      "sending": "Die Antwort wird vorbereitet…",
+      "waiting": "Die Antwort wird vorbereitet…",
+      "thinking": "Es wird nachgedacht…",
+      "writing": "Die Antwort kommt…"
     },
     "loadingSources": "Ihre Quellen werden geladen",
-    "answer": "Antwort",
-    "statusLabel": "{{label}}: {{phase}}"
+    "slow": "Es dauert länger als üblich. Sie können warten oder „{{button}}“ drücken und es erneut versuchen.",
+    "elapsed": "{{seconds}} s"
   },
   "selectionBar": {
     "group": "Ausgewählte Transkriptzeilen",
@@ -494,7 +509,7 @@
   },
   "transcriptPanel": {
     "capturing": "Hört zu",
-    "capturingHint": "Sobald jemand spricht, erscheint hier, was gesagt wird. Die Balken unten bewegen sich, wenn Ton ankommt.",
+    "capturingHint": "Sobald jemand spricht, erscheint hier, was gesagt wird. Die beiden Pegelbalken bewegen sich, wenn Ton ankommt.",
     "empty": "Starten Sie ein Meeting, um das Transkript zu sehen",
     "searchPlaceholder": "Transkript durchsuchen…",
     "search": "Transkript durchsuchen",
@@ -527,6 +542,40 @@
       "left": "Links",
       "center": "Mitte",
       "right": "Rechts"
+    }
+  },
+  "answer": {
+    "asked": "Sie wurden gefragt",
+    "say": "Das können Sie sagen",
+    "points": "Kernpunkte",
+    "newQuestion": "Neue Frage",
+    "newQuestionSoon": "Die Antwort startet gleich von selbst.",
+    "newQuestionPress": "Für die Antwort drücken Sie unten auf „{{button}}“.",
+    "newQuestionAfter": "Um stattdessen diese zu beantworten, drücken Sie „{{button}}“.",
+    "previousAnswer": "Antwort auf die vorige Frage",
+    "noAnswer": "Zu dieser Frage steht keine Antwort auf dem Bildschirm. Drücken Sie unten auf „{{button}}“.",
+    "backToNow": "Zurück zur aktuellen Antwort",
+    "empty": {
+      "title": "Hier erscheint die Antwort",
+      "auto": "Wenn Ihnen jemand eine Frage stellt, erscheint die Antwort hier von selbst.",
+      "manual": "Wenn Ihnen jemand eine Frage stellt, sehen Sie sie hier. Für die Antwort drücken Sie unten auf „{{button}}“.",
+      "fallback": "Falls sie nicht startet, drücken Sie unten auf „{{button}}“.",
+      "themMuted": "Der Ton der anderen ist aus, daher wird keine Frage gehört. Schalten Sie ihn oben mit „{{button}}“ wieder ein.",
+      "noVoice": "Von der anderen Person war noch nichts zu hören. Wenn sie schon spricht, prüfen Sie, ob ihre Stimme aus den Lautsprechern oder Kopfhörern dieses PCs kommt."
+    },
+    "error": {
+      "title": "Die Antwort ist nicht angekommen",
+      "login": "ChatGPT ist nicht verbunden oder die Anmeldung ist abgelaufen. Drücken Sie unten auf „{{button}}“: Die Einstellungen öffnen sich, dort drücken Sie „Mit ChatGPT anmelden“. Kommen Sie dann hierher zurück und versuchen Sie es erneut.",
+      "quota": "Die in Ihrem ChatGPT-Abo enthaltenen Antworten sind vorerst aufgebraucht. Warten Sie etwas und drücken Sie dann unten auf „{{button}}“.",
+      "other": "{{reason}} Drücken Sie unten auf „{{button}}“."
+    },
+    "aboutMode": {
+      "Assist": "Vorschlag zum zuletzt Gesagten",
+      "WhatToSay": "Was Sie jetzt sagen können",
+      "Shorten": "Kürzere Fassung",
+      "FollowUp": "Fragen, die Sie stellen können",
+      "Recap": "Die Besprechung bis hierher",
+      "AskQuestion": "Antwort auf Ihre geschriebene Frage"
     }
   }
 }

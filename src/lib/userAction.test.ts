@@ -101,6 +101,33 @@ describe("runUserAction", () => {
     await expect(runUserAction("Assist")).rejects.toThrow("already in progress");
     expect(useStreamStore.getState().phase).toBe("idle");
   });
+
+  it("a request that could not start says why where the answer would have been (an automatic answer has no toast)", async () => {
+    generateAssist.mockRejectedValueOnce(Object.assign(new Error("ChatGPT is not connected yet."), { code: "siwc.notSignedIn", params: {} }));
+    await expect(runUserAction("Assist", "Why?", { requestId: "auto" })).rejects.toBeTruthy();
+    const s = useStreamStore.getState();
+    expect(s.phase).toBe("idle");
+    expect(s.error).toBe("ChatGPT is not connected yet.");
+    expect(s.errorCode).toBe("siwc.notSignedIn");
+    // The next request starts clean.
+    await runUserAction("Assist");
+    expect(useStreamStore.getState().error).toBeNull();
+    expect(useStreamStore.getState().errorCode).toBeNull();
+  });
+
+  it("refused because another answer is running, or stopped: not an error on screen", async () => {
+    generateAssist.mockRejectedValueOnce({ code: "ai.generationRunning", params: {}, message: "busy" });
+    await expect(runUserAction("Assist")).rejects.toBeTruthy();
+    expect(useStreamStore.getState().error).toBeNull();
+
+    // An automatic answer stopped while still on its way: its pending state is cleared first, then the call fails.
+    generateAssist.mockImplementationOnce(async (_m: unknown, _q: unknown, opts: unknown) => {
+      useStreamStore.getState().clearPending((opts as { requestId: string }).requestId);
+      throw new Error("stopped");
+    });
+    await expect(runUserAction("Assist", "Why?", { requestId: "stopped" })).rejects.toThrow("stopped");
+    expect(useStreamStore.getState().error).toBeNull();
+  });
   it("sends the picked lines by id and remembers what the answer is about", async () => {
     const about = { segmentIds: ["a", "b"], count: 2 };
     await runUserAction("Assist", undefined, { about });

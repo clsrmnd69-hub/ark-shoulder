@@ -19,7 +19,7 @@ export function bumpTextSize(delta: number): void {
   const s = useConfigStore.getState();
   s.setTranscriptFontSize(clamp((s.transcriptFontSize ?? 13) + delta, TEXT_LIMITS.transcript.min, TEXT_LIMITS.transcript.max));
   s.setTranslationFontSize(clamp((s.translationFontSize ?? 12) + delta, TEXT_LIMITS.translation.min, TEXT_LIMITS.translation.max));
-  s.setAiResponseFontSize(clamp((s.aiResponseFontSize ?? 12) + delta, TEXT_LIMITS.answers.min, TEXT_LIMITS.answers.max));
+  s.setAiResponseFontSize(clamp((s.aiResponseFontSize ?? 15) + delta, TEXT_LIMITS.answers.min, TEXT_LIMITS.answers.max));
 }
 
 /**
@@ -33,7 +33,7 @@ export function AppearancePanel({ onClose }: { onClose: () => void }) {
   const translationFontSize = useConfigStore((s) => s.translationFontSize ?? 12);
   const transcriptTextColor = useConfigStore((s) => s.transcriptTextColor ?? "#e4e4e7");
   const translationTextColor = useConfigStore((s) => s.translationTextColor ?? "#fbbf24");
-  const aiResponseFontSize = useConfigStore((s) => s.aiResponseFontSize ?? 12);
+  const aiResponseFontSize = useConfigStore((s) => s.aiResponseFontSize ?? 15);
   const aiResponseTextColor = useConfigStore((s) => s.aiResponseTextColor ?? "#d4d4d8");
   const aiResponseLineHeight = useConfigStore((s) => s.aiResponseLineHeight ?? 1.6);
   const aiResponseHPad = useConfigStore((s) => s.aiResponseHPad ?? 0);

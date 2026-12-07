@@ -291,6 +291,16 @@
       "reason": "Sample data for the layout sweep, a development tool that ships no UI text."
     },
     {
+      "file": "dev/",
+      "kind": "constant",
+      "reason": "Sample answers the review stub plays as a live answer, a development tool that ships no UI text."
+    },
+    {
+      "file": "dev/",
+      "kind": "field message",
+      "reason": "Fallback texts of the sample backend errors the review stub raises; the window shows them from the catalog by code."
+    },
+    {
       "file": "stores/liveNotesStore.ts",
       "kind": "label",
       "match": "Delete",

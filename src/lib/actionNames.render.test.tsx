@@ -2,7 +2,7 @@
 // which marks every catalog string), while a name the user typed is shown untouched. The meeting
 // window and Settings show a built-in's longer meeting-window name ("What to say"); past answers keep
 // the short catalog name.
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@tauri-apps/plugin-store", () => ({
@@ -25,7 +25,7 @@ vi.mock("./ipc", async (importOriginal) => ({
 import { pseudoize, setLanguage } from "../i18n";
 import { ModeButtons } from "../overlay/ModeButtons";
 import { SelectionBar } from "../overlay/SelectionBar";
-import { ResponseProgress } from "../overlay/ResponseProgress";
+import { AIResponsePanel } from "../overlay/AIResponsePanel";
 import { AIActionsSettings } from "../settings/AIActionsSettings";
 import { useAIActionsStore } from "../stores/aiActionsStore";
 import { useStreamStore } from "../stores/streamStore";
@@ -53,30 +53,37 @@ afterEach(async () => {
 });
 
 const names = (container: HTMLElement) => Array.from(container.querySelectorAll("button span")).map((s) => s.textContent);
+/** The names in the assistant's "More actions" menu (opened for it). */
+function menuNames(): string[] {
+  if (!screen.queryByRole("menu")) fireEvent.click(screen.getByRole("button", { name: new RegExp(`^(More actions|${pseudoize("More actions").replace(/[[\]]/g, "\\$&")})`) }));
+  return Array.from(screen.getByRole("menu").querySelectorAll('[role^="menuitem"]')).map((i) => i.textContent ?? "");
+}
+const has = (shown: string[], name: string) => shown.some((s) => s.startsWith(name));
 
-describe("the assistant's action buttons", () => {
+describe("the assistant's actions (More actions)", () => {
   it("read in plain English", () => {
-    const { container } = render(<ModeButtons />);
-    expect(names(container)).toEqual(
-      expect.arrayContaining(["Suggestion", "What to say", "Shorten the answer", "Questions to ask", "Wrap up", "Type a question", "Mine"]),
-    );
+    render(<ModeButtons />);
+    const shown = menuNames();
+    for (const name of ["Suggestion", "What to say", "Shorten the answer", "Questions to ask", "Wrap up", "Type a question", "Mine"]) {
+      expect(has(shown, name), name).toBe(true);
+    }
   });
 
   it("show the built-in names from the catalog and a renamed or custom one as typed", async () => {
     await setLanguage("en-XA");
-    const { container } = render(<ModeButtons />);
-    const shown = names(container);
-    for (const name of ["Suggestion", "What to say", "Shorten the answer", "Questions to ask", "Type a question"]) expect(shown).toContain(pseudoize(name));
-    expect(shown).toContain("Wrap up");
-    expect(shown).toContain("Mine");
-    expect(shown).not.toContain("What to say");
+    render(<ModeButtons />);
+    const shown = menuNames();
+    for (const name of ["Suggestion", "What to say", "Shorten the answer", "Questions to ask", "Type a question"]) expect(has(shown, pseudoize(name)), name).toBe(true);
+    expect(has(shown, "Wrap up")).toBe(true);
+    expect(has(shown, "Mine")).toBe(true);
+    expect(has(shown, "What to say")).toBe(false);
   });
 
-  it("follow a change of language while they are on screen", async () => {
-    const { container } = render(<ModeButtons />);
-    expect(names(container)).toContain("What to say");
+  it("the main button follows a change of language while it is on screen", async () => {
+    render(<ModeButtons />);
+    expect(screen.getByRole("button", { name: "Suggest the answer" })).toBeTruthy();
     await act(() => setLanguage("en-XA"));
-    expect(names(container)).toContain(pseudoize("What to say"));
+    expect(screen.getByRole("button", { name: pseudoize("Suggest the answer") })).toBeTruthy();
   });
 });
 
@@ -89,17 +96,17 @@ describe("the transcript's selection bar", () => {
   });
 });
 
-describe("the progress line of a running answer", () => {
-  it("names a built-in from the catalog and a renamed one as typed", async () => {
+describe("the heading of an answer that is about no question", () => {
+  it("says what a built-in does from the catalog, and keeps a renamed one as typed", async () => {
     await setLanguage("en-XA");
     useStreamStore.getState().setPending("WhatToSay", "r1");
-    const first = render(<ResponseProgress />);
-    expect(screen.getByText(pseudoize("Say"))).toBeTruthy();
+    const first = render(<AIResponsePanel />);
+    expect(screen.getByTestId("answer-heading").textContent).toBe(pseudoize("What you can say now"));
     first.unmount();
     useStreamStore.getState().resetForMeeting();
     useStreamStore.getState().setPending("Recap", "r2");
-    render(<ResponseProgress />);
-    expect(screen.getByText("Wrap up")).toBeTruthy();
+    render(<AIResponsePanel />);
+    expect(screen.getByTestId("answer-heading").textContent).toBe("Wrap up");
   });
 });
 
