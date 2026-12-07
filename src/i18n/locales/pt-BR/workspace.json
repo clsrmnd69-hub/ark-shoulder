@@ -186,7 +186,13 @@
     "showAll": "Mostrar todos os {{n}}",
     "search": "Pesquisar {{noun}}",
     "noMatch": "Nada corresponde.",
-    "all": "Lista completa: {{noun}}"
+    "all": "Lista completa: {{noun}}",
+    "subtitle": {
+      "library": "Documentos e anotações que a IA pode usar. Ficam no PC: só a parte necessária vai para a IA.",
+      "instructions": "Como a IA deve responder.",
+      "talkingPoints": "Coisas para dizer na reunião.",
+      "memory": "O que a IA lembra sobre você e seu trabalho."
+    }
   },
   "kind": {
     "document": "Documento",
@@ -209,7 +215,6 @@
     "indexedFiles_other": "Indexado · {{count}} arquivos",
     "indexed": "Indexado",
     "ready": "Pronto",
-    "readyTokens": "Pronto, {{tokens}} tokens",
     "folderRemoved": "Uma pasta que foi removida",
     "toolRemoved": "Uma ferramenta que foi removida",
     "documentRemoved": "Um documento que foi removido"
@@ -389,7 +394,9 @@
     "keptOutOfAi": "Esta reunião ficará fora da IA",
     "allowedForAi": "A IA pode usar esta reunião novamente",
     "summaryStarted": "Escrevendo o resumo. Ele é salvo com a reunião.",
-    "summaryFailed": "Não foi possível escrever o resumo: {{error}}"
+    "summaryFailed": "Não foi possível escrever o resumo: {{error}}",
+    "addRecordingShort": "Gravação",
+    "showFilter": "Mostrar: {{filter}}"
   },
   "chip": {
     "noticeHome": "As respostas passam a usar {{name}} a partir de agora. O que já foi dito fica nesta chamada.",
@@ -523,7 +530,10 @@
     "noMeetings": "Ainda não há reuniões. Cada uma que você fizer aqui vira uma barra.",
     "unavailable": "Os espaços de trabalho não estão disponíveis no momento. Tudo está em Geral, e o ARK Shoulder funciona como antes.",
     "startHint": "{{mode}}, {{scenario}}",
-    "customScenario": "cenário personalizado"
+    "customScenario": "cenário personalizado",
+    "startBefore": "Abra primeiro o Zoom, Teams, Meet ou WhatsApp e depois clique aqui.",
+    "orPress": "ou pressione {{shortcut}}",
+    "lastUsed": "Usa suas últimas escolhas: {{hint}}"
   },
   "store": {
     "setupFailed": "Não foi possível configurar os espaços de trabalho."

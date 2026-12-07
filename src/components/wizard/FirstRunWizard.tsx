@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useConfigStore } from "../../stores/configStore";
 import { useMeetingStore } from "../../stores/meetingStore";
 import { WelcomeStep } from "./WelcomeStep";
@@ -6,7 +6,8 @@ import { AudioSetupStep } from "./AudioSetupStep";
 import { STTSetupStep } from "./STTSetupStep";
 import { LLMSetupStep } from "./LLMSetupStep";
 import { ReadyStep } from "./ReadyStep";
-import { ChevronLeft, ChevronRight, SkipForward } from "lucide-react";
+import { useLocalModel } from "./LocalSpeechCard";
+import { ChevronLeft, ChevronRight, Download, SkipForward } from "lucide-react";
 import { useT } from "../../i18n";
 import { Tooltip } from "../../ui";
 
@@ -29,6 +30,12 @@ export function FirstRunWizard() {
   const setSettingsOpen = useMeetingStore((s) => s.setSettingsOpen);
 
   const [currentStep, setCurrentStep] = useState(0);
+  const localModel = useLocalModel();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // A new step starts at its top (the last step was opening already scrolled to the middle).
+  useEffect(() => {
+    scrollRef.current?.scrollTo?.({ top: 0 });
+  }, [currentStep]);
   const [detectionComplete, setDetectionComplete] = useState(false);
   const [slideDirection, setSlideDirection] = useState<"left" | "right">("right");
   const [isAnimating, setIsAnimating] = useState(false);
@@ -113,6 +120,14 @@ export function FirstRunWizard() {
     }, 100);
   }, [setFirstRunCompleted, setSettingsOpen]);
 
+  // On the speech step, while the model is not on this PC, the main action downloads it and moves on
+  // (the download keeps going in the background; Start waits for it on the last step).
+  const downloadAndNext = currentStep === STT_STEP && localModel.needsDownload;
+  const onNext = () => {
+    if (downloadAndNext) localModel.start();
+    handleNext();
+  };
+
   // Can proceed from step 0 only after detection is complete
   const canNext =
     currentStep === 0 ? detectionComplete : currentStep < STEP_COUNT - 1;
@@ -125,7 +140,7 @@ export function FirstRunWizard() {
           <span className="text-base font-bold tracking-tight text-foreground">
             ARK Shoulder
           </span>
-          <span className="text-sm text-muted-foreground/60 font-medium">
+          <span className="text-sm text-muted-foreground font-medium">
             {t("chrome.setup")}
           </span>
         </div>
@@ -154,7 +169,7 @@ export function FirstRunWizard() {
                         ? "h-2.5 w-8 bg-primary shadow-sm shadow-primary/30"
                         : i < currentStep
                           ? "h-2.5 w-2.5 bg-primary/50"
-                          : "h-2.5 w-2.5 bg-border/40"
+                          : "h-2.5 w-2.5 bg-[hsl(var(--control-edge))]"
                     }`}
                   />
                 </button>
@@ -164,13 +179,13 @@ export function FirstRunWizard() {
         </div>
 
         {/* Step label */}
-        <span className="text-xs font-medium text-muted-foreground/70">
+        <span className="text-sm font-medium text-muted-foreground">
           {t("chrome.stepOf", { current: currentStep + 1, total: STEP_COUNT })}
         </span>
       </header>
 
       {/* Step content area */}
-      <div className="flex-1 overflow-y-auto">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto">
         <div className="mx-auto max-w-2xl px-8 py-10">
           <div
             className={`transition-all duration-300 ease-out ${
@@ -209,7 +224,7 @@ export function FirstRunWizard() {
       {/* Footer navigation */}
       <footer className="flex items-center justify-between border-t border-border/20 px-8 py-4">
         <div>
-          {currentStep > 0 && currentStep < STEP_COUNT - 1 && (
+          {currentStep > 0 && (
             <Tooltip content={t("chrome.backHelp")}>
               <button
                 type="button"
@@ -240,14 +255,15 @@ export function FirstRunWizard() {
 
           {/* Next button — not shown on last step (it has its own actions) */}
           {currentStep < STEP_COUNT - 1 && (
-            <Tooltip content={t("chrome.nextHelp")}>
+            <Tooltip content={downloadAndNext ? t("chrome.downloadNextHelp") : t("chrome.nextHelp")}>
               <button
                 type="button"
-                onClick={handleNext}
+                onClick={onNext}
                 disabled={!canNext}
                 className="ui-focus inline-flex items-center gap-1.5 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-sm outline-none transition-all hover:bg-primary/90 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {t("chrome.next")}
+                {downloadAndNext && <Download className="h-4 w-4" aria-hidden="true" />}
+                {downloadAndNext ? t("chrome.downloadNext") : t("chrome.next")}
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </Tooltip>

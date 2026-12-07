@@ -9,21 +9,14 @@
     "history": "Historial ·",
     "emptyHint": "Pulsa <k>{{key}}</k> para obtener ayuda de la IA",
     "typeset": {
-      "title": "Texto de IA",
+      "title": "Respuestas del asistente",
       "smaller": "Texto de IA más pequeño",
       "larger": "Texto de IA más grande",
       "color": "Color del texto de IA",
-      "lineHeightShort": "IL",
       "lineHeightLess": "Reducir el interlineado",
       "lineHeightMore": "Aumentar el interlineado",
       "marginLess": "Reducir el margen",
-      "marginMore": "Aumentar el margen",
-      "alignLeft": "Alinear a la izquierda",
-      "alignCenter": "Centrar",
-      "alignRight": "Alinear a la derecha",
-      "alignLeftShort": "I",
-      "alignCenterShort": "C",
-      "alignRightShort": "D"
+      "marginMore": "Aumentar el margen"
     },
     "firstWords": "primeras palabras {{time}}",
     "showLines": "Mostrar estas líneas en la transcripción",
@@ -58,7 +51,7 @@
   },
   "contextScope": {
     "option": {
-      "default": "Predeterminado de la acción",
+      "default": "Automática: cada botón elige su parte",
       "since_last_any": "Desde la última respuesta",
       "since_last_same": "Desde la última vez de la misma acción",
       "all": "Toda la reunión",
@@ -85,7 +78,8 @@
     "keep": "Mantener para las próximas acciones",
     "help": {
       "chip": "Elige cuánto de la reunión miran las próximas respuestas. De forma predeterminada, cada acción usa su propia ventana."
-    }
+    },
+    "chipDefault": "Parte de la reunión: automática"
   },
   "dock": {
     "group": "Paneles de la reunión",
@@ -230,14 +224,22 @@
     "help": {
       "Assist": "Responde a la última pregunta o tema, usando la transcripción reciente y tus documentos.",
       "WhatToSay": "Escribe lo que podrías decir a continuación, con tu propia voz, listo para leerlo en voz alta.",
-      "Shorten": "Condensa la respuesta en algo que puedas decir en menos de 30 segundos.",
-      "FollowUp": "Sugiere dos o tres preguntas de seguimiento que podrías hacer a las demás personas.",
+      "Shorten": "Acorta la última respuesta a algo que puedas decir en menos de 30 segundos.",
+      "FollowUp": "Propone dos o tres preguntas que podrías hacer a los demás.",
       "Recap": "Resume la reunión hasta ahora: temas, decisiones y tareas.",
-      "AskQuestion": "Abre un cuadro donde escribes tu propia pregunta. También puedes pegar o adjuntar una captura de pantalla.",
+      "AskQuestion": "Abre un cuadro donde escribes tu propia pregunta al asistente. También puedes pegar o adjuntar una captura de pantalla.",
       "custom": "Ejecuta tu propia acción sobre la reunión hasta ahora.",
       "stop": "Haz clic de nuevo para detener esta respuesta.",
       "send": "Envía tu pregunta, y las capturas de pantalla adjuntas, a la IA. Pulsa Enter para enviar.",
       "close": "Cierra el cuadro de pregunta sin enviar. Pulsa Esc."
+    },
+    "label": {
+      "Assist": "Sugerencia",
+      "WhatToSay": "Qué decir",
+      "Shorten": "Acortar la respuesta",
+      "FollowUp": "Preguntas para hacer",
+      "Recap": "Resumen hasta ahora",
+      "AskQuestion": "Escribir una pregunta"
     }
   },
   "focusTooltip": {
@@ -258,59 +260,44 @@
   },
   "header": {
     "recording": "Grabación en curso",
-    "rec": "REC",
-    "online": "EN LÍNEA",
-    "inPerson": "PRESENCIAL",
-    "withKey": "{{name}} ({{key}})",
+    "rec": "Grabando",
+    "online": "Reunión en línea",
+    "inPerson": "Reunión presencial",
     "muteYou": "Silenciar micrófono (Tú)",
     "unmuteYou": "Activar sonido del micrófono (Tú)",
     "muteThem": "Silenciar a la otra parte",
     "unmuteThem": "Activar sonido de la otra parte",
-    "more": "Más opciones de vista",
-    "stats": "Estadísticas de hablantes",
-    "bookmarks": "Marcadores",
-    "callLog": "Registro de llamadas de IA",
-    "devLog": "Registro de desarrollo",
+    "more": "Más",
     "menu": {
       "stats": "Estadísticas de hablantes",
-      "bookmarks": "Marcadores",
-      "callLog": "Registro de llamadas de IA",
-      "devLog": "Registro de desarrollo",
-      "transparency": "Transparencia: {{percent}} % (cambiar)"
-    },
-    "stealth": {
-      "hiddenName": "Oculto al compartir pantalla",
-      "visibleName": "Visible al compartir pantalla",
-      "hiddenAria": "Oculto al compartir pantalla. Haz clic para mostrar ({{shortcut}})",
-      "visibleAria": "Visible al compartir pantalla. Haz clic para ocultar ({{shortcut}})"
-    },
-    "transparency": {
-      "name": "Transparencia: {{percent}} %",
-      "aria": "Transparencia: {{percent}} % (haz clic para cambiar)"
+      "bookmarks": "Marcadores guardados",
+      "callLog": "Solicitudes enviadas a la IA",
+      "devLog": "Registro técnico (para soporte)",
+      "transparency": "Transparencia: {{percent}} % (cambiar)",
+      "layout": "Disposición de los paneles…",
+      "appearance": "Aspecto del texto…",
+      "stealth": "Ocultar al compartir pantalla"
     },
     "settings": "Configuración",
     "minimize": {
       "dashboard": "Minimizar al panel",
       "tray": "Ocultar en la bandeja",
-      "menuBar": "Ocultar en la barra de menús",
-      "aria": "{{name}} ({{shortcut}} lo recupera)"
+      "menuBar": "Ocultar en la barra de menús"
     },
-    "translate": "Traducir",
-    "toggleTranslate": "Activar o desactivar la traducción automática",
-    "inline": "Integrada",
-    "hover": "Al pasar el cursor",
-    "translateAll": "Traducir todo",
+    "translate": "Traducir las frases nuevas",
+    "inline": "Mostrar debajo de cada frase",
+    "hover": "Mostrar al pasar el ratón",
+    "translateAll": "Traducir también las frases anteriores",
     "translating": "Traduciendo…",
-    "translateAllAria": "Traducir todos los segmentos anteriores de la transcripción",
     "endMeeting": "Finalizar reunión",
-    "end": "Finalizar",
+    "end": "Finalizar y guardar",
     "help": {
       "muteYou": "Deja de transcribir tu micrófono. Púlsalo de nuevo para volver a activarlo.",
       "unmuteYou": "Vuelve a transcribir tu micrófono.",
       "muteThem": "Deja de transcribir el audio de la otra parte. Púlsalo de nuevo para volver a activarlo.",
       "unmuteThem": "Vuelve a transcribir el audio de la otra parte.",
       "focus": "Recorre tres vistas: ambos paneles uno junto a otro, solo el panel de IA y solo la transcripción.",
-      "more": "Abre las demás opciones de vista: estadísticas de hablantes, marcadores, registro de llamadas de IA, registro de desarrollo y transparencia.",
+      "more": "Las demás funciones, cada una con su nombre: disposición de los paneles, aspecto del texto, estadísticas, marcadores guardados, solicitudes a la IA, ocultar al compartir pantalla, transparencia, ajustes.",
       "stats": "Muestra cuánto ha hablado cada persona en esta reunión.",
       "bookmarks": "Muestra las líneas que marcaste. Pulsa B para marcar la última línea.",
       "callLog": "Muestra cada solicitud enviada a la IA, con su duración y tamaño.",
@@ -321,12 +308,34 @@
       "settings": "Abre Configuración. Tu reunión sigue en marcha y vuelves a ella después.",
       "minimize": "Aparta esta ventana sin finalizar la reunión.",
       "minimizeStealth": "Oculta esta ventana sin mostrar el panel, así que no aparece nada en una pantalla compartida. La reunión sigue en marcha.",
-      "translate": "Traduce las líneas nuevas de la transcripción según llegan. Elige Integrada o Al pasar el cursor para decidir dónde las lees.",
+      "translate": "Elige si se traduce la transcripción, dónde se muestra la traducción y si se traducen también las frases anteriores.",
       "inline": "Muestra cada traducción bajo su línea.",
       "hover": "Muestra una traducción cuando apuntas a su línea.",
       "translateAll": "Traduce todas las líneas anteriores de esta reunión, no solo las nuevas.",
-      "end": "Detiene la transcripción y la grabación, y guarda esta reunión en tu lista de reuniones."
-    }
+      "end": "Detiene la transcripción y la grabación, y guarda esta reunión en tu lista de reuniones.",
+      "recording": "El audio también se graba y se guarda con la reunión.",
+      "listening": "ARK Shoulder oye la reunión y la transcribe. Para parar, apaga el micrófono y el audio de los demás, o pulsa Finalizar y guardar.",
+      "notListening": "El micrófono y el audio de los demás están apagados: no se transcribe nada. Enciende uno para seguir.",
+      "bookmark": "Marca este momento de la reunión para que lo encuentres después en Marcadores guardados.",
+      "translateNew": "Traduce las frases nuevas de la transcripción a medida que llegan.",
+      "textSize": "Cambia a la vez el tamaño de la transcripción, la traducción y las respuestas. Más ajustes en Más, Aspecto del texto.",
+      "appearance": "Tamaño, color, interlineado y alineación de los textos de esta ventana."
+    },
+    "listening": "Escuchando",
+    "notListening": "No estoy escuchando",
+    "scenario": "Tipo: {{name}}",
+    "mic": "Micrófono",
+    "micOff": "Micrófono apagado",
+    "them": "Audio de los demás",
+    "themOff": "Audio de los demás apagado",
+    "bookmark": "Marcador",
+    "bookmarkAria": "Añadir un marcador ahora",
+    "translationMenu": "Traducción",
+    "translationOn": "Traducción: {{language}}",
+    "translationOff": "Traducción: apagada",
+    "textSize": "Tamaño del texto",
+    "textSmaller": "Texto más pequeño",
+    "textLarger": "Texto más grande"
   },
   "toasts": {
     "meetingEnded": "Reunión finalizada",
@@ -355,11 +364,11 @@
     "region": "Preguntas detectadas",
     "cardAnswered": "Pregunta: {{text}}. Respondida",
     "cardAssist": "Pregunta: {{text}}. Haz clic para recibir ayuda",
-    "listening": "Escuchando preguntas de la otra parte",
+    "listening": "Escuchando: las preguntas que te hagan aparecen aquí",
     "alreadyAnswered": "Ya respondida",
     "getAssistance": "Obtener ayuda de la IA para esta pregunta",
     "answered": "Respondida",
-    "assist": "Ayudar",
+    "assist": "Sugiéreme la respuesta",
     "dismiss": "Descartar pregunta",
     "askedBy": "{{name}} preguntó",
     "askerTitle": "Quién preguntó",
@@ -369,7 +378,9 @@
       "assist": "Responde a esta pregunta usando la transcripción reciente. Hacer clic en la pregunta hace lo mismo.",
       "dismiss": "Quita esta pregunta de la lista. No detiene una respuesta que ya está en curso.",
       "asker": "La persona que hizo esta pregunta. El nombre sigue al hablante: si lo renombras en la transcripción, cambia aquí también. ARK Shoulder también le dice a la IA quién preguntó, para que la respuesta se adapte a esa persona."
-    }
+    },
+    "listeningLecture": "Escuchando la clase: las preguntas aparecen aquí",
+    "previous": "Preguntas anteriores"
   },
   "responseFormat": {
     "seconds": "{{value}} s",
@@ -497,17 +508,32 @@
     "matches_many": "{{count}} de coincidencias",
     "matches_other": "{{count}} coincidencias",
     "clearSearch": "Borrar búsqueda",
-    "text": "Texto",
     "smallerText": "Texto de la transcripción más pequeño",
     "largerText": "Texto de la transcripción más grande",
     "textColor": "Color del texto",
-    "translation": "Traducción",
     "smallerTranslation": "Texto de la traducción más pequeño",
     "largerTranslation": "Texto de la traducción más grande",
     "translationColor": "Color de la traducción",
     "scrollLatest": "Ir a lo más reciente",
     "muted": "Silenciado",
     "level": "Nivel de audio: {{who}}",
-    "levels": "Niveles de audio"
+    "levels": "Niveles de audio",
+    "levelHelp": "Nivel de voz: {{who}}. La barra se mueve cuando alguien habla."
+  },
+  "appearance": {
+    "title": "Aspecto del texto",
+    "close": "Cerrar",
+    "transcript": "Transcripción",
+    "translation": "Traducción",
+    "size": "Tamaño",
+    "color": "Color",
+    "lineHeight": "Interlineado",
+    "margin": "Márgenes laterales",
+    "align": "Alineación",
+    "alignOption": {
+      "left": "Izquierda",
+      "center": "Centro",
+      "right": "Derecha"
+    }
   }
 }

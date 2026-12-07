@@ -24,6 +24,12 @@ import { useWorkspaceStore } from "../stores/workspaceStore";
 import { useMeetingStore } from "../stores/meetingStore";
 import type { WorkspaceSummary } from "../lib/types";
 
+import { setShowAdvanced } from "./AdvancedSection";
+
+// The controls these tests reach are in the Advanced sections: open them all.
+beforeEach(() => setShowAdvanced(true));
+afterEach(() => setShowAdvanced(false));
+
 const usage = (over: Partial<VocabularyUsage> = {}): VocabularyUsage => ({
   total: 0,
   deepgram: 0,
@@ -45,7 +51,7 @@ function backend(initial: Record<string, string[]> = {}) {
   return lists;
 }
 
-const addBox = () => screen.getByRole("textbox", { name: "Add a term" });
+const addBox = () => screen.getByRole("textbox", { name: "Add a word or a name" });
 
 /** A saved setup with the two engines given (the store starts with none). */
 const setup = (youProvider: STTProviderType, themProvider: STTProviderType, mode: "online" | "in_person" = "online"): MeetingAudioConfig => ({
@@ -72,16 +78,16 @@ describe("VocabularySettings", () => {
   it("does not repeat the page heading", async () => {
     backend();
     render(<VocabularySettings />);
-    await screen.findByText(/No terms yet/);
+    await screen.findByText(/No words yet/);
     expect(screen.queryByRole("heading", { name: "Vocabulary" })).toBeNull();
   });
 
   it("opens empty for an install that never had a vocabulary", async () => {
     backend();
     render(<VocabularySettings />);
-    expect(await screen.findByText(/No terms yet/)).toBeInTheDocument();
-    expect(screen.getByText("0 terms")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Export CSV" })).toBeDisabled();
+    expect(await screen.findByText(/No words yet/)).toBeInTheDocument();
+    expect(screen.getByText("0 words")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save the list to a file" })).toBeDisabled();
   });
 
   it("opens empty, with a message, when the backend cannot read it", async () => {
@@ -89,7 +95,7 @@ describe("VocabularySettings", () => {
     ipc.usage.mockRejectedValue(new Error("no"));
     render(<VocabularySettings />);
     expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't read your vocabulary");
-    expect(screen.getByText(/No terms yet/)).toBeInTheDocument();
+    expect(screen.getByText(/No words yet/)).toBeInTheDocument();
   });
 
   it("adds a term with Enter, clears the box, and saves the whole list", async () => {
@@ -101,7 +107,7 @@ describe("VocabularySettings", () => {
     await waitFor(() => expect(ipc.set).toHaveBeenCalledWith(["ARK Shoulder", "Acme Corp"], null));
     expect(lists[""]).toEqual(["ARK Shoulder", "Acme Corp"]);
     expect(addBox()).toHaveValue("");
-    expect(within(screen.getByRole("list", { name: "Terms" })).getAllByRole("listitem")).toHaveLength(2);
+    expect(within(screen.getByRole("list", { name: "Words" })).getAllByRole("listitem")).toHaveLength(2);
     expect(screen.getByRole("status")).toHaveTextContent("Added 1 term");
   });
 
@@ -119,7 +125,7 @@ describe("VocabularySettings", () => {
     const user = userEvent.setup();
     backend();
     render(<VocabularySettings />);
-    await screen.findByText(/No terms yet/);
+    await screen.findByText(/No words yet/);
     await user.click(addBox());
     await user.paste("x".repeat(101));
     await user.keyboard("{Enter}");
@@ -131,7 +137,7 @@ describe("VocabularySettings", () => {
     const user = userEvent.setup();
     backend();
     render(<VocabularySettings />);
-    await screen.findByText(/No terms yet/);
+    await screen.findByText(/No words yet/);
     await user.click(addBox());
     await user.paste("Alpha\nBeta\r\nalpha\n\nGamma");
     await waitFor(() => expect(ipc.set).toHaveBeenCalledWith(["Alpha", "Beta", "Gamma"], null));
@@ -153,10 +159,10 @@ describe("VocabularySettings", () => {
     backend({ "": ["ARK Shoulder", "Zoom"] });
     render(<VocabularySettings />);
     await screen.findByText("ARK Shoulder");
-    await user.click(screen.getByRole("button", { name: "Remove all" }));
+    await user.click(screen.getByRole("button", { name: "Delete all" }));
     expect(ipc.set).not.toHaveBeenCalled();
     const dialog = await screen.findByRole("alertdialog");
-    await user.click(within(dialog).getByRole("button", { name: "Remove all" }));
+    await user.click(within(dialog).getByRole("button", { name: "Delete all" }));
     await waitFor(() => expect(ipc.set).toHaveBeenCalledWith([], null));
   });
 
@@ -166,7 +172,7 @@ describe("VocabularySettings", () => {
     render(<VocabularySettings />);
     await screen.findByText("Zoom");
     const csv = "﻿term\r\nARK Shoulder\r\n\"Acme, Inc.\"\r\nzoom\r\n\"\"\r\n";
-    await user.upload(screen.getByLabelText("Choose a CSV file to import"), new File([csv], "terms.csv", { type: "text/csv" }));
+    await user.upload(screen.getByLabelText("Choose the file with the list"), new File([csv], "terms.csv", { type: "text/csv" }));
     const preview = await screen.findByRole("group", { name: "Import preview" });
     expect(within(preview).getByText("terms.csv")).toBeInTheDocument();
     expect(preview).toHaveTextContent("2 to add");
@@ -182,8 +188,8 @@ describe("VocabularySettings", () => {
     const user = userEvent.setup();
     backend();
     render(<VocabularySettings />);
-    await screen.findByText(/No terms yet/);
-    await user.upload(screen.getByLabelText("Choose a CSV file to import"), new File(["ARK Shoulder"], "t.csv", { type: "text/csv" }));
+    await screen.findByText(/No words yet/);
+    await user.upload(screen.getByLabelText("Choose the file with the list"), new File(["ARK Shoulder"], "t.csv", { type: "text/csv" }));
     const preview = await screen.findByRole("group", { name: "Import preview" });
     await user.click(within(preview).getByRole("button", { name: "Cancel" }));
     expect(ipc.set).not.toHaveBeenCalled();
@@ -237,10 +243,8 @@ describe("VocabularySettings", () => {
     expect(used).toHaveTextContent("Parakeet can't use a word list.");
     expect(within(used).getByText("You")).toBeInTheDocument();
     expect(within(used).getByText("Them")).toBeInTheDocument();
-    // The full table is below the card, in a fold that starts closed.
+    // The full table is below the card, in Advanced with it.
     const table = screen.getByTestId("vocabulary-providers");
-    expect(table.tagName).toBe("DETAILS");
-    expect(table).not.toHaveAttribute("open");
     expect(used.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
@@ -297,7 +301,7 @@ describe("VocabularySettings", () => {
     backend();
     useConfigStore.setState({ vocabularyOverflow: [] });
     render(<VocabularySettings />);
-    await screen.findByText(/No terms yet/);
+    await screen.findByText(/No words yet/);
     expect(screen.queryByTestId("vocabulary-overflow")).toBeNull();
   });
 
@@ -307,7 +311,7 @@ describe("VocabularySettings", () => {
     useConfigStore.setState({ vocabularyOverflow: ["Alpha"] });
     const { container } = render(<VocabularySettings />);
     await screen.findByText("ARK Shoulder");
-    await user.upload(screen.getByLabelText("Choose a CSV file to import"), new File(["Zed"], "t.csv", { type: "text/csv" }));
+    await user.upload(screen.getByLabelText("Choose the file with the list"), new File(["Zed"], "t.csv", { type: "text/csv" }));
     await screen.findByRole("group", { name: "Import preview" });
     expectHelpOnEveryControl(container);
   });

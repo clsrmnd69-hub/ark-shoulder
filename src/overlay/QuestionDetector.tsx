@@ -7,6 +7,7 @@ import {
   isRefused, answerRunning, autoAnswerRunning, decideTurnStep, inTurn, logAutoAnswer, runYourAction, sameQuestion,
   stopAutoAnswer,
 } from "../lib/autoAnswer";
+import { useMeetingStore } from "../stores/meetingStore";
 import { useTranscriptStore } from "../stores/transcriptStore";
 import { useAIActionsStore } from "../stores/aiActionsStore";
 import { useQuestionStore } from "../stores/questionStore";
@@ -146,7 +147,7 @@ export function QuestionPanel() {
   const questionDetection = useAIActionsStore((s) => s.configs.globalDefaults.questionDetection);
   if (!questionDetection) return null;
   return (
-    <div className="shrink-0 rounded-xl border border-info/10 bg-info/5 px-4 py-3">
+    <div className="shrink-0 rounded-xl border border-border/30 bg-white/[0.03] px-4 py-3">
       <QuestionDetector />
     </div>
   );
@@ -154,6 +155,7 @@ export function QuestionPanel() {
 
 export function QuestionDetector() {
   const t = useT("overlay");
+  const aiScenario = useMeetingStore((s) => s.aiScenario);
   const questions = useQuestionStore((s) => s.questions);
   const addQuestion = useQuestionStore((s) => s.addQuestion);
   const justMountedRef = useRef(true);
@@ -276,7 +278,7 @@ export function QuestionDetector() {
       <div
         ref={cardRef}
         className={`group flex items-start gap-3 rounded-lg transition-all duration-200 ${narrow ? "flex-wrap" : ""} ${
-          latest ? "cursor-pointer hover:bg-info/10 question-card-enter" : ""
+          latest ? "cursor-pointer hover:bg-white/5 question-card-enter" : ""
         }`}
         onClick={() => latest && handleAssist(0)}
         onKeyDown={(e) => { if (latest && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); handleAssist(0); } }}
@@ -285,9 +287,9 @@ export function QuestionDetector() {
         aria-label={latest ? t(latest.assisted ? "questions.cardAnswered" : "questions.cardAssist", { text: asked ? `${asked}: ${latest.text}` : latest.text }) : undefined}
       >
         <div className="relative mt-0.5 shrink-0" aria-hidden="true">
-          <HelpCircle className={`h-5 w-5 transition-colors ${latest ? "text-info" : "text-muted-foreground/50"}`} />
+          <HelpCircle className={`h-5 w-5 transition-colors ${latest ? "text-foreground/85" : "text-muted-foreground/70"}`} />
           {latest && !latest.assisted && (
-            <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-info animate-pulse" />
+            <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-primary animate-pulse" />
           )}
           {latest?.assisted && (
             <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3 items-center justify-center rounded-full bg-success">
@@ -305,8 +307,8 @@ export function QuestionDetector() {
               </p>
             </>
           ) : (
-            <p className="text-xs text-muted-foreground/50">
-              {t("questions.listening")}
+            <p className="text-[13px] text-muted-foreground">
+              {aiScenario === "lecture" ? t("questions.listeningLecture") : t("questions.listening")}
             </p>
           )}
         </div>
@@ -320,7 +322,7 @@ export function QuestionDetector() {
                 className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-150 cursor-pointer ${
                   latest.assisted
                     ? "bg-success/10 border border-success/20 text-success"
-                    : "bg-info/10 border border-info/20 text-info hover:bg-info/20"
+                    : "bg-primary/15 border border-primary/30 text-foreground hover:bg-primary/25"
                 }`}
               >
                 {latest.assisted ? (
@@ -346,6 +348,7 @@ export function QuestionDetector() {
       {/* Previous questions — compact list */}
       {previousQuestions.length > 0 && (
         <div className="flex flex-col gap-1">
+          <p className="px-1 text-xs font-medium text-muted-foreground">{t("questions.previous")}</p>
           {previousQuestions.map((q, idx) => {
             const realIdx = idx + 1;
             return (
@@ -377,11 +380,11 @@ export function QuestionDetector() {
                 <TruncatedText text={q.text} className={`flex-1 text-xs leading-snug transition-colors ${
  q.assisted
  ?"text-success/70 font-medium"
- :"text-muted-foreground/60 group-hover/q:text-foreground/80"
+ :"text-muted-foreground group-hover/q:text-foreground/90"
  }`} />
 
                 {!q.assisted && (
-                  <Sparkles className="h-3 w-3 shrink-0 text-info/0 group-hover/q:text-info/60 transition-colors" />
+                  <Sparkles className="h-3 w-3 shrink-0 text-primary/0 group-hover/q:text-primary/70 transition-colors" />
                 )}
                 <Tooltip content={t("questions.dismiss")}>
                   <button

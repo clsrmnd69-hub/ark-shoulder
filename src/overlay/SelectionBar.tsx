@@ -8,6 +8,7 @@ import { HelpCircle, Send, X } from "lucide-react";
 import { Tooltip } from "../ui/Tooltip";
 import { useT } from "../i18n";
 import { actionDisplayName } from "../lib/actionNames";
+import { liveActionName } from "./liveActionNames";
 import { ActionTip } from "./ActionTip";
 import { MODE_ICONS } from "./ModeButtons";
 import { useAIActionsStore } from "../stores/aiActionsStore";
@@ -48,7 +49,7 @@ export function SelectionBar({ count }: { count: number }) {
       SELECTION_MODES.flatMap((mode) => {
         const cfg = actions[mode];
         if (!cfg || !cfg.visible) return [];
-        return [{ mode, label: actionDisplayName(cfg, t), key: modeHotkey(mode as IntelligenceMode, hotkeys), Icon: MODE_ICONS[mode] }];
+        return [{ mode, label: liveActionName(cfg, t), key: modeHotkey(mode as IntelligenceMode, hotkeys), Icon: MODE_ICONS[mode] }];
       }),
     [actions, hotkeys, t],
   );

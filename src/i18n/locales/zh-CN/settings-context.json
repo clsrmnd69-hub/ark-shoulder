@@ -3,16 +3,16 @@
     "rebuild": "重建"
   },
   "strategy": {
-    "label": "上下文策略",
-    "description": "会议期间你的文档如何送到 AI 那里。",
-    "help": "本地 RAG 在此电脑上搜索你的文档，只发送最匹配的部分；Gemini 上下文缓存会把它们一次性上传到 Google。两者都不选时，ARK Shoulder 会把文档整份发送。",
+    "label": "在哪里搜索你的文档",
+    "description": "文档就是你在主屏幕添加到资料库的文件。会议中 AI 会读取有用的部分。",
+    "help": "在我的电脑上：ARK Shoulder 在这台电脑上搜索你的文档，只把与问题相关的部分发给 AI。通过 Google Gemini 在线：文档会上传到 Google 一次，由 Gemini 在那里读取。",
     "localRag": {
-      "title": "本地 RAG",
-      "description": "通过 Ollama 在本地为文档生成嵌入向量，使用语义和关键词混合搜索"
+      "title": "在我的电脑上（私密）",
+      "description": "文档留在这台电脑上。需要 Ollama。"
     },
     "geminiCache": {
-      "title": "Gemini 上下文缓存",
-      "description": "把文档一次性缓存到 Gemini，完全跳过本地嵌入"
+      "title": "通过 Google Gemini 在线（文档会发送给 Google）",
+      "description": "无需在电脑上准备。需要 Gemini 访问密钥。"
     }
   },
   "presets": {
@@ -47,7 +47,7 @@
     "connected": "Ollama 已连接",
     "models_other": "（{{count}} 个模型）",
     "disconnected": "Ollama 未连接",
-    "startOllama": "请启动 Ollama 以使用嵌入",
+    "startOllama": "请在电脑上打开 Ollama 以准备文档",
     "modelAvailable": "{{model}} 可用",
     "modelMissing": "未找到 {{model}}，请在下方拉取",
     "embeddingModel": {
@@ -130,7 +130,7 @@
     "threshold": {
       "label": "相似度阈值",
       "only": "仅语义",
-      "low": "0.0 · 包含全部",
+      "low": "0.0 · 全部",
       "high": "0.9 · 严格",
       "help": "段落要被使用所需的最低匹配分数。它只适用于“仅语义”搜索；在混合搜索中请保持较低。"
     },
@@ -138,8 +138,8 @@
       "label": "语义权重",
       "only": "仅混合",
       "readout": "语义 {{semantic}}% / 关键词 {{keyword}}%",
-      "low": "0.0 · 关键词",
-      "high": "1.0 · 语义",
+      "low": "0.0 · 词语",
+      "high": "1.0 · 含义",
       "help": "混合搜索中含义与精确词语之间的平衡。数值越高越偏重含义，越低越偏重名称和代码。"
     },
     "url": {
@@ -160,7 +160,7 @@
   },
   "meetingNote": {
     "lead": "会议期间：",
-    "body": "实时转录文本以滚动上下文窗口的方式发送（在“设置 → AI 操作”中配置），不会存入 RAG 索引。RAG 会从你预先建立索引的文档中检索最相关的前 {{count}} 个片段。两者会一起注入 LLM 提示词。"
+    "body": "实时转录文本以滚动上下文窗口的方式发送（在“设置 → 建议”中配置），不会存入 RAG 索引。RAG 会从你预先建立索引的文档中检索最相关的前 {{count}} 个片段。两者会一起注入 LLM 提示词。"
   },
   "gemini": {
     "title": "Gemini 上下文缓存",

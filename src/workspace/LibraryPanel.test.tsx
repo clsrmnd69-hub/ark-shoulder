@@ -46,7 +46,7 @@ describe("the Library panel", () => {
     expect(rows[0]).toHaveTextContent("The contract");
     expect(rows[0]).toHaveTextContent("contract.pdf");
     expect(list).toHaveTextContent("Missing");
-    expect(list).toHaveTextContent("Indexed");
+    expect(list).toHaveTextContent("Ready");
     expect(list).toHaveTextContent("Off in Settings");
   });
 
@@ -61,13 +61,13 @@ describe("the Library panel", () => {
     await waitFor(() => expect(b.called("remove_workspace_item")[0]?.args).toMatchObject({ id: "acme", kind: "document", refId: "d9" }));
   });
 
-  it("uses every folder in the Library: no switch to search its text, and its row says Indexed", async () => {
+  it("uses every folder in the Library: no switch to search its text, and its row says Ready", async () => {
     backend();
     render(<LibraryPanel workspaceId="acme" />);
     const list = await screen.findByRole("list", { name: "Library items" });
     expect(screen.queryByRole("switch", { name: /Search its text/ })).toBeNull();
     expect(screen.queryByRole("button", { name: /About searching the text of/ })).toBeNull();
-    expect(list).toHaveTextContent("Indexed");
+    expect(list).toHaveTextContent("Ready");
   });
 
   it("renames with the user's label, and pins", async () => {
@@ -136,7 +136,7 @@ describe("the Library panel", () => {
     const folderStatus = (over: object) => ({ workspace_id: "acme", state: "idle", done: 0, total: 0, passages: 5, skipped: [], last_indexed_at: null, ...over });
     backend({ get_index_status: folderStatus({ folders: [{ folder_id: "f1", files: 638, indexed_at: 1 }] }) });
     render(<LibraryPanel workspaceId="acme" />);
-    expect(await screen.findByText("Indexed · 638 files")).toBeInTheDocument();
+    expect(await screen.findByText("Ready · 638 files")).toBeInTheDocument();
     cleanup();
     backend({ get_index_status: folderStatus({ folders: [{ folder_id: "f1", files: 638, indexed_at: Date.now() - 2_000 }] }) });
     render(<LibraryPanel workspaceId="acme" />);
@@ -146,7 +146,7 @@ describe("the Library panel", () => {
   it("says what to do in an empty workspace, and what the meter needs", async () => {
     backend({ get_workspace: detailOf(ACME, []) });
     render(<LibraryPanel workspaceId="acme" />);
-    expect(await screen.findByText("Nothing here yet.")).toBeInTheDocument();
+    expect(await screen.findByText("Add contracts or notes here: the AI will use them to answer you.")).toBeInTheDocument();
     // One short muted line, no paragraph and no row of buttons: the section's Add menu and its "i" do the rest.
     expect(screen.getByRole("button", { name: "About the library" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Add a folder" })).toBeNull();

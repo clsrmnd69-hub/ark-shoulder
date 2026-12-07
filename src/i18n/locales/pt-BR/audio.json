@@ -1,7 +1,6 @@
 {
-  "intro": "Escolha o que o ARK Shoulder ouve em cada lado de uma reunião e qual mecanismo transcreve.",
   "presets": {
-    "label": "Predefinições",
+    "label": "Configurações prontas",
     "applied": "Predefinição \"{{name}}\" aplicada",
     "free": {
       "name": "Grátis",
@@ -12,51 +11,51 @@
       "description": "Deepgram na nuvem, o mais rápido e preciso. O áudio da sua reunião vai para o Deepgram."
     },
     "fullyOffline": {
-      "name": "Totalmente offline",
-      "description": "Sherpa-ONNX: não precisa de internet",
-      "badge": "Grátis"
+      "name": "No PC, a mais leve",
+      "description": "Para PCs menos potentes. Sem internet, ideal principalmente para inglês."
     },
     "allCloud": {
       "name": "Tudo na nuvem",
       "description": "Deepgram para os dois lados"
     },
     "localOnly": {
-      "name": "Somente local (Parakeet)",
-      "description": "Parakeet TDT para os dois lados, offline e grátis (download único do modelo)",
-      "badge": "Recomendado"
+      "name": "No PC, a mais precisa",
+      "description": "Transcreve no seu PC, sem internet. Baixada uma única vez.",
+      "badge": "Recomendada"
     },
     "inPerson": {
-      "name": "Presencial",
-      "description": "Os dois lados usam microfone: Web Speech para você, Parakeet TDT para o segundo microfone (download único do modelo)"
-    }
+      "name": "Reunião presencial",
+      "description": "Um microfone ouve a sala inteira. Transcrição no PC."
+    },
+    "description": "Um clique escolhe o microfone, o som dos outros e a transcrição.",
+    "help": "Cada configuração escolhe de uma vez os dispositivos e a transcrição dos dois lados. Você ainda pode mudar cada parte abaixo ou em Avançado. Os idiomas escolhidos continuam iguais."
   },
   "language": {
-    "label": "Idioma da transcrição",
+    "label": "Idioma da reunião",
     "help": "O idioma em que os dois lados são escritos, a menos que um lado escolha o seu. A detecção automática funciona só com alguns mecanismos.",
     "and": "e",
     "defaultOption": "Padrão: {{language}}",
     "autoWontWorkOne": "A detecção automática não funciona para {{sides}}. Veja o cartão dele abaixo ou escolha um idioma.",
     "autoWontWorkMany": "A detecção automática não funciona para {{sides}}. Veja os cartões deles abaixo ou escolha um idioma.",
     "autoMai": "O Azure MAI Streaming usa o modo multilíngue com detecção automática de idioma por padrão.",
-    "autoSwitching": "Para falas que trocam de idioma no meio da frase, use o Deepgram Nova-3."
+    "autoSwitching": "Para falas que trocam de idioma no meio da frase, use o Deepgram Nova-3.",
+    "description": "O idioma falado, para a transcrição sair bem escrita."
   },
   "party": {
-    "youDescription": "Seu microfone, usado em reuniões online",
-    "youBadge": "Somente reuniões online",
-    "themDescription": "Lado remoto (online) ou microfone da sala (presencial)",
+    "youDescription": "Seu microfone. Em uma reunião presencial o ARK Shoulder ouve o microfone da sala (à direita).",
+    "themDescription": "Quem fala com você, online ou na sala.",
     "you": "Você",
     "them": "Outros",
     "room": "Sala",
     "speakerN": "Falante {{n}}",
-    "defaultDescription": "Fonte de áudio e reconhecimento",
-    "source": "Fonte",
+    "source": "Microfone",
     "sourceHelpYou": "De onde vem a sua voz. O padrão é o microfone padrão do Windows.",
-    "sourceLabel": "Fonte de \"{{side}}\"",
-    "stt": "Reconhecimento de fala",
+    "sourceLabel": "Microfone: {{side}}",
+    "stt": "Mecanismo de transcrição",
     "sttLabel": "Provedor de reconhecimento de fala de \"{{side}}\"",
-    "sttProvidersTab": "(Provedores de STT).",
+    "sttProvidersTab": "(aba Transcrição).",
     "language": "Idioma",
-    "languageHelp": "O idioma em que este lado é escrito. O padrão segue o idioma da transcrição acima.",
+    "languageHelp": "O idioma em que este lado é escrito. O padrão segue o idioma da reunião acima.",
     "languageDefault": "Igual ao acima",
     "languageLabel": "Idioma de \"{{side}}\"",
     "overrideTitle": "Substituição de dispositivo ativa.",
@@ -67,7 +66,14 @@
     "gigaamIntervalLabel": "Intervalo de processamento do GigaAM de \"{{side}}\"",
     "gigaamInterval160": "160 ms (atualiza mais cedo)",
     "gigaamInterval320": "320 ms",
-    "gigaamInterval640": "640 ms (atualiza com menos frequência)"
+    "gigaamInterval640": "640 ms (atualiza com menos frequência)",
+    "youTitle": "Você",
+    "themTitle": "Os outros",
+    "roomTitle": "A sala",
+    "volume": "Volume",
+    "volumeSilent": "sem som",
+    "volumeValue": "{{percent}}%",
+    "engineTitle": "Transcrição: {{side}}"
   },
   "device": {
     "loading": "Carregando…",
@@ -79,8 +85,8 @@
     "notConnected": "{{name}} (não conectado)"
   },
   "record": {
-    "label": "Gravar em arquivo",
-    "description": "Salvar o áudio da reunião como WAV",
+    "label": "Gravar o áudio",
+    "description": "Salva a gravação de áudio da reunião neste PC.",
     "help": "Salva o som da reunião junto com a transcrição para você ouvir de novo e transcrever outra vez. Desativado significa que nenhum áudio é guardado.",
     "on": "Gravação de áudio ativada",
     "off": "Gravação de áudio desativada",
@@ -106,15 +112,11 @@
     "autoNote": "\"Outros\" segue o aplicativo de chamada que o ARK Shoulder encontra.",
     "noDevices": "Nenhum dispositivo encontrado"
   },
-  "callout": {
-    "title": "Duas formas de usar.",
-    "body": "Em reuniões online, \"Você\" é o seu microfone e \"Outros\" é o som deste PC (ou de um aplicativo). Em reuniões presenciais, um microfone ouve a sala e a página Falantes e pessoas pode nomear as vozes."
-  },
   "provider": {
     "noFallback": "Nenhum mecanismo de STT de reserva disponível. Configure uma chave de API ou baixe um modelo local primeiro.",
     "moved": "{{engine}} passou para \"{{side}}\". \"{{other}}\" voltou para {{fallback}}.",
     "inUse": "Em uso por \"{{side}}\"",
-    "none": "Nenhum provedor pronto: configure na aba Provedores de STT",
+    "none": "Nenhum mecanismo pronto: configure um na aba Transcrição",
     "stealPrompt": "só pode funcionar em uma fonte por vez. Mudar para este lado? O outro lado voltará para {{fallback}}.",
     "noEngine": "nenhum mecanismo disponível",
     "switch": "Mudar",
@@ -122,11 +124,11 @@
     "parakeetBest": "Parakeet TDT (melhor opção local)"
   },
   "listen": {
-    "label": "Ouvir",
+    "label": "De onde vem a voz dos outros",
     "help": "O que \"Outros\" ouve. Mudar durante uma reunião vale na hora, e a transcrição continua.",
-    "pc": "Som do PC",
-    "app": "Um app",
-    "mic": "Microfone",
+    "pc": "Todo o som do computador",
+    "app": "Só um app (Zoom, Teams…)",
+    "mic": "Um microfone",
     "needsWindows11": "Um aplicativo requer o Windows 11.",
     "needsWindows11Short": "Requer o Windows 11",
     "inPersonNote": "Não é usado em reunião presencial: a sala é um único microfone.",
@@ -172,20 +174,17 @@
     "popoverLabel": "O que \"Outros\" ouve",
     "chipHelp": "O que \"Outros\" ouve agora. Escolha outra fonte só para esta reunião; sua escolha salva nas Configurações continua valendo.",
     "appsHeading": "Aplicativos",
-    "micNote": "\"Outros\" está em um microfone. Altere em Configurações, Áudio e dispositivos.",
+    "micNote": "\"Outros\" está em um microfone. Altere em Configurações, Áudio.",
     "useAllSound": "Usar todo o som deste PC",
     "dismiss": "Dispensar: {{text}}",
     "switchFailed": "Não foi possível trocar o áudio: {{error}}",
     "allSoundHint": "Tudo o que este PC reproduz",
-    "noAppsShort": "Nenhum aplicativo de chamada está em execução e nada mais está tocando som.",
-    "pcTip": "Tudo o que este PC reproduz, que é como o ARK Shoulder ouve uma chamada. Músicas e outras abas também são ouvidas.",
-    "appTip": "Só um aplicativo, então músicas e outras abas ficam de fora. Requer Windows 11.",
-    "micTip": "Um microfone para o outro lado, como um microfone de sala ou um cabo virtual."
+    "noAppsShort": "Nenhum aplicativo de chamada está em execução e nada mais está tocando som."
   },
   "speakers": {
     "title": "Falantes",
-    "switchLabel": "Distinguir falantes",
-    "switchDescription": "Nomeia cada voz do outro lado como Falante 1, Falante 2 e assim por diante. Você pode renomeá-las quando quiser. Sua própria voz é sempre \"Você\".",
+    "switchLabel": "Reconhecer quem fala",
+    "switchDescription": "Dá um nome diferente a cada voz dos outros: Falante 1, Falante 2 e assim por diante. Você pode dar nome a cada um durante a reunião ou depois, na transcrição. Sua voz é sempre Você.",
     "off": "Desativado",
     "howLabel": "Como",
     "howHelp": "Melhor disponível deixa o mecanismo de fala fazer isso quando puder (Deepgram Nova) e usa este PC nos outros casos. Somente neste PC nunca consulta um serviço online.",
@@ -307,5 +306,8 @@
     "forgetAllHelp": "Exclui todas as pessoas, a sua própria voz e todas as assinaturas de voz deste PC. Os nomes que já estão nas reuniões permanecem.",
     "forgetAllTitle": "Esquecer todos?",
     "failed": "Não foi possível atualizar as pessoas. Tente novamente."
+  },
+  "advanced": {
+    "description": "Mecanismo e idioma de transcrição de cada lado, remoção de eco e nível de cada dispositivo."
   }
 }

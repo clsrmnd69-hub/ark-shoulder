@@ -1,110 +1,106 @@
 {
   "style": {
-    "title": "Antwortstil",
-    "description": "Wie die KI ihre Antworten formatiert und formuliert",
+    "title": "Wie die KI Ihnen antwortet",
+    "description": "Gilt für alle Vorschläge während des Meetings.",
     "tone": {
       "label": "Ton",
-      "help": "Legt den Ton der KI-Antworten fest, von „Professionell“ für Kundengespräche bis „Locker“ für Team-Abstimmungen. Klicken Sie erneut auf den gewählten Ton, um ihn zu entfernen.",
-      "default": "Keiner",
+      "help": "Legt den Ton der Antworten fest, von Professionell für Kundengespräche bis Locker für Team-Meetings. Keine Vorgabe überlässt die Wahl der KI.",
       "options": {
         "Professional": "Professionell",
         "Casual": "Locker",
         "Formal": "Förmlich",
         "Friendly": "Freundlich",
         "Direct": "Direkt"
-      }
+      },
+      "description": "Der Ton der Antworten.",
+      "none": "Keine Vorgabe"
     },
     "format": {
       "label": "Format",
-      "help": "Wie Antworten aufgebaut sind: Aufzählungen für Notizen, Absätze für Erklärungen, eine nummerierte Liste für Schritte, eine Zeile zum schnellen Überblick. Klicken Sie erneut auf das gewählte Format, um es zu entfernen.",
-      "default": "Keines",
+      "help": "Aufzählungspunkte für Notizen, Absätze für Erklärungen, eine nummerierte Liste für Schritte, eine Zeile zum schnellen Lesen. Keine Vorgabe überlässt die Wahl der KI.",
       "options": {
         "bullets": "Aufzählungspunkte",
         "paragraphs": "Absätze",
         "numbered": "Nummerierte Liste",
         "oneliner": "Einzeiler"
-      }
+      },
+      "description": "Wie die Antworten aufgebaut sind.",
+      "none": "Keine Vorgabe"
     },
     "length": {
       "label": "Länge",
-      "help": "„Kurz“ sind 1 bis 2 Sätze, „Standard“ sind 3 bis 5, „Ausführlich“ ist eine gründliche Lektüre. Kürzere Antworten lassen sich während eines Gesprächs schneller überfliegen. Klicken Sie erneut auf die gewählte Länge, um sie zu entfernen.",
+      "help": "Kurz sind 1 oder 2 Sätze, Normal 3 bis 5, Ausführlich ist ein ganzer Text. Kurze Antworten lesen Sie im Gespräch schneller. Klicken Sie erneut auf die gewählte Länge, um sie aufzuheben.",
       "default": "Keine",
       "options": {
         "brief": "Kurz",
         "standard": "Standard",
         "detailed": "Ausführlich"
+      },
+      "descriptions": {
+        "brief": "1 oder 2 Sätze",
+        "standard": "3 bis 5 Sätze",
+        "detailed": "Eine vollständige Antwort"
       }
     },
     "perspective": {
       "label": "Perspektive",
-      "help": "„Nur Fakten“ beschränkt Antworten auf das, was im Transkript und in Ihren Dokumenten steht. „Meine Einschätzung hinzufügen“ hängt einen kurzen Abschnitt „Meine Einschätzung“ mit der eigenen Sicht der KI an.",
+      "help": "Nur Fakten hält die Antworten an das, was im Transkript und in Ihren Dokumenten steht. Auch Rat der KI fügt am Ende einen kurzen Abschnitt mit der Einschätzung der KI hinzu.",
       "default": "Nur Fakten",
       "options": {
         "factual": "Nur Fakten",
-        "add": "Meine Einschätzung hinzufügen"
+        "add": "Auch Rat der KI"
+      },
+      "descriptions": {
+        "factual": "Nur das Gesagte und was in Ihren Dokumenten steht",
+        "add": "Am Ende sagt die KI auch, was sie davon hält"
       }
     },
-    "summary": {
-      "label": "Aktiv",
-      "tone": "Ton: {{tone}}.",
-      "bullets": "Aufzählungspunkte verwenden.",
-      "paragraphs": "Absätze verwenden.",
-      "numbered": "Nummerierte Liste verwenden.",
-      "oneliner": "Auf eine Zeile beschränken.",
-      "brief": "Kurze Antworten.",
-      "standard": "Antworten in Standardlänge.",
-      "detailed": "Ausführliche Antworten.",
-      "opinion": "Fügt einen Abschnitt „Meine Einschätzung“ mit der eigenen Analyse der KI hinzu."
-    },
     "instructions": {
-      "label": "Zusätzliche Anweisungen",
-      "chars": "{{n}} Zeichen",
-      "tokens": "~{{n}} Tokens",
-      "placeholder": "Fügen Sie über die Voreinstellungen oben hinaus zusätzliche Anweisungen hinzu…",
-      "help": "Freier Text, der jedem KI-Prompt hinzugefügt wird: Ihre Rolle, bekannte Begriffe, Stilregeln. Er kostet bei jeder Antwort Tokens, halten Sie ihn also kurz und löschen Sie ihn, wenn er eine Voreinstellung wiederholt.",
-      "default": "Leer"
+      "label": "Weitere Hinweise für die KI (optional)",
+      "placeholder": "Z. B.: Siezen Sie mich, nennen Sie immer die Zahlen",
+      "help": "Freier Text, der jeder Anfrage an die KI beigefügt wird: Ihre Rolle, wichtige Begriffe, Stilregeln. Halten Sie ihn kurz: Ein langer Text verlangsamt jede Antwort.",
+      "default": "Leer",
+      "description": "Schreiben Sie sie so, wie Sie es einer Assistenz sagen würden."
     }
   },
   "behavior": {
-    "title": "KI-Verhalten",
-    "description": "Automatisierung und Antworteigenschaften steuern",
+    "title": "Während des Meetings",
+    "description": "Was die KI von selbst tut.",
     "questionDetection": {
-      "label": "Fragenerkennung",
-      "help": "Zeigt Fragen der anderen Seite als Karten im Overlay an. Klicken Sie auf eine, um eine Antwort zu erhalten. Schalten Sie sie aus, um die Karten auszublenden, Sie können weiterhin mit den Overlay-Schaltflächen fragen."
+      "label": "Anzeigen, wenn Ihnen jemand eine Frage stellt",
+      "help": "Zeigt die Fragen der anderen Seite als Karten im Panel; klicken Sie auf eine, um die Antwort zu erhalten. Schalten Sie es aus, um die Karten auszublenden: Sie können weiterhin über die Schaltflächen des Panels fragen.",
+      "description": "Die Fragen der anderen erscheinen im Panel: Klicken Sie auf eine, um eine Antwort zu erhalten."
     },
     "autoAnswer": {
-      "label": "Automatische Antwort",
-      "help": "Beantwortet die neueste erkannte Frage von selbst, sobald die andere Seite pausiert (sofort mit Cartesia oder Deepgram Flux). Fragen Sie selbst etwas, um zu übernehmen.",
-      "disabledReason": "Schalten Sie die Fragenerkennung ein, um dies zu nutzen."
+      "label": "Sofort eine Antwort vorbereiten",
+      "help": "Beantwortet die zuletzt erkannte Frage von selbst, wenn die andere Seite eine Pause macht. Wenn Sie selbst etwas fragen, übernehmen Sie.",
+      "disabledReason": "Schalten Sie „Anzeigen, wenn Ihnen jemand eine Frage stellt“ ein, um sie zu nutzen.",
+      "description": "Wenn die andere Person eine Pause macht, schreibt die KI von selbst die Antwort auf die letzte Frage."
     },
     "temperature": {
-      "label": "Temperatur",
-      "help": "Niedrigere Werte liefern präzise, gleichmäßige Antworten, höhere variieren mehr und eignen sich für Brainstorming. Die meisten Meetings kommen mit etwa 0,3 gut zurecht.",
-      "precise": "Präzise 0,0",
-      "creative": "Kreativ 1,0"
+      "label": "Stil: Präzise ↔ Kreativ",
+      "help": "Präzise liefert gleichbleibende, faktentreue Antworten; Kreativ variiert stärker und hilft bei der Ideensuche. Für die meisten Meetings lassen Sie es nahe bei Präzise.",
+      "precise": "Präzise",
+      "creative": "Kreativ",
+      "default": "Präzise",
+      "balanced": "Ausgewogen"
     },
     "cliUnused": "Wird mit Claude CLI nicht verwendet"
   },
   "context": {
-    "title": "Kontextfenster",
-    "description": "Welche Daten die KI beim Antworten berücksichtigt",
+    "title": "Details der Antworten",
     "transcriptWindow": {
-      "label": "Transkriptfenster",
-      "help": "Wie viele Minuten des aktuellen Gesprächs die KI vor dem Antworten liest. Kurz ist schneller und fokussiert, lang hält frühere Punkte im Blick.",
+      "label": "Die KI berücksichtigt die letzten",
+      "help": "Wie viele Minuten des letzten Gesprächs die KI vor dem Antworten liest. Kurz ist schneller und gezielter; lang berücksichtigt auch frühere Punkte.",
       "value": "{{n}} min",
       "scaleMin": "1 min",
-      "scaleMax": "30 min"
-    },
-    "ragChunks": {
-      "label": "RAG-Abschnitte",
-      "help": "Wie viele Textstellen aus Ihren Dokumenten in jede Antwort einfließen, wird einmal unter Kontextstrategie festgelegt. Jede Aktion kann das unter Standardwerte überschreiben ändern.",
-      "pointer": "Unter Kontextstrategie festgelegt",
-      "description": "Die Dokumentabschnitte pro Abfrage werden durch „Abzurufende Ergebnisse (Top-K)“ unter Kontextstrategie gesteuert. Überschreibungen pro Aktion finden Sie bei Standardwerte überschreiben der jeweiligen Aktion."
+      "scaleMax": "30 min",
+      "minutes": "{{n}} Minuten des Meetings"
     }
   },
   "actions": {
-    "title": "Aktionen",
-    "description": "Integrierte und benutzerdefinierte KI-Aktionsmodi",
+    "title": "Schaltflächen des Panels",
+    "description": "Die Vorschläge, die als Schaltflächen im Meeting-Panel erscheinen. Sie können sie ausblenden oder ändern, was sie tun.",
     "builtIn": "Integriert ({{n}})",
     "custom": "Benutzerdefiniert ({{n}})",
     "noCustom": "Noch keine benutzerdefinierten Aktionen",
@@ -117,7 +113,7 @@
       "AskQuestion": "Sie geben eine beliebige Frage ein, und die KI antwortet aus dem Kontext"
     },
     "row": {
-      "help": "Zeigt oder verbirgt diese Aktion im Overlay. Öffnen Sie sie, um ihren Prompt und das, was sie liest, zu ändern.",
+      "help": "Blendet diese Schaltfläche im Panel ein oder aus. Öffnen Sie sie, um ihre Anweisungen und das, was sie liest, zu ändern.",
       "visibleLabel": "{{name}} im Overlay anzeigen",
       "expand": "Einstellungen für {{name}} anzeigen",
       "collapse": "Einstellungen für {{name}} ausblenden",
@@ -127,23 +123,23 @@
       "deleteTip": "Diese benutzerdefinierte Aktion löschen. Das kann nicht rückgängig gemacht werden."
     },
     "prompt": {
-      "label": "Systemprompt",
-      "help": "Die feste Anweisung, die die KI für diese Aktion erhält. Bearbeiten Sie sie, um zu ändern, was die Aktion tut. Zurücksetzen stellt den integrierten Text wieder her.",
+      "label": "Anweisungen für die KI",
+      "help": "Der feste Text, den die KI für diese Aktion erhält. Ändern Sie ihn, um zu ändern, was die Aktion tut; Zurücksetzen stellt den Originaltext wieder her.",
       "reset": "Zurücksetzen",
-      "resetTip": "Den integrierten Prompt wiederherstellen"
+      "resetTip": "Die ursprünglichen Anweisungen wiederherstellen"
     },
     "sources": {
       "transcript": {
         "label": "Transkript",
-        "help": "Fügt das aktuelle Gespräch zum Prompt dieser Aktion hinzu. Schalten Sie es für eine Aktion aus, die das Meeting nicht sehen soll."
+        "help": "Gibt dieser Aktion das letzte Gespräch mit. Schalten Sie es für eine Aktion aus, die das Meeting nicht sehen soll."
       },
       "ragChunks": {
-        "label": "RAG-Abschnitte",
-        "help": "Fügt passende Textstellen aus Ihren Dokumenten hinzu. Mehr Kontext kann die Genauigkeit verbessern, verbraucht aber mehr Tokens."
+        "label": "Passagen aus Ihren Dokumenten",
+        "help": "Fügt die passenden Passagen Ihrer Dokumente hinzu. Mehr Material kann die Antwort genauer, aber langsamer machen."
       },
       "customInstructions": {
         "label": "Benutzerdefinierte Anweisungen",
-        "help": "Fügt Ihre zusätzlichen Anweisungen (unter Antwortstil) zum Prompt dieser Aktion hinzu."
+        "help": "Fügt dieser Aktion Ihre „Weiteren Hinweise für die KI“ hinzu."
       },
       "detectedQuestion": {
         "label": "Erkannte Frage",
@@ -161,34 +157,34 @@
       "default": "Standard",
       "all": "Alle",
       "window": {
-        "label": "Transkriptfenster",
-        "switch": "Transkriptfenster überschreiben",
-        "help": "Verwendet nur für diese Aktion eine andere Transkriptlänge. Aus bedeutet, dass das globale Transkriptfenster gilt.",
+        "label": "Wie viel vom Meeting gelesen wird",
+        "switch": "Ändern, wie viel vom Meeting gelesen wird",
+        "help": "Verwenden Sie nur für diese Aktion einen anderen Meeting-Umfang. Aus bedeutet, dass „Die KI berücksichtigt die letzten“ gilt.",
         "scaleMax": "30 min"
       },
       "topK": {
-        "label": "RAG-Top-K",
-        "switch": "RAG-Top-K überschreiben",
-        "select": "Abzurufende Abschnitte",
-        "help": "Wie viele Dokumentabschnitte diese Aktion verwenden darf. Mehr Abschnitte liefern mehr Details, verbrauchen aber mehr Tokens."
+        "label": "Passagen aus Dokumenten",
+        "switch": "Anzahl der Passagen ändern",
+        "select": "Zu verwendende Passagen",
+        "help": "Wie viele Passagen Ihrer Dokumente diese Aktion nutzen darf. Mehr Passagen liefern mehr Details, verlangsamen aber die Antwort."
       },
       "temperature": {
-        "label": "Temperatur",
-        "switch": "Temperatur überschreiben",
-        "help": "Verwendet nur für diese Aktion eine andere Kreativitätsstufe. Aus bedeutet, dass die globale Temperatur gilt."
+        "label": "Stil: Präzise ↔ Kreativ",
+        "switch": "Stil ändern",
+        "help": "Verwenden Sie nur für diese Aktion einen anderen Stil. Aus bedeutet, dass der allgemeine Stil gilt."
       }
     },
     "new": {
       "open": "Benutzerdefinierte Aktion hinzufügen",
-      "openTip": "Eine eigene Aktion mit eigenem Prompt erstellen",
+      "openTip": "Eine eigene Aktion mit eigenen Anweisungen erstellen",
       "name": {
         "label": "Aktionsname",
         "placeholder": "Aktionsname",
-        "help": "Ein kurzer Name für Ihre Aktion. Er wird auch zu ihrer Modus-ID."
+        "help": "Der Name, der auf der Schaltfläche im Panel steht."
       },
       "prompt": {
-        "label": "Systemprompt",
-        "placeholder": "Systemprompt für diese Aktion…",
+        "label": "Anweisungen für die KI",
+        "placeholder": "Was die KI tun soll, wenn Sie diese Schaltfläche drücken…",
         "help": "Was die KI bei jeder Ausführung dieser Aktion tun soll, in einfachen Worten. Sie können es später ändern."
       },
       "add": "Hinzufügen",
@@ -219,5 +215,8 @@
     "total": "Geschätzte Tokens insgesamt",
     "parameters": "Parameter",
     "temperature": "Temperatur"
+  },
+  "advanced": {
+    "description": "Aufbau und Stil der Antworten, wie viel vom Meeting die KI liest, die Schaltflächen des Panels. Für Fachleute."
   }
 }

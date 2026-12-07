@@ -1,6 +1,7 @@
 import { Tooltip } from "../ui/Tooltip";
 import { useT } from "../i18n";
 import { actionDisplayName } from "../lib/actionNames";
+import { liveActionName } from "./liveActionNames";
 import { ActionTip } from "./ActionTip";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStreamStore } from "../stores/streamStore";
@@ -84,7 +85,7 @@ export function ModeButtons() {
       if (cfg && cfg.visible) {
         result.push({
           mode: cfg.mode,
-          label: actionDisplayName(cfg, t),
+          label: liveActionName(cfg, t),
           shortcut: modeHotkey(modeKey as IntelligenceMode, hotkeys),
           icon: MODE_ICONS[modeKey] || Wand2,
           isCustom: false,
@@ -230,14 +231,14 @@ export function ModeButtons() {
               disabled={locked && !isActive}
               aria-label={shortcut ? `${name} (${shortcut})` : name}
               aria-pressed={isActive || isAskActive}
-              className={`flex items-center gap-1 rounded-lg px-2 py-1 text-meta font-medium transition-all duration-150 cursor-pointer ${
+              className={`flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium transition-all duration-150 cursor-pointer ${
                 isActive
                   ? "bg-primary/20 text-primary ring-1 ring-primary/30 shadow-sm shadow-primary/10"
                   : isAskActive
-                    ? "bg-info/10 text-info ring-1 ring-info/20 shadow-sm shadow-info/10"
+                    ? "bg-accent text-foreground ring-1 ring-border/50"
                     : isCustom
-                      ? "text-warning/60 hover:bg-warning/10 hover:text-warning border border-warning/10"
-                      : "text-muted-foreground/60 hover:bg-accent/50 hover:text-foreground"
+                      ? "text-foreground/75 hover:bg-accent/50 hover:text-foreground border border-border/30"
+                      : "text-foreground/75 hover:bg-accent/50 hover:text-foreground"
               } ${locked && !isActive ? "opacity-40 cursor-not-allowed" : ""}`}
             >
               {isActive ? <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" /> : <Icon className="h-3 w-3" aria-hidden="true" />}
@@ -253,7 +254,7 @@ export function ModeButtons() {
       {/* Inline Ask input */}
       {askInputVisible && !locked && (
         <div
-          className="flex flex-col gap-1 rounded-lg border border-info/20 bg-info/5 px-2 py-1 slide-down-enter"
+          className="flex flex-col gap-1 rounded-lg border border-border/40 bg-muted/20 px-2 py-1 slide-down-enter"
           // Keys pressed on the thumbnails' remove buttons (Space, digits) must not
           // reach the meeting shortcuts; Escape closes the box from anywhere in it.
           onKeyDown={(e) => {
@@ -287,7 +288,7 @@ export function ModeButtons() {
             <button
               onClick={handleAskSubmit}
               disabled={!askInputText.trim() && (askImages.length === 0 || askSending)}
-              className="rounded-md p-1 text-info/60 hover:bg-info/10 hover:text-info disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              className="rounded-md p-1 text-foreground/70 hover:bg-accent hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               aria-label={t("modeButtons.send")}
             >
               <Send className="h-3 w-3" aria-hidden="true" />

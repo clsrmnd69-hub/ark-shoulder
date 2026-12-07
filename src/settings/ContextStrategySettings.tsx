@@ -13,6 +13,7 @@ import { showToast } from "../stores/toastStore";
 import { formatDateTime, formatNumber, formatTime, useT } from "../i18n";
 import { Button, SettingRow, Select, Tooltip } from "../ui";
 import { SettingsSection } from "./SettingsSection";
+import { ChoiceCards } from "./ChoiceCards";
 import {
   Database,
   Cloud,
@@ -166,14 +167,14 @@ function RebuildBadge({ show }: { show: boolean }) {
   const t = useT("settings-context");
   if (!show) return null;
   return (
-    <span className="rounded-full bg-amber-500/10 px-1.5 py-0.5 text-meta font-medium text-amber-500">
+    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
       {t("badge.rebuild")}
     </span>
   );
 }
 
 function OnlyBadge({ children }: { children: string }) {
-  return <span className="rounded-full bg-muted/60 px-1.5 py-0.5 text-meta text-muted-foreground/60">{children}</span>;
+  return <span className="rounded-full bg-muted/60 px-2 py-0.5 text-xs text-muted-foreground">{children}</span>;
 }
 
 function formatBytes(bytes: number): string {
@@ -210,7 +211,7 @@ function RangeField({
 }) {
   return (
     <div>
-      <div className="mb-1 text-right font-mono text-xs text-muted-foreground">{readout}</div>
+      <div className="ui-body mb-1 text-right tabular-nums text-muted-foreground">{readout}</div>
       <input
         id={id}
         type="range"
@@ -224,7 +225,7 @@ function RangeField({
         onKeyUp={onCommit}
         className="w-full accent-primary"
       />
-      <div className="flex justify-between text-meta text-muted-foreground/60">
+      <div className="ui-body flex justify-between text-muted-foreground">
         <span>{low}</span>
         <span>{high}</span>
       </div>
@@ -379,15 +380,6 @@ export function ContextStrategySettings() {
   const pullPercent =
     pullProgress && pullProgress.total > 0 ? Math.round((pullProgress.completed / pullProgress.total) * 100) : null;
 
-  const strategyCard = (active: boolean, tone: "primary" | "orange") =>
-    `relative flex flex-col items-start rounded-xl border p-4 text-left transition-all duration-150 ui-focus outline-none ${
-      active
-        ? tone === "primary"
-          ? "border-primary bg-primary/5 ring-1 ring-primary/20"
-          : "border-orange-400/60 bg-orange-400/5 ring-1 ring-orange-400/20"
-        : "border-border/50 hover:border-border hover:bg-accent/50"
-    }`;
-
   return (
     <div className="space-y-6">
       {/* ── Strategy Selector ── */}
@@ -398,35 +390,26 @@ export function ContextStrategySettings() {
           help={{ body: t("strategy.help") }}
           layout="stacked"
         >
-          <div role="radiogroup" aria-label={t("strategy.label")} className="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              role="radio"
-              aria-checked={contextStrategy === "local_rag"}
-              onClick={() => handleStrategyChange("local_rag")}
-              className={strategyCard(contextStrategy === "local_rag", "primary")}
-            >
-              <div className="flex items-center gap-2">
-                <Database className="h-4 w-4 text-primary" />
-                <span className="text-sm font-medium text-foreground">{t("strategy.localRag.title")}</span>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{t("strategy.localRag.description")}</p>
-            </button>
-
-            <button
-              type="button"
-              role="radio"
-              aria-checked={contextStrategy === "gemini_cache"}
-              onClick={() => handleStrategyChange("gemini_cache")}
-              className={strategyCard(contextStrategy === "gemini_cache", "orange")}
-            >
-              <div className="flex items-center gap-2">
-                <Cloud className="h-4 w-4 text-orange-400" />
-                <span className="text-sm font-medium text-foreground">{t("strategy.geminiCache.title")}</span>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{t("strategy.geminiCache.description")}</p>
-            </button>
-          </div>
+          <ChoiceCards<ContextStrategy>
+            label={t("strategy.label")}
+            columns={2}
+            value={contextStrategy}
+            onChange={handleStrategyChange}
+            options={[
+              {
+                value: "local_rag",
+                icon: <Database className="h-4 w-4" />,
+                label: t("strategy.localRag.title"),
+                description: t("strategy.localRag.description"),
+              },
+              {
+                value: "gemini_cache",
+                icon: <Cloud className="h-4 w-4" />,
+                label: t("strategy.geminiCache.title"),
+                description: t("strategy.geminiCache.description"),
+              },
+            ]}
+          />
         </SettingRow>
       </SettingsSection>
 
@@ -451,16 +434,16 @@ export function ContextStrategySettings() {
                           onClick={() => applyPreset(preset)}
                           className={`ui-focus flex flex-col items-center gap-1 rounded-lg border px-2 py-2.5 text-center outline-none transition-all ${
                             isActive
-                              ? "border-primary bg-primary/10 ring-1 ring-primary/20"
+                              ? "border-primary bg-foreground/[0.08]"
                               : "border-border/30 bg-background hover:border-border/60 hover:bg-accent/40"
                           }`}
                         >
-                          <span className={`text-xs font-semibold ${isActive ? "text-primary" : "text-foreground"}`}>
+                          <span className="ui-body font-semibold text-foreground">
                             {t(`presets.${preset.id}.label`)}
                           </span>
                           <span
                             className={`rounded-full px-1.5 py-0.5 font-mono text-meta font-medium ${
-                              isActive ? "bg-primary/20 text-primary" : "bg-muted/50 text-muted-foreground"
+                              isActive ? "bg-primary/20 text-foreground" : "bg-muted/50 text-muted-foreground"
                             }`}
                           >
                             {preset.ms}
@@ -470,7 +453,7 @@ export function ContextStrategySettings() {
                     );
                   })}
                 </div>
-                <p className="mt-2.5 text-meta leading-relaxed text-muted-foreground/70">{t("presets.note")}</p>
+                <p className="ui-body mt-2.5 text-muted-foreground">{t("presets.note")}</p>
               </div>
             </SettingRow>
           </SettingsSection>
@@ -484,23 +467,23 @@ export function ContextStrategySettings() {
                   <>
                     <div className="h-2.5 w-2.5 rounded-full bg-success" />
                     <Wifi className="h-3.5 w-3.5 text-success" />
-                    <span className="text-xs text-success">{t("connection.connected")}</span>
-                    <span className="text-meta text-muted-foreground">
+                    <span className="ui-body text-success">{t("connection.connected")}</span>
+                    <span className="ui-body text-muted-foreground">
                       {t("connection.models", { count: ollamaStatus.models.length })}
                     </span>
                   </>
                 ) : (
                   <>
-                    <div className="h-2.5 w-2.5 rounded-full bg-red-500" />
-                    <WifiOff className="h-3.5 w-3.5 text-red-500" />
-                    <span className="text-xs text-red-500">{t("connection.disconnected")}</span>
-                    <span className="text-meta text-muted-foreground/60">{t("connection.startOllama")}</span>
+                    <div className="h-2.5 w-2.5 rounded-full bg-primary" />
+                    <WifiOff className="h-3.5 w-3.5 text-primary" />
+                    <span className="ui-body text-primary">{t("connection.disconnected")}</span>
+                    <span className="ui-body text-muted-foreground">{t("connection.startOllama")}</span>
                   </>
                 )}
               </div>
 
               {ollamaStatus?.connected && (
-                <div className="flex items-center gap-2 text-xs">
+                <div className="ui-body flex items-center gap-2">
                   {selectedModelAvailable ? (
                     <>
                       <CheckCircle2 className="h-3.5 w-3.5 text-success" />
@@ -508,8 +491,8 @@ export function ContextStrategySettings() {
                     </>
                   ) : (
                     <>
-                      <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />
-                      <span className="text-amber-500">{t("connection.modelMissing", { model: localConfig.embedding_model })}</span>
+                      <AlertTriangle className="h-3.5 w-3.5 text-primary" />
+                      <span className="text-primary">{t("connection.modelMissing", { model: localConfig.embedding_model })}</span>
                     </>
                   )}
                 </div>
@@ -558,7 +541,7 @@ export function ContextStrategySettings() {
 
             {isPullingModel && (
               <div className="space-y-1.5 rounded-lg border border-border/20 bg-background/50 p-3">
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <div className="ui-body flex items-center justify-between text-muted-foreground">
                   <span className="flex items-center gap-1.5">
                     <Loader2 className="h-3 w-3 animate-spin text-primary" />
                     {pullProgress?.status || t("connection.pull.connecting")}
@@ -617,17 +600,17 @@ export function ContextStrategySettings() {
           {/* ── Index Status ── */}
           <SettingsSection
             title={t("index.title")}
-            className={indexStale ? "border-amber-500/40 ring-1 ring-amber-500/10" : undefined}
+            className={indexStale ? "border-primary/40" : undefined}
             action={
               indexStale ? (
-                <div className="flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-1 text-meta font-medium text-amber-500">
+                <div className="flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
                   <AlertTriangle className="h-3 w-3" />
                   {t("index.stale")}
                 </div>
               ) : undefined
             }
           >
-            <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="ui-body grid grid-cols-2 gap-3">
               <div className="rounded-lg bg-accent/20 px-3 py-2.5">
                 <span className="text-muted-foreground">{t("index.files")}</span>
                 <p className="mt-0.5 text-sm font-medium text-foreground">
@@ -652,7 +635,7 @@ export function ContextStrategySettings() {
 
             {isIndexing && indexProgress && (
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <div className="ui-body flex items-center justify-between text-muted-foreground">
                   <span>{indexProgress.status}</span>
                   <span>{t("index.progress", { done: indexProgress.filesDone, total: indexProgress.filesTotal })}</span>
                 </div>
@@ -677,7 +660,7 @@ export function ContextStrategySettings() {
               <Button
                 onClick={handleRebuild}
                 disabled={isIndexing}
-                className={indexStale ? "!bg-amber-500/10 !text-amber-400 hover:!bg-amber-500/20" : undefined}
+                variant={indexStale ? "primary" : "quiet"}
               >
                 {isIndexing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
                 {confirmRebuild
@@ -712,7 +695,7 @@ export function ContextStrategySettings() {
                 type="button"
                 aria-expanded={advancedOpen}
                 onClick={() => setAdvancedOpen(!advancedOpen)}
-                className="ui-focus flex w-full items-center justify-between rounded-xl px-5 py-3.5 text-sm font-semibold text-primary/80 outline-none transition-colors hover:bg-accent/20"
+                className="ui-focus flex w-full items-center justify-between rounded-xl px-5 py-3.5 text-sm font-semibold text-foreground outline-none transition-colors hover:bg-accent/20"
               >
                 <span>{t("advanced.title")}</span>
                 {advancedOpen
@@ -785,7 +768,7 @@ export function ContextStrategySettings() {
                       min={0}
                       max={0.9}
                       step={0.05}
-                      readout={localConfig.similarity_threshold.toFixed(2)}
+                      readout={formatNumber(localConfig.similarity_threshold, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       low={t("advanced.threshold.low")}
                       high={t("advanced.threshold.high")}
                       onChange={(v) => updateField("similarity_threshold", v)}
@@ -832,7 +815,7 @@ export function ContextStrategySettings() {
                       onChange={(e) => updateField("ollama_url", e.target.value)}
                       onBlur={handleFieldBlur}
                       placeholder="http://localhost:11434"
-                      className="ui-field ui-focus w-full rounded-lg px-3.5 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground/50"
+                      className="ui-field ui-focus w-full rounded-lg px-3.5 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground"
                     />
                   )}
                 </SettingRow>
@@ -866,8 +849,8 @@ export function ContextStrategySettings() {
 
           {/* ── How it works during meetings ── */}
           <div className="rounded-xl border border-border/20 bg-accent/10 px-4 py-3">
-            <p className="text-xs leading-relaxed text-muted-foreground/70">
-              <span className="font-semibold text-foreground/70">{t("meetingNote.lead")} </span>
+            <p className="ui-body text-muted-foreground">
+              <span className="font-semibold text-foreground">{t("meetingNote.lead")} </span>
               {t("meetingNote.body", { count: localConfig.top_k })}
             </p>
           </div>
@@ -929,11 +912,11 @@ function GeminiCachePanel() {
       description={t("gemini.description")}
       action={
         cache ? (
-          <span className="flex items-center gap-1 rounded-full bg-green-500/15 px-2 py-0.5 text-xs font-medium text-green-400">
+          <span className="flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success">
             <CheckCircle2 className="h-3 w-3" /> {t("gemini.active", { time: expireLabel })}
           </span>
         ) : (
-          <FlameKindling className="h-4 w-4 text-orange-400" aria-hidden="true" />
+          <FlameKindling className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
         )
       }
     >
@@ -980,10 +963,10 @@ function GeminiCachePanel() {
           description={
             <span className="block space-y-0.5">
               <span className="block">
-                <span className="font-medium text-foreground/70">{t("gemini.cached.model")}</span> {cache.model.replace("models/", "")}
+                <span className="font-medium text-foreground">{t("gemini.cached.model")}</span> {cache.model.replace("models/", "")}
               </span>
               <span className="block">
-                <span className="font-medium text-foreground/70">{t("gemini.cached.tokens")}</span> {formatNumber(cache.total_token_count)}
+                <span className="font-medium text-foreground">{t("gemini.cached.tokens")}</span> {formatNumber(cache.total_token_count)}
               </span>
             </span>
           }

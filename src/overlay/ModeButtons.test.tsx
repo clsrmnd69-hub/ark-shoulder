@@ -44,7 +44,7 @@ afterEach(() => {
 
 describe("ModeButtons Ask box with a pasted image", () => {
   const input = () => screen.getByLabelText("Ask a question") as HTMLInputElement;
-  const openAsk = () => fireEvent.click(button(/^Ask/));
+  const openAsk = () => fireEvent.click(button(/^Type a question/));
   const chips = () => screen.queryByRole("group", { name: "Attached images" });
 
   async function pasteImage(content = "a") {
@@ -273,7 +273,7 @@ describe("ModeButtons while an answer runs", () => {
   it("the running action's own button still just stops it", async () => {
     automaticAnswerRunning();
     render(<ModeButtons />);
-    fireEvent.click(button(/^Assist/));
+    fireEvent.click(button(/^Suggestion/));
     await waitFor(() => expect(cancelGeneration).toHaveBeenCalled());
     expect(runUserAction).not.toHaveBeenCalled();
   });
@@ -295,11 +295,11 @@ describe("ModeButtons hints follow the hotkey bindings", () => {
 
   it("shows the default keys, and a rebinding changes the name", () => {
     render(<ModeButtons />);
-    expect(button(/^Assist/).getAttribute("aria-label")!).toContain("(Space)");
+    expect(button(/^Suggestion/).getAttribute("aria-label")!).toContain("(Space)");
     expect(button(/^Recap/).getAttribute("aria-label")!).toContain("(4)");
     act(() => useConfigStore.getState().setHotkeys({ ...useConfigStore.getState().hotkeys, mode_assist: "Q" }));
-    expect(button(/^Assist/).getAttribute("aria-label")!).toContain("Assist (Q)");
-    expect(button(/^Assist/).getAttribute("aria-label")!).not.toContain("Space");
+    expect(button(/^Suggestion/).getAttribute("aria-label")!).toContain("Suggestion (Q)");
+    expect(button(/^Suggestion/).getAttribute("aria-label")!).not.toContain("Space");
   });
 });
 
@@ -319,7 +319,7 @@ describe("ModeButtons with transcript lines picked", () => {
 
   it("an Assist click is about those lines, like the Assist key", () => {
     render(<ModeButtons />);
-    fireEvent.click(button(/^Assist/));
+    fireEvent.click(button(/^Suggestion/));
     expect(vi.mocked(runUserAction).mock.calls[0][2]).toMatchObject({ about: { segmentIds: ["a"], count: 1 } });
     expect(vi.mocked(runUserAction).mock.calls[0][1]).toBeUndefined();
   });

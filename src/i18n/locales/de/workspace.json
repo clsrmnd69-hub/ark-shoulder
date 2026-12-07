@@ -178,7 +178,13 @@
     "showAll": "Alle {{n}} anzeigen",
     "search": "{{noun}} durchsuchen",
     "noMatch": "Nichts passt dazu.",
-    "all": "Alle {{noun}}"
+    "all": "Alle {{noun}}",
+    "subtitle": {
+      "library": "Dokumente und Notizen, die die KI nutzen kann. Sie bleiben auf dem PC: Nur der nötige Teil geht an die KI.",
+      "instructions": "Wie die KI antworten soll.",
+      "talkingPoints": "Was Sie in der Besprechung ansprechen wollen.",
+      "memory": "Was sich die KI über Sie und Ihre Arbeit merkt."
+    }
   },
   "kind": {
     "document": "Dokument",
@@ -200,7 +206,6 @@
     "indexedFiles_other": "Indiziert · {{count}} Dateien",
     "indexed": "Indiziert",
     "ready": "Bereit",
-    "readyTokens": "Bereit, {{tokens}} Tokens",
     "folderRemoved": "Ein entfernter Ordner",
     "toolRemoved": "Ein entferntes Werkzeug",
     "documentRemoved": "Ein entferntes Dokument"
@@ -372,7 +377,9 @@
     "keptOutOfAi": "Dieses Meeting wird von der KI ferngehalten",
     "allowedForAi": "Die KI kann dieses Meeting wieder nutzen",
     "summaryStarted": "Die Zusammenfassung wird geschrieben. Sie wird beim Meeting gespeichert.",
-    "summaryFailed": "Die Zusammenfassung konnte nicht geschrieben werden: {{error}}"
+    "summaryFailed": "Die Zusammenfassung konnte nicht geschrieben werden: {{error}}",
+    "addRecordingShort": "Aufnahme",
+    "showFilter": "Zeigen: {{filter}}"
   },
   "chip": {
     "noticeHome": "Antworten nutzen ab jetzt {{name}}. Was bereits gesagt wurde, bleibt in diesem Gespräch.",
@@ -503,7 +510,10 @@
     "noMeetings": "Noch keine Meetings. Jedes, das Sie hier abhalten, wird zu einem Balken.",
     "unavailable": "Arbeitsbereiche sind gerade nicht verfügbar. Alles ist in Allgemein, und ARK Shoulder funktioniert wie zuvor.",
     "startHint": "{{mode}}, {{scenario}}",
-    "customScenario": "eigenes Szenario"
+    "customScenario": "eigenes Szenario",
+    "startBefore": "Öffnen Sie zuerst Zoom, Teams, Meet oder WhatsApp und drücken Sie dann hier.",
+    "orPress": "oder drücken Sie {{shortcut}}",
+    "lastUsed": "Verwendet Ihre letzte Auswahl: {{hint}}"
   },
   "store": {
     "setupFailed": "Die Arbeitsbereiche konnten nicht eingerichtet werden."

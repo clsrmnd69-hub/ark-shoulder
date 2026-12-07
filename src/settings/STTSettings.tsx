@@ -1,9 +1,9 @@
-// STT Settings — provider selector with inline model management per provider.
-// Badges: always-ready=green, no model/key=red, downloaded-not-active=amber,
-//         cloud-key-stored=amber, cloud-tested=green.
+// STT Settings: one "In use" box that says, for each side, which engine runs and whether it is ready; the
+// recommended engine on this PC with its download; every other engine and the fine tuning in Advanced.
+// Badges: ready = quiet green, anything to do (download, key, test) = grey.
 // Every control is a SettingRow (or has a Tooltip) so it has hover help; text is in "settings-stt".
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, type ReactNode } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { useConfigStore } from "../stores/configStore";
 import { useMeetingStore } from "../stores/meetingStore";
@@ -39,6 +39,7 @@ import type { STTProviderType, LocalSTTEngineInfo } from "../lib/types";
 import { STT_GROUPS, sttGroup } from "../lib/sttGroups";
 import { useSttSetupIssues } from "../hooks/useSttSetupIssues";
 import {
+  Check,
   CheckCircle,
   XCircle,
   Loader2,
@@ -61,6 +62,9 @@ import { useSecretStore } from "../lib/secretStore";
 import { Button, IconButton, Select, SettingRow, Tooltip } from "../ui";
 import { LocalModelManager } from "./LocalModelManager";
 import { SettingsSection } from "./SettingsSection";
+import { AdvancedSection } from "./AdvancedSection";
+import { freshInstallAudioConfig } from "../lib/freshInstall";
+import type { SttSetupReason } from "../lib/sttSetup";
 import { DeepgramAdvancedSettings } from "./SttDeepgramCard";
 import { GroqAdvancedSettings } from "./SttGroqCard";
 import { DualPassSettings, PauseThresholdSetting } from "./SttWhisperTuning";
@@ -132,16 +136,30 @@ const ALL_PROVIDER_OPTIONS: ProviderOption[] = [
 // Web Speech (which sends the audio to an online service in WebView2) are not offered.
 const PROVIDER_OPTIONS: ProviderOption[] = ALL_PROVIDER_OPTIONS.filter((p) => !p.requiresApiKey && p.value !== "web_speech");
 
+/** The recommended engine: on this PC, the most accurate. The others are in Advanced. */
+const RECOMMENDED: STTProviderType = "parakeet_tdt";
+/** Its model a fresh install uses (the everyday view offers this one to download). */
+const RECOMMENDED_MODEL = "parakeet-tdt-0.6b-v3-int8";
+/** Engines that have a plain name of their own in "In use" (the online ones are named "<brand>, online"). */
+const PLAIN_ENGINE_NAMES: readonly STTProviderType[] = ["parakeet_tdt", "whisper_cpp", "gigaam", "sherpa_onnx", "ort_streaming", "windows_native", "web_speech"];
+
 type ConnectionStatus = "idle" | "testing" | "success" | "error";
 type BadgeVariant = "ready" | "warning" | "error";
 interface BadgeState { text: string; variant: BadgeVariant }
 
-export function STTSettings() {
+/** `beforeAdvanced`: what the Transcription page shows after the engines and before Advanced ("Uncertain words"). */
+export function STTSettings({ beforeAdvanced }: { beforeAdvanced?: ReactNode } = {}) {
   const t = useT("settings-stt");
   const secretStore = useSecretStore();
   const sttProvider = useConfigStore((s) => s.sttProvider);
   const setConfigSTTProvider = useConfigStore((s) => s.setSTTProvider);
   const meetingAudioConfig = useConfigStore((s) => s.meetingAudioConfig);
+  // What the Audio page shows: the saved config, or the same local default until it is read. "In use" reads this,
+  // so the two pages never disagree.
+  const micDeviceId = useConfigStore((s) => s.micDeviceId);
+  const systemDeviceId = useConfigStore((s) => s.systemDeviceId);
+  const recordingEnabled = useConfigStore((s) => s.recordingEnabled);
+  const shownAudio = meetingAudioConfig ?? freshInstallAudioConfig({ micDeviceId, systemDeviceId, recordingEnabled });
   const setMeetingAudioConfig = useConfigStore((s) => s.setMeetingAudioConfig);
   const setupIssues = useSttSetupIssues();
   const sttLanguage = useConfigStore((s) => s.sttLanguage);
@@ -152,10 +170,11 @@ export function STTSettings() {
   const verifiedCloudProviders = useConfigStore((s) => s.verifiedCloudProviders);
   const setVerifiedCloudProviders = useConfigStore((s) => s.setVerifiedCloudProviders);
 
-  // Starts on the provider "You" actually uses (Audio & Devices can change it).
+  // Starts on the provider "You" actually uses (Audio can change it). Before the saved config is read, the same
+  // default the Audio page shows, not the old top-level setting.
   const youProvider = meetingAudioConfig?.you.stt_provider;
   const [selectedProvider, setSelectedProvider] =
-    useState<STTProviderType>(youProvider ?? sttProvider);
+    useState<STTProviderType>(youProvider ?? shownAudio.you.stt_provider ?? sttProvider);
   const selectedProviderRef = useRef(selectedProvider);
   useEffect(() => {
     if (youProvider && youProvider !== selectedProviderRef.current) {
@@ -786,10 +805,40 @@ export function STTSettings() {
     }
   }, [selectedProvider, currentProviderOption, t]);
 
+  // ── In use: each side as the Audio page has it, and whether it can run ──
+  const engineName = (provider: STTProviderType) =>
+    PLAIN_ENGINE_NAMES.includes(provider)
+      ? t(`inUse.engine.${provider}`)
+      : t("inUse.engine.online", { name: ALL_PROVIDER_OPTIONS.find((o) => o.value === provider)?.label ?? provider });
+  // A side's problem: the one the meeting checks, or (before the saved config is read) a model not downloaded yet.
+  const sideProblem = (side: "you" | "them", provider: STTProviderType): string | null => {
+    const saved = meetingAudioConfig ? setupIssues[side]?.reason : undefined;
+    const option = ALL_PROVIDER_OPTIONS.find((o) => o.value === provider);
+    const reason: SttSetupReason | undefined =
+      saved ?? (option?.requiresModels && getBadgeState(option).variant !== "ready" ? "model" : undefined);
+    return reason ? t(`setup.reason.${reason}`) : null;
+  };
+  const inUseRows = [
+    ...(inPerson
+      ? []
+      : [{ side: "you" as const, label: t("inUse.you"), engine: engineName(shownAudio.you.stt_provider), problem: sideProblem("you", shownAudio.you.stt_provider) }]),
+    {
+      side: "them" as const,
+      label: inPerson ? t("inUse.room") : t("inUse.them"),
+      engine: engineName(shownAudio.them.stt_provider),
+      problem: sideProblem("them", shownAudio.them.stt_provider),
+    },
+  ];
+  const recommendedOption = PROVIDER_OPTIONS.find((p) => p.value === RECOMMENDED);
+  // The other engines, grouped by where the audio goes; a group with nothing to offer is not shown.
+  const otherGroups = STT_GROUPS.map((group) => ({
+    id: group.id,
+    options: PROVIDER_OPTIONS.filter((p) => p.value !== RECOMMENDED && sttGroup(p.value) === group.id),
+  })).filter((group) => group.options.length > 0);
+
   // Does the selected provider need an inline model panel?
   const showModelPanel = !!currentProviderOption?.requiresModels;
   const modelEngineId = currentProviderOption?.requiresModels;
-  const providerName = (value: string) => PROVIDER_OPTIONS.find((o) => o.value === value)?.label ?? value;
   const keyLabel = whisperEndpointSet ? t("apiKey.labelOptional") : t("apiKey.label");
   const keyBusy = whisperTesting || (selectedProvider === "azure_mai_streaming" && shownConnectionStatus === "testing");
   const showSaveTest =
@@ -799,68 +848,47 @@ export function STTSettings() {
 
   return (
     <div className="space-y-6">
-      {/* A side whose saved engine cannot run is kept as chosen: it needs a model or another choice */}
-      {(setupIssues.you || setupIssues.them) && meetingAudioConfig && (
-        <div role="alert" className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2.5">
-          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden />
-          <div className="text-xs leading-relaxed text-amber-200/80">
-            <p>
-              <span className="font-semibold text-amber-400">{t("setup.title")}</span> {t("setup.body")}
-            </p>
-            <ul className="mt-1 list-disc pl-4">
-              {(["you", "them"] as const).map((side) => {
-                const issue = setupIssues[side];
-                if (!issue) return null;
-                return (
-                  <li key={side}>
-                    {t("setup.item", {
-                      side: t(`setup.side.${side}`),
-                      provider: providerName(meetingAudioConfig[side].stt_provider),
-                      issue: t(`setup.reason.${issue.reason}`),
-                    })}
-                  </li>
-                );
-              })}
-            </ul>
+      {/* In use: one line per side, with the truth about each (read from the same config as the Audio page) */}
+      <section role="status" className="rounded-xl border border-border/40 bg-card/50 px-5 py-4">
+        <h3 className="text-sm font-semibold text-foreground">{t("inUse.title")}</h3>
+        <ul className="mt-2 space-y-2">
+          {inUseRows.map((row) => (
+            <li key={row.side} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="ui-body min-w-[7rem] text-muted-foreground">{row.label}</span>
+              <span className="ui-body font-medium text-foreground">{row.engine}</span>
+              {row.problem ? (
+                <span className="ui-body inline-flex items-center gap-1 font-medium text-primary">
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                  {row.problem}
+                </span>
+              ) : (
+                <span className="ui-body inline-flex items-center gap-1 text-success">
+                  <CheckCircle className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                  {t("inUse.ready")}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p className="ui-body mt-3 text-muted-foreground">{inUseRows.some((r) => r.problem) ? t("inUse.blocked") : t("inUse.note")}</p>
+      </section>
+
+      {/* The recommended engine, with its download */}
+      {recommendedOption && (
+        <SettingsSection title={t("recommended.title")} description={t("recommended.description")}>
+          <div className="pt-2">
+            <ProviderCard
+              provider={recommendedOption}
+              name={t("recommended.name")}
+              description={t("provider.parakeet_tdt.description")}
+              help={t("provider.parakeet_tdt.help")}
+              isSelected={selectedProvider === RECOMMENDED}
+              selectedLabel={t("recommended.selected")}
+              badge={getBadgeState(recommendedOption)}
+              onClick={() => handleProviderChange(RECOMMENDED)}
+            />
           </div>
-        </div>
-      )}
-
-      {/* Provider selection, grouped by where the audio goes */}
-      <SettingsSection title={t("provider.title")} description={t("provider.description")}>
-        {STT_GROUPS.map((group) => (
-          <SettingRow
-            key={group.id}
-            layout="stacked"
-            label={t(`provider.groups.${group.id}.label`)}
-            description={t(`provider.groups.${group.id}.note`)}
-            help={{ term: "onPcVsOnline", title: t(`provider.groups.${group.id}.label`), body: t(`provider.groups.${group.id}.help`) }}
-          >
-            <div className="grid grid-cols-2 gap-2">
-              {PROVIDER_OPTIONS.filter((p) => sttGroup(p.value) === group.id).map((p) => (
-                <ProviderCard
-                  key={p.value}
-                  provider={p}
-                  description={t(`provider.${p.value}.description`)}
-                  help={t(`provider.${p.value}.help`)}
-                  isSelected={selectedProvider === p.value}
-                  badge={getBadgeState(p)}
-                  onClick={() => handleProviderChange(p.value)}
-                />
-              ))}
-            </div>
-          </SettingRow>
-        ))}
-      </SettingsSection>
-
-      {/* Inline Model Panel — shown when the selected provider needs models */}
-      {showModelPanel && modelEngineId && (
-        <SettingsSection
-          title={t("models.title", { provider: currentProviderOption?.label })}
-          description={t("models.description")}
-          action={<HardDrive className="h-4 w-4 text-primary/80" aria-hidden />}
-        >
-          <LocalModelManager engineFilter={modelEngineId} />
+          <LocalModelManager engineFilter={RECOMMENDED} simple preferredModel={RECOMMENDED_MODEL} />
         </SettingsSection>
       )}
 
@@ -1139,8 +1167,51 @@ export function STTSettings() {
         </SettingsSection>
       )}
 
+      {beforeAdvanced}
+
+      {/* For experts: the other engines, the language, the fine tuning */}
+      <AdvancedSection>
+        <SettingsSection title={t("provider.title")} description={t("provider.description")}>
+          {otherGroups.map((group) => (
+            <SettingRow
+              key={group.id}
+              layout="stacked"
+              label={t(`provider.groups.${group.id}.label`)}
+              description={t(`provider.groups.${group.id}.note`)}
+              help={{ term: "onPcVsOnline", title: t(`provider.groups.${group.id}.label`), body: t(`provider.groups.${group.id}.help`) }}
+            >
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {group.options.map((p) => (
+                  <ProviderCard
+                    key={p.value}
+                    provider={p}
+                    name={p.label}
+                    description={t(`provider.${p.value}.description`)}
+                    help={t(`provider.${p.value}.help`)}
+                    isSelected={selectedProvider === p.value}
+                    selectedLabel={t("recommended.selected")}
+                    badge={getBadgeState(p)}
+                    onClick={() => handleProviderChange(p.value)}
+                  />
+                ))}
+              </div>
+            </SettingRow>
+          ))}
+        </SettingsSection>
+
+        {/* Every model of the engine chosen for your voice (the full list, with files of your own) */}
+        {showModelPanel && modelEngineId && (
+          <SettingsSection
+            title={t("models.title", { provider: currentProviderOption?.label })}
+            description={t("models.description")}
+            action={<HardDrive className="h-4 w-4 text-muted-foreground" aria-hidden />}
+          >
+            <LocalModelManager engineFilter={modelEngineId} />
+          </SettingsSection>
+        )}
+
       {/* Universal Pause Detection */}
-      <PauseThresholdSetting />
+          <PauseThresholdSetting />
 
       {/* Deepgram Advanced Settings — shown when Deepgram is selected */}
       {selectedProvider === "deepgram" && <DeepgramAdvancedSettings />}
@@ -1170,7 +1241,7 @@ export function STTSettings() {
             {(autoDetectionSelected || showAutoDetectionWarning) && (
               <div
                 id="provider-stt-auto-description"
-                className={`mt-2 space-y-1 text-xs ${showAutoDetectionWarning ? "text-warning" : "text-muted-foreground"}`}
+                className={`ui-body mt-2 space-y-1 ${showAutoDetectionWarning ? "text-primary" : "text-muted-foreground"}`}
               >
                 {showAutoDetectionWarning ? (
                   autoProblems.map((problem) => <p key={problem}>{problem}</p>)
@@ -1186,15 +1257,15 @@ export function STTSettings() {
               </div>
             )}
             {ownLanguageNotes.map((note) => (
-              <p key={note} className="mt-2 text-xs text-muted-foreground">
+              <p key={note} className="ui-body mt-2 text-muted-foreground">
                 {note}
               </p>
             ))}
             {languageHint && (
-              <p className={`mt-2 text-xs ${languageHint.tone === "warning" ? "text-warning" : "text-muted-foreground"}`}>{languageHint.text}</p>
+              <p className={`ui-body mt-2 ${languageHint.tone === "warning" ? "text-primary" : "text-muted-foreground"}`}>{languageHint.text}</p>
             )}
             {selectedProvider === "cartesia" && (youLanguage === AUTO_STT_LANGUAGE || cartesiaSupportsLanguage(youLanguage)) && (
-              <p className="mt-2 text-xs text-muted-foreground">{t("language.cartesia")}</p>
+              <p className="ui-body mt-2 text-muted-foreground">{t("language.cartesia")}</p>
             )}
           </div>
         </SettingRow>
@@ -1231,27 +1302,34 @@ export function STTSettings() {
           </SettingRow>
         </SettingsSection>
       )}
+
+      </AdvancedSection>
     </div>
   );
 }
 
 const FIELD =
-  "w-full rounded-lg border border-border/50 bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 disabled:opacity-60";
+  "w-full rounded-lg border border-border/50 bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 disabled:opacity-60";
 
 // ── Provider Card ──
 
 function ProviderCard({
   provider,
+  name,
   description,
   help,
   isSelected,
+  selectedLabel,
   badge,
   onClick,
 }: {
   provider: ProviderOption;
+  name: string;
   description: string;
   help: string;
   isSelected: boolean;
+  /** Shown on the chosen card ("✓ Your voice"). */
+  selectedLabel: string;
   badge: BadgeState;
   onClick: () => void;
 }) {
@@ -1261,20 +1339,26 @@ function ProviderCard({
         type="button"
         onClick={onClick}
         aria-pressed={isSelected}
-        className={`ui-focus relative flex flex-col items-start rounded-xl border p-3 text-left outline-none transition-all duration-150 ${
-          isSelected
-            ? "border-primary bg-primary/10 ring-1 ring-primary/20 shadow-sm"
-            : "border-border/40 bg-card/30 hover:border-border/70 hover:bg-accent/60"
+        className={`ui-focus relative flex w-full flex-col items-start rounded-xl border p-3.5 text-left outline-none transition-all duration-150 ${
+          isSelected ? "border-primary bg-foreground/[0.06]" : "border-border/40 bg-card/30 hover:border-border/70 hover:bg-accent/60"
         }`}
       >
-        <div className="mb-1 flex w-full items-start justify-between gap-1">
-          <div className="flex min-w-0 items-center gap-1.5">
+        <div className="mb-1 flex w-full flex-wrap items-center justify-between gap-1.5">
+          <div className="flex min-w-0 items-center gap-2">
             <ProviderIcon value={provider.value} isSelected={isSelected} />
-            <span className={`text-xs font-medium leading-tight ${isSelected ? "text-primary" : "text-foreground"}`}>{provider.label}</span>
+            <span className="text-sm font-medium leading-tight text-foreground">{name}</span>
           </div>
-          <ProviderBadge text={badge.text} variant={badge.variant} />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <ProviderBadge text={badge.text} variant={badge.variant} />
+            {isSelected && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground">
+                <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
+                {selectedLabel}
+              </span>
+            )}
+          </div>
         </div>
-        <span className="text-meta leading-snug text-muted-foreground/70">{description}</span>
+        <span className="ui-body text-muted-foreground">{description}</span>
       </button>
     </Tooltip>
   );
@@ -1283,15 +1367,14 @@ function ProviderCard({
 // ── Provider Badge ──
 
 function ProviderBadge({ text, variant }: { text: string; variant: BadgeVariant }) {
+  // Ready is a quiet green; anything still to do is grey (it is a step, not an error).
   const styles: Record<BadgeVariant, string> = {
-    ready: "bg-success/20 text-success border-success/20",
-    warning: "bg-warning/20 text-warning border-warning/20",
-    error: "bg-destructive/20 text-destructive border-destructive/20",
+    ready: "bg-success/10 text-success border-success/20",
+    warning: "bg-muted/60 text-muted-foreground border-border/40",
+    error: "bg-muted/60 text-muted-foreground border-border/40",
   };
   return (
-    <span
-      className={`inline-flex shrink-0 items-center rounded-full border px-1.5 py-0.5 text-[8px] font-semibold tracking-wide ${styles[variant]}`}
-    >
+    <span className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-xs font-medium ${styles[variant]}`}>
       {text}
     </span>
   );

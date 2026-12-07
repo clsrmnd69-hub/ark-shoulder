@@ -21,12 +21,15 @@ import { ChatGptPlanCard } from "./ChatGptPlanCard";
 import { siwcStatus } from "../lib/siwc";
 import { ProviderCard, type StatusTone } from "./ProviderCard";
 import { SettingsSection } from "./SettingsSection";
+import { AdvancedSection } from "./AdvancedSection";
+import { open as openExternal } from "@tauri-apps/plugin-shell";
 import { requestOptionFields } from "../lib/llmRequestOptions";
 import { useAgentStore } from "../stores/agentStore";
 import i18n, { useT } from "../i18n";
 import { useSecretStore } from "../lib/secretStore";
 import { Button, IconButton, Select, SettingRow, Tooltip } from "../ui";
 import {
+  AlertTriangle,
   CheckCircle,
   XCircle,
   Loader2,
@@ -37,7 +40,6 @@ import {
   Server,
   Cloud,
   Settings2,
-  Zap,
 } from "lucide-react";
 
 type ConnectionStatus = "idle" | "testing" | "success" | "error";
@@ -50,7 +52,7 @@ const PROVIDER_DISPLAY: Record<LLMProviderType, { label: string; requiresKey: bo
   ollama: { label: "Ollama", requiresKey: false, isLocal: true },
   lm_studio: { label: "LM Studio", requiresKey: false, isLocal: true },
   openai: { label: "OpenAI", requiresKey: true, isLocal: false },
-  anthropic: { label: "Anthropic", requiresKey: true, isLocal: false },
+  anthropic: { label: "Claude (Anthropic)", requiresKey: true, isLocal: false },
   groq: { label: "Groq", requiresKey: true, isLocal: false },
   gemini: { label: "Google Gemini", requiresKey: true, isLocal: false },
   openrouter: { label: "OpenRouter", requiresKey: true, isLocal: false },
@@ -67,10 +69,20 @@ const PROVIDER_DISPLAY: Record<LLMProviderType, { label: string; requiresKey: bo
   opencode_cli: { label: "OpenCode", requiresKey: false, isLocal: false },
 };
 
-// ARK Shoulder: the ChatGPT plan first (the way most people connect), then the API keys, then the local servers.
-const ALL_PROVIDERS: LLMProviderType[] = [
-  "chatgpt_plan", "openai", "anthropic", "gemini", "grok", "groq", "openrouter", "ollama", "lm_studio", "custom",
-];
+// ARK Shoulder: the choices most people make, shown first: the ChatGPT plan, Claude, Gemini, and the AI on this PC.
+const MAIN_PROVIDERS: LLMProviderType[] = ["chatgpt_plan", "anthropic", "gemini", "ollama"];
+// The other services sit in a closed "Other services" section (paid per use with a key, or for experts).
+const OTHER_PROVIDERS: LLMProviderType[] = ["openai", "groq", "grok", "openrouter", "lm_studio", "custom"];
+
+/** Where each service gives out its access key ("How do I get it?"). */
+const KEY_PAGES: Partial<Record<LLMProviderType, string>> = {
+  openai: "https://platform.openai.com/api-keys",
+  anthropic: "https://console.anthropic.com/settings/keys",
+  gemini: "https://aistudio.google.com/apikey",
+  groq: "https://console.groq.com/keys",
+  openrouter: "https://openrouter.ai/keys",
+  grok: "https://console.x.ai",
+};
 
 // Filter out known embedding-only models
 const EMBEDDING_ONLY_PATTERNS = [
@@ -337,6 +349,7 @@ export function LLMSettings() {
       if (success) {
         setConnectionStatus("success");
         setConnectionMessage(t("connection.success"));
+        if (!isCliAgent(selectedProvider)) void handleLoadModels();
         // Mark as verified
         if (!verifiedCloudProviders.includes(selectedProvider)) {
           setVerifiedCloudProviders([...verifiedCloudProviders, selectedProvider]);
@@ -446,69 +459,105 @@ export function LLMSettings() {
     label: m.context_window ? t("model.optionWithContext", { name: m.name, k: Math.round(m.context_window / 1000) }) : m.name,
   }));
 
+  // The status of the provider in use, the same words its card shows.
+  const inUseStatus = getProviderStatus(
+    t,
+    llmProvider,
+    verifiedCloudProviders,
+    keyStatusMap[llmProvider] ?? false,
+    localReach[llmProvider] ?? "checking",
+    !!storedCustomBaseUrl.trim(),
+  );
+  const hasModel = isCliAgent(llmProvider) || !!llmModel;
+  const aiReady = inUseStatus.tone === "ok" && hasModel;
+  // Why the AI is not ready, in one plain sentence with the next step.
+  const notReadyReason = (() => {
+    if (inUseStatus.tone === "checking") return t("banner.checking");
+    if (inUseStatus.tone !== "ok") {
+      if (PROVIDER_DISPLAY[llmProvider]?.isLocal) return t("banner.localOff", { provider: inUseLabel });
+      if (llmProvider === "chatgpt_plan") return t("banner.signIn");
+      if (PROVIDER_DISPLAY[llmProvider]?.requiresKey) return t("banner.needsKey", { provider: inUseLabel });
+      return t("banner.notSetUp");
+    }
+    return t("banner.chooseModel");
+  })();
+
+  const providerCard = (pType: LLMProviderType) => {
+    const display = PROVIDER_DISPLAY[pType];
+    const status = getProviderStatus(
+      t,
+      pType,
+      verifiedCloudProviders,
+      keyStatusMap[pType] ?? false,
+      localReach[pType] ?? "checking",
+      !!storedCustomBaseUrl.trim(),
+    );
+    const inUse = llmProvider === pType;
+    return (
+      <ProviderCard
+        key={pType}
+        name={display.label}
+        icon={
+          display.isLocal ? (
+            <Server className="h-4 w-4 text-muted-foreground" />
+          ) : pType === "custom" ? (
+            <Settings2 className="h-4 w-4 text-muted-foreground" />
+          ) : (
+            <Cloud className="h-4 w-4 text-muted-foreground" />
+          )
+        }
+        detail={t(`providers.${pType}.description`)}
+        help={t(`providers.${pType}.help`)}
+        // The provider in use that cannot answer says so on its card.
+        status={inUse && status.tone === "warn" ? { label: t("status.chosenNotWorking"), tone: "problem" } : status}
+        inUse={inUse}
+        viewing={selectedProvider === pType}
+        onClick={() => handleProviderChange(pType)}
+      />
+    );
+  };
+  const otherOpen = OTHER_PROVIDERS.includes(selectedProvider) || OTHER_PROVIDERS.includes(llmProvider);
+  const keyPage = KEY_PAGES[selectedProvider];
+
   return (
     <div className="space-y-6">
-      {/* In-use provider + model banner */}
-      <div className="flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 px-5 py-3.5">
-        <Zap className="h-4 w-4 text-primary shrink-0" />
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-foreground">
-            {`${t("banner.inUse", { provider: inUseLabel })} · ${bannerDetail}`}
-          </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {!isCliAgent(llmProvider) && !llmModel ? t("banner.setupHint") : t("banner.usingThis")}
-          </p>
+      {/* Is the AI ready? One sentence, and the next step when it is not */}
+      <div
+        role="status"
+        className={`flex items-start gap-3 rounded-xl border px-5 py-4 ${aiReady ? "border-border/40 bg-card/50" : "border-primary/50 bg-primary/5"}`}
+      >
+        {aiReady ? (
+          <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden />
+        ) : (
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="text-base font-semibold text-foreground">{aiReady ? t("banner.ready") : t("banner.notReady")}</p>
+          <p className="ui-body mt-0.5 text-foreground/90">{`${t("banner.inUse", { provider: inUseLabel })} · ${bannerDetail}`}</p>
+          {!aiReady && <p className="ui-body mt-0.5 text-muted-foreground">{notReadyReason}</p>}
         </div>
       </div>
 
       {/* ARK Shoulder: no subscription CLI agents (Claude Code, Codex...). CliAgentSettings is not shown. */}
 
-      {/* Provider Selection */}
+      {/* The everyday choices: the ChatGPT plan, Claude, Gemini, the AI on this PC */}
       <SettingsSection title={t("providers.title")} description={t("providers.description")}>
-        <div className="grid grid-cols-4 gap-2.5">
-          {ALL_PROVIDERS.map((pType) => {
-            const display = PROVIDER_DISPLAY[pType];
-            const status = getProviderStatus(
-              t,
-              pType,
-              verifiedCloudProviders,
-              keyStatusMap[pType] ?? false,
-              localReach[pType] ?? "checking",
-              !!storedCustomBaseUrl.trim(),
-            );
-            return (
-              <ProviderCard
-                key={pType}
-                name={display.label}
-                icon={
-                  display.isLocal ? (
-                    <Server className="h-3.5 w-3.5 text-muted-foreground" />
-                  ) : pType === "custom" ? (
-                    <Settings2 className="h-3.5 w-3.5 text-muted-foreground" />
-                  ) : (
-                    <Cloud className="h-3.5 w-3.5 text-muted-foreground" />
-                  )
-                }
-                detail={t(`providers.${pType}.description`)}
-                help={t(`providers.${pType}.help`)}
-                status={status}
-                inUse={llmProvider === pType}
-                viewing={selectedProvider === pType}
-                onClick={() => handleProviderChange(pType)}
-              />
-            );
-          })}
-        </div>
+        <div className="grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-2">{MAIN_PROVIDERS.map(providerCard)}</div>
       </SettingsSection>
+
+      {/* Every other service, for people who pay per use with a key or run their own server */}
+      <AdvancedSection title={t("others.title")} description={t("others.description")} forceOpen={otherOpen}>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">{OTHER_PROVIDERS.map(providerCard)}</div>
+      </AdvancedSection>
 
       {/* Viewing a provider that isn't in use: say so, and offer the switch right here */}
       {!isCliProvider && selectedProvider !== llmProvider && (
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3">
-          <p className="text-xs text-muted-foreground">
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-border/40 bg-card/50 px-4 py-3">
+          <p className="ui-body text-muted-foreground">
             {t("viewing.line", { viewing: selectedLabel, inUse: inUseLabel })}
           </p>
           <Tooltip content={useHelp}>
-            <Button type="button" onClick={handleActivate} className="shrink-0 border border-primary/30 text-primary hover:bg-primary/10">
+            <Button type="button" onClick={handleActivate} className="shrink-0">
               {t("viewing.use", { provider: selectedLabel })}
             </Button>
           </Tooltip>
@@ -527,12 +576,28 @@ export function LLMSettings() {
         />
       )}
 
-      {/* API Key Input (for cloud providers) */}
+      {/* Access key (online services) */}
       {requiresApiKey && (
         <SettingsSection title={t("apiKey.title")}>
           <SettingRow
-            label={t("apiKey.label")}
-            description={t("apiKey.description")}
+            label={t("apiKey.label", { provider: selectedLabel })}
+            description={
+              <>
+                {t("apiKey.description", { provider: selectedLabel })}
+                {keyPage && (
+                  <>
+                    {" "}
+                    <button
+                      type="button"
+                      onClick={() => void openExternal(keyPage).catch(() => {})}
+                      className="ui-focus rounded text-foreground underline underline-offset-2 hover:text-primary"
+                    >
+                      {t("apiKey.howToGet")}
+                    </button>
+                  </>
+                )}
+              </>
+            }
             help={{ body: t("apiKey.help", { provider: selectedLabel, ...secretStore }), defaultValue: t("apiKey.default") }}
             layout="stacked"
           >
@@ -547,7 +612,7 @@ export function LLMSettings() {
                   placeholder={noKeyPlaceholder}
                   maxLength={256}
                   autoComplete="off"
-                  className="w-full rounded-lg border border-border/50 bg-background px-3.5 py-2.5 pr-10 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
+                  className="w-full rounded-lg border border-border/50 bg-background px-3.5 py-2.5 pr-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
                 />
                 <IconButton
                   onClick={() => setShowApiKey(!showApiKey)}
@@ -580,7 +645,7 @@ export function LLMSettings() {
                 onBlur={() => applyCustomIfActive()}
                 placeholder="http://localhost:8080/v1"
                 maxLength={512}
-                className="w-full rounded-lg border border-border/50 bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
+                className="w-full rounded-lg border border-border/50 bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
               />
             )}
           </SettingRow>
@@ -619,7 +684,7 @@ export function LLMSettings() {
                   placeholder={customAuthType === "bearer" ? t("custom.token.bearerPlaceholder") : t("custom.token.apiKeyPlaceholder")}
                   maxLength={256}
                   autoComplete="off"
-                  className="w-full rounded-lg border border-border/50 bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
+                  className="w-full rounded-lg border border-border/50 bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
                 />
               )}
             </SettingRow>
@@ -627,17 +692,20 @@ export function LLMSettings() {
         </SettingsSection>
       )}
 
-      {/* Local Provider Status */}
-      {isLocal && (
-        <div className="flex items-center gap-3 rounded-xl border border-border/30 bg-accent/20 px-4 py-3">
-          <Server className="h-4 w-4 text-muted-foreground shrink-0" />
-          <span className="text-xs text-muted-foreground">
-            {selectedProvider === "ollama" ? t("local.ollama") : t("local.lmStudio")}
+      {/* A program on this PC: say what to do when it is off */}
+      {/* (Not repeated when the banner above already says that the one in use is off.) */}
+      {isLocal && !(selectedProvider === llmProvider && localReach[selectedProvider] === "down") && (
+        <div className="flex items-center gap-3 rounded-xl border border-border/30 bg-card/50 px-4 py-3">
+          <Server className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden />
+          <span className="ui-body text-muted-foreground">
+            {localReach[selectedProvider] === "down"
+              ? t("local.off", { provider: selectedLabel })
+              : t("local.on", { provider: selectedLabel })}
           </span>
         </div>
       )}
 
-      {/* Connection Test & Model Loading (the CLI agents have their own above) */}
+      {/* Check it works, then pick the version (the CLI agents have their own) */}
       {!isCliProvider && (
         <SettingsSection title={t("connection.title")}>
           <SettingRow
@@ -648,7 +716,7 @@ export function LLMSettings() {
           >
             <div className="flex flex-wrap items-center gap-2">
               <Button
-                onClick={handleTestConnection}
+                onClick={() => void handleTestConnection()}
                 disabled={connectionStatus === "testing" || (requiresApiKey && !apiKey) || (isCustom && !customBaseUrl)}
               >
                 {connectionStatus === "testing" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Wifi className="h-3.5 w-3.5" />}
@@ -657,42 +725,23 @@ export function LLMSettings() {
               {connectionStatus === "success" && (
                 <div className="flex items-center gap-1 text-success">
                   <CheckCircle className="h-3.5 w-3.5" />
-                  <span className="text-xs">{connectionMessage}</span>
+                  <span className="ui-body">{connectionMessage}</span>
                 </div>
               )}
               {connectionStatus === "error" && (
                 <div className="flex items-center gap-1 text-destructive">
                   <XCircle className="h-3.5 w-3.5 shrink-0" />
-                  <span className="text-xs max-w-[360px]">{connectionMessage}</span>
+                  <span className="ui-body max-w-[360px]">{connectionMessage}</span>
                 </div>
               )}
             </div>
           </SettingRow>
-          <SettingRow
-            label={t("connection.load.label")}
-            description={t("connection.load.description")}
-            help={{ body: t("connection.load.help", { provider: selectedLabel }) }}
-            layout="stacked"
-          >
-            <Button
-              onClick={handleLoadModels}
-              disabled={modelsLoading || (requiresApiKey && !apiKey) || (isCustom && !customBaseUrl)}
-            >
-              {modelsLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
-              {t("connection.load.button")}
-            </Button>
-          </SettingRow>
-        </SettingsSection>
-      )}
-
-      {/* Model Selection (the CLI agents use their Fast / Deep settings instead) */}
-      {!isCliProvider && (
-        <SettingsSection title={t("model.title")}>
           {selectedProvider === "openrouter" && openRouterModels.length > 0 ? (
             <OpenRouterModelCatalog models={openRouterModels} />
           ) : (
             <SettingRow
               label={t("model.label")}
+              description={models.length > 0 ? t("model.description") : undefined}
               help={{ body: t("model.help"), defaultValue: t("model.default") }}
               layout="stacked"
             >
@@ -709,8 +758,13 @@ export function LLMSettings() {
                 />
               ) : (
                 <div className="rounded-lg border border-border/30 bg-accent/20 px-4 py-3">
-                  <p className="text-xs text-muted-foreground">
-                    {modelsError || (modelsLoading ? t("model.loading") : t("model.loadHint"))}
+                  <p className="ui-body text-muted-foreground">
+                    {modelsError ||
+                      (modelsLoading
+                        ? t("model.loading")
+                        : selectedModel
+                          ? t("model.current", { model: selectedModel })
+                          : t("model.loadHint"))}
                   </p>
                 </div>
               )}
@@ -718,9 +772,6 @@ export function LLMSettings() {
           )}
         </SettingsSection>
       )}
-
-      {/* Thinking (how long the model reasons before answering) + advanced request JSON */}
-      {!isCliProvider && <ThinkingSettings key={selectedProvider} provider={selectedProvider} />}
 
       {/* Use button: only when this is not the provider in use (CLI agents: disabled while unusable) */}
       {selectedProvider !== llmProvider && (
@@ -737,6 +788,29 @@ export function LLMSettings() {
             </Button>
           </span>
         </Tooltip>
+      )}
+
+      {/* For experts: the full list of versions, and how long the AI thinks */}
+      {!isCliProvider && (
+        <AdvancedSection>
+          <SettingsSection>
+            <SettingRow
+              label={t("connection.load.label")}
+              description={t("connection.load.description")}
+              help={{ body: t("connection.load.help", { provider: selectedLabel }) }}
+            >
+              <Button
+                onClick={() => void handleLoadModels()}
+                disabled={modelsLoading || (requiresApiKey && !apiKey) || (isCustom && !customBaseUrl)}
+              >
+                {modelsLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
+                {t("connection.load.button")}
+              </Button>
+            </SettingRow>
+          </SettingsSection>
+          {/* Thinking (how long the model reasons before answering) + advanced request JSON */}
+          <ThinkingSettings key={selectedProvider} provider={selectedProvider} />
+        </AdvancedSection>
       )}
     </div>
   );

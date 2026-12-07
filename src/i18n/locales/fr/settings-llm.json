@@ -2,9 +2,15 @@
   "banner": {
     "inUse": "Utilisé : {{provider}}",
     "fastDeep": "Rapide : {{fast}} · Approfondi : {{deep}}",
-    "noModel": "aucun modèle sélectionné",
-    "setupHint": "Sélectionnez un fournisseur, testez la connexion et chargez les modèles ci-dessous",
-    "usingThis": "ARK Shoulder répond avec ce fournisseur"
+    "noModel": "aucune version choisie",
+    "ready": "L'IA est prête",
+    "notReady": "L'IA n'est pas encore prête",
+    "checking": "Vérification en cours…",
+    "localOff": "{{provider}} est éteint : ouvrez-le sur votre PC, puis cliquez sur « Vérifier que ça marche ».",
+    "signIn": "Connectez-vous avec ChatGPT ci-dessous.",
+    "needsKey": "{{provider}} a besoin de sa clé d'accès : collez-la ci-dessous.",
+    "notSetUp": "Complétez les informations du service ci-dessous.",
+    "chooseModel": "Choisissez un service ci-dessous, cliquez sur « Vérifier que ça marche » et choisissez la version de l'IA."
   },
   "providerCard": {
     "inUse": "Utilisé",
@@ -15,52 +21,53 @@
   "status": {
     "checking": "Vérification…",
     "ready": "Prêt",
-    "notRunning": "Non démarré",
-    "noKey": "Pas de clé",
+    "notRunning": "Éteint",
+    "noKey": "Clé d'accès nécessaire",
     "notSetUp": "Non configuré",
-    "notSignedIn": "Non connecté"
+    "notSignedIn": "Non connecté",
+    "chosenNotWorking": "Choisi, mais ne fonctionne pas"
   },
   "providers": {
-    "title": "Fournisseurs d'API et locaux",
-    "description": "Choisissez un fournisseur pour voir ses détails. Cliquez sur « Utiliser » pour en faire celui avec lequel ARK Shoulder répond.",
+    "title": "Choisissez le service d'intelligence artificielle",
+    "description": "Cliquez sur un service pour voir ce qu'il demande. Celui marqué « ✓ Utilisé » est celui qui répond maintenant.",
     "ollama": {
-      "description": "Modèles locaux via Ollama",
+      "description": "Sur votre PC : gratuit et privé",
       "help": "Exécute les modèles sur ce PC via Ollama, donc rien ne quitte votre ordinateur. Ollama doit être en cours d'exécution."
     },
     "lm_studio": {
-      "description": "Modèles locaux via LM Studio",
+      "description": "Sur votre PC, avec LM Studio",
       "help": "Exécute les modèles sur ce PC via LM Studio, donc rien ne quitte votre ordinateur. Démarrez d'abord le serveur local de LM Studio."
     },
     "openai": {
-      "description": "GPT-4o, GPT-4, etc.",
+      "description": "Payé à l'usage, avec une clé d'accès",
       "help": "Envoie vos prompts à OpenAI avec votre propre clé d'API. Réponses de qualité, mais le texte quitte ce PC et vous payez à l'usage."
     },
     "anthropic": {
-      "description": "Claude Sonnet, Opus, Haiku",
-      "help": "Envoie vos prompts à Anthropic avec votre propre clé d'API. C'est l'API payante ; la carte d'abonnement Claude ci-dessus utilise votre connexion à la place."
+      "description": "En ligne, avec une clé d'accès",
+      "help": "Envoie vos demandes à Anthropic (Claude) avec votre clé d'accès. Le texte quitte ce PC et vous payez à l'usage."
     },
     "groq": {
-      "description": "Inférence ultra-rapide",
+      "description": "Réponses très rapides, avec une clé d'accès",
       "help": "Envoie vos prompts à Groq avec votre propre clé d'API. Réponses très rapides, idéales pour les réunions en direct ; le texte quitte ce PC."
     },
     "gemini": {
-      "description": "Gemini Pro, Flash",
+      "description": "En ligne, avec une clé d'accès",
       "help": "Envoie vos prompts à Google Gemini avec votre propre clé d'API. Le texte quitte ce PC et vous payez à l'usage."
     },
     "openrouter": {
-      "description": "Passerelle multifournisseur",
+      "description": "De nombreux services avec une seule clé",
       "help": "Une seule clé donne accès aux modèles de nombreuses entreprises. Les prix varient selon le modèle, et le texte passe par OpenRouter avant d'arriver au créateur du modèle."
     },
     "custom": {
-      "description": "Votre propre point de terminaison",
+      "description": "Un service à votre propre adresse",
       "help": "Tout serveur qui utilise le format de chat OpenAI, comme un serveur que vous hébergez vous-même. Vous indiquez l'adresse et, si besoin, un jeton."
     },
     "chatgpt_plan": {
-      "description": "Your ChatGPT plan",
+      "description": "Votre abonnement, sans clé",
       "help": "Uses your ChatGPT Plus or Pro plan: sign in with your account, no API key. The sign-in stays on this PC only. The usage is the same one you use in ChatGPT."
     },
     "grok": {
-      "description": "Grok by xAI",
+      "description": "Grok de xAI, avec une clé d'accès",
       "help": "Sends your requests to xAI Grok with your API key. The text leaves this PC and you pay per use."
     }
   },
@@ -73,14 +80,15 @@
     "help": "Fait de {{provider}} le fournisseur avec lequel ARK Shoulder répond, maintenant et dans vos prochaines réunions. La pastille du pied de page change aussi."
   },
   "apiKey": {
-    "title": "Clé d'API",
-    "label": "Clé d'API",
-    "description": "Stockée de façon sécurisée dans le trousseau de votre système",
+    "title": "Clé d'accès",
+    "label": "Clé d'accès {{provider}}",
+    "description": "Vous l'obtenez dans votre compte {{provider}}. Elle reste protégée sur ce PC.",
     "help": "La clé est conservée {{store}}, jamais dans un fichier de paramètres, et n'est envoyée qu'à {{provider}}. Elle est enregistrée quand vous quittez le champ.",
     "default": "Vide",
-    "placeholder": "Saisissez la clé d'API {{provider}}",
-    "show": "Afficher la clé d'API",
-    "hide": "Masquer la clé d'API"
+    "placeholder": "Collez ici la clé d'accès {{provider}}",
+    "show": "Afficher la clé d'accès",
+    "hide": "Masquer la clé d'accès",
+    "howToGet": "Comment l'obtenir ?"
   },
   "custom": {
     "title": "Fournisseur personnalisé",
@@ -104,41 +112,38 @@
       "apiKeyPlaceholder": "Clé d'API…"
     }
   },
-  "local": {
-    "ollama": "Nécessite Ollama en cours d'exécution sur localhost:11434",
-    "lmStudio": "Nécessite LM Studio en cours d'exécution sur localhost:1234"
-  },
   "connection": {
-    "title": "Connexion",
-    "success": "Connexion réussie",
-    "failed": "Échec de la connexion",
+    "title": "Vérification et version",
+    "success": "Ça fonctionne",
+    "failed": "Pas de réponse",
     "test": {
-      "label": "Tester la connexion",
-      "description": "Vérifiez l'adresse et la clé avant de vous y fier",
-      "button": "Tester la connexion",
+      "label": "Vérifier la connexion",
+      "description": "Vérifie que le service répond, puis affiche ses versions d'IA. Rien de vos réunions n'est envoyé.",
+      "button": "Vérifier que ça marche",
       "help": "Envoie une toute petite requête à {{provider}} pour voir s'il répond. Aucun texte de votre réunion n'est envoyé."
     },
     "load": {
-      "label": "Modèles disponibles",
-      "description": "Demandez au fournisseur ce qu'il propose",
-      "button": "Charger les modèles",
+      "label": "Liste des versions d'IA",
+      "description": "Redemande au service quelles versions il propose.",
+      "button": "Actualiser la liste",
       "help": "Récupère la liste des modèles que {{provider}} vous propose, pour que vous puissiez en choisir un ci-dessous. Rien ne change tant que vous n'avez pas choisi."
     }
   },
   "model": {
-    "title": "Modèle",
-    "label": "Modèle",
-    "help": "Le modèle qui rédige les réponses. Les gros modèles répondent mieux mais sont plus lents et coûtent plus cher.",
+    "label": "Version de l'IA",
+    "help": "La version de l'IA qui rédige les réponses. Les plus grandes répondent mieux mais sont plus lentes et peuvent coûter plus.",
     "default": "Le dernier utilisé avec ce fournisseur",
-    "placeholder": "Sélectionnez un modèle…",
-    "filterEmpty": "Aucun modèle ne correspond",
-    "loading": "Chargement des modèles…",
-    "loadHint": "Cliquez sur « Charger les modèles » pour récupérer les modèles disponibles",
-    "noTextModels": "Aucun modèle de texte trouvé",
-    "noChatModels": "Aucun modèle de chat trouvé (modèles d'embeddings uniquement filtrés)",
-    "noModels": "Aucun modèle trouvé",
-    "loadFailed": "Échec du chargement des modèles",
-    "optionWithContext": "{{name}} ({{k}}K ctx)"
+    "placeholder": "Choisir une version…",
+    "filterEmpty": "Aucune version ne correspond",
+    "loading": "Chargement des versions…",
+    "loadHint": "Cliquez sur « Vérifier que ça marche » pour voir les versions disponibles.",
+    "noTextModels": "Aucune version de texte trouvée",
+    "noChatModels": "Aucune version de chat trouvée",
+    "noModels": "Aucune version trouvée",
+    "loadFailed": "Impossible de charger les versions",
+    "optionWithContext": "{{name}} ({{k}}K ctx)",
+    "description": "En cas de doute, choisissez la première de la liste.",
+    "current": "Actuellement : {{model}}. Pour la changer, cliquez sur « Vérifier que ça marche »."
   },
   "toast": {
     "customApplyFailed": "Impossible d'appliquer le point de terminaison personnalisé : {{error}}",
@@ -248,5 +253,13 @@
     "signedOut": "ChatGPT disconnected from this PC.",
     "connected": "ChatGPT connected.",
     "help": "Uses your own ChatGPT plan: the browser opens OpenAI's sign-in page, then ARK Shoulder answers with your plan's models. If the plan's usage runs out, you can use an OpenAI API key instead."
+  },
+  "others": {
+    "title": "Autres services (avancé)",
+    "description": "OpenAI avec clé, Groq, xAI Grok, OpenRouter, LM Studio, votre propre adresse."
+  },
+  "local": {
+    "on": "{{provider}} fonctionne sur ce PC : rien de ce que vous dites ne quitte l'ordinateur.",
+    "off": "{{provider}} est éteint : ouvrez-le sur votre PC, puis cliquez sur « Vérifier que ça marche »."
   }
 }

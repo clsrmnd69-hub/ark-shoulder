@@ -9,7 +9,7 @@ export interface SettingsSectionProps {
   /** Right of the heading (a status chip, one action). */
   action?: ReactNode;
   className?: string;
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 /**
@@ -22,13 +22,13 @@ export function SettingsSection({ title, description, action, className, childre
       {(title || action) && (
         <header className="mb-1 flex items-start justify-between gap-3">
           <div className="min-w-0">
-            {title && <h3 className="text-sm font-semibold text-primary/80">{title}</h3>}
-            {description && <p className="ui-meta mt-0.5 text-muted-foreground">{description}</p>}
+            {title && <h3 className="text-sm font-semibold text-foreground">{title}</h3>}
+            {description && <p className="ui-body mt-0.5 text-muted-foreground">{description}</p>}
           </div>
           {action && <div className="shrink-0">{action}</div>}
         </header>
       )}
-      <div className="divide-y divide-border/20 [&>*]:py-3 [&>*:first-child]:pt-1 [&>*:last-child]:pb-1">{children}</div>
+      {children ? <div className="divide-y divide-border/20 [&>*]:py-3 [&>*:first-child]:pt-1 [&>*:last-child]:pb-1">{children}</div> : null}
     </section>
   );
 }

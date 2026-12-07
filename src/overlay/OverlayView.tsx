@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { OVERLAY_MOTION_CSS } from "./overlayMotion";
 import { useIsLight } from "../lib/themeText";
 import { nextOpacityLevel, overlayAlphas, readThemeColours, transparencyFor, transparencyVars } from "./backing";
 import { OpacityLevelIndicator } from "./OpacityLevelIndicator";
 import { useMeetingStore } from "../stores/meetingStore";
-import { useScenarioStore } from "../stores/scenarioStore";
+import { scenarioDisplayName, useScenarioStore } from "../stores/scenarioStore";
 import { useTranslationStore } from "../stores/translationStore";
 import { showToast } from "../stores/toastStore";
 import { translateBatch } from "../lib/ipc";
@@ -24,14 +24,13 @@ import { useConfigStore } from "../stores/configStore";
 import { useSpeakerDetection } from "../hooks/useSpeakerDetection";
 import { useTopicDetection } from "../hooks/useTopicDetection";
 import { useTranslation } from "../hooks/useTranslation";
-import { MODE_COLORS } from "../lib/speakerColors";
 import { showLauncherWindow } from "../lib/windows";
 import { SCREENSHOT_EVENT } from "../lib/screenCapture";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { useDemoStore } from "../demo/demoStore";
 import {
   Dock,
-  LayoutMenuButton,
+  LayoutMenu,
   DEFAULT_PANELS,
   type DockPanelDef,
   type DockState,
@@ -47,28 +46,20 @@ import { NotesPanel } from "./panels/NotesPanel";
 import { BriefPanel } from "./panels/BriefPanel";
 import { PointsPanel } from "./panels/PointsPanel";
 import {
+  AArrowDown,
+  AArrowUp,
+  BookmarkPlus,
+  ChevronDown,
   GripHorizontal,
-  Minus,
-  Settings,
   Square,
-  Activity,
-  Terminal,
-  BarChart3,
-  Bookmark,
   Globe,
   Mic,
   MicOff,
   Volume2,
   VolumeX,
-  Columns2,
-  PanelLeftClose,
   MoreHorizontal,
-  PanelRightClose,
-  Eye,
-  ScreenShare,
-  ScreenShareOff,
 } from "lucide-react";
-import { Kbd, Menu, Tooltip, type MenuItemSpec } from "../ui";
+import { Kbd, Menu, Popover, Tooltip, type MenuItemSpec } from "../ui";
 import { toggleStealthMode } from "../hooks/useGlobalShortcut";
 import { formatShortcut, isMacPlatform } from "../lib/shortcutLabel";
 import { formatDuration } from "../lib/utils";
@@ -76,16 +67,21 @@ import { MeetingWorkspaceChip } from "../workspace/MeetingWorkspaceChip";
 import { useT } from "../i18n";
 import { ActionTip } from "./ActionTip";
 import { TruncatedText } from "../ui/TruncatedText";
+import { AppearancePanel, bumpTextSize } from "./AppearancePanel";
+import i18n from "../i18n";
+
+/** Only a demo shows it: loaded then, so the demo scenarios stay out of the meeting window's code. */
+const DemoExitChip = lazy(() => import("../demo/DemoBadge").then((m) => ({ default: m.DemoExitChip })));
 
 /** Panels the header buttons and keys open on the fly; Escape closes the last of them. */
-/** Below this header width the view toggles collapse into one menu. */
-const COMPACT_HEADER_PX = 1040;
+/** Below this header width the essential buttons show their icon only (the name stays in the tooltip). */
+const COMPACT_HEADER_PX = 900;
 const AUXILIARY: PanelId[] = ["stats", "bookmarks", "calllog", "devlog"];
 /** Raised by the Ask key (useGlobalShortcut): the Ask box must be on screen. */
 const ASK_TOGGLE_EVENT = "nexq:toggle-ask-input";
 /** The meeting the dock was last set up for in this window, so a remount of the same meeting keeps its panels. */
 let lastDockMeeting: string | null = null;
-/** Settings opened from this header replaces the meeting view; when it closes, focus goes back to its button. */
+/** Settings opened from this header's More menu replaces the meeting view; when it closes, focus goes back to More. */
 let returnFocusToSettings = false;
 
 // ════════════════════════════════════════════════════════════════
@@ -96,7 +92,15 @@ export function OverlayView() {
   const audioMode = useMeetingStore((s) => s.audioMode);
   const endMeetingFlow = useMeetingStore((s) => s.endMeetingFlow);
   const setCurrentView = useMeetingStore((s) => s.setCurrentView);
-  const scenarioName = useScenarioStore((s) => s.getActiveTemplate().name);
+  // The type of THIS meeting (saved with it when it started), else the one picked for new meetings.
+  // (The one picked for new meetings carries a renamed built-in's own name, so it wins when it is the same.)
+  const meetingScenario = activeMeeting?.ai_scenario;
+  const customScenarios = useScenarioStore((s) => s.customScenarios);
+  const activeScenarioId = useScenarioStore((s) => s.activeScenarioId);
+  const activeTemplateName = useScenarioStore((s) => s.getActiveTemplate().name);
+  const scenarioName =
+    meetingScenario && meetingScenario !== activeScenarioId ? scenarioDisplayName(meetingScenario, customScenarios) : activeTemplateName;
+  const demoActive = useDemoStore((s) => s.isDemoActive);
   const meetingId = activeMeeting?.id ?? "";
   const isLight = useIsLight();
   const overlayOpacity = useConfigStore((s) => s.overlayOpacity);
@@ -114,7 +118,7 @@ export function OverlayView() {
   useEffect(() => {
     if (!returnFocusToSettings) return;
     returnFocusToSettings = false;
-    document.querySelector<HTMLElement>('button[data-header-btn="settings"]')?.focus();
+    document.querySelector<HTMLElement>('button[data-header-btn="more"]')?.focus();
   }, []);
 
   // ── Dock: every panel of the window lives in one dock, mounted once ──
@@ -331,37 +335,80 @@ export function OverlayView() {
 
   const meetingTitle = activeMeeting?.title || "ARK Shoulder";
 
-  // A narrow window gives the header two rows, not three: the view toggles move into one menu
-  // (every one still reachable, with its key and state).
+  // A narrow window keeps the essentials as icons (their names stay in the tooltips and for screen readers).
   const [headerRef, headerSize] = useElementSize<HTMLDivElement>();
   const compactHeader = headerSize.w > 0 && headerSize.w < COMPACT_HEADER_PX;
   const opacityPercent = Math.round(overlayOpacity * 100);
-  const moreItems: MenuItemSpec[] = [
-    { id: "focus", label: focusTooltip(mode), onSelect: cycleLayout },
-    { id: "stats", label: t("header.menu.stats"), hint: <Kbd>S</Kbd>, checked: statsOpen, separatorBefore: true, onSelect: () => togglePanel("stats") },
-    { id: "bookmarks", label: t("header.menu.bookmarks"), hint: <Kbd>K</Kbd>, checked: bookmarksOpen, onSelect: () => togglePanel("bookmarks") },
-    { id: "calllog", label: t("header.menu.callLog"), checked: logOpen, onSelect: () => togglePanel("calllog") },
-    { id: "devlog", label: t("header.menu.devLog"), hint: <Kbd>Ctrl+Shift+L</Kbd>, checked: devLogOpen, onSelect: () => togglePanel("devlog") },
-    { id: "opacity", label: t("header.menu.transparency", { percent: opacityPercent }), separatorBefore: true, onSelect: cycleOpacity },
-  ];
+
+  // Listening: the meeting runs and at least one side is heard.
+  const isRecording = useMeetingStore((s) => s.isRecording);
+  const listening = isRecording && !(mutedYou && mutedThem);
+
+  // More: what the header used to show as unnamed icons, now by name. Layout and Appearance open
+  // their own boxes under the More button.
+  const moreRef = useRef<HTMLButtonElement | null>(null);
+  const [layoutOpen, setLayoutOpen] = useState(false);
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const closeLayout = useCallback(() => setLayoutOpen(false), []);
+  const closeAppearance = useCallback(() => {
+    setAppearanceOpen(false);
+    moreRef.current?.focus();
+  }, []);
+  // The layout box takes focus on its first choice, so arrows work at once.
+  const focusFirst = useCallback((el: HTMLElement | null) => el?.querySelector<HTMLElement>("button:not(:disabled)")?.focus(), []);
 
   // The header's names (they are also the buttons' accessible names) and their help.
   const muteYouLabel = mutedYou ? t("header.unmuteYou") : t("header.muteYou");
   const muteThemLabel = mutedThem ? t("header.unmuteThem") : t("header.muteThem");
-  const statsLabel = t("header.withKey", { name: t("header.stats"), key: "S" });
-  const bookmarksLabel = t("header.withKey", { name: t("header.bookmarks"), key: "K" });
-  const devLogLabel = t("header.withKey", { name: t("header.devLog"), key: "Ctrl+Shift+L" });
   const stealthKeys = formatShortcut(stealthShortcut);
-  const stealthLabel = stealthMode
-    ? t("header.stealth.hiddenAria", { shortcut: stealthKeys })
-    : t("header.stealth.visibleAria", { shortcut: stealthKeys });
   const backKeys = formatShortcut("CmdOrCtrl+B");
   const minimizeName = stealthHide
     ? isMacPlatform()
       ? t("header.minimize.menuBar")
       : t("header.minimize.tray")
     : t("header.minimize.dashboard");
-  const minimizeLabel = t("header.minimize.aria", { name: minimizeName, shortcut: backKeys });
+
+  const moreItems: MenuItemSpec[] = [
+    { id: "focus", label: focusTooltip(mode), help: t("header.help.focus"), onSelect: cycleLayout },
+    { id: "layout", label: t("header.menu.layout"), help: t("dock.menu.help.button"), onSelect: () => setLayoutOpen(true) },
+    { id: "appearance", label: t("header.menu.appearance"), help: t("header.help.appearance"), onSelect: () => setAppearanceOpen(true) },
+    { id: "stats", label: t("header.menu.stats"), hint: <Kbd>S</Kbd>, help: t("header.help.stats"), checked: statsOpen, separatorBefore: true, onSelect: () => togglePanel("stats") },
+    { id: "bookmarks", label: t("header.menu.bookmarks"), hint: <Kbd>K</Kbd>, help: t("header.help.bookmarks"), checked: bookmarksOpen, onSelect: () => togglePanel("bookmarks") },
+    { id: "calllog", label: t("header.menu.callLog"), help: t("header.help.callLog"), checked: logOpen, onSelect: () => togglePanel("calllog") },
+    {
+      id: "stealth",
+      label: t("header.menu.stealth"),
+      hint: stealthKeys ? <Kbd>{stealthKeys}</Kbd> : undefined,
+      help: stealthMode ? t("header.help.stealthHidden") : t("header.help.stealthVisible"),
+      checked: stealthMode,
+      separatorBefore: true,
+      onSelect: () => { toggleStealthMode().catch(() => {}); },
+    },
+    { id: "opacity", label: t("header.menu.transparency", { percent: opacityPercent }), help: t("header.help.transparency"), onSelect: cycleOpacity },
+    {
+      id: "settings",
+      label: t("header.settings"),
+      help: t("header.help.settings"),
+      separatorBefore: true,
+      onSelect: () => { returnFocusToSettings = true; setCurrentView("settings"); },
+    },
+    { id: "minimize", label: minimizeName, hint: <Kbd>{backKeys}</Kbd>, help: stealthHide ? t("header.help.minimizeStealth") : t("header.help.minimize"), onSelect: () => { void handleMinimizeToDashboard(); } },
+    { id: "devlog", label: t("header.menu.devLog"), hint: <Kbd>Ctrl+Shift+L</Kbd>, help: t("header.help.devLog"), checked: devLogOpen, separatorBefore: true, onSelect: () => togglePanel("devlog") },
+  ];
+
+  // Translation: one button that says its state ("Translation: Chinese" / "off"), the choices inside.
+  const languageName = translationLanguageName(targetLang);
+  const translationText = isBatchTranslating
+    ? t("header.translating")
+    : autoTranslateActive
+      ? t("header.translationOn", { language: languageName })
+      : t("header.translationOff");
+  const translationItems: MenuItemSpec[] = [
+    { id: "auto", label: t("header.translate"), help: t("header.help.translateNew"), checked: autoTranslateActive, onSelect: () => setAutoTranslateActive(!autoTranslateActive) },
+    { id: "inline", label: t("header.inline"), help: t("header.help.inline"), checked: displayMode === "inline", disabled: !autoTranslateActive, separatorBefore: true, onSelect: () => setDisplayMode("inline") },
+    { id: "hover", label: t("header.hover"), help: t("header.help.hover"), checked: displayMode === "hover", disabled: !autoTranslateActive, onSelect: () => setDisplayMode("hover") },
+    { id: "all", label: t("header.translateAll"), help: t("header.help.translateAll"), disabled: isBatchTranslating || !targetLang, separatorBefore: true, onSelect: () => { void handleTranslateAll(); } },
+  ];
 
   // Each panel keeps its identity (a stable element at a stable place), so none of
   // them remounts when the layout changes.
@@ -439,162 +486,134 @@ export function OverlayView() {
       >
         <div className="flex min-w-0 items-center gap-2.5" data-tauri-drag-region>
           <GripHorizontal className="h-3 w-3 text-muted-foreground/40" />
-          <TruncatedText text={meetingTitle} className="text-xs font-semibold text-foreground/90 max-w-[160px]" />
-          {recordingEnabled && (
-            <div className="flex items-center gap-1.5 rounded-full bg-destructive/20 px-2.5 py-0.5 ring-1 ring-destructive/10" role="status" aria-label={t("header.recording")}>
-              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-destructive" />
+          <TruncatedText text={meetingTitle} className="text-[13px] font-semibold text-foreground max-w-[240px]" />
+          {/* Always says whether the meeting is being heard, next to its clock. */}
+          <Tooltip content={<ActionTip name={listening ? t("header.listening") : t("header.notListening")} help={listening ? t("header.help.listening") : t("header.help.notListening")} />}>
+            <span
+              role="status"
+              tabIndex={0}
+              className={`flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ui-focus ${
+                listening ? "bg-destructive/15 text-foreground ring-1 ring-destructive/30" : "bg-white/5 text-muted-foreground"
+              }`}
+            >
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                {listening && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-60 motion-reduce:hidden" />}
+                <span className={`relative inline-flex h-2 w-2 rounded-full ${listening ? "bg-destructive" : "bg-muted-foreground/60"}`} />
               </span>
-              <span className="text-meta font-semibold text-destructive tracking-wide">{t("header.rec")}</span>
-            </div>
+              {listening ? t("header.listening") : t("header.notListening")}
+              <ElapsedClock />
+            </span>
+          </Tooltip>
+          {recordingEnabled && (
+            <Tooltip content={t("header.help.recording")}>
+              <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs font-medium text-muted-foreground" role="status" tabIndex={0} aria-label={t("header.recording")}>
+                {t("header.rec")}
+              </span>
+            </Tooltip>
           )}
-          {/* Mode badge */}
-          <span
-            className="text-[9px] font-bold tracking-wider px-1.5 py-0.5 rounded"
-            style={{ color: audioMode === "online" ? "hsl(var(--primary-text))" : "hsl(var(--violet-text))", backgroundColor: MODE_COLORS[audioMode].bg }}
-          >
-            {audioMode === "online" ? t("header.online") : t("header.inPerson")}
-          </span>
-          {/* Scenario chip */}
-          <span className="text-[10px] text-muted-foreground px-1.5 py-0.5 rounded bg-white/5">
-            {scenarioName}
-          </span>
+          {/* Meeting type, with how it is heard (online or in the room) on hover */}
+          <Tooltip content={<ActionTip name={t("header.scenario", { name: scenarioName })} help={audioMode === "online" ? t("header.online") : t("header.inPerson")} />}>
+            <span tabIndex={0} className="rounded bg-white/5 px-1.5 py-0.5 text-xs text-muted-foreground ui-focus">
+              {t("header.scenario", { name: scenarioName })}
+            </span>
+          </Tooltip>
           {meetingId && <MeetingWorkspaceChip meetingId={meetingId} />}
-          <ElapsedClock />
+          {/* A demo says so here, in the header, where it covers nothing. */}
+          {demoActive && (
+            <Suspense fallback={null}>
+              <DemoExitChip className="rounded-full border px-2 py-0.5" />
+            </Suspense>
+          )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-1">
-          {/* Mute controls */}
-          <Tooltip content={<ActionTip name={muteYouLabel} shortcut="M" help={mutedYou ? t("header.help.unmuteYou") : t("header.help.muteYou")} />}>
-          <button
+        <div className="relative flex flex-wrap items-center justify-end gap-1">
+          {/* The essentials, each with its name written: mic, the others' audio, a bookmark. */}
+          <LabeledBtn
+            icon={mutedYou ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
+            text={mutedYou ? t("header.micOff") : t("header.mic")}
+            hideText={compactHeader}
             onClick={toggleMuteYou}
-            className={`rounded-lg p-2 transition-all duration-150 cursor-pointer ${
-              mutedYou
-                ? "bg-destructive/15 text-destructive hover:bg-destructive/25"
-                : "text-muted-foreground/60 hover:bg-accent/60 hover:text-foreground"
-            }`}
-            aria-label={muteYouLabel}
-            aria-pressed={mutedYou}
-          >
-            {mutedYou ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
-          </button>
-          </Tooltip>
-          <Tooltip content={<ActionTip name={muteThemLabel} help={mutedThem ? t("header.help.unmuteThem") : t("header.help.muteThem")} />}>
-          <button
-            onClick={toggleMuteThem}
-            className={`rounded-lg p-2 transition-all duration-150 cursor-pointer ${
-              mutedThem
-                ? "bg-destructive/15 text-destructive hover:bg-destructive/25"
-                : "text-muted-foreground/60 hover:bg-accent/60 hover:text-foreground"
-            }`}
-            aria-label={muteThemLabel}
-            aria-pressed={mutedThem}
-          >
-            {mutedThem ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-          </button>
-          </Tooltip>
-          <div className="w-px h-3.5 bg-border/20 mx-0.5" />
-          {!compactHeader && <HeaderBtn
-            icon={mode === "split" ? <Columns2 className="h-3.5 w-3.5" /> : mode === "ai" ? <PanelLeftClose className="h-3.5 w-3.5" /> : <PanelRightClose className="h-3.5 w-3.5" />}
-            onClick={cycleLayout}
-            label={focusTooltip(mode)}
-            tip={<ActionTip name={focusTooltip(mode)} help={t("header.help.focus")} />}
-          />}
-          <LayoutMenuButton state={dock} dispatch={dockDispatch} panels={menuPanels} />
-          <div className="w-px h-3.5 bg-border/20 mx-0.5" />
-          {compactHeader ? (
-            <Menu
-              label={t("header.more")}
-              align="end"
-              items={moreItems}
-              renderTrigger={(props, { open }) => (
-                <Tooltip content={<ActionTip name={t("header.more")} help={t("header.help.more")} />}>
-                  <button
-                    {...props}
-                    type="button"
-                    aria-label={t("header.more")}
-                    className={`rounded-lg p-2 transition-all duration-150 cursor-pointer ui-focus ${open ? "bg-primary/10 text-primary" : "text-muted-foreground/60 hover:bg-accent/60 hover:text-foreground"}`}
-                  >
-                    <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </Tooltip>
-              )}
-            />
-          ) : (<>
-          <HeaderBtn icon={<BarChart3 className="h-3.5 w-3.5" />} active={statsOpen} onClick={() => togglePanel("stats")} label={statsLabel} tip={<ActionTip name={t("header.stats")} shortcut="S" help={t("header.help.stats")} />} />
-          <HeaderBtn icon={<Bookmark className="h-3.5 w-3.5" />} active={bookmarksOpen} onClick={() => togglePanel("bookmarks")} label={bookmarksLabel} tip={<ActionTip name={t("header.bookmarks")} shortcut="K" help={t("header.help.bookmarks")} />} />
-          <HeaderBtn icon={<Activity className="h-3.5 w-3.5" />} active={logOpen} onClick={() => togglePanel("calllog")} label={t("header.callLog")} tip={<ActionTip name={t("header.callLog")} help={t("header.help.callLog")} />} />
-          <HeaderBtn icon={<Terminal className="h-3.5 w-3.5" />} active={devLogOpen} onClick={() => togglePanel("devlog")} label={devLogLabel} tip={<ActionTip name={t("header.devLog")} shortcut="Ctrl+Shift+L" help={t("header.help.devLog")} />} />
-          </>)}
-          <HeaderBtn
-            icon={stealthMode ? <ScreenShareOff className="h-3.5 w-3.5" /> : <ScreenShare className="h-3.5 w-3.5" />}
-            active={stealthMode}
-            onClick={() => { toggleStealthMode().catch(() => {}); }}
-            label={stealthLabel}
-            tip={<ActionTip name={stealthMode ? t("header.stealth.hiddenName") : t("header.stealth.visibleName")} shortcut={stealthKeys} help={stealthMode ? t("header.help.stealthHidden") : t("header.help.stealthVisible")} />}
+            label={muteYouLabel}
+            pressed={mutedYou}
+            warn={mutedYou}
+            tip={<ActionTip name={muteYouLabel} shortcut="M" help={mutedYou ? t("header.help.unmuteYou") : t("header.help.muteYou")} />}
           />
-          {!compactHeader && <HeaderBtn icon={<Eye className="h-3.5 w-3.5" />} onClick={cycleOpacity} label={t("header.transparency.aria", { percent: opacityPercent })} tip={<ActionTip name={t("header.transparency.name", { percent: opacityPercent })} help={t("header.help.transparency")} />} />}
-          <HeaderBtn id="settings" icon={<Settings className="h-3.5 w-3.5" />} onClick={() => { returnFocusToSettings = true; setCurrentView("settings"); }} label={t("header.settings")} tip={<ActionTip name={t("header.settings")} help={t("header.help.settings")} />} />
-          <HeaderBtn icon={<Minus className="h-3.5 w-3.5" />} onClick={handleMinimizeToDashboard} label={minimizeLabel} tip={<ActionTip name={minimizeName} shortcut={backKeys} help={stealthHide ? t("header.help.minimizeStealth") : t("header.help.minimize")} />} />
+          <LabeledBtn
+            icon={mutedThem ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+            text={mutedThem ? t("header.themOff") : t("header.them")}
+            hideText={compactHeader}
+            onClick={toggleMuteThem}
+            label={muteThemLabel}
+            pressed={mutedThem}
+            warn={mutedThem}
+            tip={<ActionTip name={muteThemLabel} help={mutedThem ? t("header.help.unmuteThem") : t("header.help.muteThem")} />}
+          />
+          <LabeledBtn
+            icon={<BookmarkPlus className="h-3.5 w-3.5" />}
+            text={t("header.bookmark")}
+            hideText={compactHeader}
+            onClick={() => { addBookmarkAtNow(); }}
+            label={t("header.bookmarkAria")}
+            tip={<ActionTip name={t("header.bookmark")} shortcut="B" help={t("header.help.bookmark")} />}
+          />
 
-          {/* Translation controls */}
-          <Tooltip content={<ActionTip name={t("header.translate")} help={t("header.help.translate")} />}>
-          <button
-            onClick={() => setAutoTranslateActive(!autoTranslateActive)}
-            className={`flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-all ${
-              autoTranslateActive
-                ? "bg-primary/10 text-primary ring-1 ring-primary/20"
-                : "text-muted-foreground hover:bg-accent"
-            }`}
-            aria-label={t("header.toggleTranslate")}
-            aria-pressed={autoTranslateActive}
-          >
-            <Globe className="h-3 w-3" aria-hidden="true" />
-            {compactHeader ? <span className="sr-only">{t("header.translate")}</span> : t("header.translate")}
-          </button>
-          </Tooltip>
-
-          {autoTranslateActive && (
-            <>
-              <div className="flex rounded-md border border-border/30 overflow-hidden">
-                <Tooltip content={<ActionTip name={t("header.inline")} help={t("header.help.inline")} />}>
+          {/* Translation: one control that says its state, the options inside. */}
+          <Menu
+            label={t("header.translationMenu")}
+            align="end"
+            items={translationItems}
+            renderTrigger={(props, { open }) => (
+              <Tooltip content={<ActionTip name={t("header.translationMenu")} help={t("header.help.translate")} />}>
                 <button
-                  onClick={() => setDisplayMode("inline")}
-                  className={`px-2 py-0.5 text-[10px] font-medium transition-all ${
-                    displayMode === "inline" ? "bg-primary/15 text-primary" : "text-muted-foreground/50"
+                  {...props}
+                  type="button"
+                  aria-label={translationText}
+                  className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-all duration-150 cursor-pointer ui-focus ${
+                    open ? "bg-accent text-foreground" : autoTranslateActive ? "text-foreground/90 hover:bg-accent/60" : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   }`}
                 >
-                  {t("header.inline")}
+                  <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                  {compactHeader ? null : <span>{translationText}</span>}
+                  <ChevronDown className="h-3 w-3 opacity-70" aria-hidden="true" />
                 </button>
-                </Tooltip>
-                <Tooltip content={<ActionTip name={t("header.hover")} help={t("header.help.hover")} />}>
-                <button
-                  onClick={() => setDisplayMode("hover")}
-                  className={`px-2 py-0.5 text-[10px] font-medium border-l border-border/30 transition-all ${
-                    displayMode === "hover" ? "bg-primary/15 text-primary" : "text-muted-foreground/50"
-                  }`}
-                >
-                  {t("header.hover")}
-                </button>
-                </Tooltip>
-              </div>
-              <Tooltip content={<ActionTip name={t("header.translateAll")} help={t("header.help.translateAll")} />}>
-              <button
-                onClick={handleTranslateAll}
-                disabled={isBatchTranslating}
-                className="flex items-center gap-1 rounded-md border border-primary/20 bg-primary/5 px-1.5 py-0.5 text-[10px] font-medium text-primary hover:bg-primary/10 transition-colors disabled:opacity-50 cursor-pointer"
-                aria-label={t("header.translateAllAria")}
-              >
-                {isBatchTranslating ? t("header.translating") : t("header.translateAll")}
-              </button>
               </Tooltip>
-              <span className="text-[10px] text-muted-foreground/40 flex items-center gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-success inline-block" />
-                {targetLang.toUpperCase()}
-              </span>
-            </>
-          )}
+            )}
+          />
+
+          {/* Text size: the only typesetting left in the meeting view (the rest is under More, Appearance). */}
+          <div className="flex items-center" role="group" aria-label={t("header.textSize")}>
+            <HeaderBtn icon={<AArrowDown className="h-4 w-4" />} onClick={() => bumpTextSize(-1)} label={t("header.textSmaller")} tip={<ActionTip name={t("header.textSmaller")} help={t("header.help.textSize")} />} />
+            <HeaderBtn icon={<AArrowUp className="h-4 w-4" />} onClick={() => bumpTextSize(1)} label={t("header.textLarger")} tip={<ActionTip name={t("header.textLarger")} help={t("header.help.textSize")} />} />
+          </div>
+
+          {/* Everything else, by name, in More. */}
+          <Menu
+            label={t("header.more")}
+            align="end"
+            items={moreItems}
+            renderTrigger={(props, { open }) => (
+              <Tooltip content={<ActionTip name={t("header.more")} help={t("header.help.more")} />}>
+                <button
+                  {...props}
+                  ref={mergeRefs(props.ref, moreRef)}
+                  type="button"
+                  data-header-btn="more"
+                  aria-label={t("header.more")}
+                  className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-all duration-150 cursor-pointer ui-focus ${open ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"}`}
+                >
+                  <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t("header.more")}</span>
+                  <ChevronDown className="h-3 w-3 opacity-70" aria-hidden="true" />
+                </button>
+              </Tooltip>
+            )}
+          />
+          <Popover open={layoutOpen} onClose={closeLayout} anchorRef={moreRef} label={t("dock.menu.label")} align="end" className="w-[272px] p-1.5">
+            <div ref={focusFirst}>
+              <LayoutMenu state={dock} dispatch={dockDispatch} panels={menuPanels} onClose={closeLayout} />
+            </div>
+          </Popover>
+          {appearanceOpen && <AppearancePanel onClose={closeAppearance} />}
 
           <Tooltip content={<ActionTip name={t("header.endMeeting")} help={t("header.help.end")} />}>
           <button
@@ -642,9 +661,49 @@ export function OverlayView() {
 function ElapsedClock() {
   const elapsedMs = useMeetingStore((s) => s.elapsedMs);
   return (
-    <span className="text-xs text-muted-foreground/60 tabular-nums font-medium">
+    <span className="tabular-nums font-medium opacity-80">
       {elapsedMs > 0 ? formatDuration(elapsedMs) : "00:00"}
     </span>
+  );
+}
+
+/** The translation language by name, in the interface language ("cinese"); the code when unknown. */
+function translationLanguageName(code: string): string {
+  if (!code) return "";
+  try {
+    return new Intl.DisplayNames([i18n.language || "en"], { type: "language" }).of(code) ?? code.toUpperCase();
+  } catch {
+    return code.toUpperCase();
+  }
+}
+
+/** One ref for the Menu (focus back on close) and one of our own (boxes placed under the button). */
+function mergeRefs<T>(...refs: Array<React.Ref<T> | undefined>): React.RefCallback<T> {
+  return (el) => {
+    for (const r of refs) {
+      if (typeof r === "function") r(el);
+      else if (r) (r as React.MutableRefObject<T | null>).current = el;
+    }
+  };
+}
+
+/** An essential header button: its icon and its name written beside it (icon only in a narrow window). */
+function LabeledBtn({ icon, text, hideText, onClick, label, tip, pressed, warn }: { icon: React.ReactNode; text: string; hideText?: boolean; onClick: () => void; label: string; tip: React.ReactNode; pressed?: boolean; warn?: boolean }) {
+  return (
+    <Tooltip content={tip}>
+      <button
+        type="button"
+        onClick={onClick}
+        className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-all duration-150 cursor-pointer ui-focus ${
+          warn ? "bg-destructive/15 text-destructive hover:bg-destructive/25" : "text-foreground/80 hover:bg-accent/60 hover:text-foreground"
+        }`}
+        aria-label={label}
+        aria-pressed={pressed}
+      >
+        {icon}
+        {hideText ? null : <span>{text}</span>}
+      </button>
+    </Tooltip>
   );
 }
 

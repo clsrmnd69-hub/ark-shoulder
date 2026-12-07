@@ -202,5 +202,10 @@
     "stopFailed": "Could not stop the notes. Try again.",
     "offUnconfirmed": "Could not confirm whether the notes are off. Check again before you rely on it.",
     "mayStillRun": "Notes may still be running. Try turning them off again."
+  },
+  "demoBadge": {
+    "label": "Demo",
+    "exit": "Leave the demo",
+    "help": "Closes the demo and goes back to your own data."
   }
 }

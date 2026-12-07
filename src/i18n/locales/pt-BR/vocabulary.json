@@ -6,7 +6,7 @@
   "terms_other": "{{count}} termos",
   "usedNow": {
     "heading": "Em uso agora",
-    "help": "Mostra o que cada lado de uma reunião faz com esta lista, com os mecanismos que você escolheu. Altere um mecanismo em Provedores de STT.",
+    "help": "Mostra o que cada lado de uma reunião faz com esta lista, com os mecanismos que você escolheu. Altere um mecanismo em Transcrição.",
     "sides": {
       "you": "Você",
       "them": "Outros",
@@ -20,7 +20,7 @@
     "deepgram_one": "{{engine}}: {{count}} termo-chave (os primeiros {{max}}).",
     "deepgram_many": "{{engine}}: {{count}} de termos-chave (os primeiros {{max}}).",
     "deepgram_other": "{{engine}}: {{count}} termos-chave (os primeiros {{max}}).",
-    "deepgramNoList": "{{engine}} não tem termos-chave. Escolha Nova-3 ou Flux em Provedores de STT.",
+    "deepgramNoList": "{{engine}} não tem termos-chave. Escolha Nova-3 ou Flux em Transcrição.",
     "whisper": "{{engine}}: enviado como prompt, {{n}} de {{total}} termos (cerca de {{tokens}} tokens).",
     "noList": "{{engine}} não consegue usar uma lista de palavras.",
     "notTranscribed": "Não é transcrito em uma reunião presencial."
@@ -31,7 +31,7 @@
     "deepgramName": "Deepgram (Nova-3 e Flux)",
     "deepgramDetail": "Usa os primeiros {{max}}.",
     "deepgramDetailCount": "Usa os primeiros {{max}}: {{n}} dos seus {{total}}.",
-    "deepgramNoList": "O seu modelo do Deepgram não tem termos-chave. Escolha Nova-3 ou Flux em Provedores de STT.",
+    "deepgramNoList": "O seu modelo do Deepgram não tem termos-chave. Escolha Nova-3 ou Flux em Transcrição.",
     "groqName": "Groq Whisper e Whisper compatível com a OpenAI",
     "groqDetail": "Enviado como prompt, cerca de {{tokens}} tokens. O texto do seu prompt extra vem primeiro, depois a lista.",
     "groqDetailCount": "Enviado como prompt, cerca de {{tokens}} tokens: {{n}} de {{total}}. O texto do seu prompt extra vem primeiro, depois a lista.",
@@ -82,7 +82,9 @@
     "exportHelp": "Salva esta lista como um arquivo CSV com uma coluna de termos. O Excel o abre corretamente.",
     "removeAll": "Remover tudo",
     "removeAllHelp": "Esvazia esta lista, depois que você confirmar. Você pode importar um CSV de novo depois.",
-    "chooseFile": "Escolha um arquivo CSV para importar"
+    "chooseFile": "Escolha um arquivo CSV para importar",
+    "filesLabel": "Lista em arquivo",
+    "filesHelp": "Para adicionar muitas palavras de uma vez a partir de um arquivo, ou salvar uma cópia da lista."
   },
   "preview": {
     "label": "Prévia da importação",
@@ -160,5 +162,8 @@
     "whisperLocal": "Whisper neste PC",
     "zipformerLocal": "Zipformer neste PC",
     "nemotronLocal": "Nemotron neste PC"
+  },
+  "advanced": {
+    "description": "Listas para um só projeto, carregar ou salvar a lista em arquivo e como cada serviço a usa."
   }
 }

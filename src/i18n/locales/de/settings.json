@@ -80,12 +80,6 @@
       "title": "Weitere Tastenkombinationen",
       "description": "Diese Tasten werden anderswo festgelegt oder sind fest, daher sind sie zur Orientierung aufgelistet.",
       "fixedHelp": "Eine feste Taste, die hier nicht geändert werden kann.",
-      "assistAnyApp": "Aus jeder App helfen (unter Allgemein ändern)",
-      "assistAnyAppHelp": "Fordert eine Antwort an, ohne zu ARK Shoulder zu wechseln. Ändern Sie sie unter Allgemein bei „Bei Bildschirmfreigabe ausblenden“.",
-      "capture": "Bildschirm in Fragen aufnehmen (unter Allgemein ändern)",
-      "captureHelp": "Hängt den Bildschirm, auf dem Ihre Maus ist, an das Fragefeld an. Ändern Sie es unter Allgemein.",
-      "stealth": "Bei Bildschirmfreigabe ausblenden (unter Allgemein ändern)",
-      "stealthHelp": "Zeigt oder verbirgt ARK Shoulder in Bildschirmfreigaben und Aufzeichnungen, aus jeder App. Ändern Sie es unter Allgemein.",
       "startEnd": "Meeting starten / beenden (jede App)",
       "startEndHelp": "Startet ein Meeting oder beendet das laufende, aus jeder App. Wenn Sie das ausschalten, bekommen andere Apps {{keys}} zurück.",
       "switchView": "Zwischen Overlay und Dashboard wechseln (jede App)",
@@ -99,7 +93,14 @@
       "muteHelp": "Schaltet Ihr Mikrofon für ARK Shoulder stumm oder hebt die Stummschaltung auf. Andere Personen im Gespräch sind nicht betroffen.",
       "notesHelp": "Fordert die Live-Notizen auf, sich sofort zu aktualisieren, statt zu warten.",
       "closePanelsHelp": "Schließt jeden geöffneten Bereich und geht zurück zum Transkript.",
-      "settingsHelp": "Öffnet diese Einstellungen von überall in ARK Shoulder. Wenn Sie das ausschalten, bekommen andere Apps {{keys}} zurück."
+      "settingsHelp": "Öffnet diese Einstellungen von überall in ARK Shoulder. Wenn Sie das ausschalten, bekommen andere Apps {{keys}} zurück.",
+      "on": "Aktiv",
+      "off": "Aus"
+    },
+    "change": "Ändern",
+    "anyApp": {
+      "title": "Tasten, die in jeder App funktionieren",
+      "description": "Sie funktionieren auch, wenn eine andere App im Vordergrund ist. Klicken Sie auf Ändern und drücken Sie dann die neue Kombination."
     }
   },
   "retention": {
@@ -357,7 +358,6 @@
         }
       }
     },
-    "moved": "Kontextfenster, Fragenerkennung, Automatische Antwort und KI-Anweisungen sind auf die Registerkarte KI-Aktionen verschoben worden.",
     "window": {
       "title": "Fenster"
     },
@@ -382,7 +382,8 @@
       "default": "Standard-Datenverzeichnis der App",
       "change": "Ändern",
       "pickerTitle": "Datenverzeichnis auswählen"
-    }
+    },
+    "advancedDescription": "Netzwerk (Proxy) und Datenordner."
   },
   "about": {
     "tagline": "KI-Meeting-Assistent und Echtzeit-Copilot für Interviews",
@@ -436,7 +437,8 @@
         "label": "Automatische Updates",
         "description": "Im Hintergrund herunterladen und beim Beenden installieren",
         "help": "Lädt neue Versionen unauffällig herunter und installiert sie beim Beenden von ARK Shoulder, nie mitten in einem Meeting. Schalten Sie es aus, um nur dann zu aktualisieren, wenn Sie es wählen."
-      }
+      },
+      "notCheckedTitle": "Noch nicht nach Updates gesucht"
     },
     "diagnostics": {
       "title": "Diagnose",
@@ -448,9 +450,6 @@
         "help": "Öffnet den Ordner mit den Protokolldateien von ARK Shoulder im Explorer."
       },
       "copy": {
-        "label": "Aktuelles Protokoll",
-        "action": "Aktuelles Protokoll kopieren",
-        "done": "Kopiert",
         "help": "Kopiert die letzten 400 Zeilen des Protokolls in die Zwischenablage, bereit zum Einfügen in einen Fehlerbericht. API-Schlüssel sind bereits entfernt."
       },
       "verbose": {
@@ -481,13 +480,27 @@
     "licenses": {
       "label": "Open-Source-Lizenzen",
       "help": "Öffnet die Liste der Open-Source-Projekte, die ARK Shoulder nutzt, und ihrer Lizenzen."
+    },
+    "version": "Version {{version}}",
+    "help": {
+      "title": "Brauchen Sie Hilfe?",
+      "description": "Wenn etwas nicht funktioniert, sagen Sie der Person Bescheid, die Sie unterstützt.",
+      "report": {
+        "label": "Problem melden",
+        "description": "Kopiert die nützlichen Angaben, bereit zum Einfügen in Ihre Nachricht an die Person, die Sie unterstützt. Zugangsschlüssel werden entfernt.",
+        "action": "Angaben kopieren",
+        "done": "Kopiert"
+      }
+    },
+    "technical": {
+      "title": "Technische Details",
+      "description": "Komponenten, Fehlerprotokoll und Lizenzen."
     }
   },
   "scenarios": {
     "cancel": "Abbrechen",
     "save": "Speichern",
     "modified": "Geändert",
-    "customBadge": "Benutzerdefiniert",
     "customSuffix": "{{name}} (benutzerdefiniert)",
     "builtin": {
       "team_meeting": {
@@ -529,7 +542,8 @@
     },
     "delete": {
       "aria": "Dieses benutzerdefinierte Szenario löschen",
-      "help": "Löscht dieses benutzerdefinierte Szenario. Integrierte Szenarien können nicht gelöscht werden."
+      "help": "Löscht dieses benutzerdefinierte Szenario. Integrierte Szenarien können nicht gelöscht werden.",
+      "label": "Löschen"
     },
     "resetAll": {
       "label": "Alle zurücksetzen",
@@ -551,10 +565,6 @@
       "resetAria": "{{prompt}} auf Standard zurücksetzen",
       "editHelp": "Öffnet diesen Prompt zum Bearbeiten. Änderungen gelten für die nächste Antwort.",
       "editAria": "{{prompt}} bearbeiten",
-      "showHelp": "Zeigt den aktuellen Text dieses Prompts.",
-      "hideHelp": "Verbirgt den Text dieses Prompts.",
-      "showAria": "{{prompt}} anzeigen",
-      "hideAria": "{{prompt}} ausblenden",
       "system_prompt": {
         "label": "Systemprompt",
         "description": "Anweisungen für die Rolle und das Verhalten der KI während des Meetings",
@@ -569,7 +579,10 @@
         "label": "Fragenerkennung",
         "description": "Regeln zum Erkennen und Priorisieren von Fragen aus dem Transkript",
         "help": "Regeln, denen die KI folgt, um Fragen im Gespräch zu erkennen und zu entscheiden, welche wichtig sind."
-      }
+      },
+      "advancedDescription": "Der Text, der der KI sagt, wie sie bei „{{name}}“ helfen soll.",
+      "edit": "Bearbeiten",
+      "reset": "Zurücksetzen"
     }
   },
   "noise": {
@@ -580,7 +593,6 @@
       "name": "Standard",
       "description": "Keine Geräuschfilterung, Standardwerte des Anbieters"
     },
-    "summary": "{{name}}: Sprachempfindlichkeit {{vad}} %, Rauschsperre {{gate}} dB",
     "presets": {
       "quiet_office": {
         "name": "Ruhiges Büro",
@@ -598,7 +610,8 @@
         "name": "Café / Großraum",
         "description": "Wechselnder Geräuschpegel, ausgewogene Empfindlichkeit, Musik und Gespräche in der Nähe"
       }
-    }
+    },
+    "title": "Geräusche um Sie herum"
   },
   "liveNotes": {
     "notesTitle": "Live-Notizen",
@@ -621,7 +634,8 @@
       "automatic": "Automatisch",
       "manual": "Manuell",
       "description": "Manuell aktualisiert, wenn Sie Jetzt aktualisieren oder im Meeting-Fenster N drücken.",
-      "help": "Automatisch hält die Notizen auf dem neuesten Stand, während das Meeting läuft. Manuell aktualisiert nur auf Ihre Anfrage und braucht weniger von der KI."
+      "help": "Automatisch hält die Notizen auf dem neuesten Stand, während das Meeting läuft. Manuell aktualisiert nur auf Ihre Anfrage und braucht weniger von der KI.",
+      "automaticDescription": "Sie aktualisieren sich von selbst, während gesprochen wird."
     },
     "detail": {
       "label": "Detailgrad",
@@ -663,87 +677,125 @@
       "notesDescription": "Ist das Limit erreicht, halten die Notizen an und fragen, ob sie weitermachen sollen.",
       "briefDescription": "Ist das Limit erreicht, hält das Briefing an und fragt, ob es weitermachen soll.",
       "help": "Die maximale Menge an KI-Text, die ein Meeting für Notizen verwenden darf. So bleiben die Kosten vorhersehbar.",
-      "briefHelp": "Die maximale Menge an KI-Text, die ein Meeting für das Briefing verwenden darf. So bleiben die Kosten vorhersehbar."
+      "briefHelp": "Die maximale Menge an KI-Text, die ein Meeting für das Briefing verwenden darf. So bleiben die Kosten vorhersehbar.",
+      "levels": {
+        "veryLow": "Sehr niedrig",
+        "low": "Niedrig",
+        "medium": "Mittel (empfohlen)",
+        "high": "Hoch",
+        "veryHigh": "Sehr hoch"
+      },
+      "custom": "Benutzerdefiniert"
     },
     "colors": {
       "label": "Personen und Orte farbig hervorheben",
       "description": "Datumsangaben und Zahlen werden in jedem Fall in kräftigerer Schrift gesetzt.",
       "help": "Hebt Namen von Personen und Orten farbig hervor, damit sie in den Notizen leicht zu erkennen sind."
-    }
+    },
+    "advancedDescription": "Welche KI Notizen und Erinnerung schreibt, Ausgabengrenze und Farben."
   },
   "nav": {
     "title": "Einstellungen",
     "navLabel": "Navigation der Einstellungen",
-    "back": "Zurück",
-    "backAria": "Zurück zum Launcher",
+    "back": "Einstellungen schließen",
+    "backAria": "Einstellungen schließen und zurückgehen",
     "backHelp": "Verlässt die Einstellungen und geht dorthin zurück, wo Sie waren.",
-    "wizard": "Einrichtungsassistenten ausführen",
-    "wizardAria": "Einrichtungsassistenten ausführen",
+    "wizard": "Geführte Einrichtung",
+    "wizardAria": "Geführte Einrichtung öffnen",
     "wizardHelp": "Öffnet den Assistenten für den ersten Start erneut, um Mikrofon, Spracherkennung und KI auszuwählen. Ihre aktuellen Einstellungen bleiben, bis Sie sie ändern.",
     "closeAria": "Einstellungen schließen",
     "closeHelp": "Einstellungen schließen (Esc).",
     "groups": {
-      "meeting": "Meeting",
-      "providers": "Anbieter",
-      "intelligence": "Intelligenz",
-      "system": "System"
+      "meeting": "Ihr Meeting",
+      "live": "Live-Hilfe",
+      "services": "Verbundene Dienste",
+      "program": "Programm"
     },
     "tabs": {
-      "meeting_audio": "Audio und Geräte",
-      "vocabulary": "Vokabular",
+      "meeting_audio": "Audio",
+      "vocabulary": "Zu erkennende Wörter",
       "calendar": "Kalender",
-      "speakers": "Sprecher und Personen",
-      "llm": "LLM-Anbieter",
-      "stt": "STT-Anbieter",
+      "llm": "Künstliche Intelligenz",
+      "stt": "Transkription",
       "translation": "Übersetzung",
-      "ai_actions": "KI-Aktionen",
-      "context_strategy": "Kontextstrategie",
+      "ai_actions": "Vorschläge",
       "personal_sources": "Persönliche Quellen",
-      "live_notes": "Live-Notizen und Briefing",
+      "live_notes": "Automatische Notizen",
       "other_apps": "KI-Apps verbinden",
-      "scenarios": "KI-Szenarien",
-      "noise_presets": "Geräusch-Voreinstellungen",
-      "confidence": "Sicherheit",
-      "hotkeys": "Hotkeys",
+      "scenarios": "Art des Meetings",
+      "hotkeys": "Tastenkürzel",
       "general": "Allgemein",
-      "about": "Info"
+      "about": "Info und Hilfe"
     },
     "intros": {
-      "meeting_audio": "Legen Sie fest, was ARK Shoulder auf jeder Seite eines Anrufs hört.",
-      "vocabulary": "Bringen Sie ARK Shoulder die Namen und Begriffe bei, die Ihre Meetings verwenden.",
-      "calendar": "Zeigen Sie Ihre kommenden Meetings an, indem Sie einen Kalenderlink hinzufügen.",
-      "speakers": "Unterscheiden Sie Stimmen und verwalten Sie die Personen, an die ARK Shoulder sich erinnert.",
-      "llm": "Wählen Sie die KI, die Fragen beantwortet und Zusammenfassungen schreibt.",
-      "stt": "Wählen Sie die Spracherkennungs-Engines, die Audio in Wörter umwandeln.",
-      "translation": "Übersetzen Sie das Transkript, während gesprochen wird.",
-      "ai_actions": "Legen Sie fest, wie die KI ihre Antworten schreibt und welche Aktionen sie anbietet.",
-      "context_strategy": "Legen Sie fest, wie Ihre Dokumente zur KI gelangen.",
+      "meeting_audio": "Legen Sie fest, was ARK Shoulder hört: Ihre Stimme und die der anderen.",
+      "vocabulary": "Namen und Begriffe, die ARK Shoulder erkennen und richtig schreiben soll.",
+      "calendar": "Sehen Sie Ihr nächstes Meeting auf dem Startbildschirm.",
+      "llm": "Der KI-Dienst, der Fragen beantwortet und Zusammenfassungen schreibt.",
+      "stt": "Wie Sprache zu geschriebenem Text wird.",
+      "translation": "Übersetzen Sie das Gesagte, während gesprochen wird.",
+      "ai_actions": "Wie die KI die Antworten schreibt, die sie Ihnen im Meeting vorschlägt.",
       "personal_sources": "Lassen Sie die KI Ihre Notizordner und verbundenen Werkzeuge lesen.",
-      "live_notes": "Notizen und ein Briefing, die sich aktualisieren, während Sie sprechen.",
+      "live_notes": "Notizen, die die KI für Sie schreibt, während das Meeting läuft.",
       "other_apps": "Lassen Sie Claude, Cursor, Codex und andere Ihre Meetings lesen.",
-      "scenarios": "Wählen Sie die Art des Meetings und bearbeiten Sie seine Anweisungen.",
-      "noise_presets": "Passen Sie ARK Shoulder an den Raum an, in dem Sie sind.",
-      "confidence": "Markieren Sie Wörter, bei denen sich das Transkript unsicher ist.",
-      "hotkeys": "Tasten, die während eines Meetings KI-Aktionen ausführen.",
-      "general": "Erscheinungsbild, Datenschutz, Speicher und alltägliches Verhalten.",
-      "about": "Version, Updates und Hilfe."
+      "scenarios": "Sagen Sie der KI, welche Art von Meeting es ist, damit sie passend hilft.",
+      "hotkeys": "Tasten, mit denen Sie Dinge schnell ohne Maus erledigen.",
+      "general": "Sprache, Aussehen, Datenschutz und wo Meetings gespeichert werden.",
+      "about": "Version, Updates und was zu tun ist, wenn etwas nicht funktioniert."
     }
   },
   "confidence": {
-    "title": "Hervorhebung nach Sicherheit",
+    "title": "Unsichere Wörter",
     "enabled": {
-      "label": "Geringe Sicherheit hervorheben",
-      "description": "Text, der falsch sein könnte, gepunktet unterstreichen",
+      "label": "Unsichere Wörter markieren",
+      "description": "Wörter, die falsch sein könnten, werden im Transkript gepunktet unterstrichen, damit Sie wissen, wo Sie nachsehen sollten.",
       "help": "Unterstreicht Wörter, bei denen sich die Spracherkennung unsicher war, damit Sie wissen, wo Sie nachprüfen sollten. Es ändert nur das Aussehen des Transkripts."
     },
     "threshold": {
-      "label": "Sicherheitsschwelle",
+      "label": "Genauer Schwellenwert",
       "description": "Wörter unter diesem Wert werden gepunktet unterstrichen",
       "help": "Wie sicher sich die Engine sein muss, damit ein Wort unmarkiert bleibt. Ein höherer Wert unterstreicht mehr Wörter, ein niedrigerer nur die zweifelhaften.",
       "disabledReason": "Schalten Sie die Hervorhebung ein, um dies zu ändern.",
       "never": "0 % (nie)",
       "half": "50 %",
       "always": "100 % (immer)"
+    },
+    "advancedTitle": "Unsichere Wörter: erweitert",
+    "level": {
+      "label": "Wie viele markiert werden",
+      "help": "Wenige markiert nur die Wörter, die am ehesten falsch sind. Viele markiert mehr Wörter, auch manche richtige.",
+      "few": "Wenige",
+      "normal": "Normal",
+      "many": "Viele"
     }
+  },
+  "advanced": {
+    "title": "Erweitert",
+    "show": "Details für Fachleute. Für den Alltag brauchen Sie sie nicht.",
+    "hide": "Klicken Sie hier, um die Details für Fachleute zu schließen.",
+    "switch": {
+      "label": "Erweiterte Einstellungen anzeigen",
+      "description": "Öffnet den Bereich Erweitert auf jeder Seite. Ist er aus, zeigt jede Seite nur das Wesentliche.",
+      "help": "Für alle, die Details anpassen möchten (Engines, Grenzen, Netzwerk). Sie können Erweitert auch auf einer einzelnen Seite per Klick öffnen."
+    }
+  },
+  "documents": {
+    "title": "Dokumente (erweitert)",
+    "description": "Wie Ihre Dokumente zur KI gelangen: auf Ihrem PC oder online."
+  },
+  "keys": {
+    "Space": "Leertaste",
+    "Shift": "Umschalt",
+    "Enter": "Eingabe",
+    "Delete": "Entf",
+    "Escape": "Esc",
+    "Up": "Pfeil nach oben",
+    "Down": "Pfeil nach unten",
+    "Left": "Pfeil nach links",
+    "Right": "Pfeil nach rechts",
+    "ArrowUp": "Pfeil nach oben",
+    "ArrowDown": "Pfeil nach unten",
+    "ArrowLeft": "Pfeil nach links",
+    "ArrowRight": "Pfeil nach rechts"
   }
 }

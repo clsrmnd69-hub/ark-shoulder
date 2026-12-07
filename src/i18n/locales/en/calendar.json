@@ -1,17 +1,17 @@
 {
-  "title": "Calendar",
-  "intro": "Paste a calendar's secret link. When a meeting starts, ARK Shoulder names it after the event and remembers who was invited, and the home screen shows your next meeting with a Join button. ARK Shoulder reads the link every 15 minutes through your network settings. No sign-in, no reminders, and nothing else leaves your computer. The link is kept {{store}}, not in settings.",
+  "intro": "Paste the address of your Google or Outlook calendar: you will see your next meeting on the home screen, and meetings get the name of the event. The calendar is only read, never changed.",
   "list": "Calendars",
   "remove": "Remove",
   "removeNamed": "Remove calendar {{name}}",
   "removeHelpLabel": "removing a calendar",
   "removeHelp": "Forgets this calendar and deletes its link {{storeFrom}}. Meetings already named from it keep their names.",
   "link": {
-    "label": "Calendar link",
-    "description": "The secret ICS address of your calendar.",
+    "label": "Calendar address",
+    "description": "You find it in your calendar's settings: see the steps below.",
     "full": "You can add up to {{max}} calendars. Remove one to add another.",
-    "help": "The secret address (an ICS link) of a calendar. ARK Shoulder reads it to name your meetings and to show your next one. Anyone who has the link can read that calendar, so ARK Shoulder keeps it {{store}} and never shows it again, only a short masked form.",
-    "default": "No calendar"
+    "help": "The private address of a calendar (in Google it is called \"Secret address in iCal format\"). Anyone who has it can read the calendar, so ARK Shoulder keeps it {{store}} and then only shows a short, hidden form.",
+    "default": "No calendar",
+    "placeholder": "Paste the calendar address here"
   },
   "add": "Add",
   "adding": "Adding…",
@@ -20,15 +20,25 @@
     "description": "ARK Shoulder also reads each link by itself every 15 minutes.",
     "button": "Update now",
     "updating": "Updating…",
-    "help": "Reads every calendar link again right now, for example after you add an event. It uses your network settings and sends nothing about you."
+    "help": "Reads your calendars again right away, for example after you added an event."
   },
   "where": {
-    "summary": "Where do I find the link?",
-    "googleName": "Google Calendar.",
-    "google": "Open Google Calendar on the web. Settings, then the calendar under Settings for my calendars, then Integrate calendar. Copy the Secret address in iCal format.",
-    "outlookName": "Outlook.",
-    "outlook": "Open Outlook on the web. Settings, Calendar, Shared calendars, Publish a calendar. Pick the calendar and Can view all details, choose Publish, then copy the ICS link. Some organizations turn publishing off.",
-    "secret": "Anyone who has the link can read that calendar, so keep it to yourself. If it gets out, reset it in the calendar's settings and paste the new one here."
+    "summary": "Where do I find the address?",
+    "googleName": "Google Calendar",
+    "outlookName": "Outlook",
+    "secret": "Anyone who has the address can read your calendar: do not give it to others. If it gets out, make a new address in the calendar's settings and paste it here.",
+    "googleSteps": {
+      "1": "Open Google Calendar in the browser, on a computer.",
+      "2": "Top right, open Settings (the gear).",
+      "3": "On the left, under \"Settings for my calendars\", click your calendar, then \"Integrate calendar\".",
+      "4": "Copy \"Secret address in iCal format\" and paste it above."
+    },
+    "outlookSteps": {
+      "1": "Open Outlook in the browser (Outlook on the web).",
+      "2": "Go to Settings, Calendar, Shared calendars.",
+      "3": "Under \"Publish a calendar\", pick the calendar and \"Can view all details\", then choose Publish.",
+      "4": "Copy the ICS link and paste it above. Some companies have turned this off."
+    }
   },
   "status": {
     "updated": "Last updated {{time}}",
@@ -43,5 +53,6 @@
     "at": "at {{time}}",
     "tomorrowAt": "tomorrow at {{time}}",
     "dayAt": "{{day}} at {{time}}"
-  }
+  },
+  "safe": "The address is kept safely on this PC. ARK Shoulder checks the calendar on its own every 15 minutes."
 }

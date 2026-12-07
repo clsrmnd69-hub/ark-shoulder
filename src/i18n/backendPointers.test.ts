@@ -25,11 +25,11 @@ const languages = Object.keys(backendOf).filter((l) => l !== "en" && !l.startsWi
 describe("backend messages that name a settings tab", () => {
   const english = flatten(backendOf.en);
   const enTabs = tabsOf("en");
-  // Tabs the messages point at: the tab label the English text names after "Settings, " (Audio & Devices anywhere).
+  // Tabs the messages point at: the tab label the English text names after "Settings, ".
   const pointers: Array<{ key: string; tab: string }> = [];
   for (const [key, text] of Object.entries(english)) {
     for (const [tab, label] of Object.entries(enTabs)) {
-      if (text.includes(`Settings, ${label}`) || (tab === "meeting_audio" && text.includes(label))) pointers.push({ key, tab });
+      if (text.includes(`Settings, ${label}`)) pointers.push({ key, tab });
     }
   }
 

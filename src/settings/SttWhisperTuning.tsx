@@ -74,6 +74,8 @@ export function SliderRow({
   highLabel?: string;
   onChange: (value: number) => void;
 }) {
+  const span = max - min;
+  const fill = span > 0 ? Math.min(100, Math.max(0, ((value - min) * 100) / span)) : 0;
   return (
     <SettingRow layout="stacked" label={label} description={description} help={help}>
       {({ controlId, describedBy }) => (
@@ -89,12 +91,14 @@ export function SliderRow({
               step={step}
               value={value}
               onChange={(e) => onChange(parseFloat(e.target.value))}
-              className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-muted accent-primary"
+              // The part already covered is bright red, the rest dark grey.
+              style={{ background: `linear-gradient(to right, hsl(var(--primary)) ${fill}%, hsl(var(--muted)) ${fill}%)` }}
+              className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full accent-primary"
             />
-            <span className="min-w-[4rem] text-right text-xs font-mono text-primary tabular-nums">{display}</span>
+            <span className="ui-body min-w-[4.5rem] text-right font-medium text-foreground tabular-nums">{display}</span>
           </div>
           {(lowLabel || highLabel) && (
-            <div className="mt-1.5 flex justify-between text-meta text-muted-foreground/70">
+            <div className="ui-body mt-1.5 flex justify-between text-muted-foreground">
               <span>{lowLabel}</span>
               <span>{highLabel}</span>
             </div>

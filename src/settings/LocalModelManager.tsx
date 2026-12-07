@@ -40,9 +40,16 @@ interface LocalModelManagerProps {
    * of a meeting) shows Files-only models disabled, with the reason.
    */
   context?: "live" | "files";
+  /**
+   * The everyday view (Transcription, outside Advanced): one model only (the one in use, else
+   * `preferredModel`, else the first that can run live) with a plain "Download (size)" button. No toolbar,
+   * no import, no memory setting: those stay in the full list in Advanced.
+   */
+  simple?: boolean;
+  preferredModel?: string;
 }
 
-export function LocalModelManager({ compact, engineFilter, context = "live" }: LocalModelManagerProps) {
+export function LocalModelManager({ compact, engineFilter, context = "live", simple = false, preferredModel }: LocalModelManagerProps) {
   const t = useT("models");
   const [engines, setEngines] = useState<LocalSTTEngineInfo[]>([]);
   const [loading, setLoading] = useState(true);
@@ -158,7 +165,7 @@ export function LocalModelManager({ compact, engineFilter, context = "live" }: L
 
   return (
     <div className="space-y-4">
-      {!compact && (
+      {!compact && !simple && (
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <Tooltip content={inMeeting ? t("manager.notInMeeting") : t("manager.addFileHelp")}>
@@ -194,10 +201,10 @@ export function LocalModelManager({ compact, engineFilter, context = "live" }: L
             )}
           </div>
           {importError && (
-            <div role="alert" className="flex items-start gap-2 rounded-md border border-red-500/30 bg-red-500/5 px-2.5 py-1.5 text-meta text-red-500">
+            <div role="alert" className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-2.5 py-1.5 text-meta text-destructive">
               <span className="min-w-0 flex-1">{importError}</span>
               <Tooltip content={t("manager.dismissHelp")}>
-                <button type="button" onClick={() => setImportError(null)} aria-label={t("manager.dismiss")} className="shrink-0 hover:text-red-400">
+                <button type="button" onClick={() => setImportError(null)} aria-label={t("manager.dismiss")} className="shrink-0 hover:text-destructive">
                   <X className="h-3 w-3" />
                 </button>
               </Tooltip>
@@ -226,7 +233,12 @@ export function LocalModelManager({ compact, engineFilter, context = "live" }: L
           )}
 
           <div className="space-y-1.5">
-            {(compact ? engine.models : arrangeModels(engine.models, pickerPrefs)).map((model) => {
+            {(compact
+              ? engine.models
+              : simple
+                ? simpleModels(engine.models, activeModelPerEngine[engine.engine] ?? activeWhisperModel, preferredModel, context)
+                : arrangeModels(engine.models, pickerPrefs)
+            ).map((model) => {
               const downloadKey = `${model.engine}:${model.id}`;
               const progress = downloads[downloadKey];
               const isDownloading =
@@ -244,6 +256,7 @@ export function LocalModelManager({ compact, engineFilter, context = "live" }: L
                   isDownloading={isDownloading}
                   progress={progress}
                   compact={compact}
+                  simple={simple}
                   disabledReason={context === "live" ? liveDisabledReason(model) : null}
                   checkBusy={checkRunning || importing}
                   onCheckBusy={setCheckRunning}
@@ -275,7 +288,7 @@ export function LocalModelManager({ compact, engineFilter, context = "live" }: L
         </div>
       ))}
 
-      {!compact && (
+      {!compact && !simple && (
         <SettingRow
           label={t("manager.idle.label")}
           description={t("manager.idle.description")}
@@ -354,6 +367,22 @@ export function useLocalEngineReady(engineId: string): {
   return { ready, hasModels, hasBinary };
 }
 
+/** The one model the everyday view shows: the one in use, else the preferred one, else the first that runs live. */
+function simpleModels(
+  models: LocalSTTModelInfo[],
+  activeId: string | null | undefined,
+  preferred: string | undefined,
+  context: "live" | "files",
+): LocalSTTModelInfo[] {
+  const real = models.filter((m) => !m.id.startsWith("binary-"));
+  const pick =
+    real.find((m) => m.id === activeId && m.is_downloaded) ??
+    real.find((m) => m.id === preferred) ??
+    real.find((m) => !(context === "live" && liveDisabledReason(m))) ??
+    real[0];
+  return pick ? [pick] : [];
+}
+
 // ── Model Row ──
 
 function ModelRow({
@@ -362,6 +391,7 @@ function ModelRow({
   isDownloading,
   progress,
   compact,
+  simple,
   onDownload,
   onCancel,
   onDelete,
@@ -385,6 +415,8 @@ function ModelRow({
     total_bytes: number;
   };
   compact?: boolean;
+  /** The everyday view: no speed check, no technical details, a plain download button with the size. */
+  simple?: boolean;
   onDownload: () => void;
   onCancel: () => void;
   onDelete: () => void;
@@ -406,7 +438,7 @@ function ModelRow({
         {/* Model info */}
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <TruncatedText text={compact ? model.id : model.name} className="text-xs font-medium text-foreground" />
+            <TruncatedText text={compact ? model.id : model.name} className="text-sm font-medium text-foreground" />
             {/int8/i.test(model.id + model.name) && <HelpTip term="int8" label="int8" />}
             {isActive && (
               <span className="shrink-0 rounded bg-primary/20 px-1.5 py-0.5 text-meta font-semibold text-primary">
@@ -421,7 +453,7 @@ function ModelRow({
           </div>
           {!compact && (
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-meta text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 {sizeLabel}
               </span>
               {!model.custom && <RatingBadge label={t("manager.ratingAccuracy")} help={t("manager.ratingAccuracyHelp")} value={model.accuracy_rating} max={5} />}
@@ -431,13 +463,13 @@ function ModelRow({
               )}
             </div>
           )}
-          {!compact && model.info && <ModelDetails info={model.info} tooSlowForLive={model.engine === "whisper_cpp" && whisperTooSlowForLive(model.id)} />}
+          {!compact && !simple && model.info && <ModelDetails info={model.info} tooSlowForLive={model.engine === "whisper_cpp" && whisperTooSlowForLive(model.id)} />}
           {!compact && disabledReason && (
             <p className="mt-0.5 text-meta text-muted-foreground" data-testid="model-disabled-reason">
               {disabledReason}
             </p>
           )}
-          {!compact && model.is_downloaded && model.can_check_speed !== false && (
+          {!compact && !simple && model.is_downloaded && model.can_check_speed !== false && (
             <ModelSpeedCheck
               engine={model.engine}
               modelId={model.id}
@@ -454,7 +486,7 @@ function ModelRow({
               <button
                 onClick={onCancel}
                 aria-label={t("manager.cancel")}
-                className="rounded-md p-1.5 text-muted-foreground hover:text-red-500 hover:bg-red-500/10"
+                className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -482,13 +514,23 @@ function ModelRow({
               <Tooltip content={model.custom ? t("manager.removeCustomHelp") : t("manager.deleteHelp")}>
                 <button
                   onClick={onDelete}
-                  className="rounded-md p-1.5 text-muted-foreground hover:text-red-500 hover:bg-red-500/10"
+                  className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                   aria-label={model.custom ? t("manager.removeCustom") : t("manager.delete")}
                 >
                   <Trash2 className="h-3 w-3" />
                 </button>
               </Tooltip>
             </>
+          ) : simple ? (
+            <Tooltip content={t("manager.downloadHelp")}>
+              <button
+                onClick={onDownload}
+                className="ui-focus inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+              >
+                <Download className="h-4 w-4" aria-hidden />
+                {t("manager.downloadSize", { size: sizeLabel })}
+              </button>
+            </Tooltip>
           ) : (
             <Tooltip content={t("manager.downloadHelp")}>
               <button
@@ -538,7 +580,7 @@ function RatingBadge({ label, help, value, max }: { label: string; help: string;
           <Star
             key={i}
             className={`h-2 w-2 ${
-              i < value ? "fill-amber-400 text-amber-400" : "text-muted-foreground/50"
+              i < value ? "fill-foreground text-foreground" : "text-muted-foreground/50"
             }`}
           />
         ))}

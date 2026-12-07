@@ -1,17 +1,17 @@
 {
-  "title": "Calendario",
-  "intro": "Incolla il link segreto di un calendario. Quando inizia una riunione, ARK Shoulder le dà il nome dell'evento e si ricorda chi era invitato, e la schermata iniziale mostra la tua prossima riunione con un pulsante Partecipa. ARK Shoulder legge il link ogni 15 minuti usando le tue impostazioni di rete. Niente accesso, niente promemoria, e nient'altro esce dal tuo computer. Il link è conservato {{store}}, non nelle impostazioni.",
+  "intro": "Incolla l'indirizzo del tuo calendario Google o Outlook: vedrai la prossima riunione nella schermata iniziale e le riunioni prenderanno il nome dell'evento. Il calendario viene solo letto, mai modificato.",
   "list": "Calendari",
   "remove": "Togli",
   "removeNamed": "Togli il calendario {{name}}",
   "removeHelpLabel": "togliere un calendario",
   "removeHelp": "Dimentica questo calendario e cancella il suo link {{storeFrom}}. Le riunioni che hanno già preso il nome da lì lo tengono.",
   "link": {
-    "label": "Link del calendario",
-    "description": "L'indirizzo ICS segreto del tuo calendario.",
+    "label": "Indirizzo del calendario",
+    "description": "Lo trovi nelle impostazioni del tuo calendario: guarda i passi qui sotto.",
     "full": "Puoi aggiungere al massimo {{max}} calendari. Togline uno per aggiungerne un altro.",
-    "help": "L'indirizzo segreto (un link ICS) di un calendario. ARK Shoulder lo legge per dare il nome alle riunioni e mostrarti la prossima. Chi ha il link può leggere quel calendario, perciò ARK Shoulder lo conserva {{store}} e non lo mostra più, se non in forma breve e nascosta.",
-    "default": "Nessun calendario"
+    "help": "L'indirizzo privato di un calendario (in Google si chiama \"Indirizzo segreto in formato iCal\"). Chi ce l'ha può leggere il calendario, perciò ARK Shoulder lo conserva {{store}} e poi lo mostra solo in forma breve e nascosta.",
+    "default": "Nessun calendario",
+    "placeholder": "Incolla qui l'indirizzo del calendario"
   },
   "add": "Aggiungi",
   "adding": "Aggiunta in corso…",
@@ -20,15 +20,25 @@
     "description": "ARK Shoulder rilegge comunque ogni link da solo ogni 15 minuti.",
     "button": "Aggiorna ora",
     "updating": "Aggiornamento…",
-    "help": "Rilegge subito tutti i link dei calendari, per esempio dopo che hai aggiunto un evento. Usa le tue impostazioni di rete e non manda niente su di te."
+    "help": "Rilegge subito i calendari, per esempio dopo che hai aggiunto un evento."
   },
   "where": {
-    "summary": "Dove trovo il link?",
-    "googleName": "Google Calendar.",
-    "google": "Apri Google Calendar sul web. Impostazioni, poi il calendario sotto Impostazioni dei miei calendari, poi Integra calendario. Copia l'Indirizzo segreto in formato iCal.",
-    "outlookName": "Outlook.",
-    "outlook": "Apri Outlook sul web. Impostazioni, Calendario, Calendari condivisi, Pubblica un calendario. Scegli il calendario e Può visualizzare tutti i dettagli, premi Pubblica, poi copia il link ICS. Alcune aziende hanno disattivato la pubblicazione.",
-    "secret": "Chi ha il link può leggere quel calendario, quindi tienilo per te. Se finisce in giro, reimpostalo nelle impostazioni del calendario e incolla qui quello nuovo."
+    "summary": "Dove trovo l'indirizzo?",
+    "googleName": "Google Calendar",
+    "outlookName": "Outlook",
+    "secret": "Chi ha l'indirizzo può leggere il tuo calendario: non darlo ad altri. Se finisce in giro, crea un indirizzo nuovo nelle impostazioni del calendario e incollalo qui.",
+    "googleSteps": {
+      "1": "Apri Google Calendar dal browser, sul computer.",
+      "2": "In alto a destra apri Impostazioni (la rotellina).",
+      "3": "A sinistra, sotto \"Impostazioni dei miei calendari\", fai clic sul tuo calendario e poi su \"Integra calendario\".",
+      "4": "Copia \"Indirizzo segreto in formato iCal\" e incollalo qui sopra."
+    },
+    "outlookSteps": {
+      "1": "Apri Outlook dal browser (Outlook sul web).",
+      "2": "Vai in Impostazioni, Calendario, Calendari condivisi.",
+      "3": "In \"Pubblica un calendario\" scegli il calendario e \"Può visualizzare tutti i dettagli\", poi premi Pubblica.",
+      "4": "Copia il link ICS e incollalo qui sopra. Alcune aziende hanno disattivato questa possibilità."
+    }
   },
   "status": {
     "updated": "Ultimo aggiornamento {{time}}",
@@ -43,5 +53,6 @@
     "at": "alle {{time}}",
     "tomorrowAt": "domani alle {{time}}",
     "dayAt": "{{day}} alle {{time}}"
-  }
+  },
+  "safe": "L'indirizzo è conservato in modo protetto su questo PC. ARK Shoulder controlla il calendario da solo ogni 15 minuti."
 }

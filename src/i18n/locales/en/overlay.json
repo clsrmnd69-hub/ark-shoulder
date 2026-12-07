@@ -8,21 +8,14 @@
     "history": "History ·",
     "emptyHint": "Press <k>{{key}}</k> for AI assistance",
     "typeset": {
-      "title": "AI Text",
+      "title": "Assistant's answers",
       "smaller": "Smaller AI text",
       "larger": "Larger AI text",
       "color": "AI text color",
-      "lineHeightShort": "LH",
       "lineHeightLess": "Decrease line height",
       "lineHeightMore": "Increase line height",
       "marginLess": "Decrease margin",
-      "marginMore": "Increase margin",
-      "alignLeft": "Align left",
-      "alignCenter": "Align center",
-      "alignRight": "Align right",
-      "alignLeftShort": "L",
-      "alignCenterShort": "C",
-      "alignRightShort": "R"
+      "marginMore": "Increase margin"
     },
     "firstWords": "first words {{time}}",
     "showLines": "Show these lines in the transcript",
@@ -57,7 +50,7 @@
   },
   "contextScope": {
     "option": {
-      "default": "Action default",
+      "default": "Automatic: each button picks its own part",
       "since_last_any": "Since last answer",
       "since_last_same": "Since last same action",
       "all": "Whole meeting",
@@ -84,7 +77,8 @@
     "keep": "Keep for next actions",
     "help": {
       "chip": "Chooses how much of the meeting the next answers look at. By default each action uses its own window."
-    }
+    },
+    "chipDefault": "Part of the meeting: automatic"
   },
   "dock": {
     "group": "Meeting panels",
@@ -227,14 +221,22 @@
     "help": {
       "Assist": "Answers the latest question or topic, using the recent transcript and your documents.",
       "WhatToSay": "Writes what you could say next, in your own voice, ready to read out.",
-      "Shorten": "Condenses the answer into something you can say in under 30 seconds.",
-      "FollowUp": "Suggests two or three follow-up questions you could ask the other people.",
+      "Shorten": "Shortens the last answer into something you can say in under 30 seconds.",
+      "FollowUp": "Suggests two or three questions you could ask the others.",
       "Recap": "Summarizes the meeting so far: topics, decisions and action items.",
-      "AskQuestion": "Opens a box where you type your own question. You can also paste or attach a screenshot.",
+      "AskQuestion": "Opens a box where you type your own question to the assistant. You can also paste or attach a screenshot.",
       "custom": "Runs your own action on the meeting so far.",
       "stop": "Click again to stop this answer.",
       "send": "Sends your question, and any attached screenshots, to the AI. Press Enter to send.",
       "close": "Closes the question box without sending. Press Esc."
+    },
+    "label": {
+      "Assist": "Suggestion",
+      "WhatToSay": "What to say",
+      "Shorten": "Shorten the answer",
+      "FollowUp": "Questions to ask",
+      "Recap": "Recap so far",
+      "AskQuestion": "Type a question"
     }
   },
   "focusTooltip": {
@@ -255,59 +257,44 @@
   },
   "header": {
     "recording": "Recording in progress",
-    "rec": "REC",
-    "online": "ONLINE",
-    "inPerson": "IN-PERSON",
-    "withKey": "{{name}} ({{key}})",
+    "rec": "Recording",
+    "online": "Online meeting",
+    "inPerson": "In-person meeting",
     "muteYou": "Mute mic (You)",
     "unmuteYou": "Unmute mic (You)",
     "muteThem": "Mute them",
     "unmuteThem": "Unmute them",
-    "more": "More view options",
-    "stats": "Speaker Stats",
-    "bookmarks": "Bookmarks",
-    "callLog": "AI Call Log",
-    "devLog": "Dev Log",
+    "more": "More",
     "menu": {
       "stats": "Speaker stats",
-      "bookmarks": "Bookmarks",
-      "callLog": "AI call log",
-      "devLog": "Dev log",
-      "transparency": "Transparency: {{percent}}% (cycle)"
-    },
-    "stealth": {
-      "hiddenName": "Hidden from screen share",
-      "visibleName": "Visible in screen share",
-      "hiddenAria": "Hidden from screen share. Click to show ({{shortcut}})",
-      "visibleAria": "Visible in screen share. Click to hide ({{shortcut}})"
-    },
-    "transparency": {
-      "name": "Transparency: {{percent}}%",
-      "aria": "Transparency: {{percent}}% (click to cycle)"
+      "bookmarks": "Saved bookmarks",
+      "callLog": "Requests sent to the AI",
+      "devLog": "Technical log (for support)",
+      "transparency": "Transparency: {{percent}}% (cycle)",
+      "layout": "Panel layout…",
+      "appearance": "Text appearance…",
+      "stealth": "Hide from screen sharing"
     },
     "settings": "Settings",
     "minimize": {
       "dashboard": "Minimize to Dashboard",
       "tray": "Hide to tray",
-      "menuBar": "Hide to menu bar",
-      "aria": "{{name}} ({{shortcut}} brings it back)"
+      "menuBar": "Hide to menu bar"
     },
-    "translate": "Translate",
-    "toggleTranslate": "Toggle auto-translate",
-    "inline": "Inline",
-    "hover": "Hover",
-    "translateAll": "Translate All",
+    "translate": "Translate new lines",
+    "inline": "Show below each line",
+    "hover": "Show on mouse hover",
+    "translateAll": "Also translate earlier lines",
     "translating": "Translating…",
-    "translateAllAria": "Translate all past transcript segments",
     "endMeeting": "End meeting",
-    "end": "End",
+    "end": "End and save",
     "help": {
       "muteYou": "Stops transcribing your microphone. Press again to turn it back on.",
       "unmuteYou": "Starts transcribing your microphone again.",
       "muteThem": "Stops transcribing the other side's audio. Press again to turn it back on.",
       "unmuteThem": "Starts transcribing the other side's audio again.",
       "focus": "Steps through three views: both panels side by side, the AI panel only, then the transcript only.",
-      "more": "Opens the other view options: speaker stats, bookmarks, AI call log, dev log and transparency.",
+      "more": "The other features, each by name: panel layout, text appearance, stats, saved bookmarks, requests to the AI, hiding from screen sharing, transparency, settings.",
       "stats": "Shows how much each person has spoken in this meeting.",
       "bookmarks": "Shows the lines you bookmarked. Press B to bookmark the latest line.",
       "callLog": "Shows every request sent to the AI, with its timing and size.",
@@ -318,12 +305,34 @@
       "settings": "Opens Settings. Your meeting keeps running and you come back to it afterwards.",
       "minimize": "Moves this window out of the way without ending the meeting.",
       "minimizeStealth": "Hides this window without showing the dashboard, so nothing appears on a shared screen. The meeting keeps running.",
-      "translate": "Translates new transcript lines as they come in. Choose Inline or Hover to pick where you read them.",
+      "translate": "Chooses whether the transcript is translated, where the translation shows, and whether earlier lines are translated too.",
       "inline": "Shows each translation under its line.",
       "hover": "Shows a translation when you point at its line.",
       "translateAll": "Translates every earlier line of this meeting, not only new ones.",
-      "end": "Stops the transcription and the recording, and saves this meeting to your meetings list."
-    }
+      "end": "Stops the transcription and the recording, and saves this meeting to your meetings list.",
+      "recording": "The audio is recorded too and saved with the meeting.",
+      "listening": "ARK Shoulder hears the meeting and writes it down. To stop, turn off the microphone and the others' audio, or press End and save.",
+      "notListening": "The microphone and the others' audio are off: nothing is written down. Turn one back on to carry on.",
+      "bookmark": "Marks this moment of the meeting so you find it again later in Saved bookmarks.",
+      "translateNew": "Translates new transcript lines as they come in.",
+      "textSize": "Changes the size of the transcript, the translation and the answers at once. More settings under More, Text appearance.",
+      "appearance": "Size, colour, line spacing and alignment of the texts in this window."
+    },
+    "listening": "Listening",
+    "notListening": "Not listening",
+    "scenario": "Type: {{name}}",
+    "mic": "Microphone",
+    "micOff": "Microphone off",
+    "them": "Others' audio",
+    "themOff": "Others' audio off",
+    "bookmark": "Bookmark",
+    "bookmarkAria": "Add a bookmark now",
+    "translationMenu": "Translation",
+    "translationOn": "Translation: {{language}}",
+    "translationOff": "Translation: off",
+    "textSize": "Text size",
+    "textSmaller": "Smaller text",
+    "textLarger": "Larger text"
   },
   "toasts": {
     "meetingEnded": "Meeting ended",
@@ -352,11 +361,11 @@
     "region": "Detected questions",
     "cardAnswered": "Question: {{text}}. Answered",
     "cardAssist": "Question: {{text}}. Click to assist",
-    "listening": "Listening for questions from the other party",
+    "listening": "Listening: questions put to you show up here",
     "alreadyAnswered": "Already answered",
     "getAssistance": "Get AI assistance for this question",
     "answered": "Answered",
-    "assist": "Assist",
+    "assist": "Suggest an answer",
     "dismiss": "Dismiss question",
     "askedBy": "{{name}} asked",
     "askerTitle": "Who asked",
@@ -366,7 +375,9 @@
       "assist": "Answers this question using the recent transcript. Clicking the question does the same.",
       "dismiss": "Removes this question from the list. It does not stop an answer that is already running.",
       "asker": "The person who asked this question. The name follows the speaker: rename them in the transcript and it changes here. ARK Shoulder also tells the AI who asked, so the answer can fit them."
-    }
+    },
+    "listeningLecture": "Listening to the lecture: questions show up here",
+    "previous": "Earlier questions"
   },
   "responseFormat": {
     "seconds": "{{value}} s",
@@ -490,17 +501,32 @@
     "matches_one": "{{count}} match",
     "matches_other": "{{count}} matches",
     "clearSearch": "Clear search",
-    "text": "Text",
     "smallerText": "Smaller transcript text",
     "largerText": "Larger transcript text",
     "textColor": "Text color",
-    "translation": "Translation",
     "smallerTranslation": "Smaller translation text",
     "largerTranslation": "Larger translation text",
     "translationColor": "Translation color",
     "scrollLatest": "Scroll to latest",
     "muted": "Muted",
     "level": "{{who}} audio level",
-    "levels": "Audio levels"
+    "levels": "Audio levels",
+    "levelHelp": "Voice level: {{who}}. The bar moves when someone speaks."
+  },
+  "appearance": {
+    "title": "Text appearance",
+    "close": "Close",
+    "transcript": "Transcript",
+    "translation": "Translation",
+    "size": "Size",
+    "color": "Colour",
+    "lineHeight": "Line spacing",
+    "margin": "Side margins",
+    "align": "Alignment",
+    "alignOption": {
+      "left": "Left",
+      "center": "Centre",
+      "right": "Right"
+    }
   }
 }

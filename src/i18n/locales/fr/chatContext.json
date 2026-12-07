@@ -1,19 +1,17 @@
 {
   "section": "Contexte",
-  "nothingYet": "rien pour le moment",
   "strip": {
     "label": "{{heading}} : {{numbers}}. Afficher les détails.",
-    "tokens": "{{used}} / {{budget}}",
-    "help": "La part du budget de jetons que la prochaine réponse utiliserait. Cliquez pour voir les détails dans la section Contexte de la bibliothèque.",
-    "helpEstimate": "Une estimation de la part du budget de jetons que la prochaine réponse utiliserait. Le chiffre réel peut être plus élevé. Cliquez pour voir les détails dans la section Contexte de la bibliothèque."
+    "scope": "Chercher dans : {{scope}}",
+    "details": "Ce que reçoit l'IA",
+    "almostFull": "Discussion presque pleine : mieux vaut en commencer une nouvelle",
+    "plainHelp": "Montre dans le panneau de droite ce que reçoit l'IA avec la prochaine question. IA utilisée : {{model}}."
   },
   "heading": {
     "estimate": "Ce que verra la prochaine réponse",
     "answer": "Ce qu'a vu la dernière réponse",
     "live": "Ce que voit cette réponse"
   },
-  "numbers": "{{used}} sur {{budget}}",
-  "numbersEstimate": "Environ {{used}} sur {{budget}} (estimation)",
   "estimating": "Estimation",
   "noEstimate": "Aucune estimation",
   "strategy": {
@@ -111,5 +109,12 @@
     "useAll": "Remet dans ce chat toutes les réunions que vous aviez exclues.",
     "estimate": "Une estimation de ce que contient l'espace de travail, jusqu'à votre première question. Elle ne compte ni la taille des résumés, des extraits et des transcriptions de réunions ni la question elle-même, donc le chiffre réel peut être plus élevé.",
     "estimatePreview": "Un aperçu de ce dont la prochaine réponse part, fait à partir de ce que contient ce chat et de ce que vous avez saisi jusqu'ici. Le chiffre réel peut différer : il suit votre question finale, et ce que le modèle consulte pendant qu'il répond s'y ajoute."
+  },
+  "plain": {
+    "title": "À chaque question, l'IA reçoit :",
+    "full": "tout le contenu de cet espace : instructions, réunions et documents.",
+    "ladder": "vos instructions, les résumés des réunions les plus récentes et les passages de réunions et de documents utiles à la question.",
+    "ladder_agent": "vos instructions et la liste des réunions ; puis elle ouvre elle-même ce dont elle a besoin.",
+    "details": "Détails techniques"
   }
 }

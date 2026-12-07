@@ -170,7 +170,13 @@
     "showAll": "{{n}}件をすべて表示",
     "search": "{{noun}}を検索",
     "noMatch": "一致するものはありません。",
-    "all": "すべての{{noun}}"
+    "all": "すべての{{noun}}",
+    "subtitle": {
+      "library": "AI が使える文書とメモ。PC に残り、AI には必要な部分だけが送られます。",
+      "instructions": "AI の答え方。",
+      "talkingPoints": "会議で話したいこと。",
+      "memory": "AI があなたと仕事について覚えていること。"
+    }
   },
   "kind": {
     "document": "ドキュメント",
@@ -191,7 +197,6 @@
     "indexedFiles_other": "インデックス済み · {{count}}ファイル",
     "indexed": "インデックス済み",
     "ready": "準備完了",
-    "readyTokens": "準備完了、{{tokens}}トークン",
     "folderRemoved": "外されたフォルダー",
     "toolRemoved": "外されたツール",
     "documentRemoved": "外されたドキュメント"
@@ -355,7 +360,9 @@
     "keptOutOfAi": "この会議はAIに使わせません",
     "allowedForAi": "この会議をAIが再び使えるようになりました",
     "summaryStarted": "要約を書いています。会議と一緒に保存されます。",
-    "summaryFailed": "要約を書けませんでした：{{error}}"
+    "summaryFailed": "要約を書けませんでした：{{error}}",
+    "addRecordingShort": "録音",
+    "showFilter": "表示: {{filter}}"
   },
   "chip": {
     "noticeHome": "これ以降、回答では{{name}}が使われます。すでに話された内容は、この通話に残ります。",
@@ -483,7 +490,10 @@
     "noMeetings": "会議はまだありません。ここで行った会議が、1本のバーになります。",
     "unavailable": "現在、ワークスペースを利用できません。すべてが「全般」にあり、ARK Shoulderはこれまでどおりに動作します。",
     "startHint": "{{mode}}、{{scenario}}",
-    "customScenario": "カスタムシナリオ"
+    "customScenario": "カスタムシナリオ",
+    "startBefore": "先に Zoom、Teams、Meet、WhatsApp を開いてから、ここを押してください。",
+    "orPress": "または {{shortcut}} を押す",
+    "lastUsed": "前回の選択を使います: {{hint}}"
   },
   "store": {
     "setupFailed": "ワークスペースを設定できませんでした。"

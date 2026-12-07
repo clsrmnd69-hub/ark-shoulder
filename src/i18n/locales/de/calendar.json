@@ -1,6 +1,5 @@
 {
-  "title": "Kalender",
-  "intro": "Fügen Sie den geheimen Link eines Kalenders ein. Wenn ein Meeting beginnt, benennt ARK Shoulder es nach dem Termin und merkt sich, wer eingeladen war. Auf dem Startbildschirm sehen Sie Ihr nächstes Meeting mit einer Schaltfläche zum Teilnehmen. ARK Shoulder liest den Link alle 15 Minuten über Ihre Netzwerkeinstellungen. Es gibt keine Anmeldung, keine Erinnerungen, und sonst verlässt nichts Ihren Computer. Der Link wird {{store}} gespeichert, nicht in den Einstellungen.",
+  "intro": "Fügen Sie die Adresse Ihres Google- oder Outlook-Kalenders ein: Sie sehen Ihr nächstes Meeting auf dem Startbildschirm, und Meetings erhalten den Namen des Termins. Der Kalender wird nur gelesen, nie geändert.",
   "list": "Kalender",
   "remove": "Entfernen",
   "removeNamed": "Kalender {{name}} entfernen",
@@ -11,7 +10,8 @@
     "description": "Die geheime ICS-Adresse Ihres Kalenders.",
     "full": "Sie können bis zu {{max}} Kalender hinzufügen. Entfernen Sie einen, um einen weiteren hinzuzufügen.",
     "help": "Die geheime Adresse (ein ICS-Link) eines Kalenders. ARK Shoulder liest sie, um Ihre Meetings zu benennen und das nächste anzuzeigen. Jeder, der den Link hat, kann diesen Kalender lesen. Deshalb speichert ARK Shoulder ihn {{store}} und zeigt ihn nie wieder an, nur eine kurze maskierte Form.",
-    "default": "Kein Kalender"
+    "default": "Kein Kalender",
+    "placeholder": "Kalenderadresse hier einfügen"
   },
   "add": "Hinzufügen",
   "adding": "Wird hinzugefügt…",
@@ -24,11 +24,21 @@
   },
   "where": {
     "summary": "Wo finde ich den Link?",
-    "googleName": "Google Calendar.",
-    "google": "Öffnen Sie Google Calendar im Web. Einstellungen, dann unter Einstellungen für meine Kalender den Kalender auswählen, dann Kalender integrieren. Kopieren Sie die geheime Adresse im iCal-Format.",
-    "outlookName": "Outlook.",
-    "outlook": "Öffnen Sie Outlook im Web. Einstellungen, Kalender, Freigegebene Kalender, Kalender veröffentlichen. Wählen Sie den Kalender und Alle Details anzeigen, wählen Sie Veröffentlichen und kopieren Sie dann den ICS-Link. Manche Organisationen schalten das Veröffentlichen ab.",
-    "secret": "Jeder, der den Link hat, kann diesen Kalender lesen. Behalten Sie ihn daher für sich. Falls er bekannt wird, setzen Sie ihn in den Einstellungen des Kalenders zurück und fügen Sie den neuen Link hier ein."
+    "googleName": "Google Calendar",
+    "outlookName": "Outlook",
+    "secret": "Jeder, der den Link hat, kann diesen Kalender lesen. Behalten Sie ihn daher für sich. Falls er bekannt wird, setzen Sie ihn in den Einstellungen des Kalenders zurück und fügen Sie den neuen Link hier ein.",
+    "googleSteps": {
+      "1": "Öffnen Sie Google Calendar im Browser auf einem Computer.",
+      "2": "Öffnen Sie oben rechts die Einstellungen (das Zahnrad).",
+      "3": "Klicken Sie links unter „Einstellungen für meine Kalender“ auf Ihren Kalender und dann auf „Kalender integrieren“.",
+      "4": "Kopieren Sie „Privatadresse im iCal-Format“ und fügen Sie sie oben ein."
+    },
+    "outlookSteps": {
+      "1": "Öffnen Sie Outlook im Browser (Outlook im Web).",
+      "2": "Gehen Sie zu Einstellungen, Kalender, Freigegebene Kalender.",
+      "3": "Wählen Sie unter „Kalender veröffentlichen“ den Kalender und „Kann alle Details anzeigen“ und dann Veröffentlichen.",
+      "4": "Kopieren Sie den ICS-Link und fügen Sie ihn oben ein. Manche Unternehmen haben das abgeschaltet."
+    }
   },
   "status": {
     "updated": "Zuletzt aktualisiert: {{time}}",
@@ -43,5 +53,6 @@
     "at": "um {{time}}",
     "tomorrowAt": "morgen um {{time}}",
     "dayAt": "{{day}} um {{time}}"
-  }
+  },
+  "safe": "Die Adresse wird geschützt auf diesem PC gespeichert. ARK Shoulder prüft den Kalender selbstständig alle 15 Minuten."
 }

@@ -66,7 +66,7 @@ describe("LLMSetupStep (first-run wizard)", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Sign in with ChatGPT" }));
     expect(await screen.findByText("Connected as me@example.com")).toBeInTheDocument();
     await waitFor(() => expect(ipc.listModels).toHaveBeenCalledWith(JSON.stringify({ provider_type: "chatgpt_plan" })));
-    const model = (await screen.findByLabelText("Model")) as HTMLSelectElement;
+    const model = (await screen.findByLabelText("AI version to use")) as HTMLSelectElement;
     fireEvent.change(model, { target: { value: "gpt-5" } });
     await waitFor(() =>
       expect(activate).toHaveBeenCalledWith("chatgpt_plan", { model: "gpt-5", providerConfig: JSON.stringify({ provider_type: "chatgpt_plan" }) }),
@@ -81,7 +81,7 @@ describe("LLMSetupStep (first-run wizard)", () => {
     expect(screen.getByRole("button", { name: /^OpenAI/ })).toHaveAttribute("aria-pressed", "true");
     fireEvent.change(screen.getByLabelText("API key"), { target: { value: "sk-test" } });
     fireEvent.click(screen.getByRole("button", { name: "Load models" }));
-    const model = (await screen.findByLabelText("Model")) as HTMLSelectElement;
+    const model = (await screen.findByLabelText("AI version to use")) as HTMLSelectElement;
     fireEvent.change(model, { target: { value: "gpt-4o" } });
     await waitFor(() =>
       expect(activate).toHaveBeenCalledWith("openai", { model: "gpt-4o", providerConfig: JSON.stringify({ provider_type: "openai", api_key: "sk-test" }) }),
@@ -91,6 +91,9 @@ describe("LLMSetupStep (first-run wizard)", () => {
   it("offers Grok and the other API key providers, and no CLI agent even when one is installed and logged in", async () => {
     wizard();
     expect(await screen.findByRole("button", { name: "Sign in with ChatGPT" })).toBeInTheDocument();
+    // The API key services sit under "Other services", closed at first.
+    expect(screen.queryByRole("button", { name: /^Anthropic/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Other services and advanced options" }));
     for (const name of [/^Anthropic/, /^OpenAI/, /^xAI Grok/, /^Groq/]) {
       expect(screen.getByRole("button", { name })).toBeInTheDocument();
     }
@@ -103,6 +106,7 @@ describe("LLMSetupStep (first-run wizard)", () => {
     const { container } = render(<LLMSetupStep ollamaRunning lmStudioRunning ollamaModels={["llama3.2"]} lmStudioModels={[]} />);
     await screen.findByRole("button", { name: "Sign in with ChatGPT" });
     expect(controlsWithoutHelp(container), "local").toEqual([]);
+    fireEvent.click(screen.getByRole("button", { name: "Other services and advanced options" }));
     fireEvent.click(screen.getByRole("button", { name: /^OpenAI/ }));
     expect(controlsWithoutHelp(container), "online").toEqual([]);
   });

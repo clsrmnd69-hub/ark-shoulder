@@ -32,7 +32,7 @@ afterEach(() => {
 
 it("shows the keys the app really uses", async () => {
   await mount();
-  expect(row("Assist").textContent).toContain("Space");
+  expect(row("Suggest an answer").textContent).toContain("Space");
   expect(row("What to Say").textContent).toContain("1");
   expect(row("Ask Question").textContent).toContain("5");
   expect(screen.queryByText("Ctrl+1")).toBeNull();
@@ -110,7 +110,7 @@ const LINUX_UA = "Mozilla/5.0 (X11; Linux x86_64)";
 it("lists the capture shortcut and treats its key as taken where capturing is supported", async () => {
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue(WINDOWS_UA);
   const store = await mount();
-  expect(screen.getByText("Capture screen into Ask (change in General)")).toBeTruthy();
+  expect(screen.getByText("Capture screen into Ask")).toBeTruthy();
   fireEvent.click(row("What to Say"));
   await act(async () => {
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyS", ctrlKey: true, shiftKey: true }));
@@ -122,7 +122,7 @@ it("lists the capture shortcut and treats its key as taken where capturing is su
 it("on macOS neither lists the capture shortcut nor treats its key as taken", async () => {
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue(MAC_UA);
   const store = await mount();
-  expect(screen.queryByText("Capture screen into Ask (change in General)")).toBeNull();
+  expect(screen.queryByText("Capture screen into Ask")).toBeNull();
   fireEvent.click(row("What to Say"));
   await act(async () => {
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyS", ctrlKey: true, shiftKey: true }));
@@ -173,7 +173,7 @@ it("a config saved by 3.3.0 has no off list: every system-wide key stays on", as
 it("on Linux neither lists the capture shortcut nor treats its key as taken", async () => {
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue(LINUX_UA);
   const store = await mount();
-  expect(screen.queryByText("Capture screen into Ask (change in General)")).toBeNull();
+  expect(screen.queryByText("Capture screen into Ask")).toBeNull();
   fireEvent.click(row("What to Say"));
   await act(async () => {
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyS", ctrlKey: true, shiftKey: true }));

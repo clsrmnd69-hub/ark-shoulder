@@ -25,13 +25,12 @@ import { useAgentStore } from "../stores/agentStore";
 import { AgentStatusChip } from "./AgentStatusChip";
 import { isOutdated } from "../lib/agentUsage";
 import { ProviderLogo } from "./icons/ProviderLogos";
-import { StreamLatency } from "./StreamLatency";
 import { CLI_AGENTS, cliAgentInfo, cliTierLabel, isCliAgent } from "../lib/cliAgents";
 import { openUpdateDialog } from "../hooks/useUpdater";
 import { SideLanguagePicker } from "../overlay/SideLanguagePicker";
 import { ThemSourcePicker } from "../overlay/ThemSourcePicker";
 import { AnchoredBox } from "../ui/Popover";
-import { Tooltip } from "../ui/Tooltip";
+import { Tooltip, BubbleTitle, BubbleText } from "../ui/Tooltip";
 import { whisperLiveNote } from "../lib/whisperLive";
 import { usePickerKeys } from "./usePickerKeys";
 import { useElementSize } from "../overlay/useElementSize";
@@ -166,6 +165,7 @@ function formatSttLabel(provider: string, localModelId?: string): { provider: st
  */
 export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
   const t = useT("overlay");
+  const tc = useT("common");
   // Config (reactive)
   const llmProvider = useConfigStore((s) => s.llmProvider);
   const llmModel = useConfigStore((s) => s.llmModel);
@@ -224,6 +224,19 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
     || (themSttProvider === "whisper_cpp" ? activeWhisperModel : undefined);
   const themStt = formatSttLabel(themSttProvider, themLocalModel || undefined);
   const themActive = isRecording && !mutedThem && systemLevel > 0.02;
+
+  // Plain words in the bar ("AI online: OpenAI", "Listening to you: on this PC"); engine and model names stay in the tooltip.
+  const llmIsLocal = LLM_PROVIDER_OPTIONS.find((o) => o.value === shownProvider)?.isLocal ?? false;
+  const llmPlain = llmIsLocal ? tc("statusBar.aiLocal") : tc("statusBar.aiOnline", { name: llmProviderLabel });
+  const where = (provider: string, label: string): string => {
+    if (!provider || provider === "—") return tc("statusBar.notSet");
+    const g = sttGroup(provider as STTProviderType);
+    return g === "device" ? tc("statusBar.onPc") : tc("statusBar.online", { name: label });
+  };
+  const youWhere = where(youSttProvider, youStt.provider);
+  const themWhere = where(themSttProvider, themStt.provider);
+  const state = (active: boolean, muted: boolean) =>
+    muted ? tc("statusBar.stateMuted") : active ? tc("statusBar.stateActive") : isRecording ? tc("statusBar.stateQuiet") : tc("statusBar.stateReady");
 
   // ── Provider change handler ──
   // Updates meetingAudioConfig; useAudioConfigSync automatically restarts capture.
@@ -299,11 +312,13 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
         ) : (
           <STTChip
             icon={<Brain className="h-3.5 w-3.5" />}
-            provider={llmProviderLabel}
-            model={llmModelLabel}
+            provider={llmPlain}
+            model=""
             active={isStreaming}
             color="blue"
             label=""
+            tipTitle={llmPlain}
+            tipState={isStreaming ? tc("statusBar.stateAnswering") : tc("statusBar.stateAiReady")}
             muted={false}
             interactive={true}
             pickerOpen={pickerOpen === "llm"}
@@ -338,11 +353,13 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
           <div className="relative">
             <STTChip
               icon={<Mic className="h-3.5 w-3.5" />}
-              provider={themStt.provider}
-              model={themStt.model}
+              provider={themWhere}
+              model=""
               active={themActive || youActive}
               color="purple"
-              label={t("audio:party.room")}
+              label={tc("statusBar.listenRoom")}
+              tipTitle={`${tc("statusBar.listenRoom")}: ${themWhere}`}
+              tipState={state(themActive || youActive, mutedThem)}
               muted={mutedThem}
               interactive={isRecording}
               pickerOpen={pickerOpen === "them"}
@@ -376,11 +393,13 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
             <div className={`relative ${compact ? "shrink-0" : ""}`}>
               <STTChip
                 icon={<Mic className="h-3.5 w-3.5" />}
-                provider={youStt.provider}
-                model={youStt.model}
+                provider={youWhere}
+                model=""
                 active={youActive}
                 color="sky"
-                label={t("audio:party.you")}
+                label={tc("statusBar.listenYou")}
+                tipTitle={`${tc("statusBar.listenYou")}: ${youWhere}`}
+                tipState={state(youActive, mutedYou)}
                 muted={mutedYou}
                 interactive={isRecording}
                 pickerOpen={pickerOpen === "you"}
@@ -415,11 +434,13 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
             <div className={`relative ${compact ? "shrink-0" : ""}`}>
               <STTChip
                 icon={<Volume2 className="h-3.5 w-3.5" />}
-                provider={themStt.provider}
-                model={themStt.model}
+                provider={themWhere}
+                model=""
                 active={themActive}
                 color="amber"
-                label={t("audio:party.them")}
+                label={tc("statusBar.listenThem")}
+                tipTitle={`${tc("statusBar.listenThem")}: ${themWhere}`}
+                tipState={state(themActive, mutedThem)}
                 muted={mutedThem}
                 interactive={isRecording}
                 pickerOpen={pickerOpen === "them"}
@@ -449,9 +470,6 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
           </div>
         </>
       )}
-
-      {/* Latency: live timer while an answer streams, then the last answer's time */}
-      <StreamLatency divider={narrow ? <span /> : <Divider />} />
 
       {/* Update ready — launcher footer only (the updater runs in the launcher) */}
       {!compact && <UpdatePill />}
@@ -487,35 +505,19 @@ export function UpdatePill() {
 
 // ── Color Map ──────────────────────────────────────────────────────
 
+/** One colour for every chip: red is the light that says "working now" (the brand rule: no blue, amber or violet). */
+const LIT = {
+  active: "text-primary",
+  dot: "bg-primary",
+  bg: "bg-primary/10",
+  border: "border-primary/30",
+  glow: "shadow-primary/20",
+} as const;
 const COLOR_MAP = {
-  blue: {
-    active: "text-info",
-    dot: "bg-info",
-    bg: "bg-info/10",
-    border: "border-info/20",
-    glow: "shadow-info/20",
-  },
-  sky: {
-    active: "text-info",
-    dot: "bg-info",
-    bg: "bg-info/10",
-    border: "border-info/20",
-    glow: "shadow-info/20",
-  },
-  amber: {
-    active: "text-warning",
-    dot: "bg-warning",
-    bg: "bg-warning/10",
-    border: "border-warning/20",
-    glow: "shadow-warning/20",
-  },
-  purple: {
-    active: "text-purple-400",
-    dot: "bg-purple-400",
-    bg: "bg-purple-400/10",
-    border: "border-purple-400/20",
-    glow: "shadow-purple-400/20",
-  },
+  blue: LIT,
+  sky: LIT,
+  amber: LIT,
+  purple: LIT,
 } as const;
 
 // ── STT Chip (interactive during recording) ─────────────────────────
@@ -536,7 +538,13 @@ function STTChip({
   hideLabel = false,
   iconOnly = false,
   needsSetup,
+  tipTitle,
+  tipState,
 }: {
+  /** Plain first line of the tooltip ("Listening to you: on this PC"); the technical `tooltip` follows it. */
+  tipTitle?: string;
+  /** What the dot means right now ("Ready", "Listening", "Muted"). */
+  tipState?: string;
   /** The saved engine cannot run: shown as "Needs setup" instead of the model. */
   needsSetup?: SttSetupIssue;
   hideModel?: boolean;
@@ -594,14 +602,14 @@ function STTChip({
       {/* Text */}
       <span className={`flex items-center gap-1 min-w-0 ${iconOnly ? "hidden" : ""}`}>
         {label && !hideLabel && (
-          <span className={`shrink-0 text-meta font-semibold uppercase tracking-wide transition-colors duration-200 ${
-            muted ? "text-destructive/50" : active ? c.active : "text-muted-foreground/60"
+          <span className={`shrink-0 text-xs transition-colors duration-200 ${
+            muted ? "text-destructive/50" : active ? c.active : "text-muted-foreground"
           }`}>
-            {label}
+            {label}:
           </span>
         )}
-        <TruncatedText text={provider} className={`text-xs font-medium max-w-[100px] transition-colors duration-200 ${
- muted ?"text-destructive/50 line-through" : active ?"text-foreground/90" :"text-muted-foreground/70"
+        <TruncatedText text={provider} className={`text-xs font-medium max-w-[160px] transition-colors duration-200 ${
+ muted ?"text-destructive/50 line-through" : active ?"text-foreground/90" :"text-foreground"
  }`} />
         {needsSetup && !muted && (
           <TruncatedText text={sttSetupShort()} className="text-meta font-semibold max-w-[90px] text-warning" />
@@ -621,7 +629,17 @@ function STTChip({
       )}
     </Root>
   );
-  return <Tooltip content={setupText ? t("statusBar.needsSetupTip", setupText) : tooltip}>{chip}</Tooltip>;
+  const technical = setupText ? t("statusBar.needsSetupTip", setupText) : tooltip;
+  const content = tipTitle ? (
+    <>
+      <BubbleTitle>{tipTitle}</BubbleTitle>
+      {tipState && <BubbleText>{tipState}</BubbleText>}
+      <BubbleText muted>{technical}</BubbleText>
+    </>
+  ) : (
+    technical
+  );
+  return <Tooltip content={content}>{chip}</Tooltip>;
 }
 
 // ── Mute Button ─────────────────────────────────────────────────────

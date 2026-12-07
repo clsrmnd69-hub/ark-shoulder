@@ -26,26 +26,32 @@ const strip = (over: Partial<React.ComponentProps<typeof ContextStrip>> = {}) =>
 );
 
 describe("the strip over the question box", () => {
-  it("is one calm line: the model, the scope and the tokens, with a tiny bar", () => {
+  it("is one calm line in plain words: where it searches and what the AI receives, no model and no token numbers", () => {
     const { container } = render(strip());
     const region = screen.getByRole("region", { name: "Context" });
-    expect(within(region).getByText("Claude Sonnet")).toBeInTheDocument();
-    expect(within(region).getByText("All meetings")).toBeInTheDocument();
-    expect(container.querySelector("[data-strip-tokens]")).toHaveTextContent("613 / 60k");
+    expect(within(region).getByText("Search in: All meetings")).toBeInTheDocument();
+    expect(within(region).queryByText("Claude Sonnet")).toBeNull();
+    expect(region.textContent).not.toMatch(/60k|613|tokens/);
     expect(container.querySelector("[data-strip-fill]")).toHaveAttribute("data-strip-fill", "1");
     // no graph, legend or explanation here: that is the card in the library panel
     expect(container.querySelector("[data-wave-legend]")).toBeNull();
     expect(container.querySelector("[role='group']")).toBeNull();
   });
 
-  it("names what it shows and how full it is, for a screen reader", () => {
+  it("names what it shows for a screen reader", () => {
     render(strip({ report: report({ estimate: true, used: 1234 }) }));
-    expect(screen.getByRole("button", { name: "What the next answer will see: About 1.2k of 60k (estimate). Show details." })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "What the next answer will see: What the AI receives. Show details." })).toBeInTheDocument();
   });
 
   it("says which answer it is about", () => {
     render(strip({ subject: "live" }));
-    expect(screen.getByRole("button", { name: /^What this answer is seeing: 613 of 60k\./ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^What this answer is seeing: What the AI receives\./ })).toBeInTheDocument();
+  });
+
+  it("warns in words when the chat is nearly full", () => {
+    const { container } = render(strip({ report: report({ used: 52000 }) }));
+    expect(screen.getByRole("button", { name: /This chat is nearly full: better start a new one/ })).toBeInTheDocument();
+    expect(container.querySelector("[data-strip-full]")).not.toBeNull();
   });
 
   it("reads Estimating and No estimate while there are no numbers", () => {
@@ -61,16 +67,10 @@ describe("the strip over the question box", () => {
     const meter = screen.getByRole("button", { name: /Show details\./ });
     const user = userEvent.setup();
     await user.hover(meter);
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(/How much of the token budget the next answer would use\. Click to see the details in the Context section of the library panel\./);
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(/Shows in the right panel what the AI receives with the next question\. AI in use: Claude Sonnet\./);
     await user.unhover(meter);
     await user.click(meter);
     expect(onReveal).toHaveBeenCalledTimes(1);
-  });
-
-  it("calls the numbers an estimate in its help when they are one", async () => {
-    render(strip({ report: report({ estimate: true }) }));
-    await userEvent.setup().hover(screen.getByRole("button", { name: /Show details\./ }));
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(/An estimate of how much of the token budget/);
   });
 
   it("has hover help on its one control", () => {

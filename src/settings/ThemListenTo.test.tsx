@@ -84,21 +84,21 @@ describe("ThemListenTo: Listen to, one control for what Them hears", () => {
 
   it("is on screen for the default config, for a config saved on a microphone, and for in-person", async () => {
     const { unmount } = render(<Harness />);
-    expect(radio(/PC sound/)).toBeInTheDocument();
-    expect(checked(/PC sound/)).toBe("true");
+    expect(radio(/All the computer's sound/)).toBeInTheDocument();
+    expect(checked(/All the computer's sound/)).toBe("true");
     unmount();
 
     // The bug: with Them on a microphone the whole "type" card was missing.
     useConfigStore.setState({ meetingAudioConfig: configWith(micThem) });
     const second = render(<Harness />);
-    expect(radio(/PC sound/)).toBeInTheDocument();
-    expect(checked(/Mic/)).toBe("true");
+    expect(radio(/All the computer's sound/)).toBeInTheDocument();
+    expect(checked(/A microphone/)).toBe("true");
     expect(screen.getByRole("combobox", { name: "Microphone" })).toBeInTheDocument();
     second.unmount();
 
     render(<Harness inPerson />);
-    expect(radio(/PC sound/)).toBeInTheDocument();
-    expect(radio(/One app/)).toBeDisabled();
+    expect(radio(/All the computer's sound/)).toBeInTheDocument();
+    expect(radio(/Only one app/)).toBeDisabled();
     expect(document.body.textContent).toContain("Not used in an in-person meeting");
   });
 
@@ -106,9 +106,9 @@ describe("ThemListenTo: Listen to, one control for what Them hears", () => {
     useConfigStore.setState({ meetingAudioConfig: configWith(micThem) });
     const user = userEvent.setup();
     render(<Harness />);
-    await waitFor(() => expect(radio(/One app/)).toBeEnabled());
+    await waitFor(() => expect(radio(/Only one app/)).toBeEnabled());
 
-    await user.click(radio(/One app/));
+    await user.click(radio(/Only one app/));
     // Off the microphone at once, listening to the call app until an app is picked.
     expect(useConfigStore.getState().meetingAudioConfig?.them.is_input_device).toBe(false);
     expect(useConfigStore.getState().themAudioSource).toEqual({ mode: "call_app_auto" });
@@ -120,7 +120,7 @@ describe("ThemListenTo: Listen to, one control for what Them hears", () => {
     const state = useConfigStore.getState();
     expect(state.themAudioSource).toEqual({ mode: "app", exe: "chrome.exe", name: "Google Chrome" });
     expect(state.meetingAudioConfig?.them.is_input_device).toBe(false);
-    expect(checked(/One app/)).toBe("true");
+    expect(checked(/Only one app/)).toBe("true");
     await waitFor(() =>
       expect(ipc.setThemAudioSource).toHaveBeenLastCalledWith({ mode: "app", exe: "chrome.exe", name: "Google Chrome" }, false),
     );
@@ -129,8 +129,8 @@ describe("ThemListenTo: Listen to, one control for what Them hears", () => {
   it("picking an app with no meeting running saves it as the next meeting's source", async () => {
     const user = userEvent.setup();
     render(<Harness />);
-    await waitFor(() => expect(radio(/One app/)).toBeEnabled());
-    await user.click(radio(/One app/));
+    await waitFor(() => expect(radio(/Only one app/)).toBeEnabled());
+    await user.click(radio(/Only one app/));
     await user.click(await screen.findByRole("combobox", { name: "App" }));
     await user.click(within(await screen.findByRole("listbox")).getByRole("option", { name: /Zoom/ }));
     expect(useConfigStore.getState().themAudioSource).toEqual({ mode: "app", exe: "zoom.exe", name: "Zoom" });
@@ -143,12 +143,12 @@ describe("ThemListenTo: Listen to, one control for what Them hears", () => {
     const before = useConfigStore.getState().meetingAudioConfig;
     const user = userEvent.setup();
     render(<Harness />);
-    await waitFor(() => expect(radio(/One app/)).toBeEnabled());
+    await waitFor(() => expect(radio(/Only one app/)).toBeEnabled());
 
-    await user.click(radio(/One app/));
+    await user.click(radio(/Only one app/));
     await user.click(await screen.findByRole("combobox", { name: "App" }));
     await user.click(within(await screen.findByRole("listbox")).getByRole("option", { name: /Zoom/ }));
-    await user.click(radio(/PC sound/));
+    await user.click(radio(/All the computer's sound/));
 
     // The audio config (the restart trigger) is the very same object: capture keys can't change.
     expect(useConfigStore.getState().meetingAudioConfig).toBe(before);
@@ -175,9 +175,9 @@ describe("ThemListenTo: Listen to, one control for what Them hears", () => {
     const user = userEvent.setup();
     render(<Harness />);
     await waitFor(() => expect(screen.getAllByText("Needs Windows 11").length).toBeGreaterThan(0));
-    expect(radio(/One app/)).toBeDisabled();
-    expect(radio(/PC sound/)).toBeEnabled();
-    await user.click(radio(/One app/));
+    expect(radio(/Only one app/)).toBeDisabled();
+    expect(radio(/All the computer's sound/)).toBeEnabled();
+    await user.click(radio(/Only one app/));
     expect(useConfigStore.getState().themAudioSource).toEqual({ mode: "all" });
     expect(screen.queryByRole("combobox", { name: "App" })).toBeNull();
     expect(ipc.setThemAudioSource).not.toHaveBeenCalled();
@@ -194,28 +194,15 @@ describe("ThemListenTo: Listen to, one control for what Them hears", () => {
     expect(row.textContent).toContain("Not running");
   });
 
-  it("is one line of short choices with an icon each; the long words are hover help, not a subtitle", async () => {
+  it("is three choices one under the other, each with its full name and an icon: nothing is cut", async () => {
     const user = userEvent.setup();
     render(<Harness />);
-    const group = screen.getByRole("radiogroup", { name: "Listen to" });
-    // never wraps, whatever the language: one row of three choices
-    expect(group.className).toContain("flex-nowrap");
-    expect(group.className).not.toContain("flex-wrap");
-    expect(within(group).getAllByRole("radio").map((r) => r.textContent)).toEqual(["PC sound", "One app", "Mic"]);
-    expect(group.querySelectorAll("svg")).toHaveLength(3);
-    // no 2-line subtitle under the label: its text moved into the label's help
-    expect(document.body.textContent).not.toContain("What Them hears. A change in a meeting");
-    await user.click(screen.getByRole("button", { name: "About Listen to" }));
+    const group = screen.getByRole("radiogroup", { name: "Where the others' voices come from" });
+    expect(group.className).toContain("grid-cols-1");
+    expect(within(group).getAllByRole("radio").map((r) => r.textContent)).toEqual(["All the computer's sound", "Only one app (Zoom, Teams…)", "A microphone"]);
+    expect(group.querySelectorAll("svg").length).toBeGreaterThanOrEqual(3);
+    // what each choice means is in the row's help
+    await user.click(screen.getByRole("button", { name: "About Where the others' voices come from" }));
     expect(await screen.findByRole("tooltip")).toHaveTextContent("What Them hears. A change in a meeting applies at once, and transcription keeps running.");
-  });
-
-  it("explains each choice on hover, since the labels are short", async () => {
-    const user = userEvent.setup();
-    render(<Harness />);
-    for (const r of within(screen.getByRole("radiogroup", { name: "Listen to" })).getAllByRole("radio")) {
-      expect(r).toHaveAttribute("data-has-tooltip");
-    }
-    await user.hover(radio(/Mic/));
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(/room microphone or a virtual cable/);
   });
 });

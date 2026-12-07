@@ -24,10 +24,10 @@ export function LauncherStealthButton() {
     <Tooltip content={<KeyActionTip name={t("stealth.name")} shortcut={shortcut} effect={t("help.stealth")} />}>
       <button
         onClick={() => { toggleStealthMode().catch(() => {}); }}
-        className={`rounded-lg p-2 transition-all duration-150 active:scale-90 cursor-pointer ${
+        className={`ui-focus ui-r-lg inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-sm outline-none transition-colors duration-150 ${
           stealthMode
-            ? "bg-primary/10 text-primary hover:bg-primary/20"
-            : "text-muted-foreground/50 hover:bg-secondary hover:text-foreground"
+            ? "ui-chosen"
+            : "text-muted-foreground hover:bg-secondary hover:text-foreground"
         }`}
         aria-label={t(stealthMode ? "stealth.hidden" : "stealth.visible", { shortcut })}
         aria-pressed={stealthMode}
@@ -35,6 +35,8 @@ export function LauncherStealthButton() {
         {stealthMode
           ? <ScreenShareOff className="h-4 w-4" aria-hidden="true" />
           : <ScreenShare className="h-4 w-4" aria-hidden="true" />}
+        {/* The state in a word beside the icon, so nobody has to guess what the icon means. */}
+        <span aria-hidden="true">{t(stealthMode ? "stealth.shortHidden" : "stealth.shortVisible")}</span>
       </button>
     </Tooltip>
   );

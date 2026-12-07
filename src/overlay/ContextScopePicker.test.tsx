@@ -19,7 +19,7 @@ describe("ContextScopePicker", () => {
 
   it("shows the current scope on the chip, calm by default and highlighted otherwise", () => {
     const { rerender } = render(<ContextScopePicker />);
-    expect(chip()).toHaveTextContent("Action default");
+    expect(chip()).toHaveTextContent("Part of the meeting: automatic");
     expect(chip().className).not.toContain("bg-primary");
     act(() => useConfigStore.setState({ contextScope: { kind: "minutes", minutes: 10 } }));
     rerender(<ContextScopePicker />);

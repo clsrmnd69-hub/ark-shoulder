@@ -88,7 +88,7 @@
   },
   "year": {
     "title": "Meeting time by day",
-    "hint": "Each square is a day; the darker, the more time in meetings.",
+    "hint": "Each square is a day: the brighter the red, the more time in meetings.",
     "help": "Each square is one day of the last 12 months, shaded by the time spent in meetings that day. It does not change with the period.",
     "cell": "{{day}}: {{meetings}}, {{time}}",
     "cellNone": "{{day}}: no meetings",
@@ -99,9 +99,9 @@
   },
   "when": {
     "title": "When you meet",
-    "help": "Each square is a weekday and the hour a meeting started, in your own time zone. Starts before 7:00 are in Early and starts from 21:00 are in Late.",
-    "early": "Early",
-    "late": "Late",
+    "help": "Each square is a weekday and the hour a meeting started, in your time zone. Meetings that started before 7:00 are in the Before 7 row, those from 21:00 in the From 9 pm row.",
+    "early": "Before 7",
+    "late": "From 9 pm",
     "hourLabel": "{{hour}}:00",
     "spanEarly": "before 7:00",
     "spanLate": "21:00 or later",

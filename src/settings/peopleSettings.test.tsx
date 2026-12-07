@@ -36,9 +36,9 @@ describe("openPeopleSettings", () => {
   it("an open Settings follows the request too", () => {
     useMeetingStore.setState({ settingsTab: "confidence" });
     render(<SettingsOverlay />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Confidence");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Transcription");
     act(() => openPeopleSettings());
-    expect(screen.getByRole("heading", { level: 1 })).not.toHaveTextContent("Confidence");
+    expect(screen.getByRole("heading", { level: 1 })).not.toHaveTextContent("Transcription");
   });
 
   it("falls back to the page the switch was on until the People tab exists", () => {

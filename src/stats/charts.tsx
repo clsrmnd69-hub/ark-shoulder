@@ -102,7 +102,8 @@ export function heatLevel(seconds: number, max: number): 0 | 1 | 2 | 3 | 4 {
   const r = seconds / max;
   return r <= 0.25 ? 1 : r <= 0.5 ? 2 : r <= 0.75 ? 3 : 4;
 }
-export const LEVEL_FILL = ["hsl(var(--muted))", "hsl(var(--primary) / 0.28)", "hsl(var(--primary) / 0.5)", "hsl(var(--primary) / 0.75)", "hsl(var(--primary))"];
+// From a visible grey (no meetings) to a bright red (the busiest days): four red steps that are easy to tell apart on black.
+export const LEVEL_FILL = ["hsl(var(--heat-0))", "hsl(var(--heat-1))", "hsl(var(--heat-2))", "hsl(var(--heat-3))", "hsl(var(--heat-4))"];
 
 interface Pos {
   w: number;
@@ -169,7 +170,10 @@ export function Heatmap({ from, today, days }: { from: string; today: string; da
   for (let w = 0; w < weeks; w++) {
     const name = monthName(addDays(from, w * 7));
     if (name !== prevMonth) {
-      if (monthMarks.length === 0 || w - monthMarks[monthMarks.length - 1].w >= 3) monthMarks.push({ w, label: name });
+      const prev = monthMarks[monthMarks.length - 1];
+      if (!prev || w - prev.w >= 3) monthMarks.push({ w, label: name });
+      // the grid starts at the end of a month: name the next month instead of that sliver, so no month goes unnamed
+      else if (prev.w === 0) monthMarks[monthMarks.length - 1] = { w, label: name };
       prevMonth = name;
     }
   }
@@ -189,7 +193,7 @@ export function Heatmap({ from, today, days }: { from: string; today: string; da
               {m.label}
             </text>
           ))}
-          {LABELLED_ROWS.map((d) => (
+          {(pitch >= 12 ? [0, 1, 2, 3, 4, 5, 6] : LABELLED_ROWS).map((d) => (
             <text key={d} x={0} y={TOP + d * pitch + cell - 1} fontSize={10} fill="hsl(var(--muted-foreground))" aria-hidden="true">
               {weekdayName(d)}
             </text>

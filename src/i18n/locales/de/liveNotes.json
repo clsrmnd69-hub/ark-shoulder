@@ -202,5 +202,10 @@
     "stopFailed": "Die Notizen konnten nicht beendet werden. Versuchen Sie es erneut.",
     "offUnconfirmed": "Es konnte nicht bestätigt werden, ob die Notizen aus sind. Prüfen Sie es erneut, bevor Sie sich darauf verlassen.",
     "mayStillRun": "Die Notizen laufen möglicherweise noch. Versuchen Sie, sie erneut auszuschalten."
+  },
+  "demoBadge": {
+    "label": "Probelauf",
+    "exit": "Probelauf beenden",
+    "help": "Schließt den Probelauf und kehrt zu Ihren eigenen Daten zurück."
   }
 }

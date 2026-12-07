@@ -206,7 +206,9 @@
   "stealth": {
     "name": "共享屏幕时隐藏",
     "hidden": "已对屏幕共享隐藏。点击以显示（{{shortcut}}）",
-    "visible": "屏幕共享中可见。点击以隐藏（{{shortcut}}）"
+    "visible": "屏幕共享中可见。点击以隐藏（{{shortcut}}）",
+    "shortVisible": "共享时可见",
+    "shortHidden": "共享时隐藏"
   },
   "view": {
     "startFailed": "无法开始会议",
@@ -225,6 +227,42 @@
       "cancel": "取消",
       "return": "返回当前会议",
       "endAndStart": "结束当前会议并开始新会议"
-    }
+    },
+    "notListening": "未在收听",
+    "notListeningHelp": "ARK Shoulder 只在你开始的会议中收听。收听时，顶部会亮起红灯。",
+    "help": "帮助",
+    "helpHelp": "简短指南：需要知道的五件事和常用按键。"
+  },
+  "helpGuide": {
+    "title": "如何使用 ARK Shoulder",
+    "intro": "按顺序需要知道的五件事。",
+    "one": {
+      "title": "打开你的会议",
+      "body": "先打开 Zoom、Teams、Meet 或 WhatsApp，像平常一样加入通话。"
+    },
+    "two": {
+      "title": "按“开始会议”",
+      "body": "就是主界面上的红色按钮。ARK Shoulder 开始收听并记录所说的内容。"
+    },
+    "three": {
+      "title": "看会议上方的面板",
+      "body": "会打开一个透明面板，显示转写和建议。开启“共享时隐藏”后，看你屏幕的人看不到它。"
+    },
+    "four": {
+      "title": "请求建议",
+      "body": "会议中按下面列出的键：AI 会建议你如何回答。"
+    },
+    "five": {
+      "title": "结束后，回看并提问",
+      "body": "按“结束”。会议会连同转写和摘要留在左侧列表中，你可以在聊天中询问所有会议的内容。"
+    },
+    "keysTitle": "常用按键",
+    "keyStart": "开始或结束会议",
+    "keyAssist": "请求建议（会议中）",
+    "keyPanel": "显示或隐藏会议上方的面板",
+    "keySettings": "打开设置",
+    "keySpace": "空格",
+    "more": "所有按键和选项都在设置中。请记住：务必告知他人你正在转写会议。",
+    "close": "知道了"
   }
 }

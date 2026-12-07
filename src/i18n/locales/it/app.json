@@ -167,7 +167,7 @@
     "provider": "Fornitore",
     "capability": {
       "tools": "Legge da solo le tue riunioni e cartelle",
-      "ask": "Può chiedere altro del tuo materiale",
+      "ask": "L'IA può cercare da sola nei tuoi documenti",
       "passages": "Usa i passaggi trovati con la ricerca"
     },
     "toolsOff": "Con questa versione gli strumenti che cambiano le cose sono spenti",

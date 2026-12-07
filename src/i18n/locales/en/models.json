@@ -2,9 +2,9 @@
   "stt": {
     "speakers": {
       "label": "Tell remote speakers apart",
-      "description": "One setting for every engine, on the Speakers & People page.",
-      "help": "Labels each person on the other side as Speaker 1, 2 and so on. It is set once for all engines, on the Speakers & People page.",
-      "open": "Open Speakers & People"
+      "description": "One setting for every engine, on the Audio page.",
+      "help": "Labels each person on the other side as Speaker 1, 2 and so on. It is set once for all engines, on the Audio page.",
+      "open": "Open Audio"
     },
     "groqPrompt": {
       "label": "Extra prompt (optional)",
@@ -74,7 +74,8 @@
     },
     "pickFolderTitle": "Choose the folder with the ONNX model",
     "pickFileTitle": "Choose a whisper.cpp model file",
-    "whisperFileFilter": "whisper.cpp model (ggml .bin)"
+    "whisperFileFilter": "whisper.cpp model (ggml .bin)",
+    "downloadSize": "Download ({{size}})"
   },
   "toolbar": {
     "group": "Sort and filter models",
@@ -185,7 +186,7 @@
       "notInstalled": "{{product}} is not installed on this PC",
       "outdated": "{{line}}. {{note}}",
       "signIn": "Not logged in: sign in from Settings",
-      "pickModel": "Pick a model for each tier in Settings > LLM Providers",
+      "pickModel": "Pick a model for each tier in Settings > Artificial intelligence",
       "npmOnly": "Found an npm install of Claude Code. ARK Shoulder needs the native installer."
     },
     "login": {

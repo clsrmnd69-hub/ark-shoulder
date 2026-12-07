@@ -21,7 +21,7 @@ function expectSharedBubble(el: HTMLElement) {
   expect(el.style.width).toBe("");
   expect(el.style.maxWidth).toBe("");
   expect(el.className).toMatch(/\bw-max\b/);
-  expect(el.className).toMatch(/max-w-\[min\(20rem,/);
+  expect(el.className).toMatch(/max-w-\[min\(22rem,/);
 }
 
 describe("every help popup is the one bubble", () => {

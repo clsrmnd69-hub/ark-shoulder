@@ -1,5 +1,4 @@
 import type { FolderIndexInfo, WorkspaceItem } from "../lib/types";
-import { formatTokens } from "../voiceprint";
 import i18n from "../i18n";
 import { useContextStore } from "../stores/contextStore";
 import { useSourcesStore } from "../stores/sourcesStore";
@@ -54,7 +53,8 @@ export function itemStatus(item: WorkspaceItem, progress?: IndexProgress | null,
     return { text: i18n.t("workspace:status.indexed"), tone: "ok" };
   }
   if (item.kind === "server") return { text: i18n.t("workspace:status.ready"), tone: "ok" };
-  return { text: item.tokens ? i18n.t("workspace:status.readyTokens", { tokens: formatTokens(item.tokens) }) : i18n.t("workspace:status.ready"), tone: "ok" };
+  // "Ready" and nothing more: the size in tokens is technical (the Context card has it).
+  return { text: i18n.t("workspace:status.ready"), tone: "ok" };
 }
 
 /** Pinned first, then documents, folders, servers; by name inside a group. */

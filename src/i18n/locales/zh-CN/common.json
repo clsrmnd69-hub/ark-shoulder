@@ -84,5 +84,21 @@
       "mac": "macOS 钥匙串",
       "linux": "系统密钥环（Secret Service）"
     }
+  },
+  "statusBar": {
+    "aiOnline": "在线 AI：{{name}}",
+    "aiLocal": "本机 AI",
+    "listenYou": "收听你",
+    "listenThem": "收听对方",
+    "listenRoom": "收听会议室",
+    "onPc": "在本机处理",
+    "online": "在线（{{name}}）",
+    "notSet": "尚未选择",
+    "stateReady": "就绪。会议期间圆点会亮红色。",
+    "stateActive": "正在收听。",
+    "stateQuiet": "已开启，等待声音。",
+    "stateMuted": "已静音。",
+    "stateAiReady": "可以回答。回答时圆点会亮红色。",
+    "stateAnswering": "正在回答。"
   }
 }

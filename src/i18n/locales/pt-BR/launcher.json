@@ -208,7 +208,9 @@
   "stealth": {
     "name": "Ocultar no compartilhamento de tela",
     "hidden": "Oculto no compartilhamento de tela. Clique para mostrar ({{shortcut}})",
-    "visible": "Visível no compartilhamento de tela. Clique para ocultar ({{shortcut}})"
+    "visible": "Visível no compartilhamento de tela. Clique para ocultar ({{shortcut}})",
+    "shortVisible": "Visível ao compartilhar",
+    "shortHidden": "Oculto ao compartilhar"
   },
   "view": {
     "startFailed": "Falha ao iniciar a reunião",
@@ -227,6 +229,42 @@
       "cancel": "Cancelar",
       "return": "Voltar para a reunião atual",
       "endAndStart": "Encerrar a atual e iniciar uma nova"
-    }
+    },
+    "notListening": "Não estou ouvindo",
+    "notListeningHelp": "O ARK Shoulder só ouve durante uma reunião que você inicia. Enquanto ouve, aparece uma luz vermelha no alto.",
+    "help": "Ajuda",
+    "helpHelp": "Um guia curto: as cinco coisas que você precisa saber e as teclas úteis."
+  },
+  "helpGuide": {
+    "title": "Como usar o ARK Shoulder",
+    "intro": "Cinco coisas para saber, em ordem.",
+    "one": {
+      "title": "Abra sua reunião",
+      "body": "Primeiro abra o Zoom, Teams, Meet ou WhatsApp e entre na chamada, como sempre."
+    },
+    "two": {
+      "title": "Clique em Iniciar reunião",
+      "body": "É o botão vermelho da tela principal. O ARK Shoulder começa a ouvir e a escrever o que é dito."
+    },
+    "three": {
+      "title": "Olhe o painel sobre a reunião",
+      "body": "Abre-se um painel transparente com a transcrição e as sugestões. Com \"Oculto ao compartilhar\", quem vê sua tela não o vê."
+    },
+    "four": {
+      "title": "Peça uma sugestão",
+      "body": "Durante a reunião pressione a tecla indicada abaixo: a IA sugere o que responder."
+    },
+    "five": {
+      "title": "No final, releia e pergunte",
+      "body": "Clique em Encerrar. A reunião fica na lista à esquerda com a transcrição e o resumo, e no chat você pode perguntar sobre todas as suas reuniões."
+    },
+    "keysTitle": "Teclas úteis",
+    "keyStart": "Iniciar ou encerrar a reunião",
+    "keyAssist": "Pedir uma sugestão (durante a reunião)",
+    "keyPanel": "Mostrar ou ocultar o painel sobre a reunião",
+    "keySettings": "Abrir as configurações",
+    "keySpace": "Espaço",
+    "more": "Todas as teclas e opções estão nas Configurações. Lembre-se: sempre avise os outros de que você está transcrevendo a reunião.",
+    "close": "Entendi"
   }
 }

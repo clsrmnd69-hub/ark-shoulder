@@ -99,7 +99,7 @@ afterEach(() => {
 });
 
 /** Presses a footer button until the wanted step is the current one (a press during the slide is ignored). */
-const goTo = async (step: number, button: string = "Next") => {
+const goTo = async (step: number, button: string | RegExp = /^(Next|Download and continue)$/) => {
   const dot = () => screen.getByRole("button", { name: new RegExp("^Step " + step + ":") });
   await waitFor(
     () => {
@@ -123,9 +123,11 @@ describe("the first run, from empty app data", () => {
     await goTo(2);
     // 2 Audio
     await goTo(3);
+    // The speech step's main action says it downloads (the model is not on this PC yet)
+    expect(await screen.findByRole("button", { name: "Download and continue" })).toBeEnabled();
     // 3 Speech: on this PC leads, both sides already on Parakeet, nothing downloaded or sent
     const local = await screen.findByRole("region", { name: /On this PC \(recommended\)/ });
-    expect(local).toHaveTextContent("Used for You and Them.");
+    expect(local).toHaveTextContent("Transcribes both you and the others.");
     expect(net.download).not.toHaveBeenCalled();
     const cfg = useConfigStore.getState().meetingAudioConfig!;
     expect([cfg.you.stt_provider, cfg.them.stt_provider]).toEqual(["parakeet_tdt", "parakeet_tdt"]);

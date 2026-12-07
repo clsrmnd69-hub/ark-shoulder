@@ -2,9 +2,9 @@
   "stt": {
     "speakers": {
       "label": "Distinguir falantes remotos",
-      "description": "Uma única configuração para todos os mecanismos, na página Falantes e pessoas.",
-      "help": "Identifica cada pessoa do outro lado como Falante 1, 2 e assim por diante. É definido uma só vez para todos os mecanismos, na página Falantes e pessoas.",
-      "open": "Abrir Falantes e pessoas"
+      "description": "Uma única configuração para todos os mecanismos, na página Áudio.",
+      "help": "Identifica cada pessoa do outro lado como Falante 1, 2 e assim por diante. É definido uma só vez para todos os mecanismos, na página Áudio.",
+      "open": "Abrir Áudio"
     },
     "groqPrompt": {
       "label": "Prompt extra (opcional)",
@@ -74,7 +74,8 @@
     },
     "pickFolderTitle": "Escolha a pasta com o modelo ONNX",
     "pickFileTitle": "Escolha um arquivo de modelo do whisper.cpp",
-    "whisperFileFilter": "Modelo do whisper.cpp (ggml .bin)"
+    "whisperFileFilter": "Modelo do whisper.cpp (ggml .bin)",
+    "downloadSize": "Baixar ({{size}})"
   },
   "toolbar": {
     "group": "Ordenar e filtrar modelos",
@@ -185,7 +186,7 @@
       "notInstalled": "{{product}} não está instalado neste PC",
       "outdated": "{{line}}. {{note}}",
       "signIn": "Sem login: entre pelas Configurações",
-      "pickModel": "Escolha um modelo para cada nível em Configurações > Provedores de LLM",
+      "pickModel": "Escolha um modelo para cada nível em Configurações > Inteligência artificial",
       "npmOnly": "Foi encontrada uma instalação do Claude Code via npm. O ARK Shoulder precisa do instalador nativo."
     },
     "login": {

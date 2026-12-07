@@ -1,6 +1,5 @@
 {
-  "title": "Calendário",
-  "intro": "Cole o link secreto de um calendário. Quando uma reunião começa, o ARK Shoulder usa o nome do evento e lembra quem foi convidado, e a tela inicial mostra sua próxima reunião com um botão Participar. O ARK Shoulder lê o link a cada 15 minutos pelas suas configurações de rede. Sem login, sem lembretes, e nada mais sai do seu computador. O link fica guardado {{store}}, não nas configurações.",
+  "intro": "Cole o endereço da sua agenda do Google ou do Outlook: você verá sua próxima reunião na tela inicial e as reuniões receberão o nome do evento. A agenda só é lida, nunca alterada.",
   "list": "Calendários",
   "remove": "Remover",
   "removeNamed": "Remover o calendário {{name}}",
@@ -11,7 +10,8 @@
     "description": "O endereço ICS secreto do seu calendário.",
     "full": "Você pode adicionar até {{max}} calendários. Remova um para adicionar outro.",
     "help": "O endereço secreto (um link ICS) de um calendário. O ARK Shoulder o lê para dar nome às suas reuniões e mostrar a próxima. Quem tem o link pode ler esse calendário, por isso o ARK Shoulder o guarda {{store}} e nunca o mostra de novo, só uma forma curta e mascarada.",
-    "default": "Nenhum calendário"
+    "default": "Nenhum calendário",
+    "placeholder": "Cole aqui o endereço da agenda"
   },
   "add": "Adicionar",
   "adding": "Adicionando…",
@@ -24,11 +24,21 @@
   },
   "where": {
     "summary": "Onde encontro o link?",
-    "googleName": "Google Calendar.",
-    "google": "Abra o Google Calendar na web. Configurações, depois o calendário em Configurações dos meus calendários, depois Integrar calendário. Copie o Endereço secreto no formato iCal.",
-    "outlookName": "Outlook.",
-    "outlook": "Abra o Outlook na web. Configurações, Calendário, Calendários compartilhados, Publicar um calendário. Escolha o calendário e Pode exibir todos os detalhes, selecione Publicar e copie o link ICS. Algumas organizações desativam a publicação.",
-    "secret": "Quem tem o link pode ler esse calendário, então não o compartilhe. Se ele vazar, redefina-o nas configurações do calendário e cole o novo aqui."
+    "googleName": "Google Agenda",
+    "outlookName": "Outlook",
+    "secret": "Quem tem o link pode ler esse calendário, então não o compartilhe. Se ele vazar, redefina-o nas configurações do calendário e cole o novo aqui.",
+    "googleSteps": {
+      "1": "Abra o Google Agenda no navegador, em um computador.",
+      "2": "No canto superior direito, abra Configurações (a engrenagem).",
+      "3": "À esquerda, em \"Configurações das minhas agendas\", clique na sua agenda e depois em \"Integrar agenda\".",
+      "4": "Copie \"Endereço secreto no formato iCal\" e cole acima."
+    },
+    "outlookSteps": {
+      "1": "Abra o Outlook no navegador (Outlook na Web).",
+      "2": "Vá em Configurações, Calendário, Calendários compartilhados.",
+      "3": "Em \"Publicar um calendário\", escolha o calendário e \"Pode exibir todos os detalhes\" e clique em Publicar.",
+      "4": "Copie o link ICS e cole acima. Algumas empresas desativaram essa opção."
+    }
   },
   "status": {
     "updated": "Última atualização: {{time}}",
@@ -43,5 +53,6 @@
     "at": "às {{time}}",
     "tomorrowAt": "amanhã às {{time}}",
     "dayAt": "{{day}} às {{time}}"
-  }
+  },
+  "safe": "O endereço fica guardado de forma protegida neste PC. O ARK Shoulder verifica a agenda sozinho a cada 15 minutos."
 }

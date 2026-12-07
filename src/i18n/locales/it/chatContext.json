@@ -1,19 +1,17 @@
 {
   "section": "Contesto",
-  "nothingYet": "ancora niente",
   "strip": {
     "label": "{{heading}}: {{numbers}}. Mostra i dettagli.",
-    "tokens": "{{used}} / {{budget}}",
-    "help": "Quanta parte del budget di token userebbe la prossima risposta. Fai clic per vedere i dettagli nella sezione Contesto del pannello della libreria.",
-    "helpEstimate": "Una stima di quanta parte del budget di token userebbe la prossima risposta. Il conto vero può essere più alto. Fai clic per vedere i dettagli nella sezione Contesto del pannello della libreria."
+    "scope": "Cerca in: {{scope}}",
+    "details": "Cosa riceve l'IA",
+    "almostFull": "Chat quasi piena: meglio iniziarne una nuova",
+    "plainHelp": "Mostra nel pannello a destra cosa riceve l'IA con la prossima domanda. IA in uso: {{model}}."
   },
   "heading": {
     "estimate": "Cosa vedrà la prossima risposta",
     "answer": "Cosa ha visto l'ultima risposta",
     "live": "Cosa sta vedendo questa risposta"
   },
-  "numbers": "{{used}} di {{budget}}",
-  "numbersEstimate": "Circa {{used}} di {{budget}} (stima)",
   "estimating": "Sto stimando",
   "noEstimate": "Nessuna stima",
   "strategy": {
@@ -111,5 +109,12 @@
     "useAll": "Rimette in questa chat tutte le riunioni che avevi lasciato fuori.",
     "estimate": "Una stima basata su quello che contiene lo spazio di lavoro, finché non fai la prima domanda. Non conta la dimensione di riassunti, estratti e trascrizioni né la domanda stessa, quindi il conto vero può essere più alto.",
     "estimatePreview": "Un'anteprima di quello da cui parte la prossima risposta, basata su quello che contiene questa chat e su quello che hai scritto finora. Il conto vero può essere diverso: segue la tua domanda finale, e si aggiunge quello che il modello cerca mentre risponde."
+  },
+  "plain": {
+    "title": "A ogni domanda l'IA riceve:",
+    "full": "tutto il materiale di questo spazio: istruzioni, riunioni e documenti.",
+    "ladder": "le tue istruzioni, i riassunti delle riunioni più recenti e i pezzi di riunioni e documenti che servono alla domanda.",
+    "ladder_agent": "le tue istruzioni e l'elenco delle riunioni; poi apre da sola quello che le serve.",
+    "details": "Dettagli tecnici"
   }
 }

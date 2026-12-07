@@ -6,8 +6,10 @@ import { ChevronDown, ChevronRight, RotateCcw, Trash2, Plus } from "lucide-react
 import { isCliAgent } from "../lib/cliAgents";
 import { useT } from "../i18n";
 import { actionDisplayName } from "../lib/actionNames";
-import { Button, IconButton, Segmented, Select, SettingRow, Switch, Tooltip } from "../ui";
+import { Button, IconButton, Select, SettingRow, Switch, Tooltip } from "../ui";
 import { SettingsSection } from "./SettingsSection";
+import { AdvancedSection } from "./AdvancedSection";
+import { ChoiceCards } from "./ChoiceCards";
 
 // ─── Constants ───────────────────────────────────────────
 
@@ -16,11 +18,13 @@ const BUILT_IN_MODES = ["Assist", "WhatToSay", "Shorten", "FollowUp", "Recap", "
 const TONES = ["Professional", "Casual", "Formal", "Friendly", "Direct"] as const;
 const FORMATS = ["bullets", "paragraphs", "numbered", "oneliner"] as const;
 const LENGTHS = ["brief", "standard", "detailed"] as const;
+/** The "no preference" choice of a dropdown (the saved value is null). */
+const NONE = "none";
 
 const TOP_K_VALUES = [3, 5, 7, 10, 15, 20];
 
 const FIELD =
-  "w-full rounded-lg border border-border/50 bg-secondary/30 px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-ring focus:outline-none focus:ring-1 focus:ring-primary/20";
+  "w-full rounded-lg border border-border/50 bg-secondary/30 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-primary/20";
 
 // ─── Helpers ─────────────────────────────────────────────
 
@@ -33,6 +37,15 @@ function minToSecs(min: number): number {
 }
 
 const RANGE = "min-w-0 flex-1 cursor-pointer accent-primary disabled:cursor-not-allowed disabled:opacity-50";
+
+/** The temperature in words (no numbers on screen). */
+function styleWord(value: number, t: (key: string) => string): string {
+  if (value < 0.34) return t("behavior.temperature.precise");
+  if (value < 0.67) return t("behavior.temperature.balanced");
+  return t("behavior.temperature.creative");
+}
+
+const VALUE_CHIP = "shrink-0 rounded-md bg-secondary/50 px-2 py-0.5 text-sm font-medium text-foreground";
 
 // ─── Main Component ──────────────────────────────────────
 
@@ -69,6 +82,7 @@ export function AIActionsSettings() {
     setExpandedOverrides((prev) => ({ ...prev, [mode]: !prev[mode] }));
   }, []);
 
+  /** Clicking the chosen card again clears the choice (no preference). */
   const handlePresetToggle = useCallback(
     (category: keyof InstructionPresets, value: string) => {
       const current = configs.instructionPresets[category];
@@ -77,6 +91,14 @@ export function AIActionsSettings() {
         [category]: current === value ? null : value,
       };
       setInstructionPresets(newPresets);
+    },
+    [configs.instructionPresets, setInstructionPresets]
+  );
+
+  /** A dropdown with a "No preference" entry: that entry saves null. */
+  const handlePresetSelect = useCallback(
+    (category: keyof InstructionPresets, value: string) => {
+      setInstructionPresets({ ...configs.instructionPresets, [category]: value === NONE ? null : value });
     },
     [configs.instructionPresets, setInstructionPresets]
   );
@@ -107,354 +129,313 @@ export function AIActionsSettings() {
 
   const customActions = useMemo(() => Object.values(configs.actions).filter((a) => !a.isBuiltIn), [configs.actions]);
 
-  const instructionTokens = useMemo(() => Math.ceil(configs.customInstructions.length / 4), [configs.customInstructions]);
-
-  const presetSummary = useMemo(() => {
-    const parts: string[] = [];
-    const p = configs.instructionPresets;
-    if (p.tone) parts.push(t("style.summary.tone", { tone: t(`style.tone.options.${p.tone}`, { defaultValue: p.tone }) }));
-    // A preset this build does not know has no sentence: it adds nothing rather than English.
-    const formatLine = p.format ? t(`style.summary.${p.format}`, { defaultValue: "" }) : "";
-    if (formatLine) parts.push(formatLine);
-    const lengthLine = p.length ? t(`style.summary.${p.length}`, { defaultValue: "" }) : "";
-    if (lengthLine) parts.push(lengthLine);
-    if (p.opinion === "add") parts.push(t("style.summary.opinion"));
-    return parts.join(" ");
-  }, [configs.instructionPresets, t]);
-
   const globalWindowMin = secsToMin(configs.globalDefaults.transcriptWindowSeconds);
   const unusedWithCli = t("behavior.cliUnused");
 
-  const presetOptions = (group: "tone" | "format" | "length", values: readonly string[]) =>
-    values.map((v) => ({ value: v, label: t(`style.${group}.options.${v}`) }));
+  const presetOptions = (group: "tone" | "format", values: readonly string[]) => [
+    { value: NONE, label: t(`style.${group}.none`) },
+    ...values.map((v) => ({ value: v, label: t(`style.${group}.options.${v}`) })),
+  ];
 
   return (
-    <div className="space-y-5">
-      {/* ═══ Two-column grid: Response Style │ Behavior + Context ═══ */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        {/* ─── Left Column: Response Style ─── */}
-        <SettingsSection title={t("style.title")} description={t("style.description")}>
-          <SettingRow
+    <div className="space-y-6">
+      {/* ─── How the AI answers: the everyday choices ─── */}
+      <SettingsSection title={t("style.title")} description={t("style.description")}>
+        <SettingRow
+          label={t("style.tone.label")}
+          description={t("style.tone.description")}
+          help={{ body: t("style.tone.help"), defaultValue: t("style.tone.none") }}
+        >
+          <Select
             label={t("style.tone.label")}
-            help={{ body: t("style.tone.help"), defaultValue: t("style.tone.default") }}
-            layout="stacked"
-          >
-            <Segmented
-              label={t("style.tone.label")}
-              value={configs.instructionPresets.tone ?? ""}
-              onChange={(v) => handlePresetToggle("tone", v)}
-              options={presetOptions("tone", TONES)}
-              className="max-w-full flex-wrap"
-            />
-          </SettingRow>
+            value={configs.instructionPresets.tone ?? NONE}
+            onChange={(v) => handlePresetSelect("tone", v)}
+            options={presetOptions("tone", TONES)}
+            className="w-56"
+          />
+        </SettingRow>
 
+        <SettingRow
+          label={t("style.length.label")}
+          help={{ body: t("style.length.help"), defaultValue: t("style.length.default") }}
+          layout="stacked"
+        >
+          <ChoiceCards
+            label={t("style.length.label")}
+            columns={3}
+            value={configs.instructionPresets.length ?? null}
+            onChange={(v) => handlePresetToggle("length", v)}
+            options={LENGTHS.map((v) => ({ value: v, label: t(`style.length.options.${v}`), description: t(`style.length.descriptions.${v}`) }))}
+          />
+        </SettingRow>
+
+        <SettingRow
+          label={t("style.perspective.label")}
+          help={{ body: t("style.perspective.help"), defaultValue: t("style.perspective.default") }}
+          layout="stacked"
+        >
+          <ChoiceCards
+            label={t("style.perspective.label")}
+            columns={2}
+            value={configs.instructionPresets.opinion === "add" ? "add" : "factual"}
+            onChange={(v) => handleOpinionChange(v === "add" ? "add" : null)}
+            options={[
+              { value: "factual", label: t("style.perspective.options.factual"), description: t("style.perspective.descriptions.factual") },
+              { value: "add", label: t("style.perspective.options.add"), description: t("style.perspective.descriptions.add") },
+            ]}
+          />
+        </SettingRow>
+
+        <SettingRow
+          label={t("style.instructions.label")}
+          description={t("style.instructions.description")}
+          help={{ body: t("style.instructions.help"), defaultValue: t("style.instructions.default") }}
+          layout="stacked"
+        >
+          {({ controlId }) => (
+            <textarea
+              id={controlId}
+              rows={3}
+              value={configs.customInstructions}
+              onChange={(e) => setCustomInstructions(e.target.value)}
+              placeholder={t("style.instructions.placeholder")}
+              className={`${FIELD} resize-none py-2.5`}
+            />
+          )}
+        </SettingRow>
+      </SettingsSection>
+
+      {/* ─── What the AI does by itself during the meeting ─── */}
+      <SettingsSection title={t("behavior.title")} description={t("behavior.description")}>
+        <SettingRow
+          label={t("behavior.questionDetection.label")}
+          description={t("behavior.questionDetection.description")}
+          help={{ body: t("behavior.questionDetection.help"), defaultValue: t("common:on") }}
+        >
+          <Switch
+            checked={configs.globalDefaults.questionDetection}
+            onChange={(v) => handleGlobalDefaultChange("questionDetection", v)}
+            aria-label={t("behavior.questionDetection.label")}
+          />
+        </SettingRow>
+
+        <SettingRow
+          label={t("behavior.autoAnswer.label")}
+          description={t("behavior.autoAnswer.description")}
+          help={{ body: t("behavior.autoAnswer.help"), defaultValue: t("common:off") }}
+          disabled={!configs.globalDefaults.questionDetection}
+          disabledReason={configs.globalDefaults.questionDetection ? undefined : t("behavior.autoAnswer.disabledReason")}
+        >
+          <Switch
+            checked={configs.globalDefaults.autoTrigger}
+            onChange={(v) => handleGlobalDefaultChange("autoTrigger", v)}
+            disabled={!configs.globalDefaults.questionDetection}
+            aria-label={t("behavior.autoAnswer.label")}
+          />
+        </SettingRow>
+      </SettingsSection>
+
+      {/* ─── Advanced: format, style, how much of the meeting is read, the panel's actions ─── */}
+      <AdvancedSection description={t("advanced.description")}>
+        <SettingsSection title={t("context.title")}>
           <SettingRow
             label={t("style.format.label")}
-            help={{ body: t("style.format.help"), defaultValue: t("style.format.default") }}
-            layout="stacked"
+            description={t("style.format.description")}
+            help={{ body: t("style.format.help"), defaultValue: t("style.format.none") }}
           >
-            <Segmented
+            <Select
               label={t("style.format.label")}
-              value={configs.instructionPresets.format ?? ""}
-              onChange={(v) => handlePresetToggle("format", v)}
+              value={configs.instructionPresets.format ?? NONE}
+              onChange={(v) => handlePresetSelect("format", v)}
               options={presetOptions("format", FORMATS)}
-              className="max-w-full flex-wrap"
+              className="w-56"
             />
           </SettingRow>
 
           <SettingRow
-            label={t("style.length.label")}
-            help={{ body: t("style.length.help"), defaultValue: t("style.length.default") }}
-            layout="stacked"
-          >
-            <Segmented
-              label={t("style.length.label")}
-              value={configs.instructionPresets.length ?? ""}
-              onChange={(v) => handlePresetToggle("length", v)}
-              options={presetOptions("length", LENGTHS)}
-              className="max-w-full flex-wrap"
-            />
-          </SettingRow>
-
-          <SettingRow
-            label={t("style.perspective.label")}
-            help={{ body: t("style.perspective.help"), defaultValue: t("style.perspective.default") }}
-            layout="stacked"
-          >
-            <Segmented
-              label={t("style.perspective.label")}
-              value={configs.instructionPresets.opinion ?? "factual"}
-              onChange={(v) => handleOpinionChange(v === "add" ? "add" : null)}
-              options={[
-                { value: "factual", label: t("style.perspective.options.factual") },
-                { value: "add", label: t("style.perspective.options.add") },
-              ]}
-              className="max-w-full flex-wrap"
-            />
-          </SettingRow>
-
-          {presetSummary && (
-            <div className="flex items-center gap-2 rounded-lg border border-primary/10 bg-primary/5 px-3 py-2">
-              <span className="shrink-0 text-meta font-semibold uppercase tracking-wider text-primary/80">{t("style.summary.label")}</span>
-              <span className="text-xs text-foreground/80">{presetSummary}</span>
-            </div>
-          )}
-
-          <SettingRow
-            label={t("style.instructions.label")}
-            description={
-              <span className="tabular-nums">
-                {t("style.instructions.chars", { n: configs.customInstructions.length })}
-                {" · "}
-                {t("style.instructions.tokens", { n: instructionTokens })}
-              </span>
-            }
-            help={{ body: t("style.instructions.help"), defaultValue: t("style.instructions.default") }}
+            label={t("behavior.temperature.label")}
+            help={{ body: t("behavior.temperature.help"), defaultValue: t("behavior.temperature.default") }}
+            disabled={cliActive}
+            disabledReason={cliActive ? unusedWithCli : undefined}
             layout="stacked"
           >
             {({ controlId }) => (
-              <textarea
-                id={controlId}
-                rows={3}
-                value={configs.customInstructions}
-                onChange={(e) => setCustomInstructions(e.target.value)}
-                placeholder={t("style.instructions.placeholder")}
-                className={`${FIELD} resize-none py-2.5`}
-              />
+              <div>
+                <div className="flex items-center gap-3">
+                  <input
+                    id={controlId}
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.1}
+                    value={configs.globalDefaults.temperature}
+                    aria-valuetext={styleWord(configs.globalDefaults.temperature, t)}
+                    disabled={cliActive}
+                    onChange={(e) => handleGlobalDefaultChange("temperature", Number(e.target.value))}
+                    className={RANGE}
+                  />
+                  <span className={VALUE_CHIP}>{styleWord(configs.globalDefaults.temperature, t)}</span>
+                </div>
+                <div className="ui-body mt-1 flex justify-between text-muted-foreground">
+                  <span>{t("behavior.temperature.precise")}</span>
+                  <span>{t("behavior.temperature.creative")}</span>
+                </div>
+              </div>
+            )}
+          </SettingRow>
+
+          <SettingRow
+            label={t("context.transcriptWindow.label")}
+            help={{ body: t("context.transcriptWindow.help"), defaultValue: t("context.transcriptWindow.minutes", { n: 5 }) }}
+            disabled={cliActive}
+            disabledReason={cliActive ? unusedWithCli : undefined}
+            layout="stacked"
+          >
+            {({ controlId }) => (
+              <div>
+                <div className="flex items-center gap-3">
+                  <input
+                    id={controlId}
+                    type="range"
+                    min={1}
+                    max={30}
+                    step={1}
+                    value={globalWindowMin}
+                    aria-valuetext={t("context.transcriptWindow.minutes", { n: globalWindowMin })}
+                    disabled={cliActive}
+                    onChange={(e) => handleGlobalDefaultChange("transcriptWindowSeconds", minToSecs(Number(e.target.value)))}
+                    className={RANGE}
+                  />
+                  <span className={VALUE_CHIP}>{t("context.transcriptWindow.minutes", { n: globalWindowMin })}</span>
+                </div>
+                <div className="ui-body mt-1 flex justify-between text-muted-foreground">
+                  <span>{t("context.transcriptWindow.scaleMin")}</span>
+                  <span>{t("context.transcriptWindow.scaleMax")}</span>
+                </div>
+              </div>
             )}
           </SettingRow>
         </SettingsSection>
 
-        {/* ─── Right Column: Behavior + Context ─── */}
-        <div className="space-y-5">
-          <SettingsSection title={t("behavior.title")} description={t("behavior.description")}>
-            <SettingRow
-              label={t("behavior.questionDetection.label")}
-              help={{ body: t("behavior.questionDetection.help"), defaultValue: t("common:on") }}
-            >
-              <Switch
-                checked={configs.globalDefaults.questionDetection}
-                onChange={(v) => handleGlobalDefaultChange("questionDetection", v)}
-                aria-label={t("behavior.questionDetection.label")}
-              />
-            </SettingRow>
-
-            <SettingRow
-              label={t("behavior.autoAnswer.label")}
-              help={{ body: t("behavior.autoAnswer.help"), defaultValue: t("common:off") }}
-              disabled={!configs.globalDefaults.questionDetection}
-              disabledReason={configs.globalDefaults.questionDetection ? undefined : t("behavior.autoAnswer.disabledReason")}
-            >
-              <Switch
-                checked={configs.globalDefaults.autoTrigger}
-                onChange={(v) => handleGlobalDefaultChange("autoTrigger", v)}
-                disabled={!configs.globalDefaults.questionDetection}
-                aria-label={t("behavior.autoAnswer.label")}
-              />
-            </SettingRow>
-
-            <SettingRow
-              label={t("behavior.temperature.label")}
-              help={{ body: t("behavior.temperature.help"), defaultValue: "0.3" }}
-              disabled={cliActive}
-              disabledReason={cliActive ? unusedWithCli : undefined}
-              layout="stacked"
-            >
-              {({ controlId }) => (
-                <div>
-                  <div className="flex items-center gap-3">
-                    <input
-                      id={controlId}
-                      type="range"
-                      min={0}
-                      max={1}
-                      step={0.1}
-                      value={configs.globalDefaults.temperature}
-                      disabled={cliActive}
-                      onChange={(e) => handleGlobalDefaultChange("temperature", Number(e.target.value))}
-                      className={RANGE}
-                    />
-                    <span className="rounded-md bg-secondary/50 px-2 py-0.5 text-xs font-medium tabular-nums text-foreground">
-                      {configs.globalDefaults.temperature.toFixed(1)}
-                    </span>
-                  </div>
-                  <div className="mt-1 flex justify-between text-meta text-muted-foreground/70">
-                    <span>{t("behavior.temperature.precise")}</span>
-                    <span>{t("behavior.temperature.creative")}</span>
-                  </div>
-                </div>
-              )}
-            </SettingRow>
-          </SettingsSection>
-
-          <SettingsSection title={t("context.title")} description={t("context.description")}>
-            <SettingRow
-              label={t("context.transcriptWindow.label")}
-              help={{ body: t("context.transcriptWindow.help"), defaultValue: t("context.transcriptWindow.value", { n: 5 }) }}
-              disabled={cliActive}
-              disabledReason={cliActive ? unusedWithCli : undefined}
-              layout="stacked"
-            >
-              {({ controlId }) => (
-                <div>
-                  <div className="flex items-center gap-3">
-                    <input
-                      id={controlId}
-                      type="range"
-                      min={1}
-                      max={30}
-                      step={1}
-                      value={globalWindowMin}
-                      disabled={cliActive}
-                      onChange={(e) => handleGlobalDefaultChange("transcriptWindowSeconds", minToSecs(Number(e.target.value)))}
-                      className={RANGE}
-                    />
-                    <span className="rounded-md bg-secondary/50 px-2 py-0.5 text-xs font-medium tabular-nums text-foreground">
-                      {t("context.transcriptWindow.value", { n: globalWindowMin })}
-                    </span>
-                  </div>
-                  <div className="mt-1 flex justify-between text-meta text-muted-foreground/70">
-                    <span>{t("context.transcriptWindow.scaleMin")}</span>
-                    <span>{t("context.transcriptWindow.scaleMax")}</span>
-                  </div>
-                </div>
-              )}
-            </SettingRow>
-
-            <SettingRow
-              label={t("context.ragChunks.label")}
-              description={t("context.ragChunks.description")}
-              help={{ body: t("context.ragChunks.help") }}
-            >
-              <span className="text-xs text-muted-foreground/70">{t("context.ragChunks.pointer")}</span>
-            </SettingRow>
-          </SettingsSection>
-        </div>
-      </div>
-
-      {/* ═══ Actions (full width) ═══ */}
-      <SettingsSection title={t("actions.title")} description={t("actions.description")}>
-        <div>
-          <h4 className="mb-2 text-meta font-semibold uppercase tracking-wider text-muted-foreground/70">
-            {t("actions.builtIn", { n: builtInActions.length })}
-          </h4>
-          <div className="divide-y divide-border/20 overflow-hidden rounded-lg border border-border/20">
-            {builtInActions.map((action) => (
-              <ActionCard
-                key={action.mode}
-                action={action}
-                description={t(`actions.descriptions.${action.mode}`, { defaultValue: "" }) || undefined}
-                isExpanded={!!expandedActions[action.mode]}
-                isOverrideExpanded={!!expandedOverrides[action.mode]}
-                onToggleExpand={() => toggleExpanded(action.mode)}
-                onToggleOverride={() => toggleOverride(action.mode)}
-                onToggleVisible={(visible) => updateActionConfig(action.mode, { visible })}
-                onPromptChange={(systemPrompt) => updateActionConfig(action.mode, { systemPrompt, isDefaultPrompt: false })}
-                onResetPrompt={() => resetActionPrompt(action.mode)}
-                onContextToggle={(k, v) => updateActionConfig(action.mode, { [k]: v })}
-                onOverrideChange={(k, v) => updateActionConfig(action.mode, { [k]: v })}
-                cliActive={cliActive}
-              />
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h4 className="mb-2 text-meta font-semibold uppercase tracking-wider text-muted-foreground/70">
-            {t("actions.custom", { n: customActions.length })}
-          </h4>
-
-          {customActions.length > 0 && (
+        <SettingsSection title={t("actions.title")} description={t("actions.description")}>
+          <div>
+            <h4 className="ui-body mb-2 font-semibold text-foreground">{t("actions.builtIn", { n: builtInActions.length })}</h4>
             <div className="divide-y divide-border/20 overflow-hidden rounded-lg border border-border/20">
-              {customActions.map((action) => (
+              {builtInActions.map((action) => (
                 <ActionCard
                   key={action.mode}
                   action={action}
+                  description={t(`actions.descriptions.${action.mode}`, { defaultValue: "" }) || undefined}
                   isExpanded={!!expandedActions[action.mode]}
                   isOverrideExpanded={!!expandedOverrides[action.mode]}
                   onToggleExpand={() => toggleExpanded(action.mode)}
                   onToggleOverride={() => toggleOverride(action.mode)}
                   onToggleVisible={(visible) => updateActionConfig(action.mode, { visible })}
                   onPromptChange={(systemPrompt) => updateActionConfig(action.mode, { systemPrompt, isDefaultPrompt: false })}
-                  onResetPrompt={undefined}
+                  onResetPrompt={() => resetActionPrompt(action.mode)}
                   onContextToggle={(k, v) => updateActionConfig(action.mode, { [k]: v })}
                   onOverrideChange={(k, v) => updateActionConfig(action.mode, { [k]: v })}
                   cliActive={cliActive}
-                  onDelete={() => removeCustomAction(action.mode)}
                 />
               ))}
             </div>
-          )}
+          </div>
 
-          {customActions.length === 0 && !showNewActionForm && (
-            <p className="py-2 text-center text-meta text-muted-foreground/60">{t("actions.noCustom")}</p>
-          )}
+          <div>
+            <h4 className="ui-body mb-2 font-semibold text-foreground">{t("actions.custom", { n: customActions.length })}</h4>
 
-          {showNewActionForm && (
-            <div className="rounded-lg border border-border/40 bg-secondary/20 px-3.5 py-2">
-              <div className="divide-y divide-border/20">
-                <SettingRow label={t("actions.new.name.label")} help={{ body: t("actions.new.name.help") }} layout="stacked">
-                  {({ controlId }) => (
-                    <input
-                      id={controlId}
-                      type="text"
-                      value={newActionName}
-                      onChange={(e) => setNewActionName(e.target.value)}
-                      placeholder={t("actions.new.name.placeholder")}
-                      className={FIELD}
-                    />
-                  )}
-                </SettingRow>
-                <SettingRow label={t("actions.new.prompt.label")} help={{ body: t("actions.new.prompt.help") }} layout="stacked">
-                  {({ controlId }) => (
-                    <textarea
-                      id={controlId}
-                      rows={3}
-                      value={newActionPrompt}
-                      onChange={(e) => setNewActionPrompt(e.target.value)}
-                      placeholder={t("actions.new.prompt.placeholder")}
-                      className={`${FIELD} resize-none py-2.5`}
-                    />
-                  )}
-                </SettingRow>
+            {customActions.length > 0 && (
+              <div className="divide-y divide-border/20 overflow-hidden rounded-lg border border-border/20">
+                {customActions.map((action) => (
+                  <ActionCard
+                    key={action.mode}
+                    action={action}
+                    isExpanded={!!expandedActions[action.mode]}
+                    isOverrideExpanded={!!expandedOverrides[action.mode]}
+                    onToggleExpand={() => toggleExpanded(action.mode)}
+                    onToggleOverride={() => toggleOverride(action.mode)}
+                    onToggleVisible={(visible) => updateActionConfig(action.mode, { visible })}
+                    onPromptChange={(systemPrompt) => updateActionConfig(action.mode, { systemPrompt, isDefaultPrompt: false })}
+                    onResetPrompt={undefined}
+                    onContextToggle={(k, v) => updateActionConfig(action.mode, { [k]: v })}
+                    onOverrideChange={(k, v) => updateActionConfig(action.mode, { [k]: v })}
+                    cliActive={cliActive}
+                    onDelete={() => removeCustomAction(action.mode)}
+                  />
+                ))}
               </div>
-              <div className="flex gap-2 pb-1 pt-2">
-                <Tooltip content={t("actions.new.addTip")}>
-                  <Button variant="primary" size="sm" onClick={handleAddCustomAction} disabled={!newActionName.trim() || !newActionPrompt.trim()}>
-                    <Plus className="h-3 w-3" aria-hidden />
-                    {t("actions.new.add")}
-                  </Button>
-                </Tooltip>
-                <Tooltip content={t("actions.new.cancelTip")}>
-                  <Button
-                    size="sm"
-                    onClick={() => {
-                      setShowNewActionForm(false);
-                      setNewActionName("");
-                      setNewActionPrompt("");
-                    }}
-                  >
-                    {t("actions.new.cancel")}
-                  </Button>
-                </Tooltip>
-              </div>
-            </div>
-          )}
+            )}
 
-          {!showNewActionForm && (
-            <Tooltip content={t("actions.new.openTip")}>
-              <button
-                type="button"
-                onClick={() => setShowNewActionForm(true)}
-                className="ui-focus mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-border/50 py-2 text-xs font-medium text-muted-foreground outline-none transition-colors duration-150 hover:border-primary/30 hover:text-primary"
-              >
-                <Plus className="h-3.5 w-3.5" aria-hidden />
-                {t("actions.new.open")}
-              </button>
-            </Tooltip>
-          )}
-        </div>
-      </SettingsSection>
+            {customActions.length === 0 && !showNewActionForm && (
+              <p className="ui-body py-2 text-center text-muted-foreground">{t("actions.noCustom")}</p>
+            )}
+
+            {showNewActionForm && (
+              <div className="rounded-lg border border-border/40 bg-secondary/20 px-3.5 py-2">
+                <div className="divide-y divide-border/20">
+                  <SettingRow label={t("actions.new.name.label")} help={{ body: t("actions.new.name.help") }} layout="stacked">
+                    {({ controlId }) => (
+                      <input
+                        id={controlId}
+                        type="text"
+                        value={newActionName}
+                        onChange={(e) => setNewActionName(e.target.value)}
+                        placeholder={t("actions.new.name.placeholder")}
+                        className={FIELD}
+                      />
+                    )}
+                  </SettingRow>
+                  <SettingRow label={t("actions.new.prompt.label")} help={{ body: t("actions.new.prompt.help") }} layout="stacked">
+                    {({ controlId }) => (
+                      <textarea
+                        id={controlId}
+                        rows={3}
+                        value={newActionPrompt}
+                        onChange={(e) => setNewActionPrompt(e.target.value)}
+                        placeholder={t("actions.new.prompt.placeholder")}
+                        className={`${FIELD} resize-none py-2.5`}
+                      />
+                    )}
+                  </SettingRow>
+                </div>
+                <div className="flex gap-2 pb-1 pt-2">
+                  <Tooltip content={t("actions.new.addTip")}>
+                    <Button variant="primary" size="sm" onClick={handleAddCustomAction} disabled={!newActionName.trim() || !newActionPrompt.trim()}>
+                      <Plus className="h-3 w-3" aria-hidden />
+                      {t("actions.new.add")}
+                    </Button>
+                  </Tooltip>
+                  <Tooltip content={t("actions.new.cancelTip")}>
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        setShowNewActionForm(false);
+                        setNewActionName("");
+                        setNewActionPrompt("");
+                      }}
+                    >
+                      {t("actions.new.cancel")}
+                    </Button>
+                  </Tooltip>
+                </div>
+              </div>
+            )}
+
+            {!showNewActionForm && (
+              <Tooltip content={t("actions.new.openTip")}>
+                <button
+                  type="button"
+                  onClick={() => setShowNewActionForm(true)}
+                  className="ui-focus ui-body mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-border/50 py-2 font-medium text-muted-foreground outline-none transition-colors duration-150 hover:border-border hover:text-foreground"
+                >
+                  <Plus className="h-3.5 w-3.5" aria-hidden />
+                  {t("actions.new.open")}
+                </button>
+              </Tooltip>
+            )}
+          </div>
+        </SettingsSection>
+      </AdvancedSection>
     </div>
   );
 }
@@ -572,7 +553,7 @@ function ActionCard({
                         type="button"
                         onClick={onResetPrompt}
                         disabled={action.isDefaultPrompt}
-                        className="ui-focus flex items-center gap-1 text-meta font-medium text-muted-foreground outline-none transition-colors duration-150 hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+                        className="ui-focus ui-body flex items-center gap-1 font-medium text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <RotateCcw className="h-3 w-3" aria-hidden />
                         {t("actions.prompt.reset")}
@@ -604,7 +585,7 @@ function ActionCard({
                 type="button"
                 onClick={onToggleOverride}
                 aria-expanded={isOverrideExpanded}
-                className="ui-focus flex items-center gap-1.5 text-xs font-medium text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground"
+                className="ui-focus ui-body flex items-center gap-1.5 font-medium text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground"
               >
                 <OverrideChevron className="h-3 w-3" aria-hidden />
                 {t("actions.override.title")}
@@ -646,10 +627,10 @@ function ActionCard({
                           className={RANGE}
                         />
                       )}
-                      <span className="rounded bg-secondary/50 px-1.5 py-0.5 text-meta font-medium tabular-nums text-foreground">{windowText}</span>
+                      <span className={VALUE_CHIP}>{windowText}</span>
                     </div>
                     {action.transcriptWindowSeconds !== null && (
-                      <div className="mt-1 flex justify-between pl-11 text-meta text-muted-foreground/60">
+                      <div className="ui-body mt-1 flex justify-between pl-11 text-muted-foreground">
                         <span>{t("actions.override.all")}</span>
                         <span>{t("actions.override.window.scaleMax")}</span>
                       </div>
@@ -700,13 +681,14 @@ function ActionCard({
                         max={1}
                         step={0.1}
                         value={action.temperature}
+                        aria-valuetext={styleWord(action.temperature, t)}
                         disabled={cliActive}
                         onChange={(e) => onOverrideChange("temperature", Number(e.target.value))}
                         className={RANGE}
                       />
                     )}
-                    <span className="rounded bg-secondary/50 px-1.5 py-0.5 text-meta font-medium tabular-nums text-foreground">
-                      {action.temperature === null ? t("actions.override.default") : action.temperature.toFixed(1)}
+                    <span className={VALUE_CHIP}>
+                      {action.temperature === null ? t("actions.override.default") : styleWord(action.temperature, t)}
                     </span>
                   </div>
                 )}

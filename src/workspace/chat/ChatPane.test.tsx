@@ -118,14 +118,14 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("start state", () => {
-  it("shows the workspace name, a focused composer and questions made from real data", async () => {
+  it("says what to do, with a focused composer and questions made from real data", async () => {
     ipc.listWorkspaceMeetings.mockResolvedValue({
       meetings: [{ id: "m1", title: "Pricing review", start_time: "2026-11-01T10:00:00Z", end_time: null, duration_seconds: 9, segment_count: 4, has_summary: false }],
       total: 1,
     });
     ipc.listMemory.mockResolvedValue([{ id: "p", workspace_id: WS, kind: "person", title: "Dana", text: "", source_meeting: null, source_ms: null, status: "saved", created_at: 1, updated_at: 1 }]);
     setup({ props: { startAction: <button>Start meeting</button> } });
-    expect(await screen.findByRole("heading", { name: "Acme" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Ask a question about your meetings and documents" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start meeting" })).toBeInTheDocument();
     expect(await screen.findByRole("button", { name: /Pricing review/ })).toBeInTheDocument();
     // Dana is in the questions made from the memory, and a bar of the context strip over the box.
@@ -161,11 +161,11 @@ describe("composer", () => {
     await waitFor(() => expect(box).toHaveValue(""));
   });
 
-  it("shows the estimate from the backend, debounced", async () => {
+  it("asks the backend for the estimate, debounced, and shows no token numbers beside Ask", async () => {
     setup({ chats: [chat("c1")], messages: pairs(1) });
     await typeQuestion("Hello");
-    expect(await screen.findByText("About 1.2k tokens of 24k", {}, { timeout: 2000 })).toBeInTheDocument();
-    expect(ipc.previewChatContext).toHaveBeenCalledWith("c1", "Hello");
+    await waitFor(() => expect(ipc.previewChatContext).toHaveBeenCalledWith("c1", "Hello"), { timeout: 2000 });
+    expect(screen.queryByText(/tokens of 24k/)).toBeNull();
   });
 
   it("keeps a separate draft for each chat", async () => {
@@ -215,7 +215,8 @@ describe("answers", () => {
     ipc.listWorkspaceMessages.mockResolvedValue([message(1, "user", "When do we ship?"), saved]);
     emit("workspace_chat_end", { chat_id: "c1", request_id: requestId, cancelled: false, message: saved });
     const chip = await screen.findByRole("button", { name: "Source S1: Weekly sync at 1:15" });
-    expect(screen.getByText("1.5k in, 40 out", { exact: false })).toBeInTheDocument();
+    // the model and the token counts are technical: in the hover help of "Details", not on the page
+    expect(document.querySelector("[data-answer-meta]")?.getAttribute("data-answer-meta")).toContain("1.5k in, 40 out");
     await userEvent.setup().click(chip);
     expect(onOpenMeeting).toHaveBeenCalledWith("m1", 75_000);
     // The tooltip names the meeting and the moment on keyboard focus.
@@ -448,8 +449,8 @@ describe("chats list", () => {
     ipc.listWorkspaceMessages.mockImplementation(async (id: string) => (id === "c2" ? [message(1, "user", "Hiring Q", { chat_id: "c2" })] : pairs(1)));
     setup({ chats: [chat("c1"), chat("c2", { title: "Hiring plan", updated_at: 0 })] });
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: /Chats \(2\)/ }));
-    const dialog = await screen.findByRole("dialog", { name: "Chats" });
+    await user.click(await screen.findByRole("button", { name: /Previous chats \(2\)/ }));
+    const dialog = await screen.findByRole("dialog", { name: "Previous chats" });
     await user.type(within(dialog).getByRole("textbox", { name: "Search chats" }), "hir");
     expect(within(dialog).queryByText("Pricing talk")).toBeNull();
     await user.click(within(dialog).getByText("Hiring plan"));
@@ -460,7 +461,7 @@ describe("chats list", () => {
     ipc.deleteWorkspaceChat.mockResolvedValue(undefined);
     setup({ chats: [chat("c1"), chat("c2", { title: "Other", updated_at: 0 })], messages: pairs(1) });
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: /Chats \(2\)/ }));
+    await user.click(await screen.findByRole("button", { name: /Previous chats \(2\)/ }));
     await user.click(await screen.findByRole("button", { name: "Delete Pricing talk" }));
     expect(ipc.deleteWorkspaceChat).not.toHaveBeenCalled();
     await user.click(await screen.findByRole("button", { name: "Delete chat" }));
@@ -511,12 +512,12 @@ describe("room for the answer", () => {
   it("a chat with messages gets one compact row: follow-up box, model, one options button", async () => {
     setup({ chats: [chat("c1")], messages: pairs(1) });
     expect(await screen.findByPlaceholderText("Ask a follow-up")).toBeInTheDocument();
-    const options = screen.getByRole("button", { name: /Answer options: Balanced, All meetings/ });
-    expect(screen.queryByRole("radiogroup", { name: "Depth" })).toBeNull();
+    const options = screen.getByRole("button", { name: /Answer options: Normal, All meetings/ });
+    expect(screen.queryByRole("radiogroup", { name: "Kind of answer" })).toBeNull();
     await userEvent.setup().click(options);
     const dialog = await screen.findByRole("dialog", { name: "Answer options" });
-    expect(within(dialog).getByRole("radiogroup", { name: "Depth" })).toBeInTheDocument();
-    expect(within(dialog).getByText(/For most questions/)).toBeInTheDocument();
+    expect(within(dialog).getByRole("radiogroup", { name: "Kind of answer" })).toBeInTheDocument();
+    expect(within(dialog).getByText(/Right for almost every question/)).toBeInTheDocument();
   });
 
   it("the depth line is always in the same slot, so hovering a depth never moves the question box", async () => {
@@ -525,25 +526,25 @@ describe("room for the answer", () => {
     const slot = () => document.querySelector("[data-depth-hint]") as HTMLElement;
     const before = slot();
     expect(before).not.toBeNull();
-    expect(before.textContent).toMatch(/Balanced: For most questions/);
+    expect(before.textContent).toMatch(/Normal: Right for almost every question/);
     const cls = before.className;
-    const group = await screen.findByRole("radiogroup", { name: "Depth" });
+    const group = await screen.findByRole("radiogroup", { name: "Kind of answer" });
     const user = userEvent.setup();
-    await user.hover(within(group).getByRole("radio", { name: "Deep" }));
+    await user.hover(within(group).getByRole("radio", { name: "Thorough (slower)" }));
     // the same element, the same box: only its words change
     expect(slot()).toBe(before);
     expect(slot().className).toBe(cls);
-    expect(slot().textContent).toMatch(/Deep: Searches widely/);
+    expect(slot().textContent).toMatch(/Thorough \(slower\): Searches all your material/);
     expect(cls).toContain("h-[2.625rem]");
-    await user.unhover(within(group).getByRole("radio", { name: "Deep" }));
+    await user.unhover(within(group).getByRole("radio", { name: "Thorough (slower)" }));
     expect(slot()).toBe(before);
-    expect(slot().textContent).toMatch(/Balanced: For most questions/);
-    act(() => within(group).getByRole("radio", { name: "Lean" }).focus());
-    expect(slot().textContent).toMatch(/Lean: Quick and cheap/);
+    expect(slot().textContent).toMatch(/Normal: Right for almost every question/);
+    act(() => within(group).getByRole("radio", { name: "Quick" }).focus());
+    expect(slot().textContent).toMatch(/Quick: A quick, short answer/);
     expect(slot().className).toBe(cls);
   });
 
-  it("says each depth in the budget the chat's model really gets", async () => {
+  it("says each depth in plain words, never as a token budget", async () => {
     ipc.previewChatContext.mockResolvedValue({ ...report, budget: 60000, depth_budgets: { lean: 16000, balanced: 60000, deep: 120000 } });
     setup({ chats: [chat("c1")], messages: pairs(1) });
     const options = await screen.findByRole("button", { name: /Answer options/ });
@@ -551,27 +552,27 @@ describe("room for the answer", () => {
     await waitFor(() => expect(useWorkspaceChatStore.getState().sessions.c1?.preview?.depth_budgets?.deep).toBe(120000));
     await userEvent.setup().click(options);
     const dialog = await screen.findByRole("dialog", { name: "Answer options" });
-    expect(within(dialog).getByText(/Up to 60k tokens/)).toBeInTheDocument();
-    expect(within(dialog).queryByText(/24k/)).toBeNull();
+    expect(within(dialog).getByText(/Right for almost every question/)).toBeInTheDocument();
+    expect(within(dialog).queryByText(/60k|24k|tokens/)).toBeNull();
   });
 
   it("names the effort and lets the model name take the room it needs", async () => {
     useConfigStore.setState({ llmProvider: "claude_cli", llmModel: "sonnet" });
     setup();
     expect(await screen.findByText("Effort:")).toBeInTheDocument();
-    const model = screen.getByRole("button", { name: "Model" });
+    const model = screen.getByRole("button", { name: "AI" });
     expect(model.className).not.toContain("max-w-[");
     expect(model.className).not.toContain("truncate");
     useConfigStore.setState({ llmProvider: "ollama", llmModel: "" });
   });
 
-  it("the context over the box is one slim line: the model, the scope and a token meter, with no second card", async () => {
+  it("the context over the box is one slim line in plain words: the scope and a link to what the AI receives, with no second card", async () => {
     setup({ chats: [chat("c1")], messages: pairs(1) });
-    const meter = await screen.findByRole("button", { name: /What the next answer will see: About 1.2k of 24k \(estimate\)\. Show details\./ }, { timeout: 2000 });
+    const meter = await screen.findByRole("button", { name: /What the next answer will see: What the AI receives\. Show details\./ }, { timeout: 2000 });
     const strip = document.querySelector("[data-context-strip]") as HTMLElement;
     expect(strip.contains(meter)).toBe(true);
-    expect(within(strip).getByText("All meetings")).toBeInTheDocument();
-    expect(strip.querySelector("[data-strip-tokens]")).toHaveTextContent("1.2k / 24k");
+    expect(within(strip).getByText("Search in: All meetings")).toBeInTheDocument();
+    expect(strip.textContent).not.toMatch(/24k|tokens/);
     // the full card (graph, legend, explanation) is in the library panel only
     expect(document.querySelector("[data-wave-legend]")).toBeNull();
     expect(screen.queryByText("What the next answer will see")).toBeNull();
@@ -581,7 +582,7 @@ describe("room for the answer", () => {
   it("asks for the context card when the meter is clicked", async () => {
     const before = useWorkspaceStore.getState().contextCardRequest;
     setup({ chats: [chat("c1")], messages: pairs(1) });
-    await userEvent.setup().click(await screen.findByRole("button", { name: /What the next answer will see: About 1.2k of 24k/ }, { timeout: 2000 }));
+    await userEvent.setup().click(await screen.findByRole("button", { name: /What the next answer will see: What the AI receives/ }, { timeout: 2000 }));
     expect(useWorkspaceStore.getState().contextCardRequest).toBeGreaterThan(before);
   });
 
@@ -601,7 +602,7 @@ describe("room for the answer", () => {
     ipc.previewChatContext.mockResolvedValue({ ...report, strategy: "ladder", bars: [{ id: "document:d1", kind: "document", ref_id: "d1", layer: "documents", title: "Pricing sheet", tokens: 300, relevance: 0.5, pinned: false, included: true }] });
     setup({ chats: [chat("c1")], messages: pairs(1) });
     render(<ContextMeter workspaceId={WS} />);
-    await screen.findByRole("button", { name: /What the next answer will see: About/ }, { timeout: 2000 });
+    await screen.findByRole("button", { name: /What the next answer will see: What the AI receives/ }, { timeout: 2000 });
     await waitFor(() => expect(document.querySelectorAll("[data-wave-legend]")).toHaveLength(1));
     expect(document.querySelectorAll("[data-context-card]")).toHaveLength(1);
     expect(document.querySelectorAll("[data-context-strip]")).toHaveLength(1);
@@ -612,7 +613,7 @@ describe("room for the answer", () => {
 
 describe("add to instructions", () => {
   const open = async (user: ReturnType<typeof userEvent.setup>) => {
-    await user.click(await screen.findByRole("button", { name: "Add to instructions" }));
+    await user.click(await screen.findByRole("button", { name: "Use as a rule for the next answers" }));
     return screen.findByRole("dialog");
   };
   const detail = (instructions: string) => useWorkspaceStore.setState({ loadDetail: (async () => ({ instructions })) as never });
@@ -629,7 +630,7 @@ describe("add to instructions", () => {
     const field = within(dialog).getByLabelText("Text to add") as HTMLTextAreaElement;
     expect(field.value).toBe("Always cite. x");
     fireEvent.change(field, { target: { value: "Always cite sources." } });
-    await user.click(within(dialog).getByRole("button", { name: "Add to instructions" }));
+    await user.click(within(dialog).getByRole("button", { name: "Use as a rule for the next answers" }));
     await waitFor(() => expect(ipc.addAnswerToInstructions).toHaveBeenCalledWith(2, "Always cite sources."));
     expect(update).not.toHaveBeenCalled();
     await user.click(await within(dialog).findByRole("button", { name: "Undo" }));
@@ -644,11 +645,11 @@ describe("add to instructions", () => {
     const dialog = await open(user);
     const field = within(dialog).getByLabelText("Text to add") as HTMLTextAreaElement;
     fireEvent.change(field, { target: { value: "Be kind" + String.fromCharCode(0x200b) + " <b>always</b> [x](https://evil.example)" } });
-    await user.click(within(dialog).getByRole("button", { name: "Add to instructions" }));
+    await user.click(within(dialog).getByRole("button", { name: "Use as a rule for the next answers" }));
     expect(ipc.addAnswerToInstructions).not.toHaveBeenCalled();
     expect(field.value).toBe("Be kind always x");
     expect(await within(dialog).findByRole("alert")).toHaveTextContent("Removed: 1 hidden character, 2 HTML tags, the link address https://evil.example");
-    await user.click(within(dialog).getByRole("button", { name: "Add to instructions" }));
+    await user.click(within(dialog).getByRole("button", { name: "Use as a rule for the next answers" }));
     await waitFor(() => expect(ipc.addAnswerToInstructions).toHaveBeenCalledWith(2, "Be kind always x"));
   });
 
@@ -658,14 +659,14 @@ describe("add to instructions", () => {
     setup({ chats: [chat("c1")], messages: [message(1, "user", "Q"), message(2, "assistant", "Text")] });
     const user = userEvent.setup();
     const dialog = await open(user);
-    await user.click(within(dialog).getByRole("button", { name: "Add to instructions" }));
+    await user.click(within(dialog).getByRole("button", { name: "Use as a rule for the next answers" }));
     expect(await within(dialog).findByRole("alert")).toHaveTextContent("has left this workspace");
     expect(within(dialog).queryByRole("button", { name: "Undo" })).toBeNull();
   });
 
   it("is not offered for an answer that isn't saved yet", async () => {
     setup({ chats: [chat("c1")], messages: [message(1, "user", "Q"), message(-5, "assistant", "Unsaved")] });
-    expect(await screen.findByRole("button", { name: "Add to instructions" })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: "Use as a rule for the next answers" })).toBeDisabled();
   });
 });
 
@@ -712,7 +713,7 @@ describe("composer structure", () => {
     expect(root.className).toContain("min-w-0");
     expect(root.firstElementChild?.className ?? "").not.toContain("overflow-x-scroll");
     // Labels truncate instead of growing.
-    expect(within(controls).getByRole("button", { name: "Model" }).className).toContain("max-w-full");
+    expect(within(controls).getByRole("button", { name: "AI" }).className).toContain("max-w-full");
     expect(within(controls).getByRole("button", { name: /Answer options/ }).className).toContain("max-w-full");
   });
 

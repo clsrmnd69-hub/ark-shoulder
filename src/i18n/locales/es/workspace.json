@@ -186,7 +186,13 @@
     "showAll": "Mostrar los {{n}}",
     "search": "Buscar en {{noun}}",
     "noMatch": "Nada coincide.",
-    "all": "Todos: {{noun}}"
+    "all": "Todos: {{noun}}",
+    "subtitle": {
+      "library": "Documentos y notas que la IA puede usar. Se quedan en el PC: a la IA solo le llega la parte necesaria.",
+      "instructions": "Cómo debe responder la IA.",
+      "talkingPoints": "Cosas que decir en la reunión.",
+      "memory": "Lo que la IA recuerda de ti y de tu trabajo."
+    }
   },
   "kind": {
     "document": "Documento",
@@ -209,7 +215,6 @@
     "indexedFiles_other": "Indexado · {{count}} archivos",
     "indexed": "Indexado",
     "ready": "Listo",
-    "readyTokens": "Listo, {{tokens}} tokens",
     "folderRemoved": "Una carpeta que se quitó",
     "toolRemoved": "Una herramienta que se quitó",
     "documentRemoved": "Un documento que se quitó"
@@ -389,7 +394,9 @@
     "keptOutOfAi": "Esta reunión queda fuera de la IA",
     "allowedForAi": "La IA puede volver a usar esta reunión",
     "summaryStarted": "Escribiendo el resumen. Se guarda con la reunión.",
-    "summaryFailed": "No se pudo escribir el resumen: {{error}}"
+    "summaryFailed": "No se pudo escribir el resumen: {{error}}",
+    "addRecordingShort": "Grabación",
+    "showFilter": "Mostrar: {{filter}}"
   },
   "chip": {
     "noticeHome": "A partir de ahora las respuestas usan {{name}}. Lo que ya se dijo se queda en esta llamada.",
@@ -523,7 +530,10 @@
     "noMeetings": "Todavía no hay reuniones. Cada una que tengas aquí se convierte en una barra.",
     "unavailable": "Los espacios de trabajo no están disponibles ahora. Todo está en General y ARK Shoulder funciona como antes.",
     "startHint": "{{mode}}, {{scenario}}",
-    "customScenario": "escenario personalizado"
+    "customScenario": "escenario personalizado",
+    "startBefore": "Abre primero Zoom, Teams, Meet o WhatsApp y luego pulsa aquí.",
+    "orPress": "o pulsa {{shortcut}}",
+    "lastUsed": "Usa tus últimas opciones: {{hint}}"
   },
   "store": {
     "setupFailed": "No se pudieron configurar los espacios de trabajo."

@@ -1,7 +1,6 @@
 {
-  "intro": "Choose what ARK Shoulder hears on each side of a meeting, and which engine writes it down.",
   "presets": {
-    "label": "Presets",
+    "label": "Ready-made setups",
     "applied": "Preset \"{{name}}\" applied",
     "free": {
       "name": "Free",
@@ -12,51 +11,51 @@
       "description": "Deepgram cloud, fastest and most accurate. Your meeting audio goes to Deepgram."
     },
     "fullyOffline": {
-      "name": "Fully Offline",
-      "description": "Sherpa-ONNX: no internet needed",
-      "badge": "Free"
+      "name": "On this PC, lightest",
+      "description": "For less powerful PCs. Without internet, best with English."
     },
     "allCloud": {
       "name": "All Cloud",
       "description": "Deepgram for both parties"
     },
     "localOnly": {
-      "name": "Local only (Parakeet)",
-      "description": "Parakeet TDT for both parties, offline and free (one-time model download)",
+      "name": "On this PC, most accurate",
+      "description": "Transcribes on your PC, without internet. Downloaded once.",
       "badge": "Recommended"
     },
     "inPerson": {
-      "name": "In-Person",
-      "description": "Both parties use mic input: Web Speech for you, Parakeet TDT for the second mic (one-time model download)"
-    }
+      "name": "In-person meeting",
+      "description": "One microphone hears the whole room. Transcription on this PC."
+    },
+    "description": "One click sets the microphone, the others' sound and the transcription.",
+    "help": "Each setup picks the devices and the transcription for both sides at once. You can still change each part below or in Advanced. The languages you chose stay as they are."
   },
   "language": {
-    "label": "Transcription language",
+    "label": "Meeting language",
     "help": "The language both sides are written in, unless a side picks its own. Auto-detect works with a few engines only.",
     "and": "and",
     "defaultOption": "Default: {{language}}",
     "autoWontWorkOne": "Auto-detect won't work for {{sides}}. See its card below, or pick a language.",
     "autoWontWorkMany": "Auto-detect won't work for {{sides}}. See their cards below, or pick a language.",
     "autoMai": "Azure MAI Streaming uses multilingual mode with automatic language detection by default.",
-    "autoSwitching": "For speech that switches languages mid-sentence, use Deepgram Nova-3."
+    "autoSwitching": "For speech that switches languages mid-sentence, use Deepgram Nova-3.",
+    "description": "The language people speak, so the transcript is written correctly."
   },
   "party": {
-    "youDescription": "Your microphone, used in online meetings",
-    "youBadge": "Online meetings only",
-    "themDescription": "Remote party (online) or room microphone (in-person)",
+    "youDescription": "Your microphone. In an in-person meeting ARK Shoulder listens to the room microphone (on the right).",
+    "themDescription": "The people talking with you, online or in the room.",
     "you": "You",
     "them": "Them",
     "room": "Room",
     "speakerN": "Speaker {{n}}",
-    "defaultDescription": "Audio source & recognition",
-    "source": "Source",
+    "source": "Microphone",
     "sourceHelpYou": "Where your voice comes from. The default is your Windows default microphone.",
-    "sourceLabel": "{{side}} source",
-    "stt": "Speech to text",
+    "sourceLabel": "Microphone: {{side}}",
+    "stt": "Transcription engine",
     "sttLabel": "{{side}} speech-to-text provider",
-    "sttProvidersTab": "(STT Providers).",
+    "sttProvidersTab": "(Transcription tab).",
     "language": "Language",
-    "languageHelp": "The language this side is written in. Default follows the transcription language above.",
+    "languageHelp": "The language this side is written in. Default follows the meeting language above.",
     "languageDefault": "Same as above",
     "languageLabel": "{{side}} language",
     "overrideTitle": "Device override active.",
@@ -67,7 +66,14 @@
     "gigaamIntervalLabel": "{{side}} GigaAM processing interval",
     "gigaamInterval160": "160 ms (updates soonest)",
     "gigaamInterval320": "320 ms",
-    "gigaamInterval640": "640 ms (updates least often)"
+    "gigaamInterval640": "640 ms (updates least often)",
+    "youTitle": "You",
+    "themTitle": "The others",
+    "roomTitle": "The room",
+    "volume": "Volume",
+    "volumeSilent": "no sound",
+    "volumeValue": "{{percent}}%",
+    "engineTitle": "Transcription: {{side}}"
   },
   "device": {
     "loading": "Loading…",
@@ -79,8 +85,8 @@
     "notConnected": "{{name}} (not connected)"
   },
   "record": {
-    "label": "Record to file",
-    "description": "Save meeting audio as WAV",
+    "label": "Record the audio",
+    "description": "Save the meeting's audio recording on this PC.",
     "help": "Saves the meeting's sound next to its transcript so you can listen back and transcribe it again. Off means no audio is kept.",
     "on": "Audio recording enabled",
     "off": "Audio recording disabled",
@@ -106,15 +112,11 @@
     "autoNote": "Them follows the call app ARK Shoulder finds.",
     "noDevices": "No devices found"
   },
-  "callout": {
-    "title": "Two ways to use it.",
-    "body": "In online meetings, You is your microphone and Them is the sound from this PC (or one app). In in-person meetings, one microphone hears the room, and Speakers & People can name the voices."
-  },
   "provider": {
     "noFallback": "No fallback STT engine available. Configure an API key or download a local model first.",
     "moved": "{{engine}} moved to {{side}}. {{other}} fell back to {{fallback}}.",
     "inUse": "In use by {{side}}",
-    "none": "No providers ready: configure in the STT Providers tab",
+    "none": "No engine is ready: set one up on the Transcription tab",
     "stealPrompt": "can only run on one source at a time. Switch to this party? The other party will fall back to {{fallback}}.",
     "noEngine": "no available engine",
     "switch": "Switch",
@@ -122,11 +124,11 @@
     "parakeetBest": "Parakeet TDT (Best Local)"
   },
   "listen": {
-    "label": "Listen to",
+    "label": "Where the others' voices come from",
     "help": "What Them hears. A change in a meeting applies at once, and transcription keeps running.",
-    "pc": "PC sound",
-    "app": "One app",
-    "mic": "Mic",
+    "pc": "All the computer's sound",
+    "app": "Only one app (Zoom, Teams…)",
+    "mic": "A microphone",
     "needsWindows11": "One app needs Windows 11.",
     "needsWindows11Short": "Needs Windows 11",
     "inPersonNote": "Not used in an in-person meeting: the room is one microphone.",
@@ -172,20 +174,17 @@
     "popoverLabel": "What Them listens to",
     "chipHelp": "What Them hears right now. Pick another source for this meeting only; your saved choice in Settings stays.",
     "appsHeading": "Apps",
-    "micNote": "Them is on a microphone. Change it in Settings, Audio & Devices.",
+    "micNote": "Them is on a microphone. Change it in Settings, Audio.",
     "useAllSound": "Use all sound from this PC",
     "dismiss": "Dismiss: {{text}}",
     "switchFailed": "Couldn't switch the audio: {{error}}",
     "allSoundHint": "Everything this PC plays",
-    "noAppsShort": "No call app is running and nothing else is playing sound.",
-    "pcTip": "Everything this PC plays, which is how ARK Shoulder hears a call. Music and other tabs are heard too.",
-    "appTip": "Only one app, so music and other tabs stay out. Needs Windows 11.",
-    "micTip": "A microphone for the other side, such as a room microphone or a virtual cable."
+    "noAppsShort": "No call app is running and nothing else is playing sound."
   },
   "speakers": {
     "title": "Speakers",
-    "switchLabel": "Tell speakers apart",
-    "switchDescription": "Names each voice on the other side Speaker 1, Speaker 2 and so on. You can rename them any time. Your own voice is always You.",
+    "switchLabel": "Recognize who is speaking",
+    "switchDescription": "Gives each of the others' voices its own name: Speaker 1, Speaker 2 and so on. You can name each one during the meeting or later, in the transcript. Your voice is always You.",
     "off": "Off",
     "howLabel": "How",
     "howHelp": "Best available lets the speech engine do it when it can (Deepgram Nova) and uses this PC otherwise. Only on this PC never asks an online service.",
@@ -307,5 +306,8 @@
     "forgetAllHelp": "Deletes every person, your own voice and all voice signatures from this PC. Names already in meetings stay.",
     "forgetAllTitle": "Forget everyone?",
     "failed": "Couldn't update people. Try again."
+  },
+  "advanced": {
+    "description": "The transcription engine and language of each side, echo removal and the level of every device."
   }
 }

@@ -1,19 +1,17 @@
 {
   "section": "Context",
-  "nothingYet": "nothing yet",
   "strip": {
     "label": "{{heading}}: {{numbers}}. Show details.",
-    "tokens": "{{used}} / {{budget}}",
-    "help": "How much of the token budget the next answer would use. Click to see the details in the Context section of the library panel.",
-    "helpEstimate": "An estimate of how much of the token budget the next answer would use. The real count can be higher. Click to see the details in the Context section of the library panel."
+    "scope": "Search in: {{scope}}",
+    "details": "What the AI receives",
+    "almostFull": "This chat is nearly full: better start a new one",
+    "plainHelp": "Shows in the right panel what the AI receives with the next question. AI in use: {{model}}."
   },
   "heading": {
     "estimate": "What the next answer will see",
     "answer": "What the last answer saw",
     "live": "What this answer is seeing"
   },
-  "numbers": "{{used}} of {{budget}}",
-  "numbersEstimate": "About {{used}} of {{budget}} (estimate)",
   "estimating": "Estimating",
   "noEstimate": "No estimate",
   "strategy": {
@@ -109,5 +107,12 @@
     "useAll": "Puts every meeting you left out back into this chat.",
     "estimate": "An estimate from what the workspace holds, until you ask your first question. It leaves out the size of meeting summaries, extracts and transcripts and the question itself, so the real count can be higher.",
     "estimatePreview": "A preview of what the next answer starts from, made from what this chat holds and what you have typed so far. The real count can differ: it follows your final question, and what the model looks up while it answers is added."
+  },
+  "plain": {
+    "title": "With each question the AI receives:",
+    "full": "everything in this workspace: instructions, meetings and documents.",
+    "ladder": "your instructions, the summaries of the most recent meetings and the parts of meetings and documents that fit the question.",
+    "ladder_agent": "your instructions and the list of meetings; then it opens what it needs by itself.",
+    "details": "Technical details"
   }
 }

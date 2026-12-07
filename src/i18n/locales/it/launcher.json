@@ -8,7 +8,7 @@
     "cancelRename": "Annulla modifica nome",
     "live": "In diretta",
     "kept": "Tenuta. {{text}}",
-    "summary": "Riassunto",
+    "summary": "Riassunto pronto",
     "deleteQuestion": "Eliminare?",
     "confirmDelete": "Conferma eliminazione",
     "cancelDelete": "Annulla eliminazione",
@@ -136,7 +136,7 @@
     "lead": "{{lead}}: ",
     "joinIn": "Partecipa a {{title}} su {{app}}",
     "join": "Partecipa a {{title}}",
-    "joinButton": "Partecipa"
+    "joinButton": "Apri il collegamento"
   },
   "recent": {
     "empty": "Ancora nessuna riunione",
@@ -208,7 +208,9 @@
   "stealth": {
     "name": "Nascondi dalla condivisione",
     "hidden": "Nascosto dalla condivisione. Fai clic per mostrarlo ({{shortcut}})",
-    "visible": "Visibile nella condivisione. Fai clic per nasconderlo ({{shortcut}})"
+    "visible": "Visibile nella condivisione. Fai clic per nasconderlo ({{shortcut}})",
+    "shortVisible": "Visibile in condivisione",
+    "shortHidden": "Nascosto in condivisione"
   },
   "view": {
     "startFailed": "Impossibile avviare la riunione",
@@ -227,6 +229,42 @@
       "cancel": "Annulla",
       "return": "Torna alla riunione in corso",
       "endAndStart": "Termina quella in corso e avviane una nuova"
-    }
+    },
+    "notListening": "Non sto ascoltando",
+    "notListeningHelp": "ARK Shoulder ascolta solo durante una riunione avviata da te. Quando ascolta, in alto compare una luce rossa.",
+    "help": "Aiuto",
+    "helpHelp": "Una guida breve: le cinque cose da sapere e i tasti utili."
+  },
+  "helpGuide": {
+    "title": "Come si usa ARK Shoulder",
+    "intro": "Cinque cose da sapere, in ordine.",
+    "one": {
+      "title": "Apri la tua riunione",
+      "body": "Apri prima Zoom, Teams, Meet o WhatsApp ed entra nella chiamata, come fai sempre."
+    },
+    "two": {
+      "title": "Premi Avvia riunione",
+      "body": "È il pulsante rosso della schermata principale. ARK Shoulder inizia ad ascoltare e a scrivere quello che si dice."
+    },
+    "three": {
+      "title": "Guarda il pannello sopra la riunione",
+      "body": "Si apre un pannello trasparente con la trascrizione e i suggerimenti. Con «Nascosto in condivisione» chi guarda il tuo schermo non lo vede."
+    },
+    "four": {
+      "title": "Chiedi un suggerimento",
+      "body": "Durante la riunione premi il tasto indicato qui sotto: l'IA ti propone cosa rispondere."
+    },
+    "five": {
+      "title": "Alla fine, rileggi e fai domande",
+      "body": "Premi Termina. La riunione resta nell'elenco a sinistra con trascrizione e riassunto, e nella chat puoi fare domande su tutte le tue riunioni."
+    },
+    "keysTitle": "Tasti utili",
+    "keyStart": "Avvia o termina la riunione",
+    "keyAssist": "Chiedi un suggerimento (durante la riunione)",
+    "keyPanel": "Mostra o nascondi il pannello sopra la riunione",
+    "keySettings": "Apri le impostazioni",
+    "keySpace": "Spazio",
+    "more": "Tutti i tasti e le opzioni sono nelle Impostazioni. Ricorda: avvisa sempre gli altri che stai trascrivendo la riunione.",
+    "close": "Ho capito"
   }
 }

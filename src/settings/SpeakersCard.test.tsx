@@ -97,7 +97,7 @@ const status = () => screen.queryByTestId("speakers-status")?.textContent ?? nul
 describe("SpeakersCard: the one place that switches speakers", () => {
   it("is off by default and shows nothing else until it is on", () => {
     render(<SpeakersCard />);
-    expect(screen.getByRole("switch", { name: "Tell speakers apart" })).not.toBeChecked();
+    expect(screen.getByRole("switch", { name: "Recognize who is speaking" })).not.toBeChecked();
     expect(screen.queryByRole("radio", { name: "Only on this PC" })).toBeNull();
     expect(status()).toBeNull();
   });
@@ -105,7 +105,7 @@ describe("SpeakersCard: the one place that switches speakers", () => {
   it("the switch saves speakers and derives Deepgram's diarize flag from it", async () => {
     const user = userEvent.setup();
     render(<SpeakersCard />);
-    await user.click(screen.getByRole("switch", { name: "Tell speakers apart" }));
+    await user.click(screen.getByRole("switch", { name: "Recognize who is speaking" }));
     expect(useConfigStore.getState().speakers).toEqual({ enabled: true, localOnly: false, recognizePeople: false });
     expect(useConfigStore.getState().deepgramConfig.diarize).toBe(true);
     expect(status()).toBe("Them: Deepgram tells speakers apart");
@@ -145,7 +145,7 @@ describe("SpeakersCard: the one place that switches speakers", () => {
     render(<SpeakersCard />);
     await waitFor(() => expect(useConfigStore.getState().speakerModelReady).toBe(false));
     await act(async () => {});
-    await user.click(screen.getByRole("switch", { name: "Tell speakers apart" }));
+    await user.click(screen.getByRole("switch", { name: "Recognize who is speaking" }));
     expect(status()).toMatch(/^Needs the 30 MB voice model$/);
     await waitFor(() => expect(model.start).toHaveBeenCalledWith("diarization", "campplus"));
     expect(screen.getByRole("button", { name: "Download" })).toBeInTheDocument();
@@ -175,7 +175,7 @@ describe("Speakers & People page", () => {
   it("shows the Speakers card and the People section, with help on every control and no accessibility violations", async () => {
     useConfigStore.setState({ speakers: { enabled: true, localOnly: false, recognizePeople: true } });
     const { container } = render(<SpeakersPeopleSettings />);
-    await screen.findByRole("switch", { name: "Tell speakers apart" });
+    await screen.findByRole("switch", { name: "Recognize who is speaking" });
     expect(screen.getByRole("switch", { name: "Recognize people I've named" })).toBeChecked();
     expect(await screen.findByTestId("people-section")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "People" })).toBeInTheDocument();
@@ -193,20 +193,19 @@ describe("Speakers & People page", () => {
 
   it("has exactly one speakers switch", async () => {
     render(<SpeakersPeopleSettings />);
-    await screen.findByRole("switch", { name: "Tell speakers apart" });
-    expect(screen.queryAllByRole("switch", { name: /speakers? apart|diariz/i })).toHaveLength(1);
+    await screen.findByRole("switch", { name: "Recognize who is speaking" });
+    expect(screen.queryAllByRole("switch", { name: /who is speaking|speakers? apart|diariz/i })).toHaveLength(1);
   });
 });
 
-describe("Audio & Devices no longer holds the speakers", () => {
-  it("has no speakers switch, Speakers card or People section", async () => {
+describe("Audio holds the speakers again (the Speakers & People page was joined into it)", () => {
+  it("has one speakers switch, the Speakers card and the People section, under the two sides", async () => {
     useConfigStore.setState({ speakers: { enabled: true, localOnly: false, recognizePeople: true } });
     const { container } = render(<MeetingAudioSettings />);
-    await screen.findByRole("button", { name: "You speech-to-text provider" });
-    expect(screen.queryByRole("radio", { name: "Only on this PC" })).toBeNull();
-    expect(screen.queryByRole("switch", { name: "Tell speakers apart" })).toBeNull();
-    expect(screen.queryByRole("switch", { name: "Recognize people I've named" })).toBeNull();
-    expect(screen.queryByTestId("people-section")).toBeNull();
+    await screen.findByTestId("people-section");
+    expect(screen.getAllByRole("switch", { name: "Recognize who is speaking" })).toHaveLength(1);
+    expect(screen.getByRole("switch", { name: "Recognize people I've named" })).toBeInTheDocument();
+    expect(container.querySelector(`#${SPEAKERS_CARD_ID} [role="switch"]`)).not.toBeNull();
     expectHelpOnEveryControl(container, { allow: [/^Refresh/] });
   });
 });

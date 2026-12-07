@@ -107,7 +107,7 @@ describe("Speakers link row", () => {
     const { container } = render(<SpeakersLinkRow />);
     expect(screen.queryByRole("switch")).toBeNull();
     expect(screen.getByText("Tell remote speakers apart")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Open Speakers & People" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open Audio" }));
     stop();
     expect(seen).toEqual([["speakers", SPEAKERS_CARD_ID]]);
     expectHelpOnEveryControl(container);

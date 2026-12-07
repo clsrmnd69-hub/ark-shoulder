@@ -66,8 +66,21 @@ export function ContextCard({
   const bars = useMemo(() => report?.bars.map((b) => ({ ...b, title: displayTitle(b.title, b.id) })) ?? [], [report]);
   const heading = t(`heading.${subject}`);
 
+  // The plain account first (what goes to the AI with each question); the graph, the numbers and the model's
+  // window are technical, so they sit behind "Technical details", closed until asked for.
+  const plain = report ? t(report.strategy === "full" ? "plain.full" : "plain.ladder", { context: mode }) : null;
   return (
     <div data-context-body>
+      <p className="ui-body font-medium text-foreground">{t("plain.title")}</p>
+      <p className="ui-body pb-1 text-muted-foreground" data-context-plain>
+        {plain ?? (failed ? t("empty.failed") : estimating ? t("empty.estimating") : t("empty.idle"))}
+      </p>
+      <details className="group mt-1" data-context-details>
+        <summary className="ui-meta inline-flex cursor-pointer list-none items-center gap-1 rounded text-muted-foreground outline-none hover:text-foreground ui-focus ui-focus-sm [&::-webkit-details-marker]:hidden">
+          <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">›</span>
+          {t("plain.details")}
+        </summary>
+        <div className="pt-2">
       <p className="ui-meta pb-1 font-medium text-foreground">{heading}</p>
       {report ? (
         <>
@@ -85,6 +98,8 @@ export function ContextCard({
       ) : (
         <p className="ui-meta py-2 text-muted-foreground">{failed ? t("empty.failed") : estimating ? t("empty.estimating") : t("empty.idle")}</p>
       )}
+        </div>
+      </details>
       <PrefList prefs={itemPrefs} chatId={chatId} />
       {selection && (
         <Inspector

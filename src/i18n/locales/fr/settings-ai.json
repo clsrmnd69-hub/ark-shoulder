@@ -1,110 +1,106 @@
 {
   "style": {
-    "title": "Style des réponses",
-    "description": "Comment l'IA met en forme et formule ses réponses",
+    "title": "Comment l'IA vous répond",
+    "description": "S'applique à toutes les suggestions pendant la réunion.",
     "tone": {
       "label": "Ton",
-      "help": "Définit le ton des réponses de l'IA, de Professionnel pour les appels clients à Décontracté pour les points d'équipe. Cliquez de nouveau sur le ton choisi pour le retirer.",
-      "default": "Aucun",
+      "help": "Définit la façon de parler des réponses, de Professionnel pour les appels clients à Décontracté pour les réunions d'équipe. Aucune préférence laisse l'IA choisir.",
       "options": {
         "Professional": "Professionnel",
         "Casual": "Décontracté",
         "Formal": "Formel",
         "Friendly": "Amical",
         "Direct": "Direct"
-      }
+      },
+      "description": "La façon de parler des réponses.",
+      "none": "Aucune préférence"
     },
     "format": {
       "label": "Format",
-      "help": "La mise en page des réponses : puces pour des notes, paragraphes pour des explications, liste numérotée pour des étapes, une seule ligne pour un coup d'œil. Cliquez de nouveau sur le format choisi pour le retirer.",
-      "default": "Aucun",
+      "help": "Des puces pour les notes, des paragraphes pour les explications, une liste numérotée pour les étapes, une ligne à lire d'un coup d'œil. Aucune préférence laisse l'IA choisir.",
       "options": {
         "bullets": "Liste à puces",
         "paragraphs": "Paragraphes",
         "numbered": "Liste numérotée",
         "oneliner": "Une ligne"
-      }
+      },
+      "description": "La mise en forme des réponses.",
+      "none": "Aucune préférence"
     },
     "length": {
       "label": "Longueur",
-      "help": "Court fait 1 à 2 phrases, Standard 3 à 5, Détaillé est une lecture approfondie. Les réponses courtes se parcourent plus vite pendant un appel. Cliquez de nouveau sur la longueur choisie pour la retirer.",
+      "help": "Court fait 1 ou 2 phrases, Normal de 3 à 5, Détaillé est une lecture complète. Les réponses courtes se lisent plus vite pendant une réunion. Cliquez à nouveau sur la longueur choisie pour l'enlever.",
       "default": "Aucune",
       "options": {
         "brief": "Court",
         "standard": "Standard",
         "detailed": "Détaillé"
+      },
+      "descriptions": {
+        "brief": "1 ou 2 phrases",
+        "standard": "3 à 5 phrases",
+        "detailed": "Une réponse complète"
       }
     },
     "perspective": {
       "label": "Point de vue",
-      "help": "Faits uniquement limite les réponses à ce qui figure dans la transcription et vos documents. Ajouter mon avis ajoute une courte section « Mon avis » avec l'analyse de l'IA.",
-      "default": "Faits uniquement",
+      "help": "Seulement les faits limite les réponses à ce qui figure dans la transcription et vos documents. Aussi des conseils de l'IA ajoute à la fin une courte section avec l'avis de l'IA.",
+      "default": "Seulement les faits",
       "options": {
-        "factual": "Faits uniquement",
-        "add": "Ajouter mon avis"
+        "factual": "Seulement les faits",
+        "add": "Aussi des conseils de l'IA"
+      },
+      "descriptions": {
+        "factual": "Seulement ce qui a été dit et ce qui figure dans vos documents",
+        "add": "À la fin, l'IA donne aussi son avis"
       }
     },
-    "summary": {
-      "label": "Actif",
-      "tone": "Ton : {{tone}}.",
-      "bullets": "Utiliser des puces.",
-      "paragraphs": "Utiliser des paragraphes.",
-      "numbered": "Utiliser une liste numérotée.",
-      "oneliner": "Tenir en une ligne.",
-      "brief": "Réponses courtes.",
-      "standard": "Réponses de longueur standard.",
-      "detailed": "Réponses détaillées.",
-      "opinion": "Ajoute une section « Mon avis » avec l'analyse de l'IA."
-    },
     "instructions": {
-      "label": "Instructions supplémentaires",
-      "chars": "{{n}} car.",
-      "tokens": "~{{n}} jetons",
-      "placeholder": "Ajoutez des instructions en plus des préréglages ci-dessus…",
-      "help": "Texte libre ajouté à chaque prompt de l'IA : votre rôle, les termes à connaître, les règles de style. Il consomme des jetons à chaque réponse, donc gardez-le court et effacez-le s'il répète un préréglage.",
-      "default": "Vide"
+      "label": "Autres indications pour l'IA (facultatif)",
+      "placeholder": "Ex. : vouvoyez-moi, citez toujours les chiffres",
+      "help": "Texte libre ajouté à chaque demande à l'IA : votre rôle, des mots à connaître, des règles de style. Restez bref : un long texte ralentit chaque réponse.",
+      "default": "Vide",
+      "description": "Écrivez-les comme vous le diriez à un assistant."
     }
   },
   "behavior": {
-    "title": "Comportement de l'IA",
-    "description": "Contrôlez l'automatisation et les caractéristiques des réponses",
+    "title": "Pendant la réunion",
+    "description": "Ce que l'IA fait d'elle-même.",
     "questionDetection": {
-      "label": "Détection des questions",
-      "help": "Affiche les questions de l'autre partie sous forme de cartes dans l'overlay ; cliquez sur l'une d'elles pour obtenir une réponse. Désactivez-la pour masquer les cartes, vous pouvez toujours demander avec les boutons de l'overlay."
+      "label": "Signaler quand quelqu'un vous pose une question",
+      "help": "Affiche les questions de l'autre partie sous forme de cartes dans le panneau ; cliquez sur l'une pour obtenir la réponse. Désactivez-le pour masquer les cartes : vous pouvez toujours demander avec les boutons du panneau.",
+      "description": "Les questions des autres apparaissent dans le panneau : cliquez sur l'une d'elles pour obtenir la réponse."
     },
     "autoAnswer": {
-      "label": "Réponse automatique",
-      "help": "Répond seule à la dernière question détectée dès que l'autre partie fait une pause (aussitôt avec Cartesia ou Deepgram Flux). Demandez quoi que ce soit vous-même pour reprendre la main.",
-      "disabledReason": "Activez la détection des questions pour l'utiliser."
+      "label": "Préparer une réponse tout de suite",
+      "help": "Répond d'elle-même à la dernière question reconnue quand l'autre partie fait une pause. Si vous demandez quelque chose, vous reprenez la main.",
+      "disabledReason": "Activez « Signaler quand quelqu'un vous pose une question » pour l'utiliser.",
+      "description": "Quand l'autre personne fait une pause, l'IA écrit d'elle-même la réponse à la dernière question."
     },
     "temperature": {
-      "label": "Température",
-      "help": "Les valeurs basses donnent des réponses précises et stables ; les valeurs hautes varient davantage et conviennent au brainstorming. Une valeur autour de 0,3 convient à la plupart des réunions.",
-      "precise": "Précis 0,0",
-      "creative": "Créatif 1,0"
+      "label": "Style : Précis ↔ Créatif",
+      "help": "Précis donne des réponses régulières, fidèles aux faits ; Créatif varie davantage et aide à trouver des idées. Pour la plupart des réunions, restez du côté Précis.",
+      "precise": "Précis",
+      "creative": "Créatif",
+      "default": "Précis",
+      "balanced": "Équilibré"
     },
     "cliUnused": "Non utilisé avec Claude CLI"
   },
   "context": {
-    "title": "Fenêtre de contexte",
-    "description": "Les données que l'IA prend en compte pour répondre",
+    "title": "Détails des réponses",
     "transcriptWindow": {
-      "label": "Fenêtre de transcription",
-      "help": "Le nombre de minutes de conversation récente que l'IA lit avant de répondre. Court est plus rapide et ciblé, long garde les points précédents en vue.",
+      "label": "L'IA tient compte des dernières",
+      "help": "Combien de minutes de la conversation récente l'IA lit avant de répondre. Court est plus rapide et ciblé ; long garde aussi en tête les points précédents.",
       "value": "{{n}} min",
       "scaleMin": "1 min",
-      "scaleMax": "30 min"
-    },
-    "ragChunks": {
-      "label": "Segments RAG",
-      "help": "Le nombre de passages de vos documents utilisés dans chaque réponse se règle une seule fois dans Stratégie de contexte. Chaque action peut le remplacer sous Remplacer les valeurs par défaut.",
-      "pointer": "Réglé dans Stratégie de contexte",
-      "description": "Le nombre de segments de documents par requête est contrôlé par « Résultats à récupérer (top-K) » dans Stratégie de contexte. Les remplacements par action se trouvent dans Remplacer les valeurs par défaut de chaque action."
+      "scaleMax": "30 min",
+      "minutes": "{{n}} minutes de la réunion"
     }
   },
   "actions": {
-    "title": "Actions",
-    "description": "Modes d'action IA intégrés et personnalisés",
+    "title": "Boutons du panneau",
+    "description": "Les actions de l'IA affichées comme boutons dans le panneau de réunion. Vous pouvez les masquer ou changer ce qu'elles font.",
     "builtIn": "Intégrées ({{n}})",
     "custom": "Personnalisées ({{n}})",
     "noCustom": "Aucune action personnalisée pour l'instant",
@@ -117,7 +113,7 @@
       "AskQuestion": "Vous saisissez une question libre et l'IA répond à partir du contexte"
     },
     "row": {
-      "help": "Affiche ou masque cette action dans l'overlay. Ouvrez-la pour modifier son prompt et ce qu'elle lit.",
+      "help": "Affiche ou masque ce bouton dans le panneau. Ouvrez-le pour changer ses instructions et ce qu'il lit.",
       "visibleLabel": "Afficher {{name}} dans l'overlay",
       "expand": "Afficher les paramètres de {{name}}",
       "collapse": "Masquer les paramètres de {{name}}",
@@ -127,23 +123,23 @@
       "deleteTip": "Supprimer cette action personnalisée. Cette opération est irréversible."
     },
     "prompt": {
-      "label": "Prompt système",
-      "help": "L'instruction permanente que l'IA reçoit pour cette action. Modifiez-la pour changer ce que fait l'action ; Réinitialiser remet le texte intégré.",
+      "label": "Instructions pour l'IA",
+      "help": "Le texte fixe que l'IA reçoit pour cette action. Modifiez-le pour changer ce que fait l'action ; Réinitialiser remet le texte d'origine.",
       "reset": "Réinitialiser",
-      "resetTip": "Remettre le prompt intégré"
+      "resetTip": "Remettre les instructions d'origine"
     },
     "sources": {
       "transcript": {
         "label": "Transcription",
-        "help": "Ajoute la conversation récente au prompt de cette action. Désactivez-la pour une action qui ne doit pas voir la réunion."
+        "help": "Donne à cette action la conversation récente. Désactivez-le pour une action qui ne doit pas voir la réunion."
       },
       "ragChunks": {
-        "label": "Segments RAG",
-        "help": "Ajoute les passages correspondants de vos documents. Plus de contexte peut améliorer la précision mais consomme plus de jetons."
+        "label": "Extraits de vos documents",
+        "help": "Ajoute les extraits correspondants de vos documents. Plus de matière peut rendre la réponse plus précise, mais plus lente."
       },
       "customInstructions": {
         "label": "Instructions personnalisées",
-        "help": "Ajoute vos instructions supplémentaires (sous Style des réponses) au prompt de cette action."
+        "help": "Ajoute à cette action vos « Autres indications pour l'IA »."
       },
       "detectedQuestion": {
         "label": "Question détectée",
@@ -161,34 +157,34 @@
       "default": "Par défaut",
       "all": "Tous",
       "window": {
-        "label": "Fenêtre de transcription",
-        "switch": "Remplacer la fenêtre de transcription",
-        "help": "Utilise une autre longueur de transcription pour cette action seulement. Désactivé, la fenêtre de transcription globale s'applique.",
+        "label": "Quelle part de la réunion est lue",
+        "switch": "Changer quelle part de la réunion est lue",
+        "help": "Utilisez une autre part de la réunion pour cette action seulement. Désactivé signifie que « L'IA tient compte des dernières » s'applique.",
         "scaleMax": "30 min"
       },
       "topK": {
-        "label": "Top-K RAG",
-        "switch": "Remplacer le top-K RAG",
-        "select": "Segments à récupérer",
-        "help": "Le nombre de segments de documents que cette action peut utiliser. Plus de segments donnent plus de détails mais consomment plus de jetons."
+        "label": "Extraits de documents",
+        "switch": "Changer le nombre d'extraits",
+        "select": "Extraits à utiliser",
+        "help": "Combien d'extraits de vos documents cette action peut utiliser. Plus d'extraits donnent plus de détails, mais ralentissent la réponse."
       },
       "temperature": {
-        "label": "Température",
-        "switch": "Remplacer la température",
-        "help": "Utilise un autre niveau de créativité pour cette action seulement. Désactivé, la température globale s'applique."
+        "label": "Style : Précis ↔ Créatif",
+        "switch": "Changer le style",
+        "help": "Utilisez un autre style pour cette action seulement. Désactivé signifie que le Style général s'applique."
       }
     },
     "new": {
       "open": "Ajouter une action personnalisée",
-      "openTip": "Créer votre propre action avec son propre prompt",
+      "openTip": "Créer une action à vous, avec ses instructions",
       "name": {
         "label": "Nom de l'action",
         "placeholder": "Nom de l'action",
-        "help": "Un nom court pour votre action. Il devient aussi l'identifiant de son mode."
+        "help": "Le nom affiché sur le bouton du panneau."
       },
       "prompt": {
-        "label": "Prompt système",
-        "placeholder": "Prompt système de cette action…",
+        "label": "Instructions pour l'IA",
+        "placeholder": "Ce que l'IA doit faire quand vous appuyez sur ce bouton…",
         "help": "Ce que l'IA doit faire à chaque exécution de cette action, en mots simples. Vous pourrez le modifier plus tard."
       },
       "add": "Ajouter",
@@ -219,5 +215,8 @@
     "total": "Total estimé de jetons",
     "parameters": "Paramètres",
     "temperature": "Température"
+  },
+  "advanced": {
+    "description": "Mise en forme et style des réponses, quelle part de la réunion l'IA lit, les boutons du panneau. Pour les experts."
   }
 }

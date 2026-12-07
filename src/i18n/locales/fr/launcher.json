@@ -208,7 +208,9 @@
   "stealth": {
     "name": "Masquer lors du partage d'écran",
     "hidden": "Masqué lors du partage d'écran. Cliquez pour afficher ({{shortcut}})",
-    "visible": "Visible dans le partage d'écran. Cliquez pour masquer ({{shortcut}})"
+    "visible": "Visible dans le partage d'écran. Cliquez pour masquer ({{shortcut}})",
+    "shortVisible": "Visible au partage",
+    "shortHidden": "Masqué au partage"
   },
   "view": {
     "startFailed": "Impossible de démarrer la réunion",
@@ -227,6 +229,42 @@
       "cancel": "Annuler",
       "return": "Revenir à la réunion en cours",
       "endAndStart": "Terminer et en démarrer une nouvelle"
-    }
+    },
+    "notListening": "Je n'écoute pas",
+    "notListeningHelp": "ARK Shoulder n'écoute que pendant une réunion que vous lancez. Quand il écoute, une lumière rouge apparaît en haut.",
+    "help": "Aide",
+    "helpHelp": "Un petit guide : les cinq choses à savoir et les touches utiles."
+  },
+  "helpGuide": {
+    "title": "Comment utiliser ARK Shoulder",
+    "intro": "Cinq choses à savoir, dans l'ordre.",
+    "one": {
+      "title": "Ouvrez votre réunion",
+      "body": "Ouvrez d'abord Zoom, Teams, Meet ou WhatsApp et rejoignez l'appel, comme d'habitude."
+    },
+    "two": {
+      "title": "Appuyez sur Démarrer la réunion",
+      "body": "C'est le bouton rouge de l'écran principal. ARK Shoulder commence à écouter et à écrire ce qui se dit."
+    },
+    "three": {
+      "title": "Regardez le panneau au-dessus de la réunion",
+      "body": "Un panneau transparent s'ouvre avec la transcription et les suggestions. Avec « Masqué au partage », ceux qui voient votre écran ne le voient pas."
+    },
+    "four": {
+      "title": "Demandez une suggestion",
+      "body": "Pendant la réunion, appuyez sur la touche indiquée ci-dessous : l'IA vous propose quoi répondre."
+    },
+    "five": {
+      "title": "À la fin, relisez et posez vos questions",
+      "body": "Appuyez sur Terminer. La réunion reste dans la liste à gauche avec sa transcription et son résumé, et dans le chat vous pouvez poser des questions sur toutes vos réunions."
+    },
+    "keysTitle": "Touches utiles",
+    "keyStart": "Démarrer ou terminer la réunion",
+    "keyAssist": "Demander une suggestion (pendant la réunion)",
+    "keyPanel": "Afficher ou masquer le panneau au-dessus de la réunion",
+    "keySettings": "Ouvrir les paramètres",
+    "keySpace": "Espace",
+    "more": "Toutes les touches et options sont dans les Paramètres. N'oubliez pas : prévenez toujours les autres que vous transcrivez la réunion.",
+    "close": "J'ai compris"
   }
 }

@@ -59,7 +59,7 @@ function WorkspaceRow({ workspace, active, onOpen }: { workspace: WorkspaceSumma
         onClick={onOpen}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "flex w-full items-center gap-2.5 rounded-lg py-1.5 pl-2.5 pr-9 text-left outline-none transition-colors ui-focus ui-r-lg",
+          "flex w-full items-center gap-2.5 rounded-lg py-1.5 pl-2.5 pr-9 text-left outline-none transition-colors ui-focus ui-r-lg group-focus-within:pr-16 group-hover:pr-16",
           active ? "bg-accent text-foreground" : "text-foreground/80 hover:bg-accent/60 hover:text-foreground",
         )}
       >
@@ -68,7 +68,7 @@ function WorkspaceRow({ workspace, active, onOpen }: { workspace: WorkspaceSumma
         {workspace.pinned && <Pin className="h-3 w-3 shrink-0 text-muted-foreground" aria-label={t("shell.rail.pinned")} />}
       </button>
       <span
-        className="ui-meta pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 tabular-nums text-muted-foreground transition-opacity group-focus-within:opacity-0 group-hover:opacity-0"
+        className="ui-meta pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 tabular-nums text-muted-foreground group-focus-within:right-9 group-hover:right-9"
         aria-hidden="true"
       >
         {workspace.meeting_count || ""}

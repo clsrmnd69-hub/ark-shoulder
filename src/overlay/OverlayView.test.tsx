@@ -47,6 +47,11 @@ function renderOverlay(audioMode: AudioMode, scenario: AIScenario, meetingId = "
   );
 }
 
+/** The header's More menu: what used to be unnamed icons is there by name. */
+function openMore() {
+  fireEvent.click(screen.getByRole("button", { name: "More" }));
+}
+
 // Kept for the whole file: listeners unsubscribe asynchronously, after cleanup.
 beforeAll(() => {
   mockWindows("overlay");
@@ -101,7 +106,7 @@ describe("OverlayView", () => {
       scenarioOverrides: { interview: { name: "My interview" } },
     });
     renderOverlay("online", "interview");
-    expect(screen.getByText("My interview")).toBeTruthy();
+    expect(screen.getByText("Type: My interview")).toBeTruthy();
   });
 
   it("a captured screenshot brings the Ask box back from the transcript-only layout", async () => {
@@ -112,8 +117,10 @@ describe("OverlayView", () => {
     (globalThis as { createImageBitmap?: unknown }).createImageBitmap = async () => ({ width: 100, height: 100, close: () => {} });
     renderOverlay("online", "team_meeting");
     // split -> AI panel only -> transcript only
-    fireEvent.click(screen.getByRole("button", { name: "Focus AI panel" }));
-    fireEvent.click(screen.getByRole("button", { name: "Focus Transcript" }));
+    openMore();
+    fireEvent.click(screen.getByRole("menuitem", { name: /Focus AI panel/ }));
+    openMore();
+    fireEvent.click(screen.getByRole("menuitem", { name: /Focus Transcript/ }));
     expect(screen.getByRole("button", { name: "Expand Assistant panel" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: /^Ask/ })).toBeNull();
 
@@ -131,26 +138,29 @@ describe("OverlayView", () => {
     (globalThis as { createImageBitmap?: unknown }).createImageBitmap = realBitmap;
   });
 
-  it("Minus button tooltip says 'Minimize to Dashboard' when stealth is off", () => {
+  it("More offers 'Minimize to Dashboard' (with its key) when stealth is off", () => {
     useConfigStore.setState({ stealthMode: false });
     renderOverlay("online", "team_meeting");
-    expect(screen.getByRole("button", { name: "Minimize to Dashboard (Ctrl+B brings it back)" })).toBeTruthy();
+    openMore();
+    expect(screen.getByRole("menuitem", { name: /Minimize to Dashboard/ }).textContent).toContain("Ctrl+B");
   });
 
-  it("Minus button tooltip switches to 'Hide to tray' when stealth is on during a meeting", () => {
+  it("More switches to 'Hide to tray' when stealth is on during a meeting", () => {
     useConfigStore.setState({ stealthMode: true });
     renderOverlay("online", "team_meeting");
-    expect(screen.getByRole("button", { name: "Hide to tray (Ctrl+B brings it back)" })).toBeTruthy();
+    openMore();
+    expect(screen.getByRole("menuitem", { name: /Hide to tray/ }).textContent).toContain("Ctrl+B");
     useConfigStore.setState({ stealthMode: false });
   });
 
-  it("Minus button tooltip uses the menu bar and ⌘B on macOS", () => {
+  it("More uses the menu bar and ⌘B on macOS", () => {
     const userAgent = Object.getOwnPropertyDescriptor(window.navigator, "userAgent");
     Object.defineProperty(window.navigator, "userAgent", { value: "Mozilla/5.0 (Macintosh)", configurable: true });
     try {
       useConfigStore.setState({ stealthMode: true });
       renderOverlay("online", "team_meeting");
-      expect(screen.getByRole("button", { name: "Hide to menu bar (⌘B brings it back)" })).toBeTruthy();
+      openMore();
+      expect(screen.getByRole("menuitem", { name: /Hide to menu bar/ }).textContent).toContain("⌘B");
     } finally {
       if (userAgent) Object.defineProperty(window.navigator, "userAgent", userAgent);
       else delete (window.navigator as { userAgent?: string }).userAgent;
@@ -158,25 +168,27 @@ describe("OverlayView", () => {
     }
   });
 
-  it("Minus click shows the launcher when stealth is off", async () => {
+  it("Minimize (in More) shows the launcher when stealth is off", async () => {
     vi.mocked(showLauncherWindow).mockClear();
     overlayHide.mockClear();
     useConfigStore.setState({ stealthMode: false });
     renderOverlay("online", "team_meeting");
+    openMore();
     act(() => {
-      fireEvent.click(screen.getByRole("button", { name: /Minimize to Dashboard/ }));
+      fireEvent.click(screen.getByRole("menuitem", { name: /Minimize to Dashboard/ }));
     });
     await waitFor(() => expect(showLauncherWindow).toHaveBeenCalledTimes(1));
     expect(overlayHide).not.toHaveBeenCalled();
   });
 
-  it("Minus click hides the overlay and does NOT reveal the launcher when stealth + meeting are on", async () => {
+  it("Minimize (in More) hides the overlay and does NOT reveal the launcher when stealth + meeting are on", async () => {
     vi.mocked(showLauncherWindow).mockClear();
     overlayHide.mockClear();
     useConfigStore.setState({ stealthMode: true });
     renderOverlay("online", "team_meeting");
+    openMore();
     act(() => {
-      fireEvent.click(screen.getByRole("button", { name: /Hide to tray/ }));
+      fireEvent.click(screen.getByRole("menuitem", { name: /Hide to tray/ }));
     });
     await waitFor(() => expect(overlayHide).toHaveBeenCalledTimes(1));
     expect(showLauncherWindow).not.toHaveBeenCalled();
@@ -189,8 +201,9 @@ describe("OverlayView", () => {
       speakerOrder: ["you"],
     });
     renderOverlay("online", "team_meeting");
+    openMore();
     act(() => {
-      fireEvent.click(screen.getByRole("button", { name: "Speaker Stats (S)" }));
+      fireEvent.click(screen.getByRole("menuitemcheckbox", { name: /Speaker stats/ }));
     });
     expect(screen.getByText("1 speaker")).toBeTruthy();
   });

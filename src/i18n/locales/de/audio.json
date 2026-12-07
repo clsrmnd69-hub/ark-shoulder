@@ -1,7 +1,6 @@
 {
-  "intro": "Legen Sie fest, was ARK Shoulder auf jeder Seite eines Meetings hört und welche Engine es aufschreibt.",
   "presets": {
-    "label": "Voreinstellungen",
+    "label": "Fertige Einstellungen",
     "applied": "Voreinstellung „{{name}}“ angewendet",
     "free": {
       "name": "Kostenlos",
@@ -12,51 +11,51 @@
       "description": "Deepgram Cloud, am schnellsten und genauesten. Das Audio Ihres Meetings geht an Deepgram."
     },
     "fullyOffline": {
-      "name": "Komplett offline",
-      "description": "Sherpa-ONNX: kein Internet nötig",
-      "badge": "Kostenlos"
+      "name": "Auf diesem PC, am leichtesten",
+      "description": "Für weniger leistungsstarke PCs. Ohne Internet, am besten für Englisch."
     },
     "allCloud": {
       "name": "Alles in der Cloud",
       "description": "Deepgram für beide Seiten"
     },
     "localOnly": {
-      "name": "Nur lokal (Parakeet)",
-      "description": "Parakeet TDT für beide Seiten, offline und kostenlos (einmaliger Modell-Download)",
+      "name": "Auf diesem PC, am genauesten",
+      "description": "Transkribiert auf Ihrem PC, ohne Internet. Wird einmal heruntergeladen.",
       "badge": "Empfohlen"
     },
     "inPerson": {
-      "name": "Vor Ort",
-      "description": "Beide Seiten nutzen einen Mikrofoneingang: Web Speech für Sie, Parakeet TDT für das zweite Mikrofon (einmaliger Modell-Download)"
-    }
+      "name": "Meeting vor Ort",
+      "description": "Ein Mikrofon hört den ganzen Raum. Transkription auf diesem PC."
+    },
+    "description": "Ein Klick legt Mikrofon, Ton der anderen und Transkription fest.",
+    "help": "Jede Einstellung wählt Geräte und Transkription für beide Seiten auf einmal. Sie können jeden Teil weiterhin unten oder unter Erweitert ändern. Die gewählten Sprachen bleiben, wie sie sind."
   },
   "language": {
-    "label": "Transkriptionssprache",
+    "label": "Sprache des Meetings",
     "help": "Die Sprache, in der beide Seiten geschrieben werden, sofern eine Seite nicht ihre eigene wählt. Die automatische Erkennung funktioniert nur mit einigen Engines.",
     "and": "und",
     "defaultOption": "Standard: {{language}}",
     "autoWontWorkOne": "Die automatische Erkennung funktioniert nicht für diese Seite: {{sides}}. Sehen Sie sich die Karte unten an oder wählen Sie eine Sprache.",
     "autoWontWorkMany": "Die automatische Erkennung funktioniert nicht für diese Seiten: {{sides}}. Sehen Sie sich die Karten unten an oder wählen Sie eine Sprache.",
     "autoMai": "Azure MAI Streaming verwendet standardmäßig den mehrsprachigen Modus mit automatischer Spracherkennung.",
-    "autoSwitching": "Für Sprache, die mitten im Satz die Sprache wechselt, verwenden Sie Deepgram Nova-3."
+    "autoSwitching": "Für Sprache, die mitten im Satz die Sprache wechselt, verwenden Sie Deepgram Nova-3.",
+    "description": "Die gesprochene Sprache, damit das Transkript richtig geschrieben wird."
   },
   "party": {
-    "youDescription": "Ihr Mikrofon, verwendet in Online-Meetings",
-    "youBadge": "Nur Online-Meetings",
-    "themDescription": "Andere Seite (online) oder Raummikrofon (vor Ort)",
+    "youDescription": "Ihr Mikrofon. In einem Meeting vor Ort hört ARK Shoulder auf das Raummikrofon (rechts).",
+    "themDescription": "Die Personen, die mit Ihnen sprechen, online oder im Raum.",
     "you": "Ich",
     "them": "Andere",
     "room": "Raum",
     "speakerN": "Sprecher {{n}}",
-    "defaultDescription": "Audioquelle und Erkennung",
-    "source": "Quelle",
+    "source": "Mikrofon",
     "sourceHelpYou": "Woher Ihre Stimme kommt. Standard ist Ihr Windows-Standardmikrofon.",
-    "sourceLabel": "{{side}}: Quelle",
-    "stt": "Spracherkennung",
+    "sourceLabel": "Mikrofon: {{side}}",
+    "stt": "Transkriptions-Engine",
     "sttLabel": "{{side}}: Anbieter für Spracherkennung",
-    "sttProvidersTab": "(STT-Anbieter).",
+    "sttProvidersTab": "(Seite Transkription).",
     "language": "Sprache",
-    "languageHelp": "Die Sprache, in der diese Seite geschrieben wird. Standardmäßig gilt die Transkriptionssprache oben.",
+    "languageHelp": "Die Sprache, in der diese Seite geschrieben wird. Standard folgt der Sprache des Meetings oben.",
     "languageDefault": "Wie oben",
     "languageLabel": "{{side}}: Sprache",
     "overrideTitle": "Geräteüberschreibung aktiv.",
@@ -67,7 +66,14 @@
     "gigaamIntervalLabel": "{{side}}: GigaAM-Verarbeitungsintervall",
     "gigaamInterval160": "160 ms (schnellste Updates)",
     "gigaamInterval320": "320 ms",
-    "gigaamInterval640": "640 ms (seltenste Updates)"
+    "gigaamInterval640": "640 ms (seltenste Updates)",
+    "youTitle": "Ich",
+    "themTitle": "Die anderen",
+    "roomTitle": "Der Raum",
+    "volume": "Lautstärke",
+    "volumeSilent": "kein Ton",
+    "volumeValue": "{{percent}} %",
+    "engineTitle": "Transkription: {{side}}"
   },
   "device": {
     "loading": "Wird geladen…",
@@ -79,8 +85,8 @@
     "notConnected": "{{name}} (nicht verbunden)"
   },
   "record": {
-    "label": "In Datei aufnehmen",
-    "description": "Meeting-Audio als WAV speichern",
+    "label": "Ton aufnehmen",
+    "description": "Speichert die Tonaufnahme des Meetings auf diesem PC.",
     "help": "Speichert den Ton des Meetings neben dem Transkript, damit Sie es nachhören und erneut transkribieren können. Aus bedeutet, dass kein Audio gespeichert wird.",
     "on": "Audioaufnahme aktiviert",
     "off": "Audioaufnahme deaktiviert",
@@ -106,15 +112,11 @@
     "autoNote": "„Andere“ folgt der Meeting-App, die ARK Shoulder findet.",
     "noDevices": "Keine Geräte gefunden"
   },
-  "callout": {
-    "title": "Zwei Arten der Nutzung.",
-    "body": "In Online-Meetings ist „Ich“ Ihr Mikrofon und „Andere“ der Ton von diesem PC (oder einer App). In Meetings vor Ort hört ein Mikrofon den Raum, und „Sprecher und Personen“ kann die Stimmen benennen."
-  },
   "provider": {
     "noFallback": "Keine Ersatz-STT-Engine verfügbar. Richten Sie zuerst einen API-Schlüssel ein oder laden Sie ein lokales Modell herunter.",
     "moved": "{{engine}} wurde zu „{{side}}“ verschoben. „{{other}}“ wechselte zu {{fallback}}.",
     "inUse": "Verwendet von „{{side}}“",
-    "none": "Kein Anbieter bereit: Richten Sie ihn auf der Registerkarte STT-Anbieter ein",
+    "none": "Keine Engine bereit: Richten Sie eine auf der Seite Transkription ein",
     "stealPrompt": "kann nur auf einer Quelle gleichzeitig laufen. Zu dieser Seite wechseln? Die andere Seite wechselt dann zu {{fallback}}.",
     "noEngine": "keine verfügbare Engine",
     "switch": "Wechseln",
@@ -122,11 +124,11 @@
     "parakeetBest": "Parakeet TDT (beste lokale Option)"
   },
   "listen": {
-    "label": "Hören auf",
+    "label": "Woher die Stimmen der anderen kommen",
     "help": "Was „Andere“ hört. Eine Änderung im Meeting gilt sofort, und die Transkription läuft weiter.",
-    "pc": "PC-Ton",
-    "app": "Eine App",
-    "mic": "Mikrofon",
+    "pc": "Der gesamte Ton des Computers",
+    "app": "Nur eine App (Zoom, Teams…)",
+    "mic": "Ein Mikrofon",
     "needsWindows11": "Eine App erfordert Windows 11.",
     "needsWindows11Short": "Erfordert Windows 11",
     "inPersonNote": "Wird in einem Meeting vor Ort nicht verwendet: Der Raum ist ein Mikrofon.",
@@ -172,20 +174,17 @@
     "popoverLabel": "Worauf „Andere“ hört",
     "chipHelp": "Was „Andere“ gerade hört. Wählen Sie nur für dieses Meeting eine andere Quelle. Ihre gespeicherte Auswahl in den Einstellungen bleibt erhalten.",
     "appsHeading": "Apps",
-    "micNote": "„Andere“ nutzt ein Mikrofon. Ändern Sie das in den Einstellungen unter Audio und Geräte.",
+    "micNote": "„Andere“ nutzt ein Mikrofon. Ändern Sie das in den Einstellungen unter Audio.",
     "useAllSound": "Gesamten Ton von diesem PC verwenden",
     "dismiss": "Ausblenden: {{text}}",
     "switchFailed": "Das Audio konnte nicht umgeschaltet werden: {{error}}",
     "allSoundHint": "Alles, was dieser PC wiedergibt",
-    "noAppsShort": "Es läuft keine Meeting-App, und sonst gibt nichts Ton wieder.",
-    "pcTip": "Alles, was dieser PC wiedergibt. So hört ARK Shoulder ein Gespräch. Auch Musik und andere Tabs sind zu hören.",
-    "appTip": "Nur eine App, sodass Musik und andere Tabs außen vor bleiben. Erfordert Windows 11.",
-    "micTip": "Ein Mikrofon für die andere Seite, etwa ein Raummikrofon oder ein virtuelles Kabel."
+    "noAppsShort": "Es läuft keine Meeting-App, und sonst gibt nichts Ton wieder."
   },
   "speakers": {
     "title": "Sprecher",
-    "switchLabel": "Sprecher unterscheiden",
-    "switchDescription": "Nennt jede Stimme auf der anderen Seite Sprecher 1, Sprecher 2 und so weiter. Sie können sie jederzeit umbenennen. Ihre eigene Stimme ist immer „Ich“.",
+    "switchLabel": "Erkennen, wer spricht",
+    "switchDescription": "Gibt jeder Stimme der anderen einen eigenen Namen: Sprecher 1, Sprecher 2 und so weiter. Sie können jede Person während des Meetings oder später im Transkript benennen. Ihre Stimme ist immer Ich.",
     "off": "Aus",
     "howLabel": "Wie",
     "howHelp": "„Beste verfügbare Option“ lässt die Spracherkennung das übernehmen, wenn sie es kann (Deepgram Nova), und nutzt sonst diesen PC. „Nur auf diesem PC“ fragt nie einen Onlinedienst.",
@@ -307,5 +306,8 @@
     "forgetAllHelp": "Löscht alle Personen, Ihre eigene Stimme und alle Stimmsignaturen von diesem PC. Namen in bestehenden Meetings bleiben.",
     "forgetAllTitle": "Alle vergessen?",
     "failed": "Personen konnten nicht aktualisiert werden. Versuchen Sie es erneut."
+  },
+  "advanced": {
+    "description": "Transkriptions-Engine und Sprache jeder Seite, Echoentfernung und der Pegel jedes Geräts."
   }
 }

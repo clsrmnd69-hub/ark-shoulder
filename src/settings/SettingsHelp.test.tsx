@@ -5,6 +5,7 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { setShowAdvanced } from "./AdvancedSection";
 
 const ipc = vi.hoisted(() => ({
   hasProxyPassword: vi.fn(async () => true),
@@ -124,13 +125,15 @@ describe("settings tabs: hover help on every control", () => {
 
   it("AI Scenarios, with a prompt open for editing and the name form shown", async () => {
     const user = userEvent.setup();
+    setShowAdvanced(true);
     const { container } = render(<ScenarioSettings />);
     expectHelpOnEveryControl(container);
     await user.click(screen.getByRole("button", { name: /Edit System Prompt/ }));
     await user.click(screen.getByRole("button", { name: "Clone" }));
     expectHelpOnEveryControl(container);
-    await user.click(screen.getByRole("button", { name: "Create Custom" }));
+    await user.click(screen.getByRole("button", { name: "New meeting type" }));
     expectHelpOnEveryControl(container);
+    setShowAdvanced(false);
   });
 
   it("Noise Presets", () => {
@@ -157,7 +160,7 @@ describe("settings tabs: hover help on every control", () => {
   it("the navigation and the page header", () => {
     useMeetingStore.setState({ settingsTab: "confidence" });
     const { container } = render(<SettingsOverlay />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Confidence");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Transcription");
     expect(screen.getByRole("tab", { name: "Calendar" })).toBeInTheDocument();
     expectHelpOnEveryControl(container);
   });

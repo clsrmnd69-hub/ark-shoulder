@@ -4,7 +4,7 @@
   "terms_other": "{{count}}語",
   "usedNow": {
     "heading": "現在の使用状況",
-    "help": "会議の各側が、選んだエンジンでこの一覧をどう使うかを示します。エンジンは「STTプロバイダー」で変更します。",
+    "help": "会議の各側が、選んだエンジンでこの一覧をどう使うかを示します。エンジンは「文字起こし」で変更します。",
     "sides": {
       "you": "自分",
       "them": "相手",
@@ -16,7 +16,7 @@
   },
   "used": {
     "deepgram_other": "{{engine}}: キーワード{{count}}個（最初の{{max}}個）。",
-    "deepgramNoList": "{{engine}}にはキーワードがありません。「STTプロバイダー」で、Nova-3またはFluxを選択してください。",
+    "deepgramNoList": "{{engine}}にはキーワードがありません。「文字起こし」で、Nova-3またはFluxを選択してください。",
     "whisper": "{{engine}}: プロンプトとして送信、{{total}}語のうち{{n}}語（約{{tokens}}トークン）。",
     "noList": "{{engine}}は、単語の一覧を使えません。",
     "notTranscribed": "対面の会議では、文字起こしされません。"
@@ -27,7 +27,7 @@
     "deepgramName": "Deepgram（Nova-3とFlux）",
     "deepgramDetail": "最初の{{max}}個を使用します。",
     "deepgramDetailCount": "最初の{{max}}個を使用します。全{{total}}個のうち{{n}}個です。",
-    "deepgramNoList": "使用中のDeepgramのモデルには、キーワードがありません。「STTプロバイダー」で、Nova-3またはFluxを選択してください。",
+    "deepgramNoList": "使用中のDeepgramのモデルには、キーワードがありません。「文字起こし」で、Nova-3またはFluxを選択してください。",
     "groqName": "Groq WhisperとOpenAI互換のWhisper",
     "groqDetail": "プロンプトとして、約{{tokens}}トークンを送信します。追加のプロンプトのテキストが先で、その後に一覧が続きます。",
     "groqDetailCount": "プロンプトとして、約{{tokens}}トークン（{{total}}語のうち{{n}}語）を送信します。追加のプロンプトのテキストが先で、その後に一覧が続きます。",
@@ -78,7 +78,9 @@
     "exportHelp": "この一覧を、語の列を持つCSVファイルとして保存します。Excelで正しく開けます。",
     "removeAll": "すべて外す",
     "removeAllHelp": "確認後に、この一覧を空にします。後でもう一度CSVをインポートできます。",
-    "chooseFile": "インポートするCSVファイルを選択"
+    "chooseFile": "インポートするCSVファイルを選択",
+    "filesLabel": "ファイルのリスト",
+    "filesHelp": "ファイルから多くの言葉を一度に追加したり、リストのコピーを保存したりします。"
   },
   "preview": {
     "label": "インポートのプレビュー",
@@ -138,5 +140,8 @@
     "whisperLocal": "このPC上のWhisper",
     "zipformerLocal": "このPC上のZipformer",
     "nemotronLocal": "このPC上のNemotron"
+  },
+  "advanced": {
+    "description": "プロジェクトごとのリスト、ファイルでの読み込み・保存、各サービスでの使われ方。"
   }
 }

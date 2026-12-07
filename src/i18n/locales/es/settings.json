@@ -80,12 +80,6 @@
       "title": "Otros atajos",
       "description": "Estas teclas se establecen en otro lugar o son fijas, así que se muestran como referencia.",
       "fixedHelp": "Una tecla fija que no se puede cambiar aquí.",
-      "assistAnyApp": "Ayudar desde cualquier aplicación (se cambia en General)",
-      "assistAnyAppHelp": "Pide una respuesta sin cambiar a ARK Shoulder. Se cambia en General, en Ocultar al compartir pantalla.",
-      "capture": "Capturar la pantalla en Preguntar (se cambia en General)",
-      "captureHelp": "Adjunta al cuadro Preguntar la pantalla en la que está el ratón. Se cambia en General.",
-      "stealth": "Ocultar al compartir pantalla (se cambia en General)",
-      "stealthHelp": "Muestra u oculta ARK Shoulder en las pantallas compartidas y las grabaciones, desde cualquier aplicación. Se cambia en General.",
       "startEnd": "Iniciar o finalizar reunión (cualquier aplicación)",
       "startEndHelp": "Inicia una reunión o finaliza la que está en curso, desde cualquier aplicación. Si lo desactivas, otras aplicaciones recuperan {{keys}}.",
       "switchView": "Cambiar entre superposición y panel (cualquier aplicación)",
@@ -99,7 +93,14 @@
       "muteHelp": "Silencia o activa tu micrófono para ARK Shoulder. Las demás personas de la llamada no se ven afectadas.",
       "notesHelp": "Pide que las notas en vivo se actualicen ahora en lugar de esperar.",
       "closePanelsHelp": "Cierra cualquier panel abierto y vuelve a la transcripción.",
-      "settingsHelp": "Abre esta pantalla de Configuración desde cualquier punto de ARK Shoulder. Si lo desactivas, otras aplicaciones recuperan {{keys}}."
+      "settingsHelp": "Abre esta pantalla de Configuración desde cualquier punto de ARK Shoulder. Si lo desactivas, otras aplicaciones recuperan {{keys}}.",
+      "on": "Activo",
+      "off": "Apagado"
+    },
+    "change": "Cambiar",
+    "anyApp": {
+      "title": "Teclas que funcionan en cualquier app",
+      "description": "Funcionan aunque haya otra app delante. Pulsa Cambiar y luego la nueva combinación."
     }
   },
   "retention": {
@@ -357,7 +358,6 @@
         }
       }
     },
-    "moved": "La ventana de contexto, la detección de preguntas, la respuesta automática y las instrucciones de IA se han movido a la pestaña Acciones de IA.",
     "window": {
       "title": "Ventanas"
     },
@@ -382,7 +382,8 @@
       "default": "Directorio de datos predeterminado",
       "change": "Cambiar",
       "pickerTitle": "Seleccionar directorio de datos"
-    }
+    },
+    "advancedDescription": "Red (proxy) y carpeta de datos."
   },
   "about": {
     "tagline": "Asistente de reuniones con IA y copiloto de entrevistas en tiempo real",
@@ -436,7 +437,8 @@
         "label": "Actualizaciones automáticas",
         "description": "Descargar en segundo plano e instalar al cerrar",
         "help": "Descarga las versiones nuevas sin hacer ruido y las instala cuando cierras ARK Shoulder, nunca en mitad de una reunión. Desactívalo para actualizar solo cuando tú elijas."
-      }
+      },
+      "notCheckedTitle": "Actualizaciones aún no comprobadas"
     },
     "diagnostics": {
       "title": "Diagnóstico",
@@ -448,9 +450,6 @@
         "help": "Abre en el Explorador la carpeta que contiene los archivos de registro de ARK Shoulder."
       },
       "copy": {
-        "label": "Registro reciente",
-        "action": "Copiar el registro reciente",
-        "done": "Copiado",
         "help": "Copia al portapapeles las últimas 400 líneas del registro, listas para pegar en un informe de error. Las claves de API ya se han quitado."
       },
       "verbose": {
@@ -481,13 +480,27 @@
     "licenses": {
       "label": "Licencias de código abierto",
       "help": "Abre la lista de proyectos de código abierto que usa ARK Shoulder y sus licencias."
+    },
+    "version": "Versión {{version}}",
+    "help": {
+      "title": "¿Necesitas ayuda?",
+      "description": "Si algo no funciona, avisa a quien te ayuda.",
+      "report": {
+        "label": "Informar de un problema",
+        "description": "Copia la información útil, lista para pegar en tu mensaje a quien te ayuda. Las claves de acceso se quitan.",
+        "action": "Copiar la información",
+        "done": "Copiada"
+      }
+    },
+    "technical": {
+      "title": "Detalles técnicos",
+      "description": "Componentes, registro de problemas y licencias."
     }
   },
   "scenarios": {
     "cancel": "Cancelar",
     "save": "Guardar",
     "modified": "Modificado",
-    "customBadge": "Personalizado",
     "customSuffix": "{{name}} (personalizado)",
     "builtin": {
       "team_meeting": {
@@ -529,7 +542,8 @@
     },
     "delete": {
       "aria": "Eliminar este escenario personalizado",
-      "help": "Elimina este escenario personalizado. Los escenarios integrados no se pueden eliminar."
+      "help": "Elimina este escenario personalizado. Los escenarios integrados no se pueden eliminar.",
+      "label": "Eliminar"
     },
     "resetAll": {
       "label": "Restablecer todo",
@@ -551,10 +565,6 @@
       "resetAria": "Restablecer {{prompt}} a su valor predeterminado",
       "editHelp": "Abre este prompt para editarlo. Los cambios se aplican a la próxima respuesta.",
       "editAria": "Editar {{prompt}}",
-      "showHelp": "Muestra el texto actual de este prompt.",
-      "hideHelp": "Oculta el texto de este prompt.",
-      "showAria": "Mostrar {{prompt}}",
-      "hideAria": "Ocultar {{prompt}}",
       "system_prompt": {
         "label": "Prompt del sistema",
         "description": "Instrucciones sobre el papel y el comportamiento de la IA durante la reunión",
@@ -569,7 +579,10 @@
         "label": "Detección de preguntas",
         "description": "Reglas para detectar y priorizar las preguntas de la transcripción",
         "help": "Reglas que sigue la IA para detectar preguntas en la conversación y decidir cuáles importan."
-      }
+      },
+      "advancedDescription": "El texto que le dice a la IA cómo ayudarte en \"{{name}}\".",
+      "edit": "Editar",
+      "reset": "Restablecer"
     }
   },
   "noise": {
@@ -580,7 +593,6 @@
       "name": "Predeterminado",
       "description": "Sin filtrado de ruido, se usan los valores predeterminados del proveedor"
     },
-    "summary": "{{name}}: sensibilidad de voz {{vad}} %, puerta de ruido {{gate}} dB",
     "presets": {
       "quiet_office": {
         "name": "Oficina tranquila",
@@ -598,7 +610,8 @@
         "name": "Cafetería / espacio abierto",
         "description": "Ruido variable, sensibilidad equilibrada, música y conversaciones cerca"
       }
-    }
+    },
+    "title": "Ruido a tu alrededor"
   },
   "liveNotes": {
     "notesTitle": "Notas en vivo",
@@ -621,7 +634,8 @@
       "automatic": "Automáticas",
       "manual": "Manuales",
       "description": "Las actualizaciones manuales se hacen al pulsar Actualizar ahora o N en la ventana de la reunión.",
-      "help": "Automáticas mantiene las notas al día mientras avanza la reunión. Manuales solo actualiza cuando lo pides, lo que usa menos la IA."
+      "help": "Automáticas mantiene las notas al día mientras avanza la reunión. Manuales solo actualiza cuando lo pides, lo que usa menos la IA.",
+      "automaticDescription": "Se actualizan solas mientras se habla."
     },
     "detail": {
       "label": "Detalle",
@@ -663,87 +677,125 @@
       "notesDescription": "Al llegar al límite, las notas se pausan y preguntan si deben seguir.",
       "briefDescription": "Al llegar al límite, el briefing se pausa y pregunta si debe seguir.",
       "help": "El máximo de texto de IA que puede usar una reunión para las notas. Mantiene el coste predecible.",
-      "briefHelp": "El máximo de texto de IA que puede usar una reunión para el briefing. Mantiene el coste predecible."
+      "briefHelp": "El máximo de texto de IA que puede usar una reunión para el briefing. Mantiene el coste predecible.",
+      "levels": {
+        "veryLow": "Muy bajo",
+        "low": "Bajo",
+        "medium": "Medio (recomendado)",
+        "high": "Alto",
+        "veryHigh": "Muy alto"
+      },
+      "custom": "Personalizado"
     },
     "colors": {
       "label": "Colorear personas y lugares",
       "description": "Las fechas y los números se muestran en negrita de todos modos.",
       "help": "Resalta con color los nombres de personas y lugares para que sean fáciles de ver en las notas."
-    }
+    },
+    "advancedDescription": "Qué IA escribe las notas y el recordatorio, el límite de gasto y los colores."
   },
   "nav": {
     "title": "Configuración",
     "navLabel": "Navegación de la configuración",
-    "back": "Atrás",
-    "backAria": "Volver al lanzador",
+    "back": "Cerrar los ajustes",
+    "backAria": "Cerrar los ajustes y volver",
     "backHelp": "Sal de Configuración y vuelve a donde estabas.",
-    "wizard": "Ejecutar el asistente de configuración",
-    "wizardAria": "Ejecutar el asistente de configuración",
+    "wizard": "Configuración guiada",
+    "wizardAria": "Abrir la configuración guiada",
     "wizardHelp": "Abre de nuevo el asistente de primera ejecución para elegir tu micrófono, la voz y la IA. Tu configuración actual se mantiene hasta que la cambies.",
     "closeAria": "Cerrar la configuración",
     "closeHelp": "Cerrar Configuración (Esc).",
     "groups": {
-      "meeting": "Reunión",
-      "providers": "Proveedores",
-      "intelligence": "Inteligencia",
-      "system": "Sistema"
+      "meeting": "Tu reunión",
+      "live": "Ayuda en directo",
+      "services": "Servicios conectados",
+      "program": "Programa"
     },
     "tabs": {
-      "meeting_audio": "Audio y dispositivos",
-      "vocabulary": "Vocabulario",
+      "meeting_audio": "Audio",
+      "vocabulary": "Palabras que reconocer",
       "calendar": "Calendario",
-      "speakers": "Hablantes y personas",
-      "llm": "Proveedores de LLM",
-      "stt": "Proveedores de STT",
+      "llm": "Inteligencia artificial",
+      "stt": "Transcripción",
       "translation": "Traducción",
-      "ai_actions": "Acciones de IA",
-      "context_strategy": "Estrategia de contexto",
+      "ai_actions": "Sugerencias",
       "personal_sources": "Fuentes personales",
-      "live_notes": "Notas en vivo y briefing",
+      "live_notes": "Notas automáticas",
       "other_apps": "Conectar aplicaciones de IA",
-      "scenarios": "Escenarios de IA",
-      "noise_presets": "Ajustes de ruido",
-      "confidence": "Confianza",
-      "hotkeys": "Atajos",
+      "scenarios": "Tipo de reunión",
+      "hotkeys": "Atajos de teclado",
       "general": "General",
-      "about": "Acerca de"
+      "about": "Información y ayuda"
     },
     "intros": {
-      "meeting_audio": "Elige qué escucha ARK Shoulder en cada lado de una llamada.",
-      "vocabulary": "Enseña a ARK Shoulder los nombres y términos que usan tus reuniones.",
-      "calendar": "Muestra tus próximas reuniones agregando un enlace de calendario.",
-      "speakers": "Distingue las voces y gestiona a las personas que ARK Shoulder recuerda.",
-      "llm": "Elige la IA que responde preguntas y escribe resúmenes.",
-      "stt": "Elige los motores de reconocimiento de voz que convierten el audio en palabras.",
-      "translation": "Traduce la transcripción mientras la gente habla.",
-      "ai_actions": "Establece cómo escribe sus respuestas la IA y qué acciones ofrece.",
-      "context_strategy": "Decide cómo llegan tus documentos a la IA.",
+      "meeting_audio": "Elige qué escucha ARK Shoulder: tu voz y la de los demás.",
+      "vocabulary": "Nombres y términos que ARK Shoulder debe reconocer y escribir bien.",
+      "calendar": "Ve tu próxima reunión en la pantalla de inicio.",
+      "llm": "El servicio de IA que responde preguntas y escribe resúmenes.",
+      "stt": "Cómo la voz se convierte en texto escrito.",
+      "translation": "Traduce lo que se dice mientras la gente habla.",
+      "ai_actions": "Cómo escribe la IA las respuestas que te sugiere durante la reunión.",
       "personal_sources": "Deja que la IA lea tus carpetas de notas y herramientas conectadas.",
-      "live_notes": "Notas y un briefing que se actualizan mientras hablas.",
+      "live_notes": "Notas que la IA escribe por ti mientras avanza la reunión.",
       "other_apps": "Deja que Claude, Cursor, Codex y otros lean tus reuniones.",
-      "scenarios": "Elige el tipo de reunión y edita sus instrucciones.",
-      "noise_presets": "Adapta ARK Shoulder a la sala en la que estás.",
-      "confidence": "Marca las palabras de las que la transcripción no está segura.",
-      "hotkeys": "Teclas que ejecutan acciones de IA durante una reunión.",
-      "general": "Apariencia, privacidad, almacenamiento y comportamiento cotidiano.",
-      "about": "Versión, actualizaciones y ayuda."
+      "scenarios": "Dile a la IA qué tipo de reunión es para que te ayude como corresponde.",
+      "hotkeys": "Teclas para hacer las cosas rápido, sin el ratón.",
+      "general": "Idioma, aspecto, privacidad y dónde se guardan las reuniones.",
+      "about": "Versión, actualizaciones y qué hacer si algo no funciona."
     }
   },
   "confidence": {
-    "title": "Resaltado de confianza",
+    "title": "Palabras dudosas",
     "enabled": {
-      "label": "Resaltar baja confianza",
-      "description": "Pone un subrayado punteado bajo el texto que puede ser incorrecto",
+      "label": "Marcar las palabras dudosas",
+      "description": "Las palabras que podrían estar mal se subrayan con puntos en la transcripción, para que sepas dónde revisar.",
       "help": "Subraya las palabras de las que el motor de voz no estaba seguro, para que sepas dónde volver a comprobar. Solo cambia el aspecto de la transcripción."
     },
     "threshold": {
-      "label": "Umbral de confianza",
+      "label": "Umbral exacto",
       "description": "Las palabras por debajo de esta puntuación reciben un subrayado punteado",
       "help": "Cuán seguro debe estar el motor para que una palabra quede sin marcar. Un valor más alto subraya más palabras; uno más bajo, solo las dudosas.",
       "disabledReason": "Activa el resaltado para cambiar esto.",
       "never": "0 % (nunca)",
       "half": "50 %",
       "always": "100 % (siempre)"
+    },
+    "advancedTitle": "Palabras dudosas: avanzado",
+    "level": {
+      "label": "Cuántas marcar",
+      "help": "Pocas marca solo las palabras con más probabilidad de estar mal. Muchas marca más palabras, también alguna correcta.",
+      "few": "Pocas",
+      "normal": "Normal",
+      "many": "Muchas"
     }
+  },
+  "advanced": {
+    "title": "Avanzado",
+    "show": "Detalles para expertos. No hacen falta para el uso diario.",
+    "hide": "Haz clic aquí para cerrar los detalles para expertos.",
+    "switch": {
+      "label": "Mostrar los ajustes avanzados",
+      "description": "Abre la parte Avanzado de cada página. Si está apagado, cada página muestra solo lo esencial.",
+      "help": "Para quien quiere ajustar los detalles (motores, límites, red). Igualmente puedes abrir Avanzado en una sola página con un clic."
+    }
+  },
+  "documents": {
+    "title": "Documentos (avanzado)",
+    "description": "Cómo llegan tus documentos a la IA: en tu PC o en línea."
+  },
+  "keys": {
+    "Space": "Espacio",
+    "Shift": "Mayús",
+    "Enter": "Intro",
+    "Delete": "Supr",
+    "Escape": "Esc",
+    "Up": "Flecha arriba",
+    "Down": "Flecha abajo",
+    "Left": "Flecha izquierda",
+    "Right": "Flecha derecha",
+    "ArrowUp": "Flecha arriba",
+    "ArrowDown": "Flecha abajo",
+    "ArrowLeft": "Flecha izquierda",
+    "ArrowRight": "Flecha derecha"
   }
 }

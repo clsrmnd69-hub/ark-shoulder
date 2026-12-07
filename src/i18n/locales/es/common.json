@@ -92,5 +92,21 @@
       "mac": "del Llavero de macOS",
       "linux": "del llavero del sistema (Secret Service)"
     }
+  },
+  "statusBar": {
+    "aiOnline": "IA en línea: {{name}}",
+    "aiLocal": "IA en este PC",
+    "listenYou": "Te escucho",
+    "listenThem": "Escucho a los demás",
+    "listenRoom": "Escucho la sala",
+    "onPc": "en el PC",
+    "online": "en línea ({{name}})",
+    "notSet": "sin elegir",
+    "stateReady": "Listo. El punto se enciende en rojo durante una reunión.",
+    "stateActive": "Escuchando ahora.",
+    "stateQuiet": "Encendido, esperando una voz.",
+    "stateMuted": "Silenciado.",
+    "stateAiReady": "Lista para responder. El punto se enciende en rojo mientras responde.",
+    "stateAnswering": "Respondiendo ahora."
   }
 }

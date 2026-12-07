@@ -1,13 +1,14 @@
-import { Mic, Keyboard, Rocket, ArrowRight, FileText, CheckCircle, Volume2 } from "lucide-react";
+import { useState } from "react";
+import { Mic, Keyboard, Home, ArrowRight, FileText, CheckCircle, Volume2, ChevronDown, ShieldAlert } from "lucide-react";
 import { useConfigStore } from "../../stores/configStore";
-import { RESERVED_SHORTCUTS, formatShortcut } from "../../lib/shortcutLabel";
+import { formatShortcut } from "../../lib/shortcutLabel";
 import { STT_LABELS } from "../ServiceStatusBar";
 import { useSttSetupIssues } from "../../hooks/useSttSetupIssues";
 import { MODEL_ENGINES } from "../../lib/sttSetup";
 import { FRESH_INSTALL_ENGINE } from "../../lib/freshInstall";
 import { isBusy, selectDownload, useLocalDownloadStore } from "../../stores/localDownloadStore";
 import { useT } from "../../i18n";
-import { Button, HelpTip } from "../../ui";
+import { Button, HelpTip, Tooltip } from "../../ui";
 import type { STTProviderType } from "../../lib/types";
 
 interface ReadyStepProps {
@@ -18,21 +19,30 @@ interface ReadyStepProps {
   onFixSetup?: () => void;
 }
 
+/** Key names said in the reader's language ("Space" is a word on the key, not a symbol). */
+function useKeyLabel(t: ReturnType<typeof useT>) {
+  const space = t("ready.keys.space");
+  return (keys: string) => keys.replace(/\bSpace\b/g, space);
+}
+
 function useShortcuts(t: ReturnType<typeof useT>) {
   const hotkeys = useConfigStore((s) => s.hotkeys);
   const assistShortcut = useConfigStore((s) => s.assistShortcut);
+  const label = useKeyLabel(t);
   const during = t("ready.shortcutList.during");
   const everywhere = t("ready.shortcutList.global");
   return [
-    { id: "assist", keys: hotkeys.mode_assist, action: t("ready.shortcutList.assist"), context: during },
-    { id: "assistAnywhere", keys: formatShortcut(assistShortcut), action: t("ready.shortcutList.assistAnywhere"), context: during },
-    { id: "startEnd", keys: formatShortcut("CmdOrCtrl+M"), action: t("ready.shortcutList.startEnd"), context: everywhere },
-    { id: "switchView", keys: formatShortcut("CmdOrCtrl+B"), action: RESERVED_SHORTCUTS["CmdOrCtrl+B"], context: everywhere },
-    { id: "say", keys: hotkeys.mode_say, action: t("ready.shortcutList.say"), context: during },
-    { id: "shorten", keys: hotkeys.mode_shorten, action: t("ready.shortcutList.shorten"), context: during },
-    { id: "followUp", keys: hotkeys.mode_followup, action: t("ready.shortcutList.followUp"), context: during },
-    { id: "recap", keys: hotkeys.mode_recap, action: t("ready.shortcutList.recap"), context: during },
-    { id: "ask", keys: hotkeys.mode_ask, action: t("ready.shortcutList.ask"), context: during },
+    // The two to remember first: shown at once.
+    { id: "startEnd", keys: formatShortcut("CmdOrCtrl+M"), action: t("ready.shortcutList.startEnd"), context: everywhere, main: true },
+    { id: "assist", keys: label(hotkeys.mode_assist), action: t("ready.shortcutList.assist"), context: during, main: true },
+    // The rest: behind "Show all the shortcuts".
+    { id: "assistAnywhere", keys: label(formatShortcut(assistShortcut)), action: t("ready.shortcutList.assistAnywhere"), context: during },
+    { id: "switchView", keys: formatShortcut("CmdOrCtrl+B"), action: t("ready.shortcutList.switchView"), context: everywhere },
+    { id: "say", keys: label(hotkeys.mode_say), action: t("ready.shortcutList.say"), context: during },
+    { id: "shorten", keys: label(hotkeys.mode_shorten), action: t("ready.shortcutList.shorten"), context: during },
+    { id: "followUp", keys: label(hotkeys.mode_followup), action: t("ready.shortcutList.followUp"), context: during },
+    { id: "recap", keys: label(hotkeys.mode_recap), action: t("ready.shortcutList.recap"), context: during },
+    { id: "ask", keys: label(hotkeys.mode_ask), action: t("ready.shortcutList.ask"), context: during },
     { id: "settings", keys: formatShortcut("CmdOrCtrl+,"), action: t("ready.shortcutList.settings"), context: everywhere },
   ];
 }
@@ -40,6 +50,7 @@ function useShortcuts(t: ReturnType<typeof useT>) {
 export function ReadyStep({ onStartMeeting, onGoToLauncher, onOpenContext, onFixSetup }: ReadyStepProps) {
   const t = useT("wizard");
   const SHORTCUTS = useShortcuts(t);
+  const [allShortcuts, setAllShortcuts] = useState(false);
   const meetingAudioConfig = useConfigStore((s) => s.meetingAudioConfig);
   const issues = useSttSetupIssues();
   const byKey = useLocalDownloadStore((s) => s.byKey);
@@ -55,39 +66,47 @@ export function ReadyStep({ onStartMeeting, onGoToLauncher, onOpenContext, onFix
     .map((p) => selectDownload(byKey, FRESH_INSTALL_ENGINE, p?.local_model_id ?? ""))
     .find(isBusy);
 
+  // "Transcribed on this PC" (the engine's name is a detail for Settings); an online engine is named, since the audio goes there.
   const sideLabel = (provider: STTProviderType) => {
+    if (MODEL_ENGINES.includes(provider)) return t("ready.onThisPc");
     const name = provider === "web_speech" ? "Web Speech API" : STT_LABELS[provider] || provider.replaceAll("_", " ");
-    return t(MODEL_ENGINES.includes(provider) ? "ready.onThisPc" : "ready.online", { name });
+    return t("ready.online", { name });
   };
   const needsSetup = (
-    <span className="rounded-md border border-warning/30 bg-warning/10 px-1.5 py-0.5 text-meta font-semibold text-warning">{t("ready.needsSetup")}</span>
+    <span className="rounded-md border border-warning/30 bg-warning/10 px-1.5 py-0.5 text-xs font-semibold text-warning">{t("ready.needsSetup")}</span>
   );
+  const shown = allShortcuts ? SHORTCUTS : SHORTCUTS.filter((s) => s.main);
 
   return (
     <div className="flex flex-col items-center">
       {/* Success header */}
-      <div className="mb-8 text-center">
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-success/10">
-          <CheckCircle className="h-8 w-8 text-success" aria-hidden="true" />
-        </div>
+      <div className="mb-6 text-center">
+        <CheckCircle className="mx-auto mb-4 h-10 w-10 text-success" aria-hidden="true" />
         <h2 className="text-2xl font-semibold text-foreground">{t("ready.title")}</h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("ready.subtitle")}</p>
-        <p className="mt-2 text-xs text-muted-foreground">{t("ready.consent")}</p>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">{t("ready.subtitle")}</p>
       </div>
 
-      <div className="w-full max-w-lg space-y-6">
+      <div className="w-full max-w-lg space-y-5">
+        {/* The law: say it where it is seen, not in small grey print. */}
+        <div role="note" className="flex items-start gap-3 rounded-xl border border-[hsl(var(--control-edge))] bg-secondary/30 px-4 py-3">
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+          <p className="text-sm leading-relaxed text-foreground">
+            <span className="font-semibold">{t("ready.consentTitle")}</span> {t("ready.consent")}
+          </p>
+        </div>
+
         {/* Configured Parties Summary */}
         {meetingAudioConfig && (
-          <div className="space-y-2.5 rounded-xl border border-border/40 bg-secondary/20 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("ready.audioHeading")}</p>
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <Mic className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+          <div className="space-y-2.5 rounded-xl border border-border bg-secondary/20 p-4">
+            <p className="text-sm font-semibold text-foreground">{t("ready.audioHeading")}</p>
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <Mic className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
               <span className="font-medium text-foreground">{t("ready.you")}</span>
               <span className="text-muted-foreground">{sideLabel(meetingAudioConfig.you.stt_provider)}</span>
               {issues.you && needsSetup}
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <Volume2 className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <Volume2 className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
               <span className="font-medium text-foreground">{t("ready.them")}</span>
               <span className="text-muted-foreground">{sideLabel(meetingAudioConfig.them.stt_provider)}</span>
               {issues.them && needsSetup}
@@ -95,32 +114,44 @@ export function ReadyStep({ onStartMeeting, onGoToLauncher, onOpenContext, onFix
           </div>
         )}
 
-        {/* Keyboard Shortcuts Reference */}
-        <div className="overflow-hidden rounded-xl border border-border/40 bg-secondary/20">
-          <div className="flex items-center gap-2.5 border-b border-border/20 px-5 py-3">
+        {/* Keyboard shortcuts: the two to remember, the others one click away */}
+        <div className="overflow-hidden rounded-xl border border-border bg-secondary/20">
+          <div className="flex items-center gap-2.5 border-b border-border px-5 py-3">
             <Keyboard className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-            <p className="text-sm font-semibold text-foreground">{t("ready.shortcuts")}</p>
+            <p className="text-sm font-semibold text-foreground">{t(allShortcuts ? "ready.shortcuts" : "ready.shortcutsMain")}</p>
           </div>
-          <div className="max-h-52 overflow-y-auto p-1.5">
+          <div id="wizard-shortcuts" className="p-1.5">
             <table className="w-full">
               <tbody>
-                {SHORTCUTS.map((s) => (
-                  <tr key={s.id} className="group border-b border-border/20 last:border-0">
-                    <td className="px-3 py-1.5">
-                      <kbd className="inline-flex items-center rounded border border-border/50 bg-background px-1.5 py-0.5 font-mono text-xs text-foreground">{s.keys}</kbd>
+                {shown.map((s) => (
+                  <tr key={s.id} className="border-b border-border last:border-0">
+                    <td className="whitespace-nowrap px-3 py-2 align-top">
+                      <kbd className="inline-flex items-center rounded border border-[hsl(var(--control-edge))] bg-background px-1.5 py-0.5 font-mono text-sm text-foreground">{s.keys}</kbd>
                     </td>
-                    <td className="px-2 py-1.5 text-xs text-foreground">{s.action}</td>
-                    <td className="px-3 py-1.5 text-right text-meta text-muted-foreground/60">{s.context}</td>
+                    <td className="px-2 py-2 text-sm text-foreground">{s.action}</td>
+                    <td className="px-3 py-2 text-right text-xs text-muted-foreground">{s.context}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <Tooltip content={t("ready.showAllHelp")}>
+          <button
+            type="button"
+            onClick={() => setAllShortcuts((v) => !v)}
+            aria-expanded={allShortcuts}
+            aria-controls="wizard-shortcuts"
+            className="ui-focus flex w-full items-center justify-center gap-1.5 border-t border-border px-4 py-2.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground"
+          >
+            {allShortcuts ? t("ready.showFewer") : t("ready.showAll", { n: SHORTCUTS.length })}
+            <ChevronDown className={`h-4 w-4 transition-transform ${allShortcuts ? "rotate-180" : ""}`} aria-hidden="true" />
+          </button>
+          </Tooltip>
         </div>
 
         {/* Why Start is off */}
         {blocked && (
-          <div id="wizard-start-blocked" role="status" className="rounded-xl border border-warning/30 bg-warning/5 px-4 py-3 text-xs leading-relaxed text-foreground">
+          <div id="wizard-start-blocked" role="status" className="rounded-xl border border-warning/30 bg-warning/5 px-4 py-3 text-sm leading-relaxed text-foreground">
             <p>{running ? t("ready.blocked.downloading", { percent: Math.round(running.percent) }) : t(`ready.blocked.${reason}`, { sides })}</p>
             {onFixSetup && (
               <span data-help-row="" className="mt-2 inline-flex items-center">
@@ -133,46 +164,44 @@ export function ReadyStep({ onStartMeeting, onGoToLauncher, onOpenContext, onFix
           </div>
         )}
 
-        {/* Action Buttons */}
-        <div className="space-y-3">
-          {/* Primary: Start Meeting. Off (and says why) while a side cannot run. */}
-          <div data-help-row="" className="flex items-center gap-1">
+        {/* The two ways out: start a meeting now (the one red action), or go to the main screen. */}
+        <div className="flex flex-col gap-3">
+          {/* The bubble sits on a wrapper: the button keeps its own description (why Start is off), and a disabled button still shows the help. */}
+          <Tooltip content={blocked ? t("ready.startBlockedHelp") : t("ready.startHelp")}>
+            <span className="block">
             <button
               type="button"
               onClick={onStartMeeting}
               disabled={blocked}
               aria-describedby={blocked ? "wizard-start-blocked" : undefined}
-              className="ui-focus group flex w-full items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-4 text-base font-semibold text-primary-foreground shadow-md shadow-primary/10 outline-none transition-all duration-200 hover:shadow-lg hover:shadow-primary/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+              className="ui-focus group flex w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-5 py-3.5 text-base font-semibold text-primary-foreground shadow-md shadow-primary/20 outline-none transition-all duration-200 hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
             >
               <Mic className="h-5 w-5" aria-hidden="true" />
               {t("ready.start")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </button>
-            <HelpTip label={t("ready.start")} body={blocked ? t("ready.startBlockedHelp") : t("ready.startHelp")} />
-          </div>
-
-          {/* Secondary: Go to Launcher */}
-          <div data-help-row="" className="flex items-center gap-1">
+            </span>
+          </Tooltip>
+          <Tooltip content={t("ready.launcherHelp")}>
             <button
               type="button"
               onClick={onGoToLauncher}
-              className="ui-focus flex w-full items-center justify-center gap-2.5 rounded-2xl border border-border/40 bg-secondary/20 px-6 py-3.5 text-sm font-semibold text-foreground outline-none transition-all duration-200 hover:bg-secondary/40"
+              className="ui-focus flex w-full items-center justify-center gap-2.5 rounded-xl border border-[hsl(var(--control-edge))] bg-transparent px-5 py-3.5 text-base font-semibold text-foreground outline-none transition-colors hover:bg-accent"
             >
-              <Rocket className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              <Home className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
               {t("ready.launcher")}
             </button>
-            <HelpTip label={t("ready.launcher")} body={t("ready.launcherHelp")} />
-          </div>
+          </Tooltip>
         </div>
 
-        {/* Upload Resume Link */}
+        {/* Add documents (a resume, notes) for answers that fit: a text link, the quietest action */}
         <div data-help-row="" className="flex items-center justify-center gap-1 text-center">
           <button
             type="button"
             onClick={onOpenContext}
-            className="ui-focus inline-flex items-center gap-1.5 rounded text-xs text-muted-foreground outline-none transition-colors hover:text-primary"
+            className="ui-focus inline-flex items-center gap-1.5 rounded text-sm text-muted-foreground underline-offset-2 outline-none transition-colors hover:text-foreground hover:underline"
           >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            <FileText className="h-4 w-4" aria-hidden="true" />
             {t("ready.resume")}
           </button>
           <HelpTip label={t("ready.resume")} body={t("ready.resumeHelp")} />

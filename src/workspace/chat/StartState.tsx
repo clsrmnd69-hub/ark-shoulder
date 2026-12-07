@@ -3,7 +3,6 @@ import { listMemory, listWorkspaceMeetings } from "../../lib/ipc";
 import type { MeetingSummary, MemoryItem, WorkspaceSummary } from "../../lib/types";
 import { VoiceprintMark } from "../../voiceprint";
 import i18n, { useT } from "../../i18n";
-import { workspaceDisplayName } from "../../lib/displayNames";
 import { COLUMN } from "./column";
 
 const clip = (s: string, n = 48) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
@@ -63,7 +62,8 @@ export function StartHeading({ workspace }: { workspace: WorkspaceSummary | null
   return (
     <div className={`${COLUMN} flex items-center gap-2.5 px-0 pb-4`}>
       {workspace && <VoiceprintMark id={workspace.id} hue={workspace.color} size={18} />}
-      <h2 className="ui-section text-muted-foreground">{workspace ? workspaceDisplayName(workspace, t) : t("start.workspaceFallback")}</h2>
+      {/* What to do here, in words: the workspace's name is already the page title. */}
+      <h2 className="ui-section text-foreground">{t("start.heading")}</h2>
     </div>
   );
 }

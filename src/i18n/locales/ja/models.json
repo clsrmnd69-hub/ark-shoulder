@@ -2,9 +2,9 @@
   "stt": {
     "speakers": {
       "label": "リモートの話者を区別",
-      "description": "すべてのエンジンに共通の1つの設定で、「話者と人物」ページにあります。",
-      "help": "相手側の各参加者を「話者1」「話者2」のように区別して表示します。すべてのエンジンに共通で、「話者と人物」ページで1回だけ設定します。",
-      "open": "「話者と人物」を開く"
+      "description": "すべてのエンジンに共通の1つの設定で、「音声」ページにあります。",
+      "help": "相手側の各参加者を「話者1」「話者2」のように区別して表示します。すべてのエンジンに共通で、「音声」ページで1回だけ設定します。",
+      "open": "「音声」を開く"
     },
     "groqPrompt": {
       "label": "追加のプロンプト（省略可）",
@@ -74,7 +74,8 @@
     },
     "pickFolderTitle": "ONNXモデルのフォルダーを選択",
     "pickFileTitle": "whisper.cppのモデルファイルを選択",
-    "whisperFileFilter": "whisper.cppモデル（ggml .bin）"
+    "whisperFileFilter": "whisper.cppモデル（ggml .bin）",
+    "downloadSize": "ダウンロード（{{size}}）"
   },
   "toolbar": {
     "group": "モデルの並べ替えと絞り込み",
@@ -185,7 +186,7 @@
       "notInstalled": "{{product}}がこのPCにインストールされていません",
       "outdated": "{{line}}。{{note}}",
       "signIn": "未ログインです。設定からログインしてください",
-      "pickModel": "設定の「LLMプロバイダー」で、各レベルのモデルを選択してください",
+      "pickModel": "設定の「AI」で、各レベルのモデルを選択してください",
       "npmOnly": "Claude Codeのnpm版が見つかりました。ARK Shoulderにはネイティブ版のインストーラーが必要です。"
     },
     "login": {

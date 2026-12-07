@@ -1,22 +1,19 @@
 {
   "setup": {
-    "title": "Da configurare.",
-    "body": "Scarica il modello o scegli un fornitore. La riunione non parte finché entrambe le parti non sono pronte.",
-    "item": "{{side}} ({{provider}}): {{issue}}",
     "side": {
       "you": "Tu",
       "them": "Altri",
       "room": "Stanza"
     },
     "reason": {
-      "model": "Modello non scaricato",
-      "microphone_only": "Ascolta solo un microfono",
+      "model": "Il modello è ancora da scaricare",
+      "microphone_only": "Questo motore ascolta solo un microfono",
       "shared_microphone": "Le due parti non possono usare lo stesso motore del microfono"
     }
   },
   "provider": {
-    "title": "Motore di trascrizione",
-    "description": "Il motore che ascolta te. L'altra parte sceglie il suo motore in Audio e dispositivi.",
+    "title": "Altri motori di trascrizione",
+    "description": "Il motore che scegli qui ascolta la tua voce. Per gli altri si sceglie in Audio, sezione Avanzate.",
     "groups": {
       "device": {
         "label": "Su questo computer",
@@ -24,28 +21,28 @@
         "help": "Questi motori funzionano su questo PC, quindi l'audio non esce mai dal computer. Scarichi il modello una volta, poi funzionano anche senza internet."
       },
       "builtin": {
-        "label": "Già incluso",
-        "note": "Gratis · Senza chiave · L'audio va online",
+        "label": "Incluso in Windows",
+        "note": "Gratis · La tua voce va online a Microsoft",
         "help": "Sono già nel sistema e non serve una chiave, ma mandano online l'audio del tuo microfono. Non sentono mai l'altra parte."
       },
       "cloud": {
-        "label": "Cloud",
-        "note": "Serve una chiave API",
-        "help": "Mandano il tuo audio all'azienda che li gestisce e serve una chiave API. Di solito sono i più precisi e li paghi a quell'azienda."
+        "label": "Servizi online",
+        "note": "Serve un account e una chiave di accesso",
+        "help": "Mandano il tuo audio all'azienda che li gestisce e serve una chiave di accesso. Di solito sono i più precisi e li paghi a quell'azienda."
       }
     },
     "badge": {
       "ready": "Pronto",
-      "noKey": "Senza chiave",
-      "noModel": "Senza modello",
-      "notTested": "Non provato"
+      "noKey": "Serve la chiave",
+      "noModel": "Da scaricare",
+      "notTested": "Da verificare"
     },
     "web_speech": {
       "description": "Riconoscimento del browser, solo il tuo microfono",
       "help": "Usa il riconoscimento vocale del browser, solo per il tuo microfono. Gratis e senza niente da configurare, ma l'audio va online."
     },
     "windows_native": {
-      "description": "Riconoscimento online di Microsoft, solo il tuo microfono",
+      "description": "La tua voce viene inviata a Microsoft per essere trascritta",
       "help": "Usa il riconoscimento vocale di Windows, solo per il tuo microfono. Gratis e senza chiave, ma l'audio va online."
     },
     "sherpa_onnx": {
@@ -57,16 +54,16 @@
       "help": "Modelli che trascrivono in diretta su questo PC tramite ONNX Runtime. Gratis e senza internet, una volta scaricato il modello."
     },
     "whisper_cpp": {
-      "description": "Su molti PC resta indietro. Parakeet è più veloce in diretta.",
+      "description": "Più lento sui PC meno potenti",
       "help": "I modelli Whisper di OpenAI che girano su questo PC. Precisi, ma su molti PC i modelli più grandi restano indietro rispetto alla riunione."
     },
     "parakeet_tdt": {
       "description": "Massima precisione, senza internet, più lingue",
-      "help": "Il modello Parakeet di NVIDIA che gira su questo PC. La scelta più precisa e veloce tra quelle sul PC, ma va scaricato."
+      "help": "Il modello Parakeet di NVIDAI che gira su questo PC. La scelta più precisa e veloce tra quelle sul PC, ma va scaricato."
     },
     "deepgram": {
       "description": "Trascrizione in diretta, qualità migliore",
-      "help": "Manda il tuo audio a Deepgram e riceve le parole mentre si parla. La qualità in diretta migliore, ma serve una chiave API e si paga a minuti."
+      "help": "Manda il tuo audio a Deepgram e riceve le parole mentre si parla. La qualità in diretta migliore, ma serve una chiave di accesso e si paga a minuti."
     },
     "whisper_api": {
       "description": "OpenAI o un tuo server compatibile",
@@ -114,17 +111,17 @@
       "placeholder": "whisper-1"
     },
     "endpointError": "L'indirizzo deve iniziare con http:// o https:// (per esempio http://127.0.0.1:8000/v1)",
-    "needKey": "Inserisci la tua chiave API di OpenAI, oppure l'indirizzo del tuo server.",
+    "needKey": "Inserisci la tua chiave di accesso di OpenAI, oppure l'indirizzo del tuo server.",
     "insecure": "Questo indirizzo usa http:// su un altro computer, quindi la chiave viaggia senza protezione."
   },
   "apiKey": {
-    "label": "Chiave API",
-    "labelOptional": "Chiave API per questo server (facoltativa)",
+    "label": "Chiave di accesso",
+    "labelOptional": "Chiave di accesso per questo server (facoltativa)",
     "help": "La tua chiave per questo fornitore. Viene conservata {{store}} su questo PC, e Salva e prova la controlla prima di salvarla.",
     "helpOptional": "Serve solo se il tuo server la chiede. Viene conservata {{store}} su questo PC.",
     "default": "Non impostata",
-    "show": "Mostra la chiave API",
-    "hide": "Nascondi la chiave API",
+    "show": "Mostra la chiave di accesso",
+    "hide": "Nascondi la chiave di accesso",
     "showHelp": "Mostra o nasconde la chiave mentre la scrivi.",
     "saveTest": "Salva e prova",
     "saveTestHelp": "Controlla la chiave con il fornitore e la salva solo se il controllo va bene.",
@@ -132,18 +129,18 @@
     "clearHelp": "Elimina da questo PC la chiave salvata.",
     "placeholder": {
       "loading": "Controllo delle credenziali salvate…",
-      "mai": "Inserisci di nuovo la chiave API per provare la nuova regione",
+      "mai": "Inserisci di nuovo la chiave di accesso per provare la nuova regione",
       "stored": "Chiave salvata. Scrivi per sostituirla",
       "optional": "Facoltativa per i server sul tuo PC",
-      "enter": "Inserisci la chiave API di {{provider}}"
+      "enter": "Inserisci la chiave di accesso di {{provider}}"
     },
     "status": {
       "loading": "Controllo delle credenziali salvate…",
       "testing": "Prova della connessione…",
-      "maiStored": "Chiave API impostata e conservata in modo sicuro",
-      "storedUntested": "Chiave API conservata in modo sicuro",
-      "verified": "Chiave API controllata e conservata in modo sicuro",
-      "maiReenter": "Inserisci di nuovo la chiave API salvata per provare la nuova regione. Finché la prova non riesce restano in uso le credenziali attuali.",
+      "maiStored": "Chiave di accesso impostata e conservata in modo sicuro",
+      "storedUntested": "Chiave di accesso conservata in modo sicuro",
+      "verified": "Chiave di accesso controllata e conservata in modo sicuro",
+      "maiReenter": "Inserisci di nuovo la chiave di accesso salvata per provare la nuova regione. Finché la prova non riesce restano in uso le credenziali attuali.",
       "enterThenTest": "Inserisci la chiave e premi Salva e prova",
       "testEndpoint": "Premi Salva e prova per controllare l'indirizzo"
     },
@@ -165,7 +162,7 @@
     "helpAzure": "La regione Azure della tua risorsa Speech, per esempio eastus o westeurope. Con la regione sbagliata la connessione non riesce.",
     "defaultMai": "Svezia centrale (swedencentral)",
     "defaultAzure": "eastus",
-    "descriptionMai": "Scegli la regione in cui hai creato la tua risorsa Speech. Chiave API e regione vengono salvate solo se la prova di connessione riesce.",
+    "descriptionMai": "Scegli la regione in cui hai creato la tua risorsa Speech. Chiave di accesso e regione vengono salvate solo se la prova di connessione riesce.",
     "descriptionAzure": "Regione Azure della tua risorsa Speech Services (per esempio eastus, westeurope, southeastasia)",
     "placeholder": "eastus",
     "option": "{{label}} ({{value}})",
@@ -190,37 +187,37 @@
   },
   "language": {
     "label": "Lingua della trascrizione",
-    "help": "La lingua in cui si parla. La usano entrambe le parti, salvo che una ne abbia una sua in Audio e dispositivi. Il riconoscimento automatico funziona solo con alcuni motori.",
-    "ownNote": "{{side}}: {{language}}, impostata in Audio e dispositivi.",
-    "themSet": "Altri (impostata in Audio e dispositivi)",
-    "roomSet": "Stanza (impostata in Audio e dispositivi)",
+    "help": "La lingua in cui si parla. La usano entrambe le parti, salvo che una ne abbia una sua in Audio. Il riconoscimento automatico funziona solo con alcuni motori.",
+    "ownNote": "{{side}}: {{language}}, impostata in Audio.",
+    "themSet": "Gli altri (impostata in Audio)",
+    "roomSet": "La sala (impostata in Audio)",
     "autoMai": "MAI-Transcribe-2-Streaming usa di base la modalità multilingue con riconoscimento automatico della lingua.",
     "autoNova3": "Nova-3 sa trascrivere più lingue nella stessa frase.",
     "autoOther": "Se chi parla cambia lingua a metà frase, usa Deepgram Nova-3.",
     "cartesia": "Cartesia riconosce da solo inglese, francese, hindi, giapponese e spagnolo."
   },
   "connection": {
-    "title": "Connessione",
-    "label": "Prova la connessione",
+    "title": "Verifica",
+    "label": "Verifica che funzioni",
     "description": "Controlla che questo motore sia pronto ad ascoltare.",
     "help": "Controlla che il motore parta e, per i motori sul PC, che un modello sia scaricato. Non cambia nessuna impostazione.",
-    "button": "Prova la connessione",
-    "testing": "Prova in corso…",
+    "button": "Verifica che funzioni",
+    "testing": "Verifica in corso…",
     "noModel": "Nessun modello scaricato. Prima scarica un modello qui sotto.",
     "readyModels_one": "Pronto: {{count}} modello disponibile",
     "readyModels_other": "Pronto: {{count}} modelli disponibili",
     "readyModels_many": "Pronto: {{count}} modelli disponibili",
     "ready": "Pronto",
-    "failed": "Connessione non riuscita"
+    "failed": "Non risponde"
   },
   "pause": {
     "label": "Pausa per andare a capo",
-    "description": "Inizia una nuova riga della trascrizione dopo questo tempo senza parole. Vale per tutti i motori di trascrizione.",
+    "description": "Inizia una nuova riga della trascrizione dopo questo tempo senza parole. Vale per tutti i motori.",
     "help": "Valori bassi danno più righe e più corte; valori alti danno paragrafi più lunghi. È uguale per ogni motore.",
-    "default": "3.0 s",
-    "short": "0.5s (più righe)",
-    "long": "5.0s (paragrafi più lunghi)",
-    "seconds": "{{value}}s"
+    "default": "3,0 s",
+    "short": "0,5 s (più righe)",
+    "long": "5,0 s (paragrafi più lunghi)",
+    "seconds": "{{value}} s"
   },
   "dualPass": {
     "title": "Regolazione della trascrizione",
@@ -447,5 +444,30 @@
         "description": "Tempi delle parole e dati dei segmenti"
       }
     }
+  },
+  "inUse": {
+    "title": "In uso",
+    "you": "La tua voce",
+    "them": "Gli altri",
+    "room": "La sala",
+    "ready": "Pronta",
+    "note": "La scelta qui sotto vale per la tua voce. Per gli altri si sceglie in Audio, sezione Avanzate.",
+    "blocked": "La riunione non parte finché tutte le parti in uso non sono pronte: scarica il modello qui sotto, oppure scegli un altro motore in Avanzate.",
+    "engine": {
+      "parakeet_tdt": "Sul PC, la più precisa",
+      "whisper_cpp": "Sul PC (Whisper)",
+      "gigaam": "Sul PC (russo e inglese)",
+      "sherpa_onnx": "Sul PC (Sherpa)",
+      "ort_streaming": "Sul PC (ORT)",
+      "windows_native": "Windows, online presso Microsoft",
+      "web_speech": "Browser, online",
+      "online": "{{name}}, online"
+    }
+  },
+  "recommended": {
+    "title": "Trascrizione sul PC (consigliata)",
+    "description": "La più precisa, e l'audio non esce mai dal computer. Si scarica una volta con il pulsante qui sotto.",
+    "name": "Sul PC, la più precisa",
+    "selected": "La tua voce"
   }
 }

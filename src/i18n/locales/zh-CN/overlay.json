@@ -7,21 +7,14 @@
     "history": "历史记录 ·",
     "emptyHint": "按 <k>{{key}}</k> 获取 AI 协助",
     "typeset": {
-      "title": "AI 文本",
+      "title": "助手的回答",
       "smaller": "缩小 AI 文本",
       "larger": "放大 AI 文本",
       "color": "AI 文本颜色",
-      "lineHeightShort": "行高",
       "lineHeightLess": "减小行高",
       "lineHeightMore": "增大行高",
       "marginLess": "减小边距",
-      "marginMore": "增大边距",
-      "alignLeft": "左对齐",
-      "alignCenter": "居中对齐",
-      "alignRight": "右对齐",
-      "alignLeftShort": "左",
-      "alignCenterShort": "中",
-      "alignRightShort": "右"
+      "marginMore": "增大边距"
     },
     "firstWords": "首字 {{time}}",
     "showLines": "在转录文本中显示这些行",
@@ -56,7 +49,7 @@
   },
   "contextScope": {
     "option": {
-      "default": "操作默认",
+      "default": "自动：每个按钮选择自己的范围",
       "since_last_any": "自上次回答起",
       "since_last_same": "自上次同一操作起",
       "all": "整场会议",
@@ -83,7 +76,8 @@
     "keep": "保留给后续操作",
     "help": {
       "chip": "选择接下来的回答查看会议的多少内容。默认情况下，每个操作使用自己的范围。"
-    }
+    },
+    "chipDefault": "会议范围：自动"
   },
   "dock": {
     "group": "会议面板",
@@ -224,14 +218,22 @@
     "help": {
       "Assist": "根据最近的转录文本和你的文档，回答最新的问题或话题。",
       "WhatToSay": "写出你接下来可以说的话，用你自己的口吻，可以直接念出来。",
-      "Shorten": "把回答精简成 30 秒内能说完的内容。",
-      "FollowUp": "建议两三个你可以向对方提出的追问。",
+      "Shorten": "把上一个回答缩短到 30 秒内能说完。",
+      "FollowUp": "建议两三个你可以问对方的问题。",
       "Recap": "总结到目前为止的会议：主题、决定和行动项。",
-      "AskQuestion": "打开一个输入框，供你输入自己的问题。你也可以粘贴或附加截图。",
+      "AskQuestion": "打开一个输入框，你可以自己向助手提问。也可以粘贴或附上截图。",
       "custom": "对到目前为止的会议运行你自己的操作。",
       "stop": "再次点击即可停止此回答。",
       "send": "把你的问题和附加的截图发送给 AI。按 Enter 发送。",
       "close": "不发送并关闭提问框。按 Esc。"
+    },
+    "label": {
+      "Assist": "建议",
+      "WhatToSay": "该说什么",
+      "Shorten": "缩短回答",
+      "FollowUp": "可以问的问题",
+      "Recap": "目前小结",
+      "AskQuestion": "输入问题"
     }
   },
   "focusTooltip": {
@@ -252,59 +254,44 @@
   },
   "header": {
     "recording": "正在录制",
-    "rec": "REC",
-    "online": "在线",
-    "inPerson": "线下",
-    "withKey": "{{name}}（{{key}}）",
+    "rec": "录音中",
+    "online": "线上会议",
+    "inPerson": "现场会议",
     "muteYou": "静音麦克风（你）",
     "unmuteYou": "取消静音麦克风（你）",
     "muteThem": "静音：对方",
     "unmuteThem": "取消静音：对方",
-    "more": "更多视图选项",
-    "stats": "说话人统计",
-    "bookmarks": "书签",
-    "callLog": "AI 调用日志",
-    "devLog": "开发日志",
+    "more": "更多",
     "menu": {
       "stats": "说话人统计",
-      "bookmarks": "书签",
-      "callLog": "AI 调用日志",
-      "devLog": "开发日志",
-      "transparency": "透明度：{{percent}}%（点击循环切换）"
-    },
-    "stealth": {
-      "hiddenName": "已对屏幕共享隐藏",
-      "visibleName": "屏幕共享中可见",
-      "hiddenAria": "已对屏幕共享隐藏。点击以显示（{{shortcut}}）",
-      "visibleAria": "屏幕共享中可见。点击以隐藏（{{shortcut}}）"
-    },
-    "transparency": {
-      "name": "透明度：{{percent}}%",
-      "aria": "透明度：{{percent}}%（点击循环切换）"
+      "bookmarks": "已保存的书签",
+      "callLog": "发给 AI 的请求",
+      "devLog": "技术日志（供技术支持）",
+      "transparency": "透明度：{{percent}}%（点击循环切换）",
+      "layout": "面板布局…",
+      "appearance": "文字外观…",
+      "stealth": "共享屏幕时隐藏"
     },
     "settings": "设置",
     "minimize": {
       "dashboard": "最小化到仪表板",
       "tray": "隐藏到托盘",
-      "menuBar": "隐藏到菜单栏",
-      "aria": "{{name}}（{{shortcut}} 可将其唤回）"
+      "menuBar": "隐藏到菜单栏"
     },
-    "translate": "翻译",
-    "toggleTranslate": "切换自动翻译",
-    "inline": "行内",
-    "hover": "悬停",
-    "translateAll": "全部翻译",
+    "translate": "翻译新的句子",
+    "inline": "显示在每句下方",
+    "hover": "鼠标悬停时显示",
+    "translateAll": "也翻译之前的句子",
     "translating": "正在翻译…",
-    "translateAllAria": "翻译所有过往的转录片段",
     "endMeeting": "结束会议",
-    "end": "结束",
+    "end": "结束并保存",
     "help": {
       "muteYou": "停止转录你的麦克风。再按一次即可重新开启。",
       "unmuteYou": "重新开始转录你的麦克风。",
       "muteThem": "停止转录对方的音频。再按一次即可重新开启。",
       "unmuteThem": "重新开始转录对方的音频。",
       "focus": "依次切换三种视图：两个面板并排、仅 AI 面板、仅转录文本。",
-      "more": "打开其他视图选项：说话人统计、书签、AI 调用日志、开发日志和透明度。",
+      "more": "其他功能，各有名称：面板布局、文字外观、统计、已保存的书签、发给 AI 的请求、共享屏幕时隐藏、透明度、设置。",
       "stats": "显示每个人在这场会议中说了多少话。",
       "bookmarks": "显示你添加了书签的行。按 B 可为最新的一行添加书签。",
       "callLog": "显示发送给 AI 的每个请求，以及它的用时和大小。",
@@ -315,12 +302,34 @@
       "settings": "打开设置。你的会议会继续进行，之后可以回到会议。",
       "minimize": "把此窗口移开，不结束会议。",
       "minimizeStealth": "隐藏此窗口，且不显示仪表板，这样共享的屏幕上不会出现任何内容。会议会继续进行。",
-      "translate": "在新的转录行出现时进行翻译。选择“行内”或“悬停”来决定在哪里阅读译文。",
+      "translate": "选择是否翻译转录、译文显示在哪里，以及是否也翻译之前的句子。",
       "inline": "在每一行下方显示它的译文。",
       "hover": "指向某一行时显示它的译文。",
       "translateAll": "翻译这场会议中所有更早的行，而不只是新的行。",
-      "end": "停止转录和录音，并把这场会议保存到你的会议列表中。"
-    }
+      "end": "停止转录和录音，并把这场会议保存到你的会议列表中。",
+      "recording": "音频也会被录下并随会议一起保存。",
+      "listening": "ARK Shoulder 正在听会议并转成文字。要停止，请关闭麦克风和对方音频，或点击“结束并保存”。",
+      "notListening": "麦克风和对方音频都已关闭：不会转写任何内容。打开其中一个即可继续。",
+      "bookmark": "标记会议的这一时刻，之后可在“已保存的书签”中找到。",
+      "translateNew": "转录出现新句子时随即翻译。",
+      "textSize": "同时调整转录、译文和回答的文字大小。更多设置见“更多”中的“文字外观”。",
+      "appearance": "此窗口中文字的大小、颜色、行距和对齐方式。"
+    },
+    "listening": "正在聆听",
+    "notListening": "未在聆听",
+    "scenario": "类型：{{name}}",
+    "mic": "麦克风",
+    "micOff": "麦克风已关",
+    "them": "对方音频",
+    "themOff": "对方音频已关",
+    "bookmark": "书签",
+    "bookmarkAria": "现在添加书签",
+    "translationMenu": "翻译",
+    "translationOn": "翻译：{{language}}",
+    "translationOff": "翻译：关闭",
+    "textSize": "文字大小",
+    "textSmaller": "文字变小",
+    "textLarger": "文字变大"
   },
   "toasts": {
     "meetingEnded": "会议已结束",
@@ -349,11 +358,11 @@
     "region": "检测到的问题",
     "cardAnswered": "问题：{{text}}。已回答",
     "cardAssist": "问题：{{text}}。点击获取协助",
-    "listening": "正在聆听对方的问题",
+    "listening": "正在聆听：别人问你的问题会显示在这里",
     "alreadyAnswered": "已回答",
     "getAssistance": "为这个问题获取 AI 协助",
     "answered": "已回答",
-    "assist": "协助",
+    "assist": "帮我想回答",
     "dismiss": "忽略问题",
     "askedBy": "{{name}}提问",
     "askerTitle": "提问的人",
@@ -363,7 +372,9 @@
       "assist": "根据最近的转录文本回答这个问题。点击问题本身效果相同。",
       "dismiss": "把这个问题从列表中移除。这不会停止已经在进行的回答。",
       "asker": "提出这个问题的人。名字跟随说话人：在转录中改名后，这里也会更新。ARK Shoulder 还会告诉 AI 是谁提的问题，让回答更适合这个人。"
-    }
+    },
+    "listeningLecture": "正在听课：问题会显示在这里",
+    "previous": "之前的问题"
   },
   "responseFormat": {
     "seconds": "{{value}} 秒",
@@ -483,17 +494,32 @@
     "search": "搜索转录文本",
     "matches_other": "{{count}} 个匹配项",
     "clearSearch": "清除搜索",
-    "text": "文本",
     "smallerText": "缩小转录文本",
     "largerText": "放大转录文本",
     "textColor": "文本颜色",
-    "translation": "翻译",
     "smallerTranslation": "缩小翻译文本",
     "largerTranslation": "放大翻译文本",
     "translationColor": "翻译颜色",
     "scrollLatest": "滚动到最新",
     "muted": "已静音",
     "level": "{{who}}：音频电平",
-    "levels": "音频电平"
+    "levels": "音频电平",
+    "levelHelp": "声音大小：{{who}}。有人说话时条会动。"
+  },
+  "appearance": {
+    "title": "文字外观",
+    "close": "关闭",
+    "transcript": "转录",
+    "translation": "翻译",
+    "size": "大小",
+    "color": "颜色",
+    "lineHeight": "行距",
+    "margin": "左右边距",
+    "align": "对齐",
+    "alignOption": {
+      "left": "左",
+      "center": "居中",
+      "right": "右"
+    }
   }
 }

@@ -78,7 +78,7 @@ describe("AIResponsePanel", () => {
     render(<AIResponsePanel />);
     answer("Assist", "first");
     answer("Shorten", "second");
-    expect(tabs()).toEqual(["Current", "Assist"]);
+    expect(tabs()).toEqual(["Current", "Suggestion"]);
     expect(screen.getByText("second")).toBeInTheDocument();
   });
 

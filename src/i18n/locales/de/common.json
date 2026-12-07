@@ -88,5 +88,21 @@
       "mac": "aus dem macOS-Schlüsselbund",
       "linux": "aus dem Schlüsselbund des Systems (Secret Service)"
     }
+  },
+  "statusBar": {
+    "aiOnline": "KI online: {{name}}",
+    "aiLocal": "KI auf diesem PC",
+    "listenYou": "Ich höre Sie",
+    "listenThem": "Ich höre die anderen",
+    "listenRoom": "Ich höre den Raum",
+    "onPc": "auf dem PC",
+    "online": "online ({{name}})",
+    "notSet": "noch nicht gewählt",
+    "stateReady": "Bereit. Der Punkt leuchtet während einer Besprechung rot.",
+    "stateActive": "Hört gerade zu.",
+    "stateQuiet": "An, wartet auf eine Stimme.",
+    "stateMuted": "Stummgeschaltet.",
+    "stateAiReady": "Bereit zu antworten. Der Punkt leuchtet rot, während sie antwortet.",
+    "stateAnswering": "Antwortet gerade."
   }
 }

@@ -1,31 +1,33 @@
 {
   "banner": {
-    "active": "Actif : {{provider}} · {{language}}",
-    "usedFor": "Ce fournisseur sera utilisé pour la traduction de la transcription",
+    "active": "Utilisé : {{provider}}, langue cible : {{language}}",
+    "usedFor": "La traduction s'active pendant la réunion, depuis le panneau de réunion avec le bouton Traduire.",
     "connected": "Connecté"
   },
   "provider": {
-    "title": "Fournisseur de traduction",
+    "title": "Qui traduit",
     "local": {
-      "title": "Local et hors ligne",
-      "tag": "Gratuit · Sans clé d'API · Privé",
-      "help": "Ceux-ci traduisent sur ce PC : le texte de votre transcription ne le quitte jamais. Choisissez-en un, puis utilisez Activer."
+      "title": "Sur le PC (privé)",
+      "tag": "Gratuit et sans internet : le texte ne quitte jamais votre PC.",
+      "help": "Traduit sur ce PC : la transcription n'en sort jamais. Vous téléchargez une fois chaque paire de langues (par exemple de l'anglais vers l'italien), puis vous la choisissez ci-dessous."
     },
     "cloud": {
       "title": "Fournisseurs cloud",
       "tag": "Clé d'API requise",
       "help": "Ceux-ci envoient le texte de votre transcription à l'entreprise indiquée pour qu'elle le traduise. Vous avez besoin de votre propre clé d'API, et leur offre gratuite a une limite mensuelle."
     },
-    "activeDot": "Fournisseur actif, {{status}}",
+    "activeDot": "Utilisé, {{status}}",
     "opusMt": {
-      "help": "Traduit sur ce PC avec de petits modèles téléchargeables, un par paire de langues. Gratuit et privé, mais vous téléchargez un modèle pour chaque paire dont vous avez besoin.",
+      "help": "Traduit sur ce PC avec de petits fichiers à télécharger, un par paire de langues. Gratuit et privé.",
       "offlinePrivate": "Entièrement hors ligne · Privé",
-      "withCounts": "{{models}} modèles · {{languages}} langues · Entièrement hors ligne · Privé"
+      "withCounts": "{{models}} modèles · {{languages}} langues · Entièrement hors ligne · Privé",
+      "label": "Traducteur sur le PC",
+      "modelsTitle": "Paires de langues à télécharger"
     },
     "llm": {
-      "label": "Traduction par LLM",
-      "description": "Utilise votre fournisseur de LLM actif",
-      "help": "Demande à votre fournisseur d'IA actif de traduire, sans clé supplémentaire. Cela consomme les jetons de ce fournisseur, et le texte va là où cette IA s'exécute."
+      "label": "Traduction avec l'IA",
+      "description": "Utilise le service d'IA choisi",
+      "help": "Demande la traduction au service d'IA choisi : aucune autre clé n'est nécessaire. Il est utilisé comme pour toute réponse, et le texte va là où fonctionne cette IA."
     },
     "microsoft": {
       "description": "179 langues · 2 M gratuits/mois",
@@ -38,7 +40,14 @@
     "deepl": {
       "description": "31 langues · 500 K gratuits/mois",
       "help": "Envoie le texte de la transcription à DeepL. Nécessite une clé d'API ; l'offre gratuite couvre 500 000 caractères par mois."
-    }
+    },
+    "description": "Choisissez-en un. Celui utilisé porte une coche.",
+    "ai": {
+      "title": "Avec l'IA choisie (peut passer en ligne)",
+      "tag": "Utilise le service choisi dans Intelligence artificielle : s'il est en ligne, le texte y est envoyé.",
+      "help": "Demande la traduction au service d'IA choisi : rien d'autre n'est nécessaire. Si ce service est en ligne, la transcription lui est envoyée."
+    },
+    "inUse": "Utilisé"
   },
   "badge": {
     "available": "Disponible",
@@ -46,7 +55,7 @@
     "models_one": "{{count}} modèle",
     "models_many": "{{count}} de modèles",
     "models_other": "{{count}} modèles",
-    "noModels": "Aucun modèle",
+    "noModels": "À télécharger",
     "notReady": "Pas prêt",
     "hasKey": "Clé présente",
     "noKey": "Aucune clé"
@@ -79,9 +88,9 @@
     "label": "Tester la connexion",
     "help": "Vérifie que votre fournisseur d'IA actif peut traduire. Rien n'est enregistré.",
     "testHelp": "Envoie une petite traduction de test via votre fournisseur d'IA actif.",
-    "makeActive": "Activer",
     "makeActiveHelp": "Utilise ce fournisseur pour toutes les nouvelles traductions. Les traductions passées restent telles quelles.",
-    "setActive": "Définir {{provider}} comme fournisseur de traduction actif"
+    "setActive": "Utiliser {{provider}} pour traduire",
+    "onlyAi": "Le test de traduction concerne « Traduction avec l'IA » : choisissez-la ci-dessus pour le voir ici."
   },
   "status": {
     "testing": "Test en cours…",
@@ -92,36 +101,36 @@
     "testFailed": "Échec du test"
   },
   "language": {
-    "title": "Langue",
+    "title": "Langues",
     "activateHint": "Activez {{provider}} pour voir ses langues prises en charge",
     "target": {
-      "label": "Langue cible",
-      "description": "Traduire les transcriptions dans cette langue",
-      "help": "La langue dans laquelle votre transcription est traduite. Avec OPUS-MT, elle suit le modèle que vous activez."
+      "label": "Traduire en",
+      "description": "La langue dans laquelle vous lisez la traduction",
+      "help": "La langue dans laquelle la transcription est traduite. Avec le traducteur sur le PC, elle suit la paire de langues utilisée."
     },
     "source": {
-      "label": "Langue source",
-      "description": "Détecter automatiquement la langue source ou la définir explicitement",
-      "help": "La langue parlée. La détection automatique convient à la plupart des réunions ; définissez-la vous-même si des lignes courtes ou en plusieurs langues sont mal devinées.",
-      "auto": "Détection automatique (recommandée)"
+      "label": "Langue parlée",
+      "description": "La langue des personnes qui parlent. Elle est en général reconnue toute seule.",
+      "help": "La langue parlée. La reconnaissance automatique convient à la plupart des réunions ; choisissez-la vous-même si les phrases courtes ou en plusieurs langues sont mal reconnues.",
+      "auto": "La reconnaître automatiquement (recommandé)"
     }
   },
   "behavior": {
-    "title": "Comportement",
+    "title": "Autres options",
     "selection": {
-      "label": "Barre d'outils de traduction à la sélection",
-      "description": "Afficher un bouton de traduction quand vous sélectionnez du texte dans la transcription",
+      "label": "Bouton « Traduire » quand vous sélectionnez du texte",
+      "description": "Sélectionnez une phrase de la transcription et traduisez seulement celle-ci.",
       "help": "Un petit bouton apparaît quand vous sélectionnez du texte de la transcription, pour traduire seulement cette partie. Désactivé : traduire uniquement depuis les menus de la réunion."
     },
     "postMeeting": {
-      "label": "Afficher les traductions dans la revue d'après-réunion",
-      "description": "Afficher la barre d'outils de traduction et les traductions en cache lors de la revue de réunions passées",
+      "label": "Traductions dans les réunions passées",
+      "description": "Affiche les traductions quand vous ouvrez une réunion terminée.",
       "help": "Affiche la barre d'outils de traduction et les traductions enregistrées quand vous ouvrez une réunion passée. Désactivé : les réunions passées n'affichent que le texte d'origine."
     },
     "cache": {
-      "label": "Mettre les traductions en cache",
+      "label": "Conserver les traductions",
       "description": "Stocker le texte traduit en local pour éviter de retraduire le même contenu",
-      "help": "Conserve le texte traduit sur ce PC pour que la même ligne ne soit pas traduite de nouveau. Cela fait gagner du temps et du quota, mais d'anciennes traductions sont réutilisées si vous changez de fournisseur."
+      "help": "Garde le texte traduit sur ce PC pour ne pas retraduire la même ligne. Vous gagnez du temps, mais si vous changez qui traduit, les anciennes traductions sont réutilisées."
     }
   },
   "lang": {
@@ -163,5 +172,8 @@
     "uk": "ukrainien",
     "ur": "ourdou",
     "vi": "vietnamien"
+  },
+  "advanced": {
+    "description": "Conservation des traductions sur le PC et test de la traduction avec l'IA. Pour les experts."
   }
 }

@@ -55,7 +55,7 @@ describe("the meeting footer in a narrow window", () => {
     const { container } = render(<ServiceStatusBar compact />);
     expect(container.querySelectorAll("[title]")).toHaveLength(0);
     // icon and dot only: the provider name is not in the layout, the button still has its full name
-    expect(screen.getByText("Deepgram").closest(".hidden")).not.toBeNull();
+    expect(screen.getByText(/Deepgram/).closest(".hidden")).not.toBeNull();
     expect(screen.queryByText(/^You$/)).toBeNull();
     expect(screen.getByRole("button", { name: /^Your STT: Azure MAI Streaming/ })).toBeInTheDocument();
   });

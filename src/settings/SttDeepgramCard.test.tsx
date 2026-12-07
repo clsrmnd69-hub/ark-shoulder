@@ -96,7 +96,7 @@ describe("Deepgram card: one flat list", () => {
     expect(screen.queryByRole("button", { name: "Advanced Settings" })).toBeNull();
     expect(screen.queryByRole("button", { expanded: false })).toBeNull();
     expect(screen.getByText("Tell remote speakers apart")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Open Speakers & People" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Open Audio" })).toBeInTheDocument();
     expect(screen.getByRole("switch", { name: "Numerals" })).toBeInTheDocument();
     expect(screen.getByRole("switch", { name: "Profanity Filter" })).toBeInTheDocument();
     expect(screen.getByRole("switch", { name: "Dictation" })).toBeInTheDocument();

@@ -24,6 +24,10 @@ import { useAIActionsStore } from "../stores/aiActionsStore";
 import { useConfigStore } from "../stores/configStore";
 import { expectHelpOnEveryControl } from "../test/helpCoverage";
 import { expectNoAxeViolations } from "../test/axe";
+import { setShowAdvanced } from "./AdvancedSection";
+
+// The "Advanced" opener is a disclosure button, its own explanation is the line under it.
+const ALLOW = { allow: [/^Advanced/] };
 
 function withCustomAction() {
   const { configs } = useAIActionsStore.getState();
@@ -62,33 +66,49 @@ beforeEach(() => {
   withCustomAction();
 });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  setShowAdvanced(false);
+});
 
 describe("AI Actions settings: help on every control", () => {
-  it("collapsed page", () => {
+  it("collapsed page: the everyday choices only, the expert ones behind Advanced", () => {
     const { container } = render(<AIActionsSettings />);
-    expectHelpOnEveryControl(container, {});
+    expect(screen.queryByRole("slider")).toBeNull();
+    expect(screen.queryByText("Panel buttons")).toBeNull();
+    expect(screen.getByRole("radio", { name: /Also AI advice/ })).toBeTruthy();
+    expectHelpOnEveryControl(container, ALLOW);
+  });
+
+  it("opens Advanced from its button", () => {
+    render(<AIActionsSettings />);
+    fireEvent.click(screen.getByRole("button", { name: /^Advanced/ }));
+    expect(screen.getByText("Panel buttons")).toBeTruthy();
+    expect(screen.getAllByRole("slider").length).toBe(2);
   });
 
   it("with an action open, its overrides open and the new action form", () => {
+    setShowAdvanced(true);
     const { container } = render(<AIActionsSettings />);
     fireEvent.click(screen.getByRole("button", { name: "Show settings for Mine" }));
     fireEvent.click(screen.getByRole("button", { name: "Override Defaults" }));
     fireEvent.click(screen.getByRole("button", { name: "Show settings for Assist" }));
     fireEvent.click(screen.getByRole("button", { name: "Add Custom Action" }));
-    expect(screen.getByRole("combobox", { name: "Chunks to retrieve" })).toBeTruthy();
-    expectHelpOnEveryControl(container, {});
+    expect(screen.getByRole("combobox", { name: "Passages to use" })).toBeTruthy();
+    expectHelpOnEveryControl(container, ALLOW);
   });
 
   it("with Claude CLI active (controls that do not apply are disabled)", () => {
     useConfigStore.setState({ llmProvider: "claude_cli" });
+    setShowAdvanced(true);
     const { container } = render(<AIActionsSettings />);
     fireEvent.click(screen.getByRole("button", { name: "Show settings for Mine" }));
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ALLOW);
     expect(screen.getAllByText("Not used with Claude CLI").length).toBeGreaterThan(0);
   });
 
   it("has no axe violations", async () => {
+    setShowAdvanced(true);
     const { container } = render(<AIActionsSettings />);
     await expectNoAxeViolations(container);
   });

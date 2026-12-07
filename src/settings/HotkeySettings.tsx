@@ -15,6 +15,8 @@ import { RotateCcw } from "lucide-react";
 import { useT } from "../i18n";
 import { Button, SettingRow, Tooltip } from "../ui";
 import { SettingsSection } from "./SettingsSection";
+import { StealthShortcutRows } from "./StealthSettings";
+import { localizeKeys } from "./keyNames";
 
 const MODIFIER_CODES = /^(Control|Shift|Alt|Meta|OS)(Left|Right)?$/;
 
@@ -97,11 +99,6 @@ export function HotkeySettings() {
 
   // `global`: a system-wide key NexQ takes from every app, so it has a switch to give it back.
   const fixed: ReadonlyArray<{ id: string; keys: string; action: string; help: string; global?: string }> = [
-    { id: "assistAnyApp", keys: formatShortcut(assistShortcut), action: t("hotkeys.other.assistAnyApp"), help: t("hotkeys.other.assistAnyAppHelp") },
-    ...(captureSupported
-      ? [{ id: "capture", keys: formatShortcut(captureShortcut), action: t("hotkeys.other.capture"), help: t("hotkeys.other.captureHelp") }]
-      : []),
-    { id: "stealth", keys: formatShortcut(stealthShortcut), action: t("hotkeys.other.stealth"), help: t("hotkeys.other.stealthHelp") },
     { id: "startEnd", keys: formatShortcut("CmdOrCtrl+M"), action: t("hotkeys.other.startEnd"), help: t("hotkeys.other.startEndHelp", { keys: formatShortcut("CmdOrCtrl+M") }), global: "CmdOrCtrl+M" },
     { id: "switchView", keys: formatShortcut("CmdOrCtrl+B"), action: t("hotkeys.other.switchView"), help: t("hotkeys.other.switchViewHelp", { keys: formatShortcut("CmdOrCtrl+B") }), global: "CmdOrCtrl+B" },
     { id: "settings", keys: formatShortcut("CmdOrCtrl+,"), action: t("hotkeys.other.settings"), help: t("hotkeys.other.settingsHelp", { keys: formatShortcut("CmdOrCtrl+,") }), global: "CmdOrCtrl+," },
@@ -141,19 +138,22 @@ export function HotkeySettings() {
               key={action}
               label={label}
               description={t(`hotkeys.actions.${action}.description`)}
-              help={{ body: t(`hotkeys.actions.${action}.help`), defaultValue: DEFAULT_HOTKEYS[action] }}
+              help={{ body: t(`hotkeys.actions.${action}.help`), defaultValue: localizeKeys(DEFAULT_HOTKEYS[action]) }}
             >
               <span className="inline-flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setEditingKey(action)}
-                  aria-label={t("hotkeys.changeFor", { action: label, keys: binding })}
-                  className="ui-focus cursor-pointer rounded-lg"
+                  aria-label={t("hotkeys.changeFor", { action: label, keys: localizeKeys(binding) })}
+                  className="ui-focus inline-flex cursor-pointer items-center gap-2 rounded-lg"
                 >
                   {isEditing ? (
-                    <span className="block animate-pulse rounded-lg bg-primary/20 px-2.5 py-1 font-mono text-primary">{t("hotkeys.pressKey")}</span>
+                    <span className="block animate-pulse rounded-lg bg-primary/20 px-2.5 py-1 text-sm text-primary">{t("hotkeys.pressKey")}</span>
                   ) : (
-                    <kbd className="block rounded-lg bg-secondary/60 px-2 py-1 font-mono text-xs text-foreground">{binding}</kbd>
+                    <>
+                      <kbd className="block min-w-[2.25rem] rounded-lg border border-border bg-secondary px-2.5 py-1 text-center font-mono text-sm text-foreground">{localizeKeys(binding)}</kbd>
+                      <span className="rounded-lg border border-border/60 px-2.5 py-1 text-sm text-foreground hover:bg-accent">{t("hotkeys.change")}</span>
+                    </>
                   )}
                 </button>
                 {isEditing && (
@@ -165,6 +165,10 @@ export function HotkeySettings() {
             </SettingRow>
           );
         })}
+      </SettingsSection>
+
+      <SettingsSection title={t("hotkeys.anyApp.title")} description={t("hotkeys.anyApp.description")}>
+        <StealthShortcutRows />
       </SettingsSection>
 
       <SettingsSection title={t("hotkeys.other.title")} description={t("hotkeys.other.description")}>
@@ -179,11 +183,12 @@ export function HotkeySettings() {
               className={on ? undefined : "[&_label]:text-muted-foreground [&_label]:line-through"}
             >
               <span className="inline-flex items-center gap-3">
-                <kbd className={`rounded-lg bg-secondary/60 px-2 py-1 font-mono text-xs ${on ? "text-foreground" : "text-muted-foreground line-through"}`}>{keys}</kbd>
+                <kbd className={`rounded-lg border border-border bg-secondary px-2.5 py-1 font-mono text-sm ${on ? "text-foreground" : "text-muted-foreground line-through"}`}>{localizeKeys(keys)}</kbd>
                 {global && (
                   <Tooltip content={help}>
-                    <span className="inline-flex">
-                      <Switch checked={on} onChange={(v) => setGlobalShortcutOn(global, v)} aria-label={t("hotkeys.other.switchAria", { keys })} />
+                    <span className="inline-flex items-center gap-2">
+                      <Switch checked={on} onChange={(v) => setGlobalShortcutOn(global, v)} aria-label={t("hotkeys.other.switchAria", { keys: localizeKeys(keys) })} />
+                      <span className="ui-body text-muted-foreground">{on ? t("hotkeys.other.on") : t("hotkeys.other.off")}</span>
                     </span>
                   </Tooltip>
                 )}
@@ -193,7 +198,7 @@ export function HotkeySettings() {
         })}
       </SettingsSection>
 
-      <p className="ui-meta text-muted-foreground/70">{t("hotkeys.footer")}</p>
+      <p className="ui-body text-muted-foreground">{t("hotkeys.footer")}</p>
     </div>
   );
 }

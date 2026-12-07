@@ -204,5 +204,10 @@
     "stopFailed": "Impossible d'arrêter les notes. Réessayez.",
     "offUnconfirmed": "Impossible de confirmer que les notes sont désactivées. Vérifiez de nouveau avant de vous y fier.",
     "mayStillRun": "Les notes sont peut-être encore actives. Essayez de les désactiver à nouveau."
+  },
+  "demoBadge": {
+    "label": "Essai",
+    "exit": "Quitter l'essai",
+    "help": "Ferme l'essai et revient à vos propres données."
   }
 }

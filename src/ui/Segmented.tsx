@@ -95,7 +95,7 @@ export function Segmented<T extends string = string>({ value, onChange, options,
             className={cn(
               "ui-body ui-r-md inline-flex whitespace-nowrap h-7 items-center justify-center rounded-md px-3 outline-none ui-focus transition-colors duration-150 disabled:opacity-45",
               fill && "min-w-0 flex-auto gap-1 px-1",
-              on ? "ui-raised font-medium text-foreground" : "text-muted-foreground hover:bg-[hsl(var(--ui-field-hover))] hover:text-foreground",
+              on ? "ui-chosen font-semibold" : "text-muted-foreground hover:bg-[hsl(var(--ui-field-hover))] hover:text-foreground",
             )}
           >
             {o.label}

@@ -3,16 +3,16 @@
     "rebuild": "da ricreare"
   },
   "strategy": {
-    "label": "Come usare i documenti",
-    "description": "Come i tuoi documenti arrivano all'AI durante una riunione.",
-    "help": "La ricerca locale (RAG) cerca nei tuoi documenti su questo PC e manda solo le parti migliori; la cache di Gemini li carica su Google una volta sola. Se non scegli nessuna delle due, ARK Shoulder manda i documenti interi.",
+    "label": "Dove si cercano i tuoi documenti",
+    "description": "I documenti sono i file che aggiungi alla Libreria nella schermata iniziale. L'AI ne legge le parti utili durante la riunione.",
+    "help": "Sul mio PC: ARK Shoulder cerca nei documenti su questo computer e manda all'AI solo le parti adatte alla domanda. Online con Google Gemini: i documenti vengono caricati una volta su Google e Gemini li legge lì.",
     "localRag": {
-      "title": "Ricerca locale (RAG)",
-      "description": "Prepara i documenti sul PC con Ollama, ricerca per significato e per parole"
+      "title": "Sul mio PC (privato)",
+      "description": "I documenti restano su questo computer. Serve Ollama."
     },
     "geminiCache": {
-      "title": "Cache di Gemini",
-      "description": "Carica i documenti su Gemini una volta, senza nessuna preparazione sul PC"
+      "title": "Online con Google Gemini (i documenti vanno a Google)",
+      "description": "Niente da preparare sul PC. Serve la chiave di accesso di Gemini."
     }
   },
   "presets": {
@@ -49,7 +49,7 @@
     "models_other": "({{count}} modelli)",
     "models_many": "({{count}} modelli)",
     "disconnected": "Ollama non collegato",
-    "startOllama": "Avvia Ollama per usare l'embedding",
+    "startOllama": "Apri Ollama sul PC per preparare i documenti",
     "modelAvailable": "{{model}} disponibile",
     "modelMissing": "{{model}} non trovato, scaricalo qui sotto",
     "embeddingModel": {
@@ -136,16 +136,16 @@
     "threshold": {
       "label": "Soglia di somiglianza",
       "only": "solo per significato",
-      "low": "0.0 · tutto",
-      "high": "0.9 · severa",
+      "low": "0,0 · tutto",
+      "high": "0,9 · severa",
       "help": "Il punteggio minimo che un brano deve avere per essere usato. Vale solo per la ricerca Solo per significato; nel Misto tienila bassa."
     },
     "weight": {
       "label": "Peso del significato",
       "only": "solo misto",
       "readout": "{{semantic}}% significato / {{keyword}}% parole",
-      "low": "0.0 · parole",
-      "high": "1.0 · significato",
+      "low": "0,0 · parole",
+      "high": "1,0 · significato",
       "help": "L'equilibrio tra significato e parole esatte nella ricerca mista. Più alto favorisce il significato, più basso favorisce nomi e codici."
     },
     "url": {
@@ -168,7 +168,7 @@
   },
   "meetingNote": {
     "lead": "Durante le riunioni:",
-    "body": "La trascrizione in diretta viene mandata come finestra di contesto che scorre (si imposta in Impostazioni → Azioni AI), e non viene salvata nell'indice RAG. Il RAG recupera i {{count}} pezzi più adatti dai documenti già preparati. Le due cose vengono messe insieme nel prompt dell'LLM."
+    "body": "La trascrizione in diretta viene mandata come finestra di contesto che scorre (si imposta in Impostazioni → Suggerimenti), e non viene salvata nell'indice RAG. Il RAG recupera i {{count}} pezzi più adatti dai documenti già preparati. Le due cose vengono messe insieme nel prompt dell'LLM."
   },
   "gemini": {
     "title": "Cache di Gemini",

@@ -248,7 +248,7 @@ export function MeetingList({
                   className={cn(filter !== "all" && "text-foreground", state.open && "bg-accent text-foreground")}
                 >
                   <ListFilter className="h-3 w-3" aria-hidden="true" />
-                  {MEETING_FILTERS.find((f) => f.key === filter)?.label ?? t("meetings.filterShort")}
+                  {t("meetings.showFilter", { filter: MEETING_FILTERS.find((f) => f.key === filter)?.label ?? t("meetings.filterShort") })}
                 </Button>
               </Tooltip>
             )}

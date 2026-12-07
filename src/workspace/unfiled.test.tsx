@@ -125,7 +125,7 @@ describe("meetings that are not filed", () => {
   it("Suggest from this meeting is refused for it, with the reason for a screen reader", () => {
     backend();
     render(<SuggestFromMeeting meetingId="u1" workspaceId="unfiled:u1" />);
-    const b = screen.getByRole("button", { name: "Suggest from this meeting" });
+    const b = screen.getByRole("button", { name: "Suggest what to remember from this meeting" });
     expect(b).toBeDisabled();
     expect(b).toHaveAccessibleDescription("File this meeting in a workspace first.");
   });

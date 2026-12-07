@@ -1,7 +1,6 @@
 import { Tooltip } from "../../ui";
 import { TruncatedText } from "../../ui/TruncatedText";
 import { useT } from "../../i18n";
-import { formatTokens } from "../../voiceprint";
 import type { ContextReport } from "../../lib/types";
 import { cn } from "../../lib/utils";
 import { COLUMN } from "./column";
@@ -13,10 +12,14 @@ export function fillPercent(used: number, budget: number): number {
   return Math.min(100, Math.max(1, Math.round((used / budget) * 100)));
 }
 
+/** From this share of the budget the chat says, in words, that it is getting long. */
+export const ALMOST_FULL_PERCENT = 80;
+
 /**
- * One calm line over the question box: the model, which meetings are in scope, and a small token meter.
- * The full account of what the next answer will see is the context card in the library panel; the meter is
- * the way to it (it shows, scrolls to and briefly highlights that card).
+ * One calm line over the question box, in plain words: where the answer looks ("Search in: all meetings") and
+ * a link to what the AI receives. No model name (the bar at the bottom says it) and no token numbers: those are
+ * in the Context card of the right panel, behind "Technical details". When the chat is nearly full the line
+ * says so and suggests a new chat.
  */
 export function ContextStrip({
   report,
@@ -31,7 +34,7 @@ export function ContextStrip({
   subject: WaveSubject;
   estimating: boolean;
   failed: boolean;
-  /** The model this chat runs on, as the question box names it. */
+  /** The model this chat runs on: said only in the hover help (the bottom bar names the AI). */
   model: string;
   /** Which meetings are in scope ("All meetings"). */
   scope: string;
@@ -40,46 +43,34 @@ export function ContextStrip({
 }) {
   const t = useT("chatContext");
   const heading = t(`heading.${subject}`);
+  const percent = report ? fillPercent(report.used, report.budget) : 0;
+  const full = percent >= ALMOST_FULL_PERCENT;
   const numbers = report
-    ? t(report.estimate ? "numbersEstimate" : "numbers", { used: formatTokens(report.used), budget: formatTokens(report.budget) })
+    ? t(full ? "strip.almostFull" : "strip.details")
     : estimating
       ? t("estimating")
       : failed
         ? t("noEstimate")
-        : t("nothingYet");
-  const percent = report ? fillPercent(report.used, report.budget) : 0;
-  const help = t(report?.estimate ? "strip.helpEstimate" : "strip.help");
+        : t("strip.details");
   return (
     <section aria-label={t("section")} className="pb-1.5" data-context-strip>
       <div className={cn(COLUMN, "flex items-center gap-2")}>
         <div className="ui-meta flex min-w-0 flex-1 items-center gap-1.5 text-muted-foreground">
-          <TruncatedText text={model} className="min-w-0 shrink" />
-          <span aria-hidden="true" className="h-[3px] w-[3px] shrink-0 rounded-full bg-muted-foreground/60" />
-          <TruncatedText text={scope} className="min-w-0 shrink-0 max-w-[45%]" />
+          <TruncatedText text={t("strip.scope", { scope })} className="min-w-0 shrink" />
         </div>
-        <Tooltip content={help}>
+        <Tooltip content={t("strip.plainHelp", { model })}>
           <button
             type="button"
             onClick={onReveal}
             aria-label={t("strip.label", { heading, numbers })}
-            className="ui-meta inline-flex h-6 shrink-0 items-center gap-2 rounded-md px-1.5 text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground ui-focus ui-focus-sm"
-          >
-            {report ? (
-              <>
-                <span className="tabular-nums" data-strip-tokens>
-                  {t("strip.tokens", { used: formatTokens(report.used), budget: formatTokens(report.budget) })}
-                </span>
-                <span aria-hidden="true" className="relative h-1 w-14 overflow-hidden rounded-full bg-border" data-strip-bar>
-                  <span
-                    className="absolute inset-y-0 left-0 rounded-full bg-foreground/60 transition-[width] duration-[250ms] ease-out motion-reduce:transition-none"
-                    style={{ width: `${percent}%` }}
-                    data-strip-fill={percent}
-                  />
-                </span>
-              </>
-            ) : (
-              <span>{numbers}</span>
+            data-strip-full={full || undefined}
+            data-strip-fill={percent}
+            className={cn(
+              "ui-meta inline-flex h-6 shrink-0 items-center gap-2 rounded-md px-1.5 outline-none transition-colors hover:bg-accent hover:text-foreground ui-focus ui-focus-sm",
+              full ? "font-medium text-destructive" : "text-muted-foreground underline decoration-dotted underline-offset-2",
             )}
+          >
+            <span>{numbers}</span>
           </button>
         </Tooltip>
       </div>

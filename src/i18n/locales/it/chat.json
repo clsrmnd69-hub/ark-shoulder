@@ -12,8 +12,8 @@
     "summarize": "Riassumi \"{{title}}\" in cinque righe.",
     "lastAsked": "Cosa mi ha chiesto {{name}} l'ultima volta?",
     "cameUp": "Cosa è venuto fuori in \"{{title}}\" a cui non ho dato seguito?",
-    "workspaceFallback": "Spazio di lavoro",
-    "tryAsking": "Prova a chiedere"
+    "tryAsking": "Prova a chiedere",
+    "heading": "Fai una domanda sulle tue riunioni e sui tuoi documenti"
   },
   "announcer": {
     "answering": "Sto rispondendo",
@@ -35,22 +35,19 @@
   "removedItem": "Elemento tolto",
   "depth": {
     "label": {
-      "lean": "Leggera",
-      "balanced": "Equilibrata",
-      "deep": "Approfondita"
+      "lean": "Veloce",
+      "balanced": "Normale",
+      "deep": "Accurata (più lenta)"
     },
     "text": {
       "lean": {
-        "withLimit": "Veloce ed economica. Guarda fino a {{n}} token del tuo materiale.",
-        "noLimit": "Veloce ed economica. Guarda una piccola parte del tuo materiale."
+        "noLimit": "Risposta veloce e breve: guarda poco del tuo materiale."
       },
       "balanced": {
-        "withLimit": "Per la maggior parte delle domande. Fino a {{n}} token, e si ferma quando non c'è altro di utile.",
-        "noLimit": "Per la maggior parte delle domande. Si ferma quando non c'è altro di utile."
+        "noLimit": "Va bene per quasi tutte le domande."
       },
       "deep": {
-        "withLimit": "Cerca a fondo, fino a {{n}} token. Più lenta e costa di più.",
-        "noLimit": "Cerca a fondo. Più lenta e costa di più."
+        "noLimit": "Cerca a fondo in tutto il tuo materiale. Più lenta e costa di più."
       }
     }
   },
@@ -123,14 +120,11 @@
     "howMuch": "Quanto materiale guardare"
   },
   "composer": {
-    "depth": "Profondità",
+    "depth": "Tipo di risposta",
     "effort": "Impegno",
     "effortColon": "Impegno:",
-    "model": "Modello",
+    "model": "IA",
     "defaultModel": "Predefinito",
-    "estimate": "Circa {{used}} token su {{budget}}",
-    "estimating": "Sto stimando",
-    "noEstimate": "Nessuna stima",
     "stop": "Ferma",
     "stopping": "Mi fermo",
     "ask": "Chiedi",
@@ -141,10 +135,11 @@
     "meetingRunning": "C'è una riunione in corso. Qui le risposte arrivano una alla volta, così quelle in diretta restano veloci.",
     "waitingForOther": "Si sta ancora scrivendo un'altra risposta. La tua parte quando quella finisce.",
     "noAskBeforeTool": "{{provider}} non sa ancora chiedere prima di usare uno strumento. {{tools}}; legge comunque le cartelle e risponde dalle tue riunioni.",
-    "passagesOnly": "{{provider}} non può aprire cartelle, usare strumenti o chiedere altro. Risponde dai passaggi trovati nelle tue riunioni e nei documenti, cercati con le parole della tua domanda e con parole simili.",
-    "askMore": "{{provider}} parte da una selezione delle tue riunioni e dei tuoi file e può chiedere altro mentre risponde: può cercare, leggere trascrizioni intere e aprire file. Non può aprire cartelle né usare strumenti (server MCP).",
+    "passagesOnly": "{{provider}} non può aprire le cartelle né usare strumenti: risponde dai pezzi delle tue riunioni e dei tuoi documenti che corrispondono alla domanda.",
+    "askMore": "{{provider}} legge una parte delle tue riunioni e dei tuoi file per rispondere, e può cercarne altri da sola. Non può aprire le cartelle né usare strumenti.",
     "smallWindow": "La finestra di questo modello è piccola ({{window}} token), quindi le risposte vedono meno del tuo materiale.",
-    "depthHint": "{{depth}}: {{text}}"
+    "depthHint": "{{depth}}: {{text}}",
+    "almostFull": "Chat quasi piena"
   },
   "approval": {
     "needsAnswer": "Aspetta la tua risposta",
@@ -179,8 +174,8 @@
   "switcher": {
     "newChat": "Nuova chat",
     "chatName": "nome della chat",
-    "chats": "Chat",
-    "chatsWithCount": "Chat ({{total}})",
+    "chats": "Chat precedenti",
+    "chatsWithCount": "Chat precedenti ({{total}})",
     "search": "Cerca nelle chat",
     "rename": "Rinomina {{title}}",
     "delete": "Elimina {{title}}",
@@ -201,10 +196,10 @@
     "copyFailed": "Non riesco a copiare. Seleziona il testo e copialo a mano.",
     "copy": "Copia",
     "copied": "Copiato",
-    "askAgain": "Chiedi di nuovo con un altro modello",
-    "askAnother": "Chiedi a un altro modello",
+    "askAgain": "Chiedi di nuovo a un'altra IA",
+    "askAnother": "Chiedi a un'altra IA",
     "saveToLibrary": "Salva nella libreria",
-    "addToInstructions": "Aggiungi alle istruzioni"
+    "addToInstructions": "Usa come regola per le prossime risposte"
   },
   "save": {
     "removedHidden_one": "Tolto {{count}} carattere nascosto. Rileggilo, poi salva.",
@@ -268,7 +263,9 @@
       "deleted": "Una cosa che questa risposta usava è stata eliminata, quindi si è fermata.",
       "moved": "Una cosa che questa risposta usava è stata spostata fuori da questo spazio di lavoro, quindi si è fermata.",
       "gone": "Una cosa che questa risposta usava qui non c'è più, quindi si è fermata."
-    }
+    },
+    "details": "Dettagli",
+    "detailsHelp": "Dettagli tecnici della risposta: {{meta}}"
   },
   "steps": {
     "title_one": "{{count}} passaggio",

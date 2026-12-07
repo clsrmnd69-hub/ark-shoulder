@@ -170,7 +170,13 @@
     "showAll": "显示全部 {{n}} 个",
     "search": "搜索{{noun}}",
     "noMatch": "没有匹配的内容。",
-    "all": "全部{{noun}}"
+    "all": "全部{{noun}}",
+    "subtitle": {
+      "library": "AI 可以使用的文档和笔记。它们保存在本机，只有需要的部分会发送给 AI。",
+      "instructions": "AI 应该如何回答。",
+      "talkingPoints": "会议中要提到的事项。",
+      "memory": "AI 记住的关于你和你工作的事情。"
+    }
   },
   "kind": {
     "document": "文档",
@@ -191,7 +197,6 @@
     "indexedFiles_other": "已索引 · {{count}} 个文件",
     "indexed": "已索引",
     "ready": "就绪",
-    "readyTokens": "就绪，{{tokens}} 个 Token",
     "folderRemoved": "一个已被移除的文件夹",
     "toolRemoved": "一个已被移除的工具",
     "documentRemoved": "一份已被移除的文档"
@@ -355,7 +360,9 @@
     "keptOutOfAi": "这场会议已不再让 AI 使用",
     "allowedForAi": "AI 可以再次使用这场会议",
     "summaryStarted": "正在生成摘要，完成后会保存到该会议中。",
-    "summaryFailed": "无法生成摘要：{{error}}"
+    "summaryFailed": "无法生成摘要：{{error}}",
+    "addRecordingShort": "录音",
+    "showFilter": "显示：{{filter}}"
   },
   "chip": {
     "noticeHome": "从现在起，回答会使用 {{name}}。已经说过的内容仍留在这次通话中。",
@@ -483,7 +490,10 @@
     "noMeetings": "还没有会议。你在这里召开的每场会议都会变成一根竖条。",
     "unavailable": "工作区暂时不可用。所有内容都在“常规”中，ARK Shoulder 照常工作。",
     "startHint": "{{mode}}，{{scenario}}",
-    "customScenario": "自定义场景"
+    "customScenario": "自定义场景",
+    "startBefore": "先打开 Zoom、Teams、Meet 或 WhatsApp，然后按这里。",
+    "orPress": "或按 {{shortcut}}",
+    "lastUsed": "使用你上次的选择：{{hint}}"
   },
   "store": {
     "setupFailed": "无法设置工作区。"

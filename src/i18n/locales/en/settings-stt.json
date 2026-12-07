@@ -1,22 +1,19 @@
 {
   "setup": {
-    "title": "Needs setup.",
-    "body": "Download the model or choose a provider. A meeting will not start until each side can run.",
-    "item": "{{side}} ({{provider}}): {{issue}}",
     "side": {
       "you": "You",
       "them": "Them",
       "room": "Room"
     },
     "reason": {
-      "model": "Model not downloaded",
-      "microphone_only": "Listens to a microphone only",
-      "shared_microphone": "Both sides cannot share one microphone engine"
+      "model": "The model still needs downloading",
+      "microphone_only": "This engine only hears a microphone",
+      "shared_microphone": "Both sides cannot use the same microphone engine"
     }
   },
   "provider": {
-    "title": "Speech-to-text engine",
-    "description": "The engine that listens to you. The other side picks its engine in Audio & Devices.",
+    "title": "Other transcription engines",
+    "description": "The engine you pick here listens to your voice. For the others, choose in Audio, Advanced section.",
     "groups": {
       "device": {
         "label": "On this computer",
@@ -24,28 +21,28 @@
         "help": "These engines run on this PC, so your audio never leaves it. You download a model once, then they work without internet."
       },
       "builtin": {
-        "label": "Built-in",
-        "note": "Free · No key · Audio goes online",
+        "label": "Included in Windows",
+        "note": "Free · Your voice goes online to Microsoft",
         "help": "These come with your system and need no key, but they send your microphone audio online. They never hear the other side."
       },
       "cloud": {
-        "label": "Cloud",
-        "note": "Requires API key",
+        "label": "Online services",
+        "note": "Needs an account and an access key",
         "help": "These send your audio to the company that runs them and need an API key. They are usually the most accurate and are billed by that company."
       }
     },
     "badge": {
       "ready": "Ready",
-      "noKey": "No Key",
-      "noModel": "No Model",
-      "notTested": "Not tested"
+      "noKey": "Needs a key",
+      "noModel": "To download",
+      "notTested": "Not checked"
     },
     "web_speech": {
       "description": "Browser speech, your mic only",
       "help": "Uses the speech recognition built into the browser engine, for your microphone only. Free and nothing to set up, but the audio goes online."
     },
     "windows_native": {
-      "description": "Microsoft online speech, your mic only",
+      "description": "Your voice is sent to Microsoft to be transcribed",
       "help": "Uses Windows speech recognition, for your microphone only. Free and no key, but the audio goes online."
     },
     "sherpa_onnx": {
@@ -57,7 +54,7 @@
       "help": "Streaming models that run on this PC through ONNX Runtime. Free and offline once a model is downloaded."
     },
     "whisper_cpp": {
-      "description": "Can lag behind on most PCs. Parakeet is faster for live.",
+      "description": "Slower on less powerful PCs",
       "help": "OpenAI's Whisper models running on this PC. Accurate, but the bigger models can lag behind a live meeting on most PCs."
     },
     "parakeet_tdt": {
@@ -190,36 +187,36 @@
   },
   "language": {
     "label": "Transcription language",
-    "help": "The language people speak. Both sides use it unless one has its own in Audio & Devices. Auto-detect only works with some engines.",
-    "ownNote": "{{side}}: {{language}}, set in Audio & Devices.",
-    "themSet": "Them (set in Audio & Devices)",
-    "roomSet": "Room (set in Audio & Devices)",
+    "help": "The language people speak. Both sides use it, unless one has its own in Audio. Automatic recognition works with some engines only.",
+    "ownNote": "{{side}}: {{language}}, set in Audio.",
+    "themSet": "The others (set in Audio)",
+    "roomSet": "The room (set in Audio)",
     "autoMai": "MAI-Transcribe-2-Streaming uses multilingual mode with automatic language detection by default.",
     "autoNova3": "Nova-3 can transcribe multiple languages within the same sentence.",
     "autoOther": "For speech that switches languages mid-sentence, use Deepgram Nova-3.",
     "cartesia": "Cartesia detects English, French, Hindi, Japanese and Spanish on its own."
   },
   "connection": {
-    "title": "Connection",
-    "label": "Test connection",
+    "title": "Check",
+    "label": "Check that it works",
     "description": "Checks that this engine is ready to listen.",
     "help": "Checks that the engine can start, and for local engines that a model is downloaded. It does not change any setting.",
-    "button": "Test Connection",
-    "testing": "Testing…",
+    "button": "Check that it works",
+    "testing": "Checking…",
     "noModel": "No model downloaded. Download a model below first.",
     "readyModels_one": "Ready: {{count}} model available",
     "readyModels_other": "Ready: {{count}} models available",
     "ready": "Ready",
-    "failed": "Connection failed"
+    "failed": "It does not answer"
   },
   "pause": {
-    "label": "New Line Pause Duration",
-    "description": "Start a new transcript line after no words are heard for this long. Applies to all STT providers.",
+    "label": "Pause before a new line",
+    "description": "Starts a new line of the transcript after this long without words. Same for every engine.",
     "help": "Lower values make more, shorter lines; higher values make longer paragraphs. It is the same for every engine.",
     "default": "3.0 s",
-    "short": "0.5s (more lines)",
-    "long": "5.0s (longer paragraphs)",
-    "seconds": "{{value}}s"
+    "short": "0.5 s (more lines)",
+    "long": "5.0 s (longer paragraphs)",
+    "seconds": "{{value}} s"
   },
   "dualPass": {
     "title": "Transcription Tuning",
@@ -446,5 +443,30 @@
         "description": "Word timestamps + segment data"
       }
     }
+  },
+  "inUse": {
+    "title": "In use",
+    "you": "Your voice",
+    "them": "The others",
+    "room": "The room",
+    "ready": "Ready",
+    "note": "The choice below is for your voice. For the others, choose in Audio, Advanced section.",
+    "blocked": "A meeting will not start until every side in use is ready: download the model below, or choose another engine in Advanced.",
+    "engine": {
+      "parakeet_tdt": "On the PC, the most accurate",
+      "whisper_cpp": "On the PC (Whisper)",
+      "gigaam": "On the PC (Russian and English)",
+      "sherpa_onnx": "On the PC (Sherpa)",
+      "ort_streaming": "On the PC (ORT)",
+      "windows_native": "Windows, online at Microsoft",
+      "web_speech": "Browser, online",
+      "online": "{{name}}, online"
+    }
+  },
+  "recommended": {
+    "title": "Transcription on the PC (recommended)",
+    "description": "The most accurate, and the audio never leaves this computer. Download it once with the button below.",
+    "name": "On the PC, the most accurate",
+    "selected": "Your voice"
   }
 }

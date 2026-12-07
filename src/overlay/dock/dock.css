@@ -92,7 +92,7 @@
   background: none;
   cursor: grab;
   font: inherit;
-  font-size: 0.71875rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   font-weight: 500;
   white-space: nowrap;
@@ -109,15 +109,21 @@
   color: hsl(var(--foreground));
   font-weight: 650;
 }
+/* A panel's tab is not a pressed control: no lit box around it (it read as an error), just the
+   lit line under the shown tab. */
+.nq-dock .nq-dock-tab[aria-selected="true"][role="tab"] {
+  box-shadow: none;
+}
 .nq-dock-tab[aria-selected="true"]::after {
   content: "";
   position: absolute;
   left: 8px;
   right: 12px;
   bottom: -1px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.55;
+  height: 2px;
+  border-radius: 1px;
+  background: hsl(var(--glow, 355 90% 55%));
+  opacity: 0.8;
 }
 /* reserve the bold width so selecting a tab never shifts its neighbours */
 .nq-dock-tab-label {
@@ -388,9 +394,7 @@
 .nq-grip-r {
   transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.nq-dock-tab[aria-selected="true"] .nq-dock-grip {
-  opacity: 1;
-}
+/* The drag dots show only under the pointer or focus: at rest they made the tabs look movable by mistake. */
 .nq-dock-tab:hover .nq-dock-grip,
 .nq-dock-tab:focus-visible .nq-dock-grip {
   opacity: 1;

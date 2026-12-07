@@ -102,11 +102,11 @@ describe("speech step on a fresh install", () => {
     await freshInstall();
     render(<STTSetupStep />);
     const local = await screen.findByRole("region", { name: /On this PC \(recommended\)/ });
-    expect(within(local).getByRole("radio", { name: /Parakeet TDT 0.6B v3/ })).toHaveAttribute("aria-checked", "true");
-    expect(within(local).getByRole("radio", { name: /Smaller: Parakeet 110M/ })).toHaveAttribute("aria-checked", "false");
-    expect(local).toHaveTextContent("465 MB, 25 languages");
-    expect(local).toHaveTextContent("English, 100 MB");
-    expect(local).toHaveTextContent("Used for You and Them.");
+    expect(within(local).getByRole("radio", { name: "Full version" })).toHaveAttribute("aria-checked", "true");
+    expect(within(local).getByRole("radio", { name: "Light version: English only" })).toHaveAttribute("aria-checked", "false");
+    expect(local).toHaveTextContent("24 more European languages, 465 MB");
+    expect(local).toHaveTextContent("Not suitable for meetings in other languages, 100 MB");
+    expect(local).toHaveTextContent("Transcribes both you and the others.");
     // ARK Shoulder: online engines tolti: there is no online section after the local card.
     expect(document.body.textContent ?? "").not.toContain("Or send audio to an online service");
     const cfg = useConfigStore.getState().meetingAudioConfig!;
@@ -137,7 +137,7 @@ describe("speech step on a fresh install", () => {
   it("choosing the smaller model puts both sides on it", async () => {
     await freshInstall();
     render(<STTSetupStep />);
-    fireEvent.click(await screen.findByRole("radio", { name: /Smaller: Parakeet 110M/ }));
+    fireEvent.click(await screen.findByRole("radio", { name: "Light version: English only" }));
     const cfg = useConfigStore.getState().meetingAudioConfig!;
     expect([cfg.you.local_model_id, cfg.them.local_model_id]).toEqual([SMALL, SMALL]);
     expect(useConfigStore.getState().activeModelPerEngine.parakeet_tdt).toBe(SMALL);

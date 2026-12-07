@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { showToast } from "../stores/toastStore";
 import { useT } from "../i18n";
 import { acceleratorFromEvent, formatShortcut, normalizeAccelerator, reservedShortcutAction } from "../lib/shortcutLabel";
+import { localizeKeys } from "./keyNames";
 
 interface ShortcutButtonProps {
   value: string;
@@ -41,12 +42,12 @@ export function ShortcutButton({ value, defaultValue, onChange, others = {} }: S
       const taken = takenBy(accel);
       if (taken) {
         // Keep listening: the current binding (and the other action) stay as they are.
-        showToast(t("shortcut.alreadyUsed", { keys: formatShortcut(accel), action: taken }), "error");
+        showToast(t("shortcut.alreadyUsed", { keys: localizeKeys(formatShortcut(accel)), action: taken }), "error");
         return;
       }
       onChange(accel);
       setRecording(false);
-      showToast(t("shortcut.set", { keys: formatShortcut(accel) }), "success");
+      showToast(t("shortcut.set", { keys: localizeKeys(formatShortcut(accel)) }), "success");
     };
     window.addEventListener("keydown", onKey, { capture: true });
     return () => window.removeEventListener("keydown", onKey, { capture: true });
@@ -61,12 +62,12 @@ export function ShortcutButton({ value, defaultValue, onChange, others = {} }: S
             // Same rule as recording: the default may be in use by another action by now.
             const taken = takenBy(defaultValue);
             if (taken) {
-              showToast(t("shortcut.alreadyUsed", { keys: formatShortcut(defaultValue), action: taken }), "error");
+              showToast(t("shortcut.alreadyUsed", { keys: localizeKeys(formatShortcut(defaultValue)), action: taken }), "error");
               return;
             }
             onChange(defaultValue);
           }}
-          className="ui-focus cursor-pointer rounded-md px-2 py-1 text-meta text-muted-foreground hover:bg-accent hover:text-foreground"
+          className="ui-focus cursor-pointer rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
         >
           {t("shortcut.reset")}
         </button>
@@ -74,12 +75,17 @@ export function ShortcutButton({ value, defaultValue, onChange, others = {} }: S
       <button
         type="button"
         onClick={() => setRecording((r) => !r)}
-        aria-label={recording ? t("shortcut.recordingLabel") : t("shortcut.changeLabel", { keys: formatShortcut(value) })}
-        className={`ui-focus cursor-pointer rounded-lg px-2.5 py-1 font-mono text-xs transition-colors duration-150 ${
-          recording ? "bg-primary/15 text-primary ring-1 ring-primary/30" : "bg-secondary/60 text-foreground hover:bg-secondary"
-        }`}
+        aria-label={recording ? t("shortcut.recordingLabel") : t("shortcut.changeLabel", { keys: localizeKeys(formatShortcut(value)) })}
+        className="ui-focus inline-flex cursor-pointer items-center gap-2 rounded-lg"
       >
-        {recording ? t("shortcut.pressKeys") : formatShortcut(value)}
+        {recording ? (
+          <span className="block rounded-lg bg-primary/15 px-2.5 py-1 text-sm text-primary ring-1 ring-primary/30">{t("shortcut.pressKeys")}</span>
+        ) : (
+          <>
+            <kbd className="block rounded-lg border border-border bg-secondary px-2.5 py-1 font-mono text-sm text-foreground">{localizeKeys(formatShortcut(value))}</kbd>
+            <span className="rounded-lg border border-border/60 px-2.5 py-1 text-sm text-foreground hover:bg-accent">{t("hotkeys.change")}</span>
+          </>
+        )}
       </button>
     </div>
   );

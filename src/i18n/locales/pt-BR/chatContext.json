@@ -1,19 +1,17 @@
 {
   "section": "Contexto",
-  "nothingYet": "nada ainda",
   "strip": {
     "label": "{{heading}}: {{numbers}}. Mostrar detalhes.",
-    "tokens": "{{used}} / {{budget}}",
-    "help": "Quanto do orçamento de tokens a próxima resposta usaria. Clique para ver os detalhes na seção Contexto da biblioteca.",
-    "helpEstimate": "Uma estimativa de quanto do orçamento de tokens a próxima resposta usaria. O número real pode ser maior. Clique para ver os detalhes na seção Contexto da biblioteca."
+    "scope": "Buscar em: {{scope}}",
+    "details": "O que a IA recebe",
+    "almostFull": "Chat quase cheio: melhor começar um novo",
+    "plainHelp": "Mostra no painel à direita o que a IA recebe com a próxima pergunta. IA em uso: {{model}}."
   },
   "heading": {
     "estimate": "O que a próxima resposta verá",
     "answer": "O que a última resposta viu",
     "live": "O que esta resposta está vendo"
   },
-  "numbers": "{{used}} de {{budget}}",
-  "numbersEstimate": "Cerca de {{used}} de {{budget}} (estimativa)",
   "estimating": "Estimando",
   "noEstimate": "Sem estimativa",
   "strategy": {
@@ -111,5 +109,12 @@
     "useAll": "Coloca de volta neste chat todas as reuniões que você deixou de fora.",
     "estimate": "Uma estimativa do que o espaço de trabalho contém, até você fazer a primeira pergunta. Ela não inclui o tamanho dos resumos, dos extratos e das transcrições das reuniões nem a própria pergunta, então o número real pode ser maior.",
     "estimatePreview": "Uma prévia do ponto de partida da próxima resposta, feita com o que este chat contém e o que você digitou até agora. O número real pode variar: ele segue a sua pergunta final, e o que o modelo consulta enquanto responde é somado."
+  },
+  "plain": {
+    "title": "A cada pergunta a IA recebe:",
+    "full": "todo o material deste espaço: instruções, reuniões e documentos.",
+    "ladder": "suas instruções, os resumos das reuniões mais recentes e os trechos de reuniões e documentos que servem para a pergunta.",
+    "ladder_agent": "suas instruções e a lista de reuniões; depois ela abre sozinha o que precisa.",
+    "details": "Detalhes técnicos"
   }
 }

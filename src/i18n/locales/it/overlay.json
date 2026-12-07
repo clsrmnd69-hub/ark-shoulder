@@ -9,21 +9,14 @@
     "history": "Cronologia ·",
     "emptyHint": "Premi <k>{{key}}</k> per farti aiutare",
     "typeset": {
-      "title": "Testo delle risposte",
+      "title": "Risposte dell'assistente",
       "smaller": "Testo più piccolo",
       "larger": "Testo più grande",
       "color": "Colore del testo",
-      "lineHeightShort": "Int",
       "lineHeightLess": "Riduci l'interlinea",
       "lineHeightMore": "Aumenta l'interlinea",
       "marginLess": "Riduci il margine",
-      "marginMore": "Aumenta il margine",
-      "alignLeft": "Allinea a sinistra",
-      "alignCenter": "Allinea al centro",
-      "alignRight": "Allinea a destra",
-      "alignLeftShort": "S",
-      "alignCenterShort": "C",
-      "alignRightShort": "D"
+      "marginMore": "Aumenta il margine"
     },
     "firstWords": "prime parole {{time}}",
     "showLines": "Mostra queste righe nella trascrizione",
@@ -58,7 +51,7 @@
   },
   "contextScope": {
     "option": {
-      "default": "Come da azione",
+      "default": "Automatica: ogni pulsante sceglie la sua parte",
       "since_last_any": "Dall'ultima risposta",
       "since_last_same": "Dall'ultima volta di questa azione",
       "all": "Tutta la riunione",
@@ -85,7 +78,8 @@
     "keep": "Tieni per le prossime azioni",
     "help": {
       "chip": "Sceglie quanta parte della riunione guardano le prossime risposte. Di base ogni azione usa la sua."
-    }
+    },
+    "chipDefault": "Parte della riunione: automatica"
   },
   "dock": {
     "group": "Riquadri della riunione",
@@ -230,14 +224,22 @@
     "help": {
       "Assist": "Risponde all'ultima domanda o argomento, usando la trascrizione recente e i tuoi documenti.",
       "WhatToSay": "Scrive cosa potresti dire adesso, con parole tue, pronto da leggere.",
-      "Shorten": "Riduce la risposta a qualcosa che puoi dire in meno di 30 secondi.",
-      "FollowUp": "Propone due o tre domande da fare agli altri.",
+      "Shorten": "Accorcia l'ultima risposta in qualcosa che puoi dire in meno di 30 secondi.",
+      "FollowUp": "Propone due o tre domande che potresti fare tu agli altri.",
       "Recap": "Riassume la riunione fin qui: argomenti, decisioni e cose da fare.",
-      "AskQuestion": "Apre una casella dove scrivi la tua domanda. Puoi anche incollare o allegare una schermata.",
+      "AskQuestion": "Apre una casella dove scrivi tu una domanda all'assistente. Puoi anche incollare o allegare una schermata.",
       "custom": "Esegue la tua azione sulla riunione fin qui.",
       "stop": "Fai di nuovo clic per fermare questa risposta.",
       "send": "Manda all'AI la tua domanda e le eventuali schermate allegate. Premi Invio per inviare.",
       "close": "Chiude la casella della domanda senza inviare. Premi Esc."
+    },
+    "label": {
+      "Assist": "Suggerimento",
+      "WhatToSay": "Cosa dire",
+      "Shorten": "Accorcia la risposta",
+      "FollowUp": "Domande da fare",
+      "Recap": "Riassunto fin qui",
+      "AskQuestion": "Scrivi una domanda"
     }
   },
   "focusTooltip": {
@@ -258,59 +260,44 @@
   },
   "header": {
     "recording": "Registrazione in corso",
-    "rec": "REC",
-    "online": "ONLINE",
-    "inPerson": "IN PRESENZA",
-    "withKey": "{{name}} ({{key}})",
+    "rec": "Registrazione",
+    "online": "Riunione online",
+    "inPerson": "Riunione di persona",
     "muteYou": "Silenzia il microfono (Tu)",
     "unmuteYou": "Riattiva il microfono (Tu)",
     "muteThem": "Silenzia l'altra parte",
     "unmuteThem": "Riattiva l'altra parte",
-    "more": "Altre opzioni di vista",
-    "stats": "Statistiche voci",
-    "bookmarks": "Segnalibri",
-    "callLog": "Registro richieste AI",
-    "devLog": "Registro tecnico",
+    "more": "Altro",
     "menu": {
       "stats": "Statistiche voci",
-      "bookmarks": "Segnalibri",
-      "callLog": "Registro richieste AI",
-      "devLog": "Registro tecnico",
-      "transparency": "Trasparenza: {{percent}}% (cambia)"
-    },
-    "stealth": {
-      "hiddenName": "Nascosto dalla condivisione",
-      "visibleName": "Visibile nella condivisione",
-      "hiddenAria": "Nascosto dalla condivisione. Clic per mostrarlo ({{shortcut}})",
-      "visibleAria": "Visibile nella condivisione. Clic per nasconderlo ({{shortcut}})"
-    },
-    "transparency": {
-      "name": "Trasparenza: {{percent}}%",
-      "aria": "Trasparenza: {{percent}}% (clic per cambiare)"
+      "bookmarks": "Segnalibri salvati",
+      "callLog": "Richieste fatte all'IA",
+      "devLog": "Registro tecnico (per l'assistenza)",
+      "transparency": "Trasparenza: {{percent}}% (cambia)",
+      "layout": "Disposizione dei riquadri…",
+      "appearance": "Aspetto del testo…",
+      "stealth": "Nascondi dalla condivisione dello schermo"
     },
     "settings": "Impostazioni",
     "minimize": {
       "dashboard": "Riduci alla finestra principale",
       "tray": "Nascondi nell'area di notifica",
-      "menuBar": "Nascondi nella barra dei menu",
-      "aria": "{{name}} ({{shortcut}} lo riporta)"
+      "menuBar": "Nascondi nella barra dei menu"
     },
-    "translate": "Traduci",
-    "toggleTranslate": "Traduzione automatica sì/no",
-    "inline": "Sotto la riga",
-    "hover": "Al passaggio",
-    "translateAll": "Traduci tutto",
+    "translate": "Traduci le frasi nuove",
+    "inline": "Mostra sotto la frase",
+    "hover": "Mostra al passaggio del mouse",
+    "translateAll": "Traduci anche le frasi già dette",
     "translating": "Traduzione in corso…",
-    "translateAllAria": "Traduci tutte le righe precedenti della trascrizione",
     "endMeeting": "Termina la riunione",
-    "end": "Termina",
+    "end": "Termina e salva",
     "help": {
       "muteYou": "Smette di trascrivere il tuo microfono. Premi di nuovo per riattivarlo.",
       "unmuteYou": "Riprende a trascrivere il tuo microfono.",
       "muteThem": "Smette di trascrivere l'audio dell'altra parte. Premi di nuovo per riattivarlo.",
       "unmuteThem": "Riprende a trascrivere l'audio dell'altra parte.",
       "focus": "Passa fra tre viste: i due riquadri affiancati, solo il pannello AI, poi solo la trascrizione.",
-      "more": "Apre le altre opzioni di vista: statistiche voci, segnalibri, registro richieste AI, registro tecnico e trasparenza.",
+      "more": "Le altre funzioni, ognuna con il suo nome: disposizione dei riquadri, aspetto del testo, statistiche, segnalibri salvati, richieste all'IA, nascondi dalla condivisione, trasparenza, impostazioni.",
       "stats": "Mostra quanto ha parlato ciascuno in questa riunione.",
       "bookmarks": "Mostra le righe che hai segnato. Premi B per segnare l'ultima riga.",
       "callLog": "Mostra ogni richiesta mandata all'AI, con tempi e dimensioni.",
@@ -321,12 +308,34 @@
       "settings": "Apre le Impostazioni. La riunione continua e poi ci torni.",
       "minimize": "Toglie di mezzo questa finestra senza terminare la riunione.",
       "minimizeStealth": "Nasconde questa finestra senza mostrare la finestra principale, così sullo schermo condiviso non appare niente. La riunione continua.",
-      "translate": "Traduce le nuove righe della trascrizione man mano che arrivano. Scegli Sotto la riga o Al passaggio per decidere dove leggerle.",
+      "translate": "Sceglie se tradurre la trascrizione, dove mostrare la traduzione e se tradurre anche le frasi già dette.",
       "inline": "Mostra ogni traduzione sotto la sua riga.",
       "hover": "Mostra la traduzione quando passi sopra la riga.",
       "translateAll": "Traduce tutte le righe precedenti di questa riunione, non solo le nuove.",
-      "end": "Ferma la trascrizione e la registrazione, e salva la riunione nell'elenco delle tue riunioni."
-    }
+      "end": "Ferma la trascrizione e la registrazione, e salva la riunione nell'elenco delle tue riunioni.",
+      "recording": "Anche l'audio viene registrato e salvato con la riunione.",
+      "listening": "ARK Shoulder sente la riunione e la trascrive. Per fermarlo spegni microfono e audio degli altri, oppure premi Termina e salva.",
+      "notListening": "Microfono e audio degli altri sono spenti: non viene trascritto niente. Riaccendine uno per riprendere.",
+      "bookmark": "Segna questo momento della riunione, così lo ritrovi dopo in Segnalibri salvati.",
+      "translateNew": "Traduce le nuove frasi della trascrizione man mano che arrivano.",
+      "textSize": "Cambia insieme la grandezza di trascrizione, traduzione e risposte. Altre regolazioni in Altro, Aspetto del testo.",
+      "appearance": "Grandezza, colore, spazio tra le righe e allineamento dei testi di questa finestra."
+    },
+    "listening": "In ascolto",
+    "notListening": "Non sto ascoltando",
+    "scenario": "Tipo: {{name}}",
+    "mic": "Microfono",
+    "micOff": "Microfono spento",
+    "them": "Audio altri",
+    "themOff": "Audio altri spento",
+    "bookmark": "Segnalibro",
+    "bookmarkAria": "Aggiungi un segnalibro adesso",
+    "translationMenu": "Traduzione",
+    "translationOn": "Traduzione: {{language}}",
+    "translationOff": "Traduzione: spenta",
+    "textSize": "Grandezza del testo",
+    "textSmaller": "Testo più piccolo",
+    "textLarger": "Testo più grande"
   },
   "toasts": {
     "meetingEnded": "Riunione terminata",
@@ -355,11 +364,11 @@
     "region": "Domande rilevate",
     "cardAnswered": "Domanda: {{text}}. Risposta data",
     "cardAssist": "Domanda: {{text}}. Clic per l'aiuto",
-    "listening": "In ascolto delle domande dell'altra parte",
+    "listening": "In ascolto: le domande che ti fanno compaiono qui",
     "alreadyAnswered": "Risposta già data",
     "getAssistance": "Fatti aiutare dall'AI su questa domanda",
     "answered": "Risposta data",
-    "assist": "Aiuto",
+    "assist": "Suggeriscimi la risposta",
     "dismiss": "Togli la domanda",
     "askedBy": "Ha chiesto {{name}}",
     "askerTitle": "Chi ha chiesto",
@@ -369,7 +378,9 @@
       "assist": "Risponde a questa domanda usando la trascrizione recente. Fare clic sulla domanda fa la stessa cosa.",
       "dismiss": "Toglie questa domanda dall'elenco. Non ferma una risposta già in corso.",
       "asker": "La persona che ha fatto la domanda. Il nome segue la voce: se la rinomini nella trascrizione, cambia anche qui. ARK Shoulder dice all'AI chi ha chiesto, così la risposta è più adatta."
-    }
+    },
+    "listeningLecture": "In ascolto della lezione: le domande compaiono qui",
+    "previous": "Domande precedenti"
   },
   "responseFormat": {
     "seconds": "{{value}} s",
@@ -497,17 +508,32 @@
     "matches_other": "{{count}} risultati",
     "matches_many": "{{count}} risultati",
     "clearSearch": "Cancella la ricerca",
-    "text": "Testo",
     "smallerText": "Testo della trascrizione più piccolo",
     "largerText": "Testo della trascrizione più grande",
     "textColor": "Colore del testo",
-    "translation": "Traduzione",
     "smallerTranslation": "Testo della traduzione più piccolo",
     "largerTranslation": "Testo della traduzione più grande",
     "translationColor": "Colore della traduzione",
     "scrollLatest": "Vai all'ultima riga",
     "muted": "Silenziato",
     "level": "Livello audio: {{who}}",
-    "levels": "Livelli audio"
+    "levels": "Livelli audio",
+    "levelHelp": "Livello della voce: {{who}}. La barra si muove quando qualcuno parla."
+  },
+  "appearance": {
+    "title": "Aspetto del testo",
+    "close": "Chiudi",
+    "transcript": "Trascrizione",
+    "translation": "Traduzione",
+    "size": "Grandezza",
+    "color": "Colore",
+    "lineHeight": "Spazio tra le righe",
+    "margin": "Margini ai lati",
+    "align": "Allineamento",
+    "alignOption": {
+      "left": "A sinistra",
+      "center": "Al centro",
+      "right": "A destra"
+    }
   }
 }

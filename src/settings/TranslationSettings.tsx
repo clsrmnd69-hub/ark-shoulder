@@ -14,7 +14,7 @@ import {
   deleteApiKey,
 } from "../lib/ipc";
 import type { TranslationProviderType, TranslationLanguage, TranslationConnectionStatus } from "../lib/types";
-import { Globe, Cloud, Server, Layers, Brain, CheckCircle, XCircle, Eye, EyeOff, Loader2, Wifi, Zap, Info } from "lucide-react";
+import { Globe, Cloud, Server, Layers, Brain, Check, CheckCircle, XCircle, Eye, EyeOff, Loader2, Wifi, Zap } from "lucide-react";
 import { OpusMtModelManager } from "./OpusMtModelManager";
 import { listOpusMtModels } from "../lib/ipc";
 import type { OpusMtModelStatus } from "../lib/types";
@@ -24,6 +24,7 @@ import { useT } from "../i18n";
 import { useSecretStore } from "../lib/secretStore";
 import { Button, IconButton, Select, SettingRow, Switch, Tooltip } from "../ui";
 import { SettingsSection } from "./SettingsSection";
+import { AdvancedSection } from "./AdvancedSection";
 
 // ── Provider definitions ──
 
@@ -109,16 +110,9 @@ interface BadgeState {
 }
 
 const BADGE_STYLES: Record<BadgeVariant, string> = {
-  ready: "bg-success/20 text-success border-success/20",
-  available: "bg-info/20 text-info border-info/20",
-  "no-key": "bg-muted text-muted-foreground border-border/30",
-};
-
-// Status dot colors derived from badge variant
-const DOT_COLORS: Record<BadgeVariant, string> = {
-  ready: "bg-success",
-  available: "bg-info",
-  "no-key": "bg-muted-foreground/40",
+  ready: "bg-secondary text-foreground border-border/40",
+  available: "bg-secondary text-foreground border-border/40",
+  "no-key": "bg-secondary/60 text-muted-foreground border-border/30",
 };
 
 type ConnectionStatus = "idle" | "testing" | "success" | "error";
@@ -129,9 +123,8 @@ function connectionErrorText(result: TranslationConnectionStatus): string {
   return backendTextNow({ code: result.error_code ?? "", params: result.error_params ?? {}, message: result.error });
 }
 
-/** Brand names, never translated. The LLM provider's name is in the catalog. */
+/** Brand names, never translated. The on-PC translator and the AI translation are named in the catalog. */
 const PROVIDER_NAMES: Record<string, string> = {
-  "opus-mt": "OPUS-MT",
   microsoft: "Microsoft Translator",
   google: "Google Translate",
   deepl: "DeepL",
@@ -171,7 +164,8 @@ export function TranslationSettings() {
   const [testedProviders, setTestedProviders] = useState<Set<string>>(new Set());
   const [opusMtModels, setOpusMtModels] = useState<OpusMtModelStatus[]>([]);
 
-  const providerLabel = (v: string) => (v === "llm" ? t("provider.llm.label") : (PROVIDER_NAMES[v] ?? v));
+  const providerLabel = (v: string) =>
+    v === "llm" ? t("provider.llm.label") : v === "opus-mt" ? t("provider.opusMt.label") : (PROVIDER_NAMES[v] ?? v);
   const languageName = (code: string) => t(langKey(code), { defaultValue: code });
 
   // Sync selectedProvider grid when the active provider loads from storage
@@ -496,297 +490,278 @@ export function TranslationSettings() {
     </Tooltip>
   );
 
+  const providerCard = (p: ProviderOption, description: string) => (
+    <ProviderCard
+      key={p.value}
+      value={p.value}
+      label={providerLabel(p.value)}
+      description={description}
+      help={t(`provider.${p.value === "opus-mt" ? "opusMt" : p.value}.help`)}
+      isSelected={selectedProvider === p.value}
+      isActive={provider === p.value}
+      badge={getBadgeState(p)}
+      activeHint={t("provider.activeDot", { status: getBadgeState(p).text })}
+      inUseLabel={t("provider.inUse")}
+      onClick={() => handleProviderSelect(p.value)}
+    />
+  );
+  const opusMt = LOCAL_PROVIDERS.find((p) => p.value === "opus-mt");
+  const llm = LOCAL_PROVIDERS.find((p) => p.value === "llm");
+
   return (
-    <div className="space-y-5">
-      {/* ── Active Provider Banner (full-width above grid) ── */}
-      <div className="flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 px-5 py-3.5">
-        <Globe className="h-4 w-4 shrink-0 text-primary" />
+    <div className="space-y-6">
+      {/* ── What translates now, and where translation is turned on ── */}
+      <div className="flex items-start gap-3 rounded-xl border border-border/30 bg-card/50 px-5 py-3.5">
+        <Globe className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-medium text-foreground">{t("banner.active", { provider: providerLabel(provider), language: languageName(targetLang) })}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">{t("banner.usedFor")}</p>
+          <p className="ui-body mt-0.5 text-muted-foreground">{t("banner.usedFor")}</p>
         </div>
         {connectionStatus === "success" && selectedProvider === provider && (
-          <div className="flex shrink-0 items-center gap-1 text-success">
-            <CheckCircle className="h-3.5 w-3.5" />
-            <span className="text-xs">{t("banner.connected")}</span>
+          <div className="flex shrink-0 items-center gap-1 text-foreground">
+            <CheckCircle className="h-3.5 w-3.5 text-primary" aria-hidden />
+            <span className="ui-body">{t("banner.connected")}</span>
           </div>
         )}
       </div>
 
-      {/* ── Two-column grid ── */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {/* ═══ LEFT COLUMN: Provider-specific ═══ */}
-        <div className="space-y-5">
-          {/* ── Provider Selection Grid ── */}
-          <SettingsSection title={t("provider.title")}>
-            <SettingRow
-              layout="stacked"
-              label={t("provider.local.title")}
-              description={t("provider.local.tag")}
-              help={{ term: "onPcVsOnline", body: t("provider.local.help") }}
-            >
-              <div className="grid grid-cols-2 gap-2">
-                {LOCAL_PROVIDERS.map((p) => (
-                  <ProviderCard
-                    key={p.value}
-                    value={p.value}
-                    label={providerLabel(p.value)}
-                    description={p.value === "opus-mt" ? opusMtDescription(opusMtModels) : t("provider.llm.description")}
-                    help={t(`provider.${p.value === "opus-mt" ? "opusMt" : "llm"}.help`)}
-                    isSelected={selectedProvider === p.value}
-                    isActive={provider === p.value}
-                    badge={getBadgeState(p)}
-                    activeHint={t("provider.activeDot", { status: getBadgeState(p).text })}
-                    onClick={() => handleProviderSelect(p.value)}
-                  />
-                ))}
-              </div>
-            </SettingRow>
-            {CLOUD_PROVIDERS.length > 0 && (
-            <SettingRow
-              layout="stacked"
-              label={t("provider.cloud.title")}
-              description={t("provider.cloud.tag")}
-              help={{ term: "onPcVsOnline", body: t("provider.cloud.help") }}
-            >
-              <div className="grid grid-cols-2 gap-2">
-                {CLOUD_PROVIDERS.map((p) => (
-                  <ProviderCard
-                    key={p.value}
-                    value={p.value}
-                    label={providerLabel(p.value)}
-                    description={t(`provider.${p.value}.description`)}
-                    help={t(`provider.${p.value}.help`)}
-                    isSelected={selectedProvider === p.value}
-                    isActive={provider === p.value}
-                    badge={getBadgeState(p)}
-                    activeHint={t("provider.activeDot", { status: getBadgeState(p).text })}
-                    onClick={() => handleProviderSelect(p.value)}
-                  />
-                ))}
-              </div>
-            </SettingRow>
-            )}
-          </SettingsSection>
+      {/* ── Languages: first the one spoken, then the one to translate into ── */}
+      <SettingsSection title={t("language.title")}>
+        <SettingRow layout="stacked" label={t("language.source.label")} description={t("language.source.description")} help={{ body: t("language.source.help"), defaultValue: t("language.source.auto") }}>
+          <Select
+            label={t("language.source.label")}
+            value={sourceLang}
+            onChange={setSourceLang}
+            options={[{ value: "auto", label: t("language.source.auto") }, ...languageOptions.map((l) => ({ value: l.code, label: l.name }))]}
+            filterable
+            className="w-full"
+          />
+        </SettingRow>
+        <SettingRow layout="stacked" label={t("language.target.label")} description={t("language.target.description")} help={{ body: t("language.target.help"), defaultValue: languageName("es") }}>
+          <Select
+            label={t("language.target.label")}
+            value={targetLang}
+            onChange={setTargetLang}
+            options={languageOptions.map((l) => ({ value: l.code, label: l.name }))}
+            filterable
+            className="w-full"
+          />
+        </SettingRow>
+        {selectedProvider !== provider && <p className="ui-body text-muted-foreground">{t("language.activateHint", { provider: selectedLabel })}</p>}
+      </SettingsSection>
 
-          {/* ── API Key Configuration (cloud providers only) ── */}
-          {isCloud && (
-            <SettingsSection title={t("apiKey.title")}>
-              <SettingRow layout="stacked" label={t("apiKey.label")} help={{ body: t("apiKey.help", secretStore) }}>
-                {({ controlId }) => (
-                  <div>
-                    <div className="flex gap-2">
-                      <div className="relative flex-1">
-                        <input
-                          id={controlId}
-                          type={showApiKey ? "text" : "password"}
-                          value={apiKey}
-                          onChange={(e) => {
-                            setApiKey(e.target.value);
-                            setKeyDirty(true);
-                            setConnectionStatus("idle");
-                            setStatusMessage("");
-                          }}
-                          placeholder={hasStoredKey && !keyDirty ? t("apiKey.stored") : t("apiKey.enter", { provider: selectedLabel })}
-                          maxLength={256}
-                          className="w-full rounded-lg border border-border/50 bg-background px-3.5 py-2.5 pr-10 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
-                        />
-                        <Tooltip content={t("apiKey.showHelp")}>
-                          <IconButton
-                            onClick={() => setShowApiKey(!showApiKey)}
-                            className="absolute right-1 top-1/2 -translate-y-1/2"
-                            aria-label={showApiKey ? t("apiKey.hide") : t("apiKey.show")}
-                            aria-pressed={showApiKey}
-                          >
-                            {showApiKey ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                          </IconButton>
-                        </Tooltip>
-                      </div>
+      {/* ── Who translates: on this PC, or with the chosen AI ── */}
+      <SettingsSection title={t("provider.title")} description={t("provider.description")}>
+        {opusMt && (
+          <SettingRow
+            layout="stacked"
+            label={t("provider.local.title")}
+            description={t("provider.local.tag")}
+            help={{ term: "onPcVsOnline", body: t("provider.local.help") }}
+          >
+            {providerCard(opusMt, opusMtDescription(opusMtModels))}
+          </SettingRow>
+        )}
+        {llm && (
+          <SettingRow
+            layout="stacked"
+            label={t("provider.ai.title")}
+            description={t("provider.ai.tag")}
+            help={{ term: "onPcVsOnline", body: t("provider.ai.help") }}
+          >
+            {providerCard(llm, t("provider.llm.description"))}
+          </SettingRow>
+        )}
+        {CLOUD_PROVIDERS.length > 0 && (
+          <SettingRow
+            layout="stacked"
+            label={t("provider.cloud.title")}
+            description={t("provider.cloud.tag")}
+            help={{ term: "onPcVsOnline", body: t("provider.cloud.help") }}
+          >
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{CLOUD_PROVIDERS.map((p) => providerCard(p, t(`provider.${p.value}.description`)))}</div>
+          </SettingRow>
+        )}
 
-                      {/* State 1: Key is new or changed: Save & Test */}
-                      {keyDirty && apiKey.trim() && testButton(t("apiKey.saveTest"))}
+        {/* Make Active: under the choice it applies to */}
+        {canMakeActive && (
+          <div className="pt-1">
+            <Tooltip content={t("connection.makeActiveHelp")}>
+              <Button variant="primary" onClick={handleMakeActive}>
+                <Zap className="h-3.5 w-3.5" aria-hidden />
+                {t("connection.setActive", { provider: selectedLabel })}
+              </Button>
+            </Tooltip>
+          </div>
+        )}
+      </SettingsSection>
 
-                      {/* State 2: Key stored, not yet tested this session: Test Connection */}
-                      {hasStoredKey && !keyDirty && !testedProviders.has(selectedProvider) && testButton(t("apiKey.test"))}
+      {/* ── On-PC translator: the language pairs to download ── */}
+      {isOpusMt && <OpusMtModelManager title={t("provider.opusMt.modelsTitle")} onModelsChanged={refreshOpusMtModels} />}
 
-                      {/* Clear stored key */}
-                      {hasStoredKey && !keyDirty && (
-                        <Tooltip content={t("apiKey.clearHelp", secretStore)}>
-                          <Button variant="quiet" onClick={clearStoredKey} className="text-destructive">
-                            <XCircle className="h-3.5 w-3.5" />
-                            {t("apiKey.clear")}
-                          </Button>
-                        </Tooltip>
-                      )}
-                    </div>
-
-                    {/* Help link */}
-                    {currentProviderOption?.helpUrl && (
-                      <p className="mt-1.5 text-xs text-muted-foreground">
-                        <a
-                          href={currentProviderOption.helpUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-primary/70 underline-offset-2 hover:text-primary hover:underline"
-                        >
-                          {t("apiKey.getKey")} &rarr;
-                        </a>
-                      </p>
-                    )}
-
-                    {/* Status feedback */}
-                    <div className="mt-2 min-h-[18px]" aria-live="polite">
-                      {connectionStatus === "success" && (
-                        <div className="flex items-center gap-1.5 text-xs text-success">
-                          <CheckCircle className="h-3 w-3" />
-                          {statusMessage}
-                        </div>
-                      )}
-                      {connectionStatus === "error" && (
-                        <div className="flex items-center gap-1.5 text-xs text-destructive">
-                          <XCircle className="h-3 w-3" />
-                          {statusMessage}
-                        </div>
-                      )}
-                      {connectionStatus === "idle" && hasStoredKey && !keyDirty && <p className="text-xs text-success/70">{t("apiKey.storedSecurely")}</p>}
-                      {connectionStatus === "idle" && !hasStoredKey && <p className="text-xs text-muted-foreground">{t("apiKey.enterThenTest")}</p>}
-                    </div>
+      {/* ── API Key Configuration (cloud providers only) ── */}
+      {isCloud && (
+        <SettingsSection title={t("apiKey.title")}>
+          <SettingRow layout="stacked" label={t("apiKey.label")} help={{ body: t("apiKey.help", secretStore) }}>
+            {({ controlId }) => (
+              <div>
+                <div className="flex gap-2">
+                  <div className="relative flex-1">
+                    <input
+                      id={controlId}
+                      type={showApiKey ? "text" : "password"}
+                      value={apiKey}
+                      onChange={(e) => {
+                        setApiKey(e.target.value);
+                        setKeyDirty(true);
+                        setConnectionStatus("idle");
+                        setStatusMessage("");
+                      }}
+                      placeholder={hasStoredKey && !keyDirty ? t("apiKey.stored") : t("apiKey.enter", { provider: selectedLabel })}
+                      maxLength={256}
+                      className="w-full rounded-lg border border-border/50 bg-background px-3.5 py-2.5 pr-10 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
+                    />
+                    <Tooltip content={t("apiKey.showHelp")}>
+                      <IconButton
+                        onClick={() => setShowApiKey(!showApiKey)}
+                        className="absolute right-1 top-1/2 -translate-y-1/2"
+                        aria-label={showApiKey ? t("apiKey.hide") : t("apiKey.show")}
+                        aria-pressed={showApiKey}
+                      >
+                        {showApiKey ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                      </IconButton>
+                    </Tooltip>
                   </div>
-                )}
-              </SettingRow>
 
-              {/* Azure Region (Microsoft only) */}
-              {currentProviderOption?.needsRegion && (
-                <SettingRow label={t("region.label")} description={t("region.description")} help={{ body: t("region.help"), defaultValue: "global" }}>
-                  <Select
-                    label={t("region.label")}
-                    value={azureRegion}
-                    onChange={setAzureRegion}
-                    options={AZURE_REGIONS.map((r) => ({ value: r, label: r }))}
-                    className="w-44"
-                  />
-                </SettingRow>
-              )}
-            </SettingsSection>
-          )}
+                  {/* State 1: Key is new or changed: Save & Test */}
+                  {keyDirty && apiKey.trim() && testButton(t("apiKey.saveTest"))}
 
-          {/* ── OPUS-MT Model Manager ── */}
-          {isOpusMt && <OpusMtModelManager onModelsChanged={refreshOpusMtModels} />}
+                  {/* State 2: Key stored, not yet tested this session: Test Connection */}
+                  {hasStoredKey && !keyDirty && !testedProviders.has(selectedProvider) && testButton(t("apiKey.test"))}
 
-          {/* ── LLM local provider: Test Connection ── */}
-          {isLlm && (
-            <SettingsSection title={t("connection.title")}>
-              <SettingRow layout="stacked" label={t("connection.label")} help={{ body: t("connection.help") }}>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Tooltip content={t("connection.testHelp")}>
-                    <Button onClick={handleTestLocal} disabled={connectionStatus === "testing"}>
-                      {connectionStatus === "testing" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Wifi className="h-3.5 w-3.5" />}
-                      {t("apiKey.test")}
-                    </Button>
-                  </Tooltip>
-
-                  {canMakeActive && (
-                    <Tooltip content={t("connection.makeActiveHelp")}>
-                      <Button variant="primary" onClick={handleMakeActive}>
-                        <Zap className="h-3.5 w-3.5" />
-                        {t("connection.makeActive")}
+                  {/* Clear stored key */}
+                  {hasStoredKey && !keyDirty && (
+                    <Tooltip content={t("apiKey.clearHelp", secretStore)}>
+                      <Button variant="quiet" onClick={clearStoredKey} className="text-destructive">
+                        <XCircle className="h-3.5 w-3.5" />
+                        {t("apiKey.clear")}
                       </Button>
                     </Tooltip>
                   )}
-
-                  <span aria-live="polite" className="contents">
-                    {connectionStatus === "success" && (
-                      <span className="flex items-center gap-1 text-success">
-                        <CheckCircle className="h-3.5 w-3.5" />
-                        <span className="text-xs">{statusMessage}</span>
-                      </span>
-                    )}
-                    {connectionStatus === "error" && (
-                      <span className="flex items-center gap-1 text-destructive">
-                        <XCircle className="h-3.5 w-3.5" />
-                        <span className="text-xs">{statusMessage}</span>
-                      </span>
-                    )}
-                  </span>
                 </div>
-              </SettingRow>
-            </SettingsSection>
-          )}
 
-          {/* Make Active: full-width at bottom of left column */}
-          {canMakeActive && (
-            <Tooltip content={t("connection.makeActiveHelp")}>
-              <button
-                type="button"
-                onClick={handleMakeActive}
-                className="ui-focus w-full cursor-pointer rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-medium text-primary outline-none transition-all duration-150 hover:-translate-y-px hover:bg-primary/10 active:translate-y-px active:scale-[0.99]"
-              >
-                {t("connection.setActive", { provider: selectedLabel })}
-              </button>
-            </Tooltip>
-          )}
-        </div>
+                {/* Help link */}
+                {currentProviderOption?.helpUrl && (
+                  <p className="ui-body mt-1.5 text-muted-foreground">
+                    <a
+                      href={currentProviderOption.helpUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-foreground underline underline-offset-2 hover:text-primary"
+                    >
+                      {t("apiKey.getKey")} &rarr;
+                    </a>
+                  </p>
+                )}
 
-        {/* ═══ RIGHT COLUMN: Common settings ═══ */}
-        <div className="space-y-5">
-          {/* ── Language Settings ── */}
-          <SettingsSection title={t("language.title")}>
-            {/* Banner: activate provider to see its languages */}
-            {selectedProvider !== provider && (
-              <div className="flex items-center gap-2 rounded-lg border border-info/20 bg-info/5 px-3 py-2">
-                <Info className="h-3.5 w-3.5 shrink-0 text-info" />
-                <p className="text-xs text-muted-foreground">{t("language.activateHint", { provider: selectedLabel })}</p>
+                {/* Status feedback */}
+                <div className="ui-body mt-2 min-h-[18px]" aria-live="polite">
+                  {connectionStatus === "success" && (
+                    <div className="flex items-center gap-1.5 text-foreground">
+                      <CheckCircle className="h-3 w-3 text-primary" />
+                      {statusMessage}
+                    </div>
+                  )}
+                  {connectionStatus === "error" && (
+                    <div className="flex items-center gap-1.5 text-destructive">
+                      <XCircle className="h-3 w-3" />
+                      {statusMessage}
+                    </div>
+                  )}
+                  {connectionStatus === "idle" && hasStoredKey && !keyDirty && <p className="text-muted-foreground">{t("apiKey.storedSecurely")}</p>}
+                  {connectionStatus === "idle" && !hasStoredKey && <p className="text-muted-foreground">{t("apiKey.enterThenTest")}</p>}
+                </div>
               </div>
             )}
+          </SettingRow>
 
-            <SettingRow layout="stacked" label={t("language.target.label")} description={t("language.target.description")} help={{ body: t("language.target.help"), defaultValue: languageName("es") }}>
+          {/* Azure Region (Microsoft only) */}
+          {currentProviderOption?.needsRegion && (
+            <SettingRow label={t("region.label")} description={t("region.description")} help={{ body: t("region.help"), defaultValue: "global" }}>
               <Select
-                label={t("language.target.label")}
-                value={targetLang}
-                onChange={setTargetLang}
-                options={languageOptions.map((l) => ({ value: l.code, label: l.name }))}
-                filterable
-                className="w-full"
+                label={t("region.label")}
+                value={azureRegion}
+                onChange={setAzureRegion}
+                options={AZURE_REGIONS.map((r) => ({ value: r, label: r }))}
+                className="w-44"
               />
             </SettingRow>
-            <SettingRow layout="stacked" label={t("language.source.label")} description={t("language.source.description")} help={{ body: t("language.source.help"), defaultValue: t("language.source.auto") }}>
-              <Select
-                label={t("language.source.label")}
-                value={sourceLang}
-                onChange={setSourceLang}
-                options={[{ value: "auto", label: t("language.source.auto") }, ...languageOptions.map((l) => ({ value: l.code, label: l.name }))]}
-                filterable
-                className="w-full"
-              />
-            </SettingRow>
-          </SettingsSection>
+          )}
+        </SettingsSection>
+      )}
 
-          {/* ── Behavior Toggles ── */}
-          <SettingsSection title={t("behavior.title")}>
-            <SettingRow
-              label={t("behavior.selection.label")}
-              description={t("behavior.selection.description")}
-              help={{ body: t("behavior.selection.help"), defaultValue: t("common:on") }}
-            >
-              <Switch checked={selectionToolbarEnabled} onChange={setSelectionToolbarEnabled} aria-label={t("behavior.selection.label")} />
-            </SettingRow>
-            <SettingRow
-              label={t("behavior.postMeeting.label")}
-              description={t("behavior.postMeeting.description")}
-              help={{ body: t("behavior.postMeeting.help"), defaultValue: t("common:on") }}
-            >
-              <Switch checked={showPostMeetingTranslation} onChange={setShowPostMeetingTranslation} aria-label={t("behavior.postMeeting.label")} />
-            </SettingRow>
-            <SettingRow
-              label={t("behavior.cache.label")}
-              description={t("behavior.cache.description")}
-              help={{ body: t("behavior.cache.help"), defaultValue: t("common:on") }}
-            >
-              <Switch checked={cacheEnabled} onChange={setCacheEnabled} aria-label={t("behavior.cache.label")} />
+      {/* ── Everyday options ── */}
+      <SettingsSection title={t("behavior.title")}>
+        <SettingRow
+          label={t("behavior.selection.label")}
+          description={t("behavior.selection.description")}
+          help={{ body: t("behavior.selection.help"), defaultValue: t("common:on") }}
+        >
+          <Switch checked={selectionToolbarEnabled} onChange={setSelectionToolbarEnabled} aria-label={t("behavior.selection.label")} />
+        </SettingRow>
+        <SettingRow
+          label={t("behavior.postMeeting.label")}
+          description={t("behavior.postMeeting.description")}
+          help={{ body: t("behavior.postMeeting.help"), defaultValue: t("common:on") }}
+        >
+          <Switch checked={showPostMeetingTranslation} onChange={setShowPostMeetingTranslation} aria-label={t("behavior.postMeeting.label")} />
+        </SettingRow>
+      </SettingsSection>
+
+      {/* ── Advanced: keeping translations, testing the AI translation ── */}
+      <AdvancedSection description={t("advanced.description")}>
+        <SettingsSection>
+          <SettingRow
+            label={t("behavior.cache.label")}
+            description={t("behavior.cache.description")}
+            help={{ body: t("behavior.cache.help"), defaultValue: t("common:on") }}
+          >
+            <Switch checked={cacheEnabled} onChange={setCacheEnabled} aria-label={t("behavior.cache.label")} />
+          </SettingRow>
+        </SettingsSection>
+
+        {/* AI translation: test it (and make it the one in use when the test passes) */}
+        {isLlm && (
+          <SettingsSection title={t("connection.title")}>
+            <SettingRow layout="stacked" label={t("connection.label")} help={{ body: t("connection.help") }}>
+              <div className="flex flex-wrap items-center gap-2">
+                <Tooltip content={t("connection.testHelp")}>
+                  <Button onClick={handleTestLocal} disabled={connectionStatus === "testing"}>
+                    {connectionStatus === "testing" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Wifi className="h-3.5 w-3.5" />}
+                    {t("apiKey.test")}
+                  </Button>
+                </Tooltip>
+
+                <span aria-live="polite" className="contents">
+                  {connectionStatus === "success" && (
+                    <span className="flex items-center gap-1 text-foreground">
+                      <CheckCircle className="h-3.5 w-3.5 text-primary" />
+                      <span className="ui-body">{statusMessage}</span>
+                    </span>
+                  )}
+                  {connectionStatus === "error" && (
+                    <span className="flex items-center gap-1 text-destructive">
+                      <XCircle className="h-3.5 w-3.5" />
+                      <span className="ui-body">{statusMessage}</span>
+                    </span>
+                  )}
+                </span>
+              </div>
             </SettingRow>
           </SettingsSection>
-        </div>
-      </div>
+        )}
+        {!isLlm && <p className="ui-body px-1 text-muted-foreground">{t("connection.onlyAi")}</p>}
+      </AdvancedSection>
     </div>
   );
 }
@@ -802,6 +777,7 @@ function ProviderCard({
   isActive,
   badge,
   activeHint,
+  inUseLabel,
   onClick,
 }: {
   value: TranslationProviderType;
@@ -812,6 +788,7 @@ function ProviderCard({
   isActive: boolean;
   badge: BadgeState;
   activeHint: string;
+  inUseLabel: string;
   onClick: () => void;
 }) {
   return (
@@ -820,25 +797,34 @@ function ProviderCard({
         type="button"
         onClick={onClick}
         aria-pressed={isSelected}
-        className={`ui-focus relative flex cursor-pointer flex-col items-start rounded-xl border p-3 text-left outline-none transition-all duration-150 ${
-          isSelected ? "border-primary bg-primary/10 shadow-sm ring-1 ring-primary/20" : "border-border/40 bg-card/30 hover:border-border/70 hover:bg-accent/60"
+        className={`ui-focus relative flex w-full cursor-pointer items-start gap-3 rounded-lg border px-3.5 py-3 text-left outline-none transition-colors duration-150 ${
+          isActive
+            ? "border-primary bg-foreground/[0.08]"
+            : isSelected
+              ? "border-border bg-foreground/[0.05]"
+              : "border-border/40 hover:border-border hover:bg-accent/40"
         }`}
       >
-        {/* Status dot: color reflects the badge state; the hint is read with the card */}
-        {isActive && (
-          <div className="absolute -right-1 -top-1">
-            <div className={`h-2.5 w-2.5 rounded-full ring-2 ring-card ${DOT_COLORS[badge.variant]}`} aria-hidden="true" />
-            <span className="sr-only">{activeHint}</span>
-          </div>
-        )}
-        <div className="mb-1 flex w-full min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
-          <ProviderIcon value={value} isSelected={isSelected} />
-          <span className={`min-w-0 break-words text-xs font-medium ${isSelected ? "text-primary" : "text-foreground"}`}>{label}</span>
-          <span className={`ml-auto inline-flex shrink-0 items-center rounded-full border px-1.5 py-0.5 text-[8px] font-semibold tracking-wide ${BADGE_STYLES[badge.variant]}`}>
-            {badge.text}
+        <ProviderIcon value={value} isSelected={isActive} />
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="ui-body font-medium text-foreground">{label}</span>
+            <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${BADGE_STYLES[badge.variant]}`}>{badge.text}</span>
           </span>
-        </div>
-        <span className="text-meta leading-tight text-muted-foreground/70">{description}</span>
+          <span className="ui-body mt-0.5 block text-muted-foreground">{description}</span>
+        </span>
+        {/* The one in use: a check and its words (the hint is read with the card) */}
+        {isActive ? (
+          <span className="flex shrink-0 items-center gap-1.5 text-foreground">
+            <span className="ui-body font-medium">{inUseLabel}</span>
+            <span aria-hidden className="flex h-4 w-4 items-center justify-center rounded-full bg-primary text-white">
+              <Check className="h-3 w-3" strokeWidth={3} />
+            </span>
+            <span className="sr-only">{activeHint}</span>
+          </span>
+        ) : (
+          <span aria-hidden className="mt-0.5 h-4 w-4 shrink-0 rounded-full border border-border" />
+        )}
       </button>
     </Tooltip>
   );
@@ -847,7 +833,7 @@ function ProviderCard({
 // ── Provider icon helper ──
 
 function ProviderIcon({ value, isSelected }: { value: TranslationProviderType; isSelected?: boolean }) {
-  const cls = `h-3.5 w-3.5 shrink-0 ${isSelected ? "text-primary" : "text-muted-foreground"}`;
+  const cls = `mt-0.5 h-4 w-4 shrink-0 ${isSelected ? "text-primary" : "text-muted-foreground"}`;
   switch (value) {
     case "opus-mt":
       return <Layers className={cls} />;

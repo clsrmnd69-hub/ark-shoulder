@@ -12,8 +12,8 @@
     "summarize": "„{{title}}“ in fünf Zeilen zusammenfassen.",
     "lastAsked": "Worum hat {{name}} mich zuletzt gebeten?",
     "cameUp": "Welche Punkte aus „{{title}}“ habe ich noch nicht weiterverfolgt?",
-    "workspaceFallback": "Arbeitsbereich",
-    "tryAsking": "Beispielfragen"
+    "tryAsking": "Beispielfragen",
+    "heading": "Stellen Sie eine Frage zu Ihren Besprechungen und Dokumenten"
   },
   "announcer": {
     "answering": "Antwortet",
@@ -40,15 +40,12 @@
     },
     "text": {
       "lean": {
-        "withLimit": "Schnell und günstig. Betrachtet bis zu {{n}} Tokens Ihres Materials.",
         "noLimit": "Schnell und günstig. Betrachtet eine kleine Menge Ihres Materials."
       },
       "balanced": {
-        "withLimit": "Für die meisten Fragen. Bis zu {{n}} Tokens, und es hört auf, wenn nichts Relevantes mehr kommt.",
         "noLimit": "Für die meisten Fragen. Es hört auf, wenn nichts Relevantes mehr kommt."
       },
       "deep": {
-        "withLimit": "Sucht umfassend, bis zu {{n}} Tokens. Langsamer und teurer.",
         "noLimit": "Sucht umfassend. Langsamer und teurer."
       }
     }
@@ -119,9 +116,6 @@
     "effortColon": "Aufwand:",
     "model": "Modell",
     "defaultModel": "Standard",
-    "estimate": "Etwa {{used}} Tokens von {{budget}}",
-    "estimating": "Wird geschätzt",
-    "noEstimate": "Keine Schätzung",
     "stop": "Beenden",
     "stopping": "Wird beendet",
     "ask": "Fragen",
@@ -135,7 +129,8 @@
     "passagesOnly": "{{provider}} kann keine Ordner öffnen, keine Werkzeuge verwenden und nicht nach mehr fragen. Es antwortet aus den Textstellen, die in Ihren Meetings und Dokumenten gefunden wurden, gesucht mit den Wörtern Ihrer Frage und verwandten Wörtern.",
     "askMore": "{{provider}} beginnt mit einer Auswahl Ihrer Meetings und Dateien und kann beim Antworten nach mehr fragen: Es kann suchen, ganze Transkripte lesen und Dateien öffnen. Ordner öffnen oder Werkzeuge (MCP-Server) verwenden kann es nicht.",
     "smallWindow": "Das Fenster dieses Modells ist klein ({{window}} Tokens), daher sehen Antworten weniger von Ihrem Material.",
-    "depthHint": "{{depth}}: {{text}}"
+    "depthHint": "{{depth}}: {{text}}",
+    "almostFull": "Chat fast voll"
   },
   "approval": {
     "needsAnswer": "Braucht Ihre Antwort",
@@ -253,7 +248,9 @@
       "deleted": "Etwas, das diese Antwort nutzte, wurde gelöscht, daher wurde sie beendet.",
       "moved": "Etwas, das diese Antwort nutzte, wurde aus diesem Arbeitsbereich verschoben, daher wurde sie beendet.",
       "gone": "Etwas, das diese Antwort nutzte, ist hier nicht mehr verfügbar, daher wurde sie beendet."
-    }
+    },
+    "details": "Details",
+    "detailsHelp": "Technische Details dieser Antwort: {{meta}}"
   },
   "steps": {
     "title_one": "{{count}} Schritt",

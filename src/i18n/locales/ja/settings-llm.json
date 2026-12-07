@@ -2,9 +2,15 @@
   "banner": {
     "inUse": "使用中：{{provider}}",
     "fastDeep": "高速：{{fast}} · 高精度：{{deep}}",
-    "noModel": "モデル未選択",
-    "setupHint": "下でプロバイダーを選択し、接続をテストして、モデルを読み込んでください",
-    "usingThis": "ARK Shoulderはこのプロバイダーで回答します"
+    "noModel": "バージョン未選択",
+    "ready": "AI の準備ができています",
+    "notReady": "AI はまだ準備ができていません",
+    "checking": "応答するか確認しています…",
+    "localOff": "{{provider}} が起動していません。PC で開いてから「動作を確認」を押してください。",
+    "signIn": "下で ChatGPT にサインインしてください。",
+    "needsKey": "{{provider}} のアクセスキーが必要です。下に貼り付けてください。",
+    "notSetUp": "下でサービスの情報を入力してください。",
+    "chooseModel": "下でサービスを選び、「動作を確認」を押して AI のバージョンを選んでください。"
   },
   "providerCard": {
     "inUse": "使用中",
@@ -15,52 +21,53 @@
   "status": {
     "checking": "確認しています…",
     "ready": "準備完了",
-    "notRunning": "未実行",
-    "noKey": "キーなし",
+    "notRunning": "停止中",
+    "noKey": "アクセスキーが必要",
     "notSetUp": "未設定",
-    "notSignedIn": "未ログイン"
+    "notSignedIn": "未ログイン",
+    "chosenNotWorking": "選択済みですが動作していません"
   },
   "providers": {
-    "title": "APIとローカルのプロバイダー",
-    "description": "プロバイダーを選ぶと詳細が表示されます。「使用」をクリックすると、ARK Shoulderが回答に使うプロバイダーになります。",
+    "title": "AI サービスを選ぶ",
+    "description": "サービスをクリックすると必要なものが表示されます。「✓ 使用中」が今答えているサービスです。",
     "ollama": {
-      "description": "Ollamaによるローカルモデル",
+      "description": "PC 上で動作：無料でプライベート",
       "help": "Ollamaを通じて、このPC上でモデルを実行するため、データはPCの外に出ません。Ollamaを実行しておく必要があります。"
     },
     "lm_studio": {
-      "description": "LM Studioによるローカルモデル",
+      "description": "PC 上で LM Studio を使用",
       "help": "LM Studioを通じて、このPC上でモデルを実行するため、データはPCの外に出ません。先にLM Studioのローカルサーバーを起動してください。"
     },
     "openai": {
-      "description": "GPT-4o、GPT-4など",
+      "description": "従量課金、アクセスキーを使用",
       "help": "ご自身のAPIキーで、プロンプトをOpenAIに送信します。高品質な回答が得られますが、テキストはこのPCの外に出て、従量課金になります。"
     },
     "anthropic": {
-      "description": "Claude Sonnet、Opus、Haiku",
-      "help": "ご自身のAPIキーで、プロンプトをAnthropicに送信します。これは有料のAPIです。上のClaudeサブスクリプションのカードは、代わりにログインを使います。"
+      "description": "オンライン、アクセスキーを使用",
+      "help": "アクセスキーを使って Anthropic（Claude）にリクエストを送ります。テキストはこの PC の外に出て、使った分だけ料金がかかります。"
     },
     "groq": {
-      "description": "超高速の推論",
+      "description": "非常に速い応答、アクセスキーを使用",
       "help": "ご自身のAPIキーで、プロンプトをGroqに送信します。回答が非常に速く、ライブの会議に向いていますが、テキストはこのPCの外に出ます。"
     },
     "gemini": {
-      "description": "Gemini Pro、Flash",
+      "description": "オンライン、アクセスキーを使用",
       "help": "ご自身のAPIキーで、プロンプトをGoogle Geminiに送信します。テキストはこのPCの外に出て、従量課金になります。"
     },
     "openrouter": {
-      "description": "複数プロバイダーのゲートウェイ",
+      "description": "1 つのキーで多くのサービス",
       "help": "1つのキーで、多くの企業のモデルを利用できます。料金はモデルごとに異なり、テキストはOpenRouterを経由して、モデルの提供元に送られます。"
     },
     "custom": {
-      "description": "独自のエンドポイント",
+      "description": "ご自身のアドレスのサービス",
       "help": "OpenAIのチャット形式に対応した任意のサーバー（自分でホストしたものなど）です。アドレスと、必要ならトークンを入力します。"
     },
     "chatgpt_plan": {
-      "description": "Your ChatGPT plan",
+      "description": "ご自身のサブスクリプション、キー不要",
       "help": "Uses your ChatGPT Plus or Pro plan: sign in with your account, no API key. The sign-in stays on this PC only. The usage is the same one you use in ChatGPT."
     },
     "grok": {
-      "description": "Grok by xAI",
+      "description": "xAI の Grok、アクセスキーを使用",
       "help": "Sends your requests to xAI Grok with your API key. The text leaves this PC and you pay per use."
     }
   },
@@ -69,18 +76,19 @@
     "use": "{{provider}}を使用"
   },
   "use": {
-    "button": "AIの回答に{{provider}}を使用",
+    "button": "AI の回答に {{provider}} を使う",
     "help": "{{provider}}を、今後の会議でも、ARK Shoulderが回答に使うプロバイダーにします。フッターのチップも変わります。"
   },
   "apiKey": {
-    "title": "APIキー",
-    "label": "APIキー",
-    "description": "システムのキーチェーンに安全に保存されます",
+    "title": "アクセスキー",
+    "label": "{{provider}} のアクセスキー",
+    "description": "{{provider}} のアカウントで取得できます。この PC に安全に保存されます。",
     "help": "キーは{{store}}に保存され、設定ファイルには保存されません。送信先は{{provider}}のみです。入力ボックスから移動すると保存されます。",
     "default": "空",
-    "placeholder": "{{provider}}のAPIキーを入力",
-    "show": "APIキーを表示",
-    "hide": "APIキーを非表示"
+    "placeholder": "{{provider}} のアクセスキーをここに貼り付け",
+    "show": "アクセスキーを表示",
+    "hide": "アクセスキーを隠す",
+    "howToGet": "取得方法"
   },
   "custom": {
     "title": "カスタムプロバイダー",
@@ -104,41 +112,38 @@
       "apiKeyPlaceholder": "APIキー…"
     }
   },
-  "local": {
-    "ollama": "localhost:11434でOllamaが実行されている必要があります",
-    "lmStudio": "localhost:1234でLM Studioが実行されている必要があります"
-  },
   "connection": {
-    "title": "接続",
-    "success": "接続に成功しました",
-    "failed": "接続に失敗しました",
+    "title": "確認とバージョン",
+    "success": "動作しています",
+    "failed": "応答がありません",
     "test": {
-      "label": "接続をテスト",
-      "description": "使用する前に、アドレスとキーを確認します",
-      "button": "接続をテスト",
+      "label": "接続を確認",
+      "description": "サービスが応答するか確認し、AI のバージョンを表示します。会議の内容は送信されません。",
+      "button": "動作を確認",
       "help": "{{provider}}にごく小さなリクエストを1つ送り、応答するかどうかを確認します。会議のテキストは送信されません。"
     },
     "load": {
-      "label": "利用可能なモデル",
-      "description": "プロバイダーが提供するものを問い合わせます",
-      "button": "モデルを読み込む",
+      "label": "AI バージョンの一覧",
+      "description": "提供されているバージョンをサービスに再度問い合わせます。",
+      "button": "一覧を更新",
       "help": "{{provider}}が利用できるモデルの一覧を取得し、下で選べるようにします。選択するまで、何も変更されません。"
     }
   },
   "model": {
-    "title": "モデル",
-    "label": "モデル",
-    "help": "回答を書くモデルです。大きいモデルほど回答の質は高くなりますが、遅くなり、コストも高くなります。",
+    "label": "AI のバージョン",
+    "help": "回答を書く AI のバージョンです。大きいバージョンほど回答は良くなりますが、遅く、費用が高くなることがあります。",
     "default": "このプロバイダーで最後に使ったもの",
-    "placeholder": "モデルを選択…",
-    "filterEmpty": "一致するモデルはありません",
-    "loading": "モデルを読み込んでいます…",
-    "loadHint": "「モデルを読み込む」をクリックして、利用可能なモデルを取得します",
-    "noTextModels": "テキストモデルが見つかりません",
-    "noChatModels": "チャットモデルが見つかりません（埋め込み専用のモデルは除外されています）",
-    "noModels": "モデルが見つかりません",
-    "loadFailed": "モデルを読み込めませんでした",
-    "optionWithContext": "{{name}}（コンテキスト{{k}}K）"
+    "placeholder": "バージョンを選択…",
+    "filterEmpty": "一致するバージョンがありません",
+    "loading": "バージョンを読み込んでいます…",
+    "loadHint": "「動作を確認」を押すと利用できるバージョンが表示されます。",
+    "noTextModels": "テキスト用のバージョンが見つかりません",
+    "noChatModels": "チャット用のバージョンが見つかりません",
+    "noModels": "バージョンが見つかりません",
+    "loadFailed": "バージョンを読み込めませんでした",
+    "optionWithContext": "{{name}}（コンテキスト{{k}}K）",
+    "description": "迷ったら一覧の最初のものを選んでください。",
+    "current": "現在：{{model}}。変更するには「動作を確認」を押してください。"
   },
   "toast": {
     "customApplyFailed": "カスタムエンドポイントを適用できませんでした：{{error}}",
@@ -246,5 +251,13 @@
     "signedOut": "ChatGPT disconnected from this PC.",
     "connected": "ChatGPT connected.",
     "help": "Uses your own ChatGPT plan: the browser opens OpenAI's sign-in page, then ARK Shoulder answers with your plan's models. If the plan's usage runs out, you can use an OpenAI API key instead."
+  },
+  "others": {
+    "title": "その他のサービス（詳細設定）",
+    "description": "キーを使う OpenAI、Groq、xAI Grok、OpenRouter、LM Studio、独自アドレス。"
+  },
+  "local": {
+    "on": "{{provider}} はこの PC で動作します。話した内容が PC の外に出ることはありません。",
+    "off": "{{provider}} が起動していません。PC で開いてから「動作を確認」を押してください。"
   }
 }

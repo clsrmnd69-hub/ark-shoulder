@@ -92,5 +92,21 @@
       "mac": "dal Portachiavi di macOS",
       "linux": "dal portachiavi del sistema (Secret Service)"
     }
+  },
+  "statusBar": {
+    "aiOnline": "IA online: {{name}}",
+    "aiLocal": "IA sul PC",
+    "listenYou": "Ascolto te",
+    "listenThem": "Ascolto gli altri",
+    "listenRoom": "Ascolto la sala",
+    "onPc": "sul PC",
+    "online": "online ({{name}})",
+    "notSet": "da scegliere",
+    "stateReady": "Pronto. Il pallino si accende in rosso durante una riunione.",
+    "stateActive": "In ascolto adesso.",
+    "stateQuiet": "Acceso, in attesa di voce.",
+    "stateMuted": "Silenziato.",
+    "stateAiReady": "Pronta a rispondere. Il pallino si accende in rosso mentre risponde.",
+    "stateAnswering": "Sta rispondendo adesso."
   }
 }

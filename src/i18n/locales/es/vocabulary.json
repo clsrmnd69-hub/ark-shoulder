@@ -6,7 +6,7 @@
   "terms_other": "{{count}} términos",
   "usedNow": {
     "heading": "En uso ahora",
-    "help": "Qué hace cada lado de una reunión con esta lista, con los motores que elegiste. Cambia un motor en Proveedores de STT.",
+    "help": "Qué hace cada lado de una reunión con esta lista, con los motores que elegiste. Cambia un motor en Transcripción.",
     "sides": {
       "you": "Tú",
       "them": "Otros",
@@ -20,7 +20,7 @@
     "deepgram_one": "{{engine}}: {{count}} término clave (los primeros {{max}}).",
     "deepgram_many": "{{engine}}: {{count}} de términos clave (los primeros {{max}}).",
     "deepgram_other": "{{engine}}: {{count}} términos clave (los primeros {{max}}).",
-    "deepgramNoList": "{{engine}} no tiene términos clave. Elige Nova-3 o Flux en Proveedores de STT.",
+    "deepgramNoList": "{{engine}} no tiene términos clave. Elige Nova-3 o Flux en Transcripción.",
     "whisper": "{{engine}}: se envía como prompt, {{n}} de {{total}} términos (unos {{tokens}} tokens).",
     "noList": "{{engine}} no puede usar una lista de palabras.",
     "notTranscribed": "No se transcribe en una reunión presencial."
@@ -31,7 +31,7 @@
     "deepgramName": "Deepgram (Nova-3 y Flux)",
     "deepgramDetail": "Usa los primeros {{max}}.",
     "deepgramDetailCount": "Usa los primeros {{max}}: {{n}} de tus {{total}}.",
-    "deepgramNoList": "Tu modelo de Deepgram no tiene términos clave. Elige Nova-3 o Flux en Proveedores de STT.",
+    "deepgramNoList": "Tu modelo de Deepgram no tiene términos clave. Elige Nova-3 o Flux en Transcripción.",
     "groqName": "Groq Whisper y Whisper compatible con OpenAI",
     "groqDetail": "Se envía como prompt, unos {{tokens}} tokens. Primero va el texto de prompt adicional y después la lista.",
     "groqDetailCount": "Se envía como prompt, unos {{tokens}} tokens: {{n}} de {{total}}. Primero va el texto de prompt adicional y después la lista.",
@@ -82,7 +82,9 @@
     "exportHelp": "Guarda esta lista como archivo CSV con una columna de términos. Excel lo abre correctamente.",
     "removeAll": "Quitar todo",
     "removeAllHelp": "Vacía esta lista, después de que confirmes. Puedes volver a importar un CSV más tarde.",
-    "chooseFile": "Elige un archivo CSV para importar"
+    "chooseFile": "Elige un archivo CSV para importar",
+    "filesLabel": "Lista en un archivo",
+    "filesHelp": "Para añadir muchas palabras a la vez desde un archivo o guardar una copia de la lista."
   },
   "preview": {
     "label": "Vista previa de la importación",
@@ -160,5 +162,8 @@
     "whisperLocal": "Whisper en este PC",
     "zipformerLocal": "Zipformer en este PC",
     "nemotronLocal": "Nemotron en este PC"
+  },
+  "advanced": {
+    "description": "Listas para un solo proyecto, cargar o guardar la lista en un archivo y cómo la usa cada servicio."
   }
 }

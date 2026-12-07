@@ -8,7 +8,7 @@
     "cancelRename": "Cancel rename",
     "live": "Live",
     "kept": "Kept. {{text}}",
-    "summary": "Summary",
+    "summary": "Summary ready",
     "deleteQuestion": "Delete?",
     "confirmDelete": "Confirm delete",
     "cancelDelete": "Cancel delete",
@@ -136,7 +136,7 @@
     "lead": "{{lead}}: ",
     "joinIn": "Join {{title}} in {{app}}",
     "join": "Join {{title}}",
-    "joinButton": "Join"
+    "joinButton": "Open the link"
   },
   "recent": {
     "empty": "No meetings yet",
@@ -207,7 +207,9 @@
   "stealth": {
     "name": "Hide from screen share",
     "hidden": "Hidden from screen share. Click to show ({{shortcut}})",
-    "visible": "Visible in screen share. Click to hide ({{shortcut}})"
+    "visible": "Visible in screen share. Click to hide ({{shortcut}})",
+    "shortVisible": "Visible when sharing",
+    "shortHidden": "Hidden when sharing"
   },
   "view": {
     "startFailed": "Failed to start meeting",
@@ -226,6 +228,42 @@
       "cancel": "Cancel",
       "return": "Return to current meeting",
       "endAndStart": "End current and start new"
-    }
+    },
+    "notListening": "Not listening",
+    "notListeningHelp": "ARK Shoulder only listens during a meeting you start. While it listens, a red light shows at the top.",
+    "help": "Help",
+    "helpHelp": "A short guide: the five things to know and the useful keys."
+  },
+  "helpGuide": {
+    "title": "How to use ARK Shoulder",
+    "intro": "Five things to know, in order.",
+    "one": {
+      "title": "Open your meeting",
+      "body": "First open Zoom, Teams, Meet or WhatsApp and join the call, as you always do."
+    },
+    "two": {
+      "title": "Press Start meeting",
+      "body": "It is the red button on the main screen. ARK Shoulder starts listening and writing down what is said."
+    },
+    "three": {
+      "title": "Look at the panel over the meeting",
+      "body": "A see-through panel opens with the transcript and the suggestions. With \"Hidden when sharing\" on, people who see your screen don't see it."
+    },
+    "four": {
+      "title": "Ask for a suggestion",
+      "body": "During the meeting press the key shown below: the AI suggests what to answer."
+    },
+    "five": {
+      "title": "Afterwards, read it again and ask",
+      "body": "Press End. The meeting stays in the list on the left with its transcript and summary, and in the chat you can ask about all your meetings."
+    },
+    "keysTitle": "Useful keys",
+    "keyStart": "Start or end the meeting",
+    "keyAssist": "Ask for a suggestion (during the meeting)",
+    "keyPanel": "Show or hide the panel over the meeting",
+    "keySettings": "Open the settings",
+    "keySpace": "Space",
+    "more": "Every key and option is in Settings. Remember: always tell the others that you are transcribing the meeting.",
+    "close": "Got it"
   }
 }

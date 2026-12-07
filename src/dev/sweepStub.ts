@@ -101,12 +101,42 @@ function statsWeeks() {
   return Array.from({ length: 12 }, (_, i) => ({ week_start: mondayOf(11 - i), seconds: 3600 * ((i * 7) % 9 + 1), meetings: (i * 3) % 7 + 1 }));
 }
 
+const localDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+/** The first day of the period up to today, as the backend counts it (stats/mod.rs: calendar month, quarter or year). */
+function periodStart(period: string): string {
+  const d = new Date();
+  if (period === "year") return `${d.getFullYear()}-01-01`;
+  if (period === "quarter") return localDay(new Date(d.getFullYear(), Math.floor(d.getMonth() / 3) * 3, 1));
+  return localDay(new Date(d.getFullYear(), d.getMonth(), 1));
+}
+
+/** A year of weekday meetings for the heatmap (only the days that had any), the same every run. */
+function statsDays(from: string): Array<{ date: string; seconds: number; meetings: number }> {
+  const out: Array<{ date: string; seconds: number; meetings: number }> = [];
+  const today = localDay(new Date());
+  const d = new Date(`${from}T12:00:00`);
+  for (let i = 0; localDay(d) <= today; i++, d.setDate(d.getDate() + 1)) {
+    const wd = (d.getDay() + 6) % 7;
+    if (wd > 4 || (i * 7) % 5 === 0) continue;
+    const meetings = (i % 3) + 1;
+    out.push({ date: localDay(d), meetings, seconds: meetings * 1800 * (((i * 5) % 4) + 1) });
+  }
+  return out;
+}
+
 function statsReport(scope: string, period: string) {
   const weeks = statsWeeks();
+  const start = periodStart(period);
+  const heatmapFrom = mondayOf(52);
+  const days = statsDays(heatmapFrom);
+  const inPeriod = days.filter((x) => x.date >= start);
   return {
-    scope, period, period_start: mondayOf(4), today: mondayOf(0), meetings: 42, seconds: 126_000, weeks,
-    heatmap_from: mondayOf(11),
-    days: weeks.map((w) => ({ date: w.week_start, seconds: w.seconds, meetings: w.meetings })),
+    // The figures of the period are the heatmap's own days from the period's first day: the headline, the month named and the grid agree.
+    scope, period, period_start: start, today: localDay(new Date()),
+    meetings: inPeriod.reduce((n, x) => n + x.meetings, 0), seconds: inPeriod.reduce((n, x) => n + x.seconds, 0), weeks,
+    heatmap_from: heatmapFrom,
+    days,
     talk: { you_words: 41_200, them_words: 58_900, other_words: 3_100 },
     pace: weeks.map((w, i) => ({ week_start: w.week_start, wpm: 120 + i * 3, words: 2000 + i * 100 })),
     pace_wpm: 142,
@@ -188,6 +218,28 @@ function ctxReport(full: boolean) {
   };
 }
 
+/** The hiring workspace's twelve meetings: the interview of SWEEP_MEETINGS and eleven more, newest first. */
+function hiringMeetings() {
+  const more = Array.from({ length: 11 }, (_, i) => ({
+    id: `h${i + 1}`, title: i % 2 === 0 ? `Interview: candidate ${i + 1}` : `Onboarding check-in ${i + 1}`,
+    start_time: iso((i + 3) * 24 * HOUR), end_time: iso((i + 3) * 24 * HOUR - 45 * MIN), duration_seconds: 2700,
+    segment_count: 40, has_summary: i % 3 !== 2, audio_mode: "online", ai_scenario: i % 2 === 0 ? "interview" : "team_meeting", workspace_id: "w1", speaker_count: 2,
+  }));
+  return [SWEEP_MEETINGS[1], ...more];
+}
+
+/**
+ * The meetings of one workspace, the way the backend lists them (filed in that workspace only). One source for the
+ * list, the rail's count and the header's count, so the three always say the same number.
+ */
+type StubMeeting = { id: string; title: string; start_time: string; duration_seconds: number };
+function meetingsOf(id: string, ctx: CtxMode | null): StubMeeting[] {
+  if (id === "w1") return hiringMeetings();
+  if (id === "general") return ctx === "chat" || ctx === "chatfull" ? ctxMeetings() : SWEEP_MEETINGS.filter((m) => m.workspace_id === "general");
+  if (id === "all") return [...meetingsOf("general", ctx), ...hiringMeetings()];
+  return [];
+}
+
 function handler(cmd: string, args: Json, state: { store: Record<string, unknown>; star: boolean; ctx: CtxMode | null }): unknown {
   switch (cmd) {
     case "plugin:store|load":
@@ -211,11 +263,11 @@ function handler(cmd: string, args: Json, state: { store: Record<string, unknown
     case "get_meeting":
       return JSON.stringify(sweepMeeting(args.meetingId as string));
     case "list_workspaces":
-      return WORKSPACES;
+      return WORKSPACES.map((w) => ({ ...w, meeting_count: meetingsOf(w.id, state.ctx).length }));
     case "get_workspaces_status":
       return { available: true, error: null, db: null };
     case "get_workspace":
-      return { ...(WORKSPACES.find((w) => w.id === args.id) ?? WORKSPACES[1]), ...(args.id === "general" || !args.id ? ctxLibrary(state.ctx) : { items: [], instructions: "Be concise." }), memory: [] };
+      return { ...(WORKSPACES.find((w) => w.id === args.id) ?? WORKSPACES[1]), meeting_count: meetingsOf((args.id as string) ?? "general", state.ctx).length, ...(args.id === "general" || !args.id ? ctxLibrary(state.ctx) : { items: [], instructions: "Be concise." }), memory: [] };
     case "list_workspace_chats":
       return state.ctx === "chat" || state.ctx === "chatfull" ? [CTX_CHAT] : [];
     case "list_workspace_messages":
@@ -230,7 +282,14 @@ function handler(cmd: string, args: Json, state: { store: Record<string, unknown
     case "get_context_budget":
       return { depth: "balanced", budget: 24_000, window: 128_000 };
     case "list_workspace_meetings":
-      return state.ctx === "chat" || state.ctx === "chatfull" ? { meetings: ctxMeetings(), total: 14 } : { meetings: SWEEP_MEETINGS.slice(0, 3), total: 3 };
+    {
+      const all = meetingsOf((args.id as string) ?? "general", state.ctx);
+      const q = typeof args.query === "string" ? args.query.toLowerCase() : "";
+      const found = q ? all.filter((m) => m.title.toLowerCase().includes(q)) : all;
+      const offset = Number(args.offset ?? 0);
+      const limit = Number(args.limit ?? found.length);
+      return { meetings: found.slice(offset, offset + limit), total: found.length };
+    }
     case "count_unfiled_meetings":
       return 0;
     case "get_next_calendar_event":
@@ -238,7 +297,12 @@ function handler(cmd: string, args: Json, state: { store: Record<string, unknown
     case "get_calendar_status":
       return { feeds: [{ slot: 0, masked: "https://calendar.example.com/ical/…/basic.ics", last_read: Date.now() - 5 * MIN, error: null, count: 14 }] };
     case "get_stats_line":
-      return { meetings: 4, seconds: 32_400, open_items: 3, any: true, weeks: statsWeeks() };
+    {
+      // This calendar month's meetings of the scope, from the same lists as the rest.
+      const first = periodStart("month");
+      const month = meetingsOf((args.scope as string) ?? "all", state.ctx).filter((m) => localDay(new Date(m.start_time)) >= first);
+      return { meetings: month.length, seconds: month.reduce((n, m) => n + m.duration_seconds, 0), open_items: 3, any: true, weeks: statsWeeks() };
+    }
     case "get_meeting_stats":
       return statsReport(args.scope as string, args.period as string);
     case "get_pending_update":

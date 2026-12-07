@@ -3,16 +3,16 @@
     "rebuild": "reconstruir"
   },
   "strategy": {
-    "label": "Estrategia de contexto",
-    "description": "Cómo llegan tus documentos a la IA durante una reunión.",
-    "help": "RAG local busca en tus documentos en este PC y envía solo las mejores coincidencias; Caché de contexto de Gemini los sube a Google una sola vez. Si no eliges ninguna, ARK Shoulder envía los documentos completos.",
+    "label": "Dónde se buscan tus documentos",
+    "description": "Los documentos son los archivos que añades a la Biblioteca en la pantalla de inicio. La IA lee las partes útiles durante la reunión.",
+    "help": "En mi PC: ARK Shoulder busca en tus documentos en este ordenador y envía a la IA solo las partes que encajan con la pregunta. En línea con Google Gemini: los documentos se suben una vez a Google y Gemini los lee allí.",
     "localRag": {
-      "title": "RAG local",
-      "description": "Genera embeddings de los documentos en local con Ollama, con búsqueda híbrida semántica y por palabras clave"
+      "title": "En mi PC (privado)",
+      "description": "Los documentos se quedan en este ordenador. Necesita Ollama."
     },
     "geminiCache": {
-      "title": "Caché de contexto de Gemini",
-      "description": "Guarda los documentos en Gemini una vez y omite por completo los embeddings locales"
+      "title": "En línea con Google Gemini (los documentos van a Google)",
+      "description": "No hay nada que preparar en el PC. Necesita la clave de acceso de Gemini."
     }
   },
   "presets": {
@@ -49,7 +49,7 @@
     "models_many": "({{count}} de modelos)",
     "models_other": "({{count}} modelos)",
     "disconnected": "Ollama desconectado",
-    "startOllama": "Inicia Ollama para usar los embeddings",
+    "startOllama": "Abre Ollama en tu PC para preparar los documentos",
     "modelAvailable": "{{model}} disponible",
     "modelMissing": "{{model}} no encontrado, descárgalo más abajo",
     "embeddingModel": {
@@ -136,16 +136,16 @@
     "threshold": {
       "label": "Umbral de similitud",
       "only": "solo semántica",
-      "low": "0.0 · incluir todo",
-      "high": "0.9 · estricto",
+      "low": "0,0 · todo",
+      "high": "0,9 · estricto",
       "help": "La puntuación de coincidencia mínima que necesita un pasaje para usarse. Solo se aplica a la búsqueda Solo semántica; mantenla baja en Híbrida."
     },
     "weight": {
       "label": "Peso semántico",
       "only": "solo híbrida",
       "readout": "{{semantic}} % semántico / {{keyword}} % palabras clave",
-      "low": "0.0 · palabras clave",
-      "high": "1.0 · semántico",
+      "low": "0,0 · palabras",
+      "high": "1,0 · significado",
       "help": "El equilibrio entre significado y palabras exactas en la búsqueda Híbrida. Más alto favorece el significado; más bajo favorece nombres y códigos."
     },
     "url": {
@@ -168,7 +168,7 @@
   },
   "meetingNote": {
     "lead": "Durante las reuniones:",
-    "body": "La transcripción en vivo se envía como una ventana de contexto móvil (se configura en Configuración → Acciones de IA), no se guarda en el índice RAG. RAG recupera los {{count}} fragmentos más relevantes de tus documentos ya indexados. Ambos se inyectan juntos en el prompt del LLM."
+    "body": "La transcripción en vivo se envía como una ventana de contexto móvil (se configura en Configuración → Sugerencias), no se guarda en el índice RAG. RAG recupera los {{count}} fragmentos más relevantes de tus documentos ya indexados. Ambos se inyectan juntos en el prompt del LLM."
   },
   "gemini": {
     "title": "Caché de contexto de Gemini",

@@ -57,7 +57,7 @@
   "contextMeter": {
     "instructionsBar": "Instructions",
     "label": "What the AI would see",
-    "title": "Context",
+    "title": "What the AI receives",
     "error": "Couldn't estimate the context: {{error}}",
     "noticePins": "Pinned items may use a quarter of the budget. Some would be shortened or left out.",
     "noticeMemory": "Saved memory is limited to {{tokens}} tokens. Some of it would be left out.",
@@ -165,7 +165,7 @@
     "info": "How the AI should work in this workspace: who the people are, what to focus on, how to answer. It reads them before every answer here.",
     "infoLabel": "instructions",
     "edit": "Edit instructions",
-    "none": "None yet.",
+    "none": "Write how you want the answers, for example: \"Answer briefly, in plain English\".",
     "description": "How the AI should work in this workspace.",
     "tokens": "About {{n}} tokens",
     "saving": "Saving",
@@ -178,13 +178,19 @@
     "showAll": "Show all {{n}}",
     "search": "Search {{noun}}",
     "noMatch": "Nothing matches that.",
-    "all": "All {{noun}}"
+    "all": "All {{noun}}",
+    "subtitle": {
+      "library": "Documents and notes the AI can use. They stay on your PC: only the part that is needed goes to the AI.",
+      "instructions": "How the AI should answer.",
+      "talkingPoints": "Things to bring up in the meeting.",
+      "memory": "Things the AI remembers about you and your work."
+    }
   },
   "kind": {
     "document": "Document",
     "note": "Note",
     "folder": "Folder",
-    "tool": "Tool"
+    "tool": "Connection"
   },
   "status": {
     "missingDetail": "Missing. {{detail}}",
@@ -196,11 +202,10 @@
     "indexingOf": "Indexing {{done}} of {{total}}",
     "indexing": "Indexing",
     "updatedJustNow": "Updated just now",
-    "indexedFiles_one": "Indexed · {{count}} file",
-    "indexedFiles_other": "Indexed · {{count}} files",
-    "indexed": "Indexed",
+    "indexedFiles_one": "Ready · {{count}} file",
+    "indexedFiles_other": "Ready · {{count}} files",
+    "indexed": "Ready",
     "ready": "Ready",
-    "readyTokens": "Ready, {{tokens}} tokens",
     "folderRemoved": "A folder that was removed",
     "toolRemoved": "A tool that was removed",
     "documentRemoved": "A document that was removed"
@@ -281,7 +286,7 @@
     "title": "Library",
     "info": "Files, folders and tools the AI can use in this workspace's meetings and chats. Removing one here removes it from this workspace only; the library keeps it.",
     "infoLabel": "the library",
-    "empty": "Nothing here yet.",
+    "empty": "Add contracts or notes here: the AI will use them to answer you.",
     "yourFolders": "your folders",
     "removeConfirmTitle": "Remove {{title}} from the library?",
     "removeConfirmBody": "It leaves every workspace that uses it, and its index is removed. The file on your disk is not touched."
@@ -345,7 +350,7 @@
     "search": "Search meetings",
     "clearSearch": "Clear search",
     "searchInLabel": "Search in",
-    "here": "Here",
+    "here": "This workspace",
     "everywhere": "Everywhere",
     "loading": "Loading",
     "addRecordingLabel": "Add a meeting from a recording",
@@ -372,7 +377,9 @@
     "keptOutOfAi": "This meeting is kept out of AI",
     "allowedForAi": "AI can use this meeting again",
     "summaryStarted": "Writing the summary. It is saved with the meeting.",
-    "summaryFailed": "Couldn't write the summary: {{error}}"
+    "summaryFailed": "Couldn't write the summary: {{error}}",
+    "addRecordingShort": "Recording",
+    "showFilter": "Show: {{filter}}"
   },
   "chip": {
     "noticeHome": "Answers use {{name}} from now on. What was already said stays in this call.",
@@ -503,7 +510,10 @@
     "noMeetings": "No meetings yet. Each one you hold here becomes a bar.",
     "unavailable": "Workspaces aren't available right now. Everything is in General, and ARK Shoulder works as before.",
     "startHint": "{{mode}}, {{scenario}}",
-    "customScenario": "custom scenario"
+    "customScenario": "custom scenario",
+    "startBefore": "Open Zoom, Teams, Meet or WhatsApp first, then press here.",
+    "orPress": "or press {{shortcut}}",
+    "lastUsed": "Uses your last choices: {{hint}}"
   },
   "store": {
     "setupFailed": "Workspaces could not be set up."

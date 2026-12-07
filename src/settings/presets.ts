@@ -31,7 +31,6 @@ export const BUILT_IN_PRESETS: MeetingPreset[] = [
   {
     id: "fullyOffline",
     name: "Fully Offline",
-    badge: true,
     you: { hint: "default_mic", stt: "sherpa_onnx" },
     them: { hint: "default_output", stt: "sherpa_onnx" },
     requiresDownload: "sherpa_onnx",

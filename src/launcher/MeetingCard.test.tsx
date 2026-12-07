@@ -157,13 +157,13 @@ describe("MeetingCard status badges", () => {
 
   it("shows only Summary when the person has a summary", () => {
     renderWith({ has_summary: true });
-    expect(screen.getByText("Summary")).toBeInTheDocument();
+    expect(screen.getByText("Summary ready")).toBeInTheDocument();
     expect(screen.queryByText(/recap/i)).toBeNull();
   });
 
   it("shows no badge for a meeting with neither", () => {
     renderWith({});
-    expect(screen.queryByText("Summary")).toBeNull();
+    expect(screen.queryByText("Summary ready")).toBeNull();
     expect(screen.queryByText(/recap/i)).toBeNull();
     expect(screen.queryByText("Private")).toBeNull();
   });
@@ -184,7 +184,7 @@ describe("MeetingCard status badges", () => {
 
   it("names the badges in the row's accessible name", () => {
     renderWith({ has_summary: true, ai_private: true });
-    expect(screen.getByRole("button", { name: /Summary, Private/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Summary ready, Private/ })).toBeInTheDocument();
   });
 });
 

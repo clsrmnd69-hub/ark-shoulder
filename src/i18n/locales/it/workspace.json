@@ -62,7 +62,7 @@
   "contextMeter": {
     "instructionsBar": "Istruzioni",
     "label": "Cosa vedrebbe l'AI",
-    "title": "Contesto",
+    "title": "Cosa riceve l'IA",
     "error": "Non è stato possibile stimare il contesto: {{error}}",
     "noticePins": "Le cose fissate possono usare un quarto dello spazio disponibile. Alcune verrebbero accorciate o lasciate fuori.",
     "noticeMemory": "La memoria salvata è limitata a {{tokens}} token. Una parte verrebbe lasciata fuori.",
@@ -173,7 +173,7 @@
     "info": "Come deve lavorare l'AI in questo spazio di lavoro: chi sono le persone, su cosa concentrarsi, come rispondere. Le legge prima di ogni risposta qui.",
     "infoLabel": "istruzioni",
     "edit": "Modifica istruzioni",
-    "none": "Ancora nessuna.",
+    "none": "Scrivi come vuoi le risposte, per esempio: «Rispondi in breve, in italiano».",
     "description": "Come deve lavorare l'AI in questo spazio di lavoro.",
     "tokens": "Circa {{n}} token",
     "saving": "Salvataggio in corso",
@@ -186,13 +186,19 @@
     "showAll": "Mostra tutti ({{n}})",
     "search": "Cerca: {{noun}}",
     "noMatch": "Nessun risultato.",
-    "all": "Tutti: {{noun}}"
+    "all": "Tutti: {{noun}}",
+    "subtitle": {
+      "library": "Documenti e appunti che l'IA può usare. Restano sul PC: all'IA va solo il pezzo che serve.",
+      "instructions": "Come deve rispondere l'IA.",
+      "talkingPoints": "Cose da dire in riunione.",
+      "memory": "Cose che l'IA ricorda di te e del tuo lavoro."
+    }
   },
   "kind": {
     "document": "Documento",
     "note": "Nota",
     "folder": "Cartella",
-    "tool": "Strumento"
+    "tool": "Collegamento"
   },
   "status": {
     "missingDetail": "Mancante. {{detail}}",
@@ -204,12 +210,11 @@
     "indexingOf": "Preparazione {{done}} di {{total}}",
     "indexing": "Preparazione per la ricerca",
     "updatedJustNow": "Aggiornato adesso",
-    "indexedFiles_one": "Pronto per la ricerca · {{count}} file",
-    "indexedFiles_other": "Pronto per la ricerca · {{count}} file",
-    "indexedFiles_many": "Pronto per la ricerca · {{count}} file",
-    "indexed": "Pronto per la ricerca",
+    "indexedFiles_one": "Pronto · {{count}} file",
+    "indexedFiles_other": "Pronto · {{count}} file",
+    "indexedFiles_many": "Pronto · {{count}} file",
+    "indexed": "Pronto",
     "ready": "Pronto",
-    "readyTokens": "Pronto, {{tokens}} token",
     "folderRemoved": "Una cartella che è stata rimossa",
     "toolRemoved": "Uno strumento che è stato rimosso",
     "documentRemoved": "Un documento che è stato rimosso"
@@ -294,7 +299,7 @@
     "title": "Libreria",
     "info": "File, cartelle e strumenti che l'AI può usare nelle riunioni e nelle chat di questo spazio di lavoro. Se ne togli uno qui, lo togli solo da questo spazio: nella libreria resta.",
     "infoLabel": "la libreria",
-    "empty": "Ancora niente qui.",
+    "empty": "Aggiungi qui contratti o appunti: l'IA li userà per risponderti.",
     "yourFolders": "le tue cartelle",
     "removeConfirmTitle": "Togliere {{title}} dalla libreria?",
     "removeConfirmBody": "Esce da ogni spazio di lavoro che lo usa e il suo indice viene eliminato. Il file sul tuo disco non viene toccato."
@@ -360,8 +365,8 @@
     "search": "Cerca riunioni",
     "clearSearch": "Cancella ricerca",
     "searchInLabel": "Cerca in",
-    "here": "Qui",
-    "everywhere": "Ovunque",
+    "here": "In questo spazio",
+    "everywhere": "In tutti",
     "loading": "Caricamento",
     "addRecordingLabel": "Aggiungi una riunione da una registrazione",
     "addRecording": "Aggiungi registrazione",
@@ -389,7 +394,9 @@
     "keptOutOfAi": "Questa riunione è tenuta fuori dall'AI",
     "allowedForAi": "L'AI può di nuovo usare questa riunione",
     "summaryStarted": "Sto scrivendo il riassunto. Viene salvato con la riunione.",
-    "summaryFailed": "Non è stato possibile scrivere il riassunto: {{error}}"
+    "summaryFailed": "Non è stato possibile scrivere il riassunto: {{error}}",
+    "addRecordingShort": "Registrazione",
+    "showFilter": "Mostra: {{filter}}"
   },
   "chip": {
     "noticeHome": "Da adesso le risposte usano {{name}}. Quello che è già stato detto resta in questa chiamata.",
@@ -523,7 +530,10 @@
     "noMeetings": "Ancora nessuna riunione. Ogni riunione che fai qui diventa una barra.",
     "unavailable": "Gli spazi di lavoro non sono disponibili in questo momento. Tutto è in Generale e ARK Shoulder funziona come prima.",
     "startHint": "{{mode}}, {{scenario}}",
-    "customScenario": "scenario personalizzato"
+    "customScenario": "scenario personalizzato",
+    "startBefore": "Apri prima Zoom, Teams, Meet o WhatsApp, poi premi qui.",
+    "orPress": "oppure premi {{shortcut}}",
+    "lastUsed": "Usa le scelte dell'ultima volta: {{hint}}"
   },
   "store": {
     "setupFailed": "Non è stato possibile preparare gli spazi di lavoro."

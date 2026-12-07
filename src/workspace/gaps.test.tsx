@@ -76,7 +76,7 @@ describe("skipped files", () => {
   it("says nothing when nothing was skipped", async () => {
     mockBackend({ get_workspace: detailOf(ACME, [item({ kind: "folder", ref_id: "f1", name: "C:/notes" })]), get_index_status: status([]), list_workspace_chats: [] });
     render(<LibraryPanel workspaceId="acme" />);
-    await screen.findByText("Indexed");
+    await screen.findByText("Ready");
     expect(screen.queryByRole("button", { name: /skipped/ })).toBeNull();
   });
 });

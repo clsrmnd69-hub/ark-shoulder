@@ -162,7 +162,8 @@ export function ContextScopePicker() {
   };
 
   const active = scope.kind !== "default";
-  const chipLabel = scopeChipLabel(scope);
+  // The default says what it means (each action picks its own part), not "the action's default".
+  const chipLabel = scope.kind === "default" ? t("contextScope.chipDefault") : scopeChipLabel(scope);
   const oneOff = active && !sticky;
 
   return (
@@ -192,7 +193,7 @@ export function ContextScopePicker() {
         }`}
       >
         <Clock3 className="h-3 w-3" aria-hidden="true" />
-        <TruncatedText text={chipLabel} className="max-w-[7.5rem]" />
+        <TruncatedText text={chipLabel} className="max-w-[12rem]" />
         {oneOff && <span className="text-primary/50" aria-hidden="true">{t("contextScope.once")}</span>}
       </button>
       </Tooltip>

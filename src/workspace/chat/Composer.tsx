@@ -3,7 +3,7 @@ import { Info, Square } from "lucide-react";
 import { Segmented, Select, Button, Tooltip, buttonClasses } from "../../ui";
 import i18n, { formatNumber, useT } from "../../i18n";
 import { KeyActionTip } from "../../launcher/KeyActionTip";
-import { formatTokens } from "../../voiceprint";
+import { ALMOST_FULL_PERCENT, fillPercent } from "./ContextStrip";
 import { noticeCode } from "../../lib/codedText";
 import { cliEffortLabel, cliModelLabel, isCliAgent } from "../../lib/cliAgents";
 import type { ChatCapabilities, ContextDepth, WorkspaceChat } from "../../lib/types";
@@ -164,13 +164,8 @@ export function Composer(p: ComposerProps) {
     }
   };
 
-  const estimateText = report
-    ? t("composer.estimate", { used: formatTokens(report.used), budget: formatTokens(report.budget) })
-    : session.previewing
-      ? t("composer.estimating")
-      : session.previewFailed
-        ? t("composer.noEstimate")
-        : "";
+  // No token numbers beside Ask: only a plain warning once the chat is nearly full (the numbers are in the Context card).
+  const estimateText = report && fillPercent(report.used, report.budget) >= ALMOST_FULL_PERCENT ? t("composer.almostFull") : "";
 
   // Narrow pane (under 620 px): the estimate steps aside.
   const estimate = p.showEstimate ? estimateText : "";
@@ -234,8 +229,11 @@ export function Composer(p: ComposerProps) {
     </ModelPicker>
   );
 
+  // The box is grey at rest and when focused; its edge lights red only once there is something written (Start meeting keeps the only red).
+  const typing = p.draft.trim().length > 0;
+
   const notices = (
-    <div className={cn("space-y-1", compact ? "pb-1.5" : "pb-2", p.short && "max-h-[1.35rem] overflow-hidden [&_p]:truncate")} data-composer-notes>
+    <div className={cn("space-y-1", compact ? "pb-1.5" : "pb-2", p.short && "max-h-[2.8rem] overflow-hidden [&_p>span]:line-clamp-2")} data-composer-notes>
       {p.meetingActive && <Notice>{t("composer.meetingRunning")}</Notice>}
       {p.waitingForOther && !p.writing && <Notice>{t("composer.waitingForOther")}</Notice>}
       {caps && <CapabilityNotes caps={caps} />}
@@ -261,7 +259,7 @@ export function Composer(p: ComposerProps) {
     return (
       <div className={cn(COLUMN, "min-w-0")} data-composer="compact">
         {notices}
-        <div className="min-w-0 overflow-hidden rounded-xl border border-input bg-popover focus-within:border-ring">
+        <div className={cn("min-w-0 overflow-hidden rounded-xl border border-input bg-popover focus-within:border-[hsl(var(--control-edge))]", typing && "!border-ring/70")}>
           {textarea}
           <div className="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-1 px-2 pb-1.5 pt-1" data-composer-controls>
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 gap-y-1">
@@ -281,7 +279,7 @@ export function Composer(p: ComposerProps) {
               </div>
             </div>
             <div className="ml-auto flex shrink-0 items-center gap-2">
-              <TruncatedText text={estimate} className="ui-meta min-w-0 text-right tabular-nums text-muted-foreground" aria-live="polite" />
+              <TruncatedText text={estimate} className="ui-meta min-w-0 text-right font-medium text-destructive" aria-live="polite" />
               {action}
             </div>
           </div>
@@ -293,7 +291,7 @@ export function Composer(p: ComposerProps) {
   return (
     <div className={cn(COLUMN, "min-w-0")} data-composer="full">
       {notices}
-      <div className="min-w-0 overflow-hidden rounded-xl border border-input bg-popover shadow-[0_1px_0_rgba(0,0,0,0.12)] focus-within:border-ring">
+      <div className={cn("min-w-0 overflow-hidden rounded-xl border border-input bg-popover shadow-[0_1px_0_rgba(0,0,0,0.12)] focus-within:border-[hsl(var(--control-edge))]", typing && "!border-ring/70")}>
         {textarea}
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 px-2 pb-2 pt-1">
           {modelPicker}
@@ -324,7 +322,7 @@ export function Composer(p: ComposerProps) {
           >
             <Segmented label={t("composer.depth")} value={depth} onChange={p.onDepth} options={depthOptions().map((d) => ({ value: d.value, label: d.label, disabled: p.writing }))} />
           </div>
-          <span className="ui-meta ml-auto min-w-[9rem] text-right tabular-nums text-muted-foreground" aria-live="polite">
+          <span className="ui-meta ml-auto text-right font-medium text-destructive" aria-live="polite">
             {estimate}
           </span>
           {action}

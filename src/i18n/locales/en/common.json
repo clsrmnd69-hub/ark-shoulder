@@ -88,5 +88,21 @@
       "mac": "from the macOS Keychain",
       "linux": "from your system keyring (Secret Service)"
     }
+  },
+  "statusBar": {
+    "aiOnline": "AI online: {{name}}",
+    "aiLocal": "AI on this PC",
+    "listenYou": "Listening to you",
+    "listenThem": "Listening to others",
+    "listenRoom": "Listening to the room",
+    "onPc": "on this PC",
+    "online": "online ({{name}})",
+    "notSet": "not chosen yet",
+    "stateReady": "Ready. The dot lights up red during a meeting.",
+    "stateActive": "Listening now.",
+    "stateQuiet": "On, waiting for a voice.",
+    "stateMuted": "Muted.",
+    "stateAiReady": "Ready to answer. The dot lights up red while it answers.",
+    "stateAnswering": "Answering now."
   }
 }

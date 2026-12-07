@@ -1,5 +1,4 @@
 {
-  "intro": "Scegli cosa sente ARK Shoulder da ogni lato della riunione, e quale motore lo mette per iscritto.",
   "presets": {
     "label": "Configurazioni pronte",
     "applied": "Configurazione \"{{name}}\" applicata",
@@ -12,51 +11,51 @@
       "description": "Deepgram cloud, il più veloce e preciso. L'audio della riunione va a Deepgram."
     },
     "fullyOffline": {
-      "name": "Tutto senza internet",
-      "description": "Sherpa-ONNX: non serve internet",
-      "badge": "Gratis"
+      "name": "Sul PC, la più leggera",
+      "description": "Per i PC meno potenti. Senza internet, adatta soprattutto all'inglese."
     },
     "allCloud": {
       "name": "Tutto cloud",
       "description": "Deepgram per tutti e due i lati"
     },
     "localOnly": {
-      "name": "Solo locale (Parakeet)",
-      "description": "Parakeet TDT per tutti e due i lati, senza internet e gratis (modello da scaricare una volta)",
-      "badge": "Consigliato"
+      "name": "Sul PC, la più precisa",
+      "description": "Trascrive sul tuo PC, senza internet. Si scarica una volta sola.",
+      "badge": "Consigliata"
     },
     "inPerson": {
-      "name": "Di persona",
-      "description": "Tutti e due i lati usano un microfono: Web Speech per te, Parakeet TDT per il secondo microfono (modello da scaricare una volta)"
-    }
+      "name": "Riunione in presenza",
+      "description": "Un microfono ascolta tutta la stanza. Trascrizione sul PC."
+    },
+    "description": "Con un clic scegli microfono, audio degli altri e trascrizione.",
+    "help": "Ogni configurazione sceglie insieme i dispositivi e la trascrizione per tutti e due i lati. Puoi sempre cambiare ogni parte qui sotto o in Avanzate. Le lingue che hai scelto restano come sono."
   },
   "language": {
-    "label": "Lingua della trascrizione",
+    "label": "Lingua della riunione",
     "help": "La lingua in cui vengono scritti tutti e due i lati, a meno che un lato non ne scelga una sua. Il riconoscimento automatico funziona solo con alcuni motori.",
     "and": "e",
     "defaultOption": "Predefinita: {{language}}",
     "autoWontWorkOne": "Il riconoscimento automatico non funziona per {{sides}}. Guarda la sua scheda qui sotto, oppure scegli una lingua.",
     "autoWontWorkMany": "Il riconoscimento automatico non funziona per {{sides}}. Guarda le loro schede qui sotto, oppure scegli una lingua.",
     "autoMai": "Azure MAI Streaming usa di base la modalità multilingue con riconoscimento automatico della lingua.",
-    "autoSwitching": "Se si cambia lingua a metà frase, usa Deepgram Nova-3."
+    "autoSwitching": "Se si cambia lingua a metà frase, usa Deepgram Nova-3.",
+    "description": "La lingua in cui si parla, così la trascrizione viene scritta bene."
   },
   "party": {
-    "youDescription": "Il tuo microfono, usato nelle riunioni online",
-    "youBadge": "Solo riunioni online",
-    "themDescription": "L'altra parte (online) o il microfono della sala (di persona)",
+    "youDescription": "Il tuo microfono. Nelle riunioni in presenza ARK Shoulder ascolta il microfono della sala (a destra).",
+    "themDescription": "Chi parla con te, online o nella stanza.",
     "you": "Tu",
     "them": "Altri",
     "room": "Sala",
     "speakerN": "Persona {{n}}",
-    "defaultDescription": "Fonte audio e riconoscimento",
-    "source": "Fonte",
+    "source": "Microfono",
     "sourceHelpYou": "Da dove arriva la tua voce. Di base è il microfono predefinito di Windows.",
-    "sourceLabel": "Fonte: {{side}}",
-    "stt": "Trascrizione",
+    "sourceLabel": "Microfono: {{side}}",
+    "stt": "Motore di trascrizione",
     "sttLabel": "Fornitore di trascrizione: {{side}}",
-    "sttProvidersTab": "(Fornitori di trascrizione).",
+    "sttProvidersTab": "(scheda Trascrizione).",
     "language": "Lingua",
-    "languageHelp": "La lingua in cui viene scritto questo lato. Predefinita segue la lingua della trascrizione qui sopra.",
+    "languageHelp": "La lingua in cui viene scritto questo lato. Predefinita segue la lingua della riunione qui sopra.",
     "languageDefault": "Come sopra",
     "languageLabel": "Lingua: {{side}}",
     "overrideTitle": "Cambio di dispositivo attivo.",
@@ -67,7 +66,14 @@
     "gigaamIntervalLabel": "Intervallo di elaborazione GigaAM: {{side}}",
     "gigaamInterval160": "160 ms (aggiorna prima)",
     "gigaamInterval320": "320 ms",
-    "gigaamInterval640": "640 ms (aggiorna meno spesso)"
+    "gigaamInterval640": "640 ms (aggiorna meno spesso)",
+    "youTitle": "Tu",
+    "themTitle": "Gli altri",
+    "roomTitle": "La sala",
+    "volume": "Volume",
+    "volumeSilent": "nessun suono",
+    "volumeValue": "{{percent}}%",
+    "engineTitle": "Trascrizione: {{side}}"
   },
   "device": {
     "loading": "Caricamento…",
@@ -79,8 +85,8 @@
     "notConnected": "{{name}} (non collegato)"
   },
   "record": {
-    "label": "Registra su file",
-    "description": "Salva l'audio della riunione come WAV",
+    "label": "Registra l'audio",
+    "description": "Salva la registrazione audio della riunione su questo PC.",
     "help": "Salva il suono della riunione accanto alla trascrizione, così puoi riascoltarlo e trascriverlo di nuovo. Se è spento, l'audio non viene tenuto.",
     "on": "Registrazione audio accesa",
     "off": "Registrazione audio spenta",
@@ -106,15 +112,11 @@
     "autoNote": "Altri segue l'app di chiamata che trova ARK Shoulder.",
     "noDevices": "Nessun dispositivo trovato"
   },
-  "callout": {
-    "title": "Due modi di usarlo.",
-    "body": "Nelle riunioni online, Tu è il tuo microfono e Altri è il suono di questo PC (o di una sola app). Nelle riunioni di persona, un microfono sente tutta la sala, e Chi parla e Persone può dare un nome alle voci."
-  },
   "provider": {
     "noFallback": "Nessun motore di trascrizione di riserva disponibile. Prima imposta una chiave API o scarica un modello locale.",
     "moved": "{{engine}} spostato su {{side}}. {{other}} è passato a {{fallback}}.",
     "inUse": "In uso da {{side}}",
-    "none": "Nessun fornitore pronto: impostalo nella scheda Fornitori di trascrizione",
+    "none": "Nessun motore pronto: impostalo nella scheda Trascrizione",
     "stealPrompt": "può funzionare su una sola fonte alla volta. Passarlo a questo lato? L'altro lato passerà a {{fallback}}.",
     "noEngine": "nessun motore disponibile",
     "switch": "Cambia",
@@ -122,11 +124,11 @@
     "parakeetBest": "Parakeet TDT (il migliore in locale)"
   },
   "listen": {
-    "label": "Ascolta",
+    "label": "Da dove arriva la voce degli altri",
     "help": "Cosa sente Altri. Un cambio durante la riunione vale subito, e la trascrizione continua.",
-    "pc": "Suono del PC",
-    "app": "Una app",
-    "mic": "Microfono",
+    "pc": "Tutto l'audio del computer",
+    "app": "Solo un'app (Zoom, Teams…)",
+    "mic": "Un microfono",
     "needsWindows11": "Una app richiede Windows 11.",
     "needsWindows11Short": "Richiede Windows 11",
     "inPersonNote": "Non si usa in una riunione di persona: la sala è un solo microfono.",
@@ -172,20 +174,17 @@
     "popoverLabel": "Cosa ascolta Altri",
     "chipHelp": "Cosa sente Altri in questo momento. Scegli un'altra fonte solo per questa riunione; la scelta salvata nelle Impostazioni resta.",
     "appsHeading": "App",
-    "micNote": "Altri è su un microfono. Cambialo in Impostazioni, Audio e dispositivi.",
+    "micNote": "Altri è su un microfono. Cambialo in Impostazioni, Audio.",
     "useAllSound": "Usa tutto il suono di questo PC",
     "dismiss": "Chiudi: {{text}}",
     "switchFailed": "Non riesco a cambiare l'audio: {{error}}",
     "allSoundHint": "Tutto quello che suona su questo PC",
-    "noAppsShort": "Nessuna app di chiamata è aperta e nient'altro sta riproducendo suono.",
-    "pcTip": "Tutto quello che suona su questo PC, ed è così che ARK Shoulder sente una chiamata. Si sentono anche la musica e le altre schede.",
-    "appTip": "Una sola app, così musica e altre schede restano fuori. Richiede Windows 11.",
-    "micTip": "Un microfono per l'altra parte, per esempio un microfono della sala o un cavo virtuale."
+    "noAppsShort": "Nessuna app di chiamata è aperta e nient'altro sta riproducendo suono."
   },
   "speakers": {
     "title": "Chi parla",
-    "switchLabel": "Distingui chi parla",
-    "switchDescription": "Chiama ogni voce dell'altra parte Persona 1, Persona 2 e così via. Puoi rinominarle quando vuoi. La tua voce è sempre Tu.",
+    "switchLabel": "Riconosci chi parla",
+    "switchDescription": "Dà un nome diverso a ogni voce degli altri: Persona 1, Persona 2 e così via. Puoi dare un nome a ciascuno durante la riunione o dopo, nella trascrizione. La tua voce è sempre Tu.",
     "off": "Spento",
     "howLabel": "Come",
     "howHelp": "Il migliore disponibile lascia fare al motore di trascrizione quando può (Deepgram Nova) e altrimenti usa questo PC. Solo su questo PC non chiede mai a un servizio online.",
@@ -263,7 +262,7 @@
   "people": {
     "switchLabel": "Riconosci le persone a cui ho dato un nome",
     "switchDescription": "Ricorda la voce di ogni persona a cui dai un nome, e la tua voce dalle riunioni online, così le riunioni le chiamano per nome mentre si svolgono.",
-    "switchHelp": "Tiene una breve impronta della voce di ogni persona a cui dai un nome, e della tua (imparata dal tuo microfono nelle riunioni online): una serie di numeri, non audio. Resta su questo PC e non viene mai mandata a un'IA o a un servizio online. Puoi spegnerlo quando vuoi, e poi tenere o dimenticare quello che è salvato.",
+    "switchHelp": "Tiene una breve impronta della voce di ogni persona a cui dai un nome, e della tua (imparata dal tuo microfono nelle riunioni online): una serie di numeri, non audio. Resta su questo PC e non viene mai mandata a un'AI o a un servizio online. Puoi spegnerlo quando vuoi, e poi tenere o dimenticare quello che è salvato.",
     "reasonModel": "Serve il modello delle voci da {{size}} su questo PC.",
     "reasonEngine": "Questo motore ascolta fuori da ARK Shoulder, quindi le voci non si possono ricordare.",
     "offTitle": "Dimenticare anche le voci ricordate?",
@@ -307,5 +306,8 @@
     "forgetAllHelp": "Cancella tutte le persone, la tua voce e tutte le impronte delle voci da questo PC. I nomi già presenti nelle riunioni restano.",
     "forgetAllTitle": "Dimenticare tutti?",
     "failed": "Non riesco ad aggiornare le persone. Riprova."
+  },
+  "advanced": {
+    "description": "Motore e lingua di trascrizione di ciascun lato, eliminazione dell'eco e livello di ogni dispositivo."
   }
 }

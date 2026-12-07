@@ -135,7 +135,7 @@ describe("MeetingDetectionSettings on Linux", () => {
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 (X11; Linux x86_64)");
     startingAs("team_meeting");
     render(<MeetingDetectionSettings />);
-    const toggle = screen.getByRole("switch", { name: "Detect meetings" });
+    const toggle = screen.getByRole("switch", { name: "Tell me when a call starts" });
     expect(toggle).toBeDisabled();
     expect(toggle).toHaveAttribute("aria-checked", "false");
     expect(screen.queryByRole("radiogroup", { name: "Zoom" })).toBeNull();

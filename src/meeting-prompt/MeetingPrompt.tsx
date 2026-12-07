@@ -183,14 +183,14 @@ export function MeetingPrompt({
           <div className="flex items-center gap-3 py-3 pl-8 pr-3">
             <img src="/ark-shoulder-logo.png" alt="" className="ark-logo-breath h-9 w-9 shrink-0" />
             <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-[11px] font-medium text-muted-foreground">
+              <p className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-xs font-medium text-muted-foreground">
                 <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60 motion-reduce:hidden" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
                 </span>
                 <TruncatedText text={`${t("prompt.detected", { app: meeting.app_name })}${t("prompt.scenarioSuffix", { name: scenarioName })}`} className="min-w-0">
                   {t("prompt.detected", { app: meeting.app_name })}
-                  <span className="text-muted-foreground/50">{t("prompt.scenarioSuffix", { name: scenarioName })}</span>
+                  <span className="text-muted-foreground/80">{t("prompt.scenarioSuffix", { name: scenarioName })}</span>
                 </TruncatedText>
               </p>
               <input
@@ -250,7 +250,7 @@ export function MeetingPrompt({
                 <ChevronDown className="h-3 w-3 shrink-0" aria-hidden="true" />
               </button>
             )}
-            <TruncatedText as="p" text={t("prompt.notice")} className="text-[10px] text-muted-foreground/45" />
+            <TruncatedText as="p" text={t("prompt.notice")} className="text-[11px] text-muted-foreground/80" />
           </div>
 
           {total > 0 && (
@@ -330,7 +330,10 @@ export function MeetingPromptWindow() {
     document.body.style.background = "transparent";
 
     // Dev only: `?view=meeting-prompt&demo` previews the card in a browser, `&demo=started|ending` the pill.
-    if (window.location.port === "5173" && new URLSearchParams(window.location.search).has("demo")) {
+    // Outside Tauri nothing raises `meeting-detected` and no call is detected, so without it the window
+    // stays empty. It used to need port 5173; any dev server (the test server too) can preview it now,
+    // and a release build never can.
+    if (import.meta.env.DEV && new URLSearchParams(window.location.search).has("demo")) {
       const demo = new URLSearchParams(window.location.search).get("demo");
       const meeting = { app: "zoom", app_name: "Zoom", title: "Weekly design sync" };
       if (demo === "started" || demo === "ending") {

@@ -207,7 +207,9 @@
   "stealth": {
     "name": "Bei Bildschirmfreigabe ausblenden",
     "hidden": "Bei Bildschirmfreigabe ausgeblendet. Zum Anzeigen klicken ({{shortcut}})",
-    "visible": "Bei Bildschirmfreigabe sichtbar. Zum Ausblenden klicken ({{shortcut}})"
+    "visible": "Bei Bildschirmfreigabe sichtbar. Zum Ausblenden klicken ({{shortcut}})",
+    "shortVisible": "Beim Teilen sichtbar",
+    "shortHidden": "Beim Teilen verborgen"
   },
   "view": {
     "startFailed": "Das Meeting konnte nicht gestartet werden",
@@ -226,6 +228,42 @@
       "cancel": "Abbrechen",
       "return": "Zum aktuellen Meeting zurückkehren",
       "endAndStart": "Aktuelles beenden und neues starten"
-    }
+    },
+    "notListening": "Hört nicht zu",
+    "notListeningHelp": "ARK Shoulder hört nur während einer Besprechung zu, die Sie starten. Während es zuhört, leuchtet oben ein rotes Licht.",
+    "help": "Hilfe",
+    "helpHelp": "Eine kurze Anleitung: die fünf wichtigsten Dinge und die nützlichen Tasten."
+  },
+  "helpGuide": {
+    "title": "So verwenden Sie ARK Shoulder",
+    "intro": "Fünf Dinge, die Sie wissen sollten, der Reihe nach.",
+    "one": {
+      "title": "Öffnen Sie Ihre Besprechung",
+      "body": "Öffnen Sie zuerst Zoom, Teams, Meet oder WhatsApp und treten Sie dem Anruf bei, wie immer."
+    },
+    "two": {
+      "title": "Drücken Sie Besprechung starten",
+      "body": "Das ist die rote Schaltfläche im Hauptfenster. ARK Shoulder beginnt zuzuhören und schreibt mit, was gesagt wird."
+    },
+    "three": {
+      "title": "Sehen Sie auf das Fenster über der Besprechung",
+      "body": "Ein durchsichtiges Fenster mit dem Transkript und den Vorschlägen öffnet sich. Mit „Beim Teilen verborgen“ sehen es Personen, die Ihren Bildschirm sehen, nicht."
+    },
+    "four": {
+      "title": "Bitten Sie um einen Vorschlag",
+      "body": "Drücken Sie während der Besprechung die unten genannte Taste: Die KI schlägt vor, was Sie antworten können."
+    },
+    "five": {
+      "title": "Danach nachlesen und fragen",
+      "body": "Drücken Sie Beenden. Die Besprechung bleibt links in der Liste, mit Transkript und Zusammenfassung, und im Chat können Sie Fragen zu allen Besprechungen stellen."
+    },
+    "keysTitle": "Nützliche Tasten",
+    "keyStart": "Besprechung starten oder beenden",
+    "keyAssist": "Um einen Vorschlag bitten (während der Besprechung)",
+    "keyPanel": "Fenster über der Besprechung zeigen oder ausblenden",
+    "keySettings": "Einstellungen öffnen",
+    "keySpace": "Leertaste",
+    "more": "Alle Tasten und Optionen finden Sie in den Einstellungen. Denken Sie daran: Sagen Sie den anderen immer, dass Sie die Besprechung transkribieren.",
+    "close": "Verstanden"
   }
 }

@@ -148,13 +148,15 @@ For production monitoring of a Kafka-based data pipeline, I'd recommend a layere
 // Helpers
 // ---------------------------------------------------------------------------
 
-function makeSegment(data: (typeof SEGMENTS)[number]): TranscriptSegment {
+// A demo line at its offset from the meeting start. Transcript times are epoch ms, as in a real
+// meeting: the line's clock shows (timestamp - meeting start), so a bare offset showed 0:00 everywhere.
+function makeSegment(data: (typeof SEGMENTS)[number], meetingStartMs: number): TranscriptSegment {
   return {
     id: data.id,
     text: data.text,
     speaker: data.speaker,
     speaker_id: data.speakerId,
-    timestamp_ms: data.ms,
+    timestamp_ms: meetingStartMs + data.ms,
     is_final: true,
     confidence: 0.95,
   };
@@ -242,7 +244,7 @@ function populate(): void {
   // 3. Transcript — 7 segments
   const { appendSegment } = useTranscriptStore.getState();
   for (const seg of SEGMENTS) {
-    appendSegment(makeSegment(seg));
+    appendSegment(makeSegment(seg, now - 180000));
   }
 
   // 4. Translation
@@ -289,7 +291,7 @@ function play(): () => void {
     activeMeeting: {
       id: 'demo-interview-001',
       title: 'Technical Interview',
-      start_time: new Date(now).toISOString(),
+      start_time: new Date(now - 134000).toISOString(),
       end_time: null,
       duration_seconds: null,
       transcript: [],
@@ -313,28 +315,28 @@ function play(): () => void {
 
   // 0.5s — First Them line
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[0]));
+    appendSegment(makeSegment(SEGMENTS[0], now - 134000));
     useSpeakerStore.getState().updateStats('them', 18, 8000);
     useMeetingStore.setState({ elapsedMs: 142000 });
   }, 500);
 
   // 2s — First You line
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[1]));
+    appendSegment(makeSegment(SEGMENTS[1], now - 134000));
     useSpeakerStore.getState().updateStats('you', 14, 6000);
     useMeetingStore.setState({ elapsedMs: 151000 });
   }, 2000);
 
   // 3.5s — Second Them line
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[2]));
+    appendSegment(makeSegment(SEGMENTS[2], now - 134000));
     useSpeakerStore.getState().updateStats('them', 12, 5000);
     useMeetingStore.setState({ elapsedMs: 158000 });
   }, 3500);
 
   // 5s — Second You line
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[3]));
+    appendSegment(makeSegment(SEGMENTS[3], now - 134000));
     useSpeakerStore.getState().updateStats('you', 14, 5000);
     useMeetingStore.setState({ elapsedMs: 167000 });
   }, 5000);
@@ -351,7 +353,7 @@ function play(): () => void {
 
   // 8s — Third Them line (with translation)
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[4]));
+    appendSegment(makeSegment(SEGMENTS[4], now - 134000));
     useSpeakerStore.getState().updateStats('them', 12, 5000);
     useMeetingStore.setState({ elapsedMs: 175000 });
     useTranslationStore.getState().addTranslation(TRANSLATIONS[4]);
@@ -359,7 +361,7 @@ function play(): () => void {
 
   // 9.5s — Third You line (with translation)
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[5]));
+    appendSegment(makeSegment(SEGMENTS[5], now - 134000));
     useSpeakerStore.getState().updateStats('you', 22, 7000);
     useMeetingStore.setState({ elapsedMs: 184000 });
     useTranslationStore.getState().addTranslation(TRANSLATIONS[5]);
@@ -367,7 +369,7 @@ function play(): () => void {
 
   // 11s — Final Them question (with translation)
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[6]));
+    appendSegment(makeSegment(SEGMENTS[6], now - 134000));
     useSpeakerStore.getState().updateStats('them', 12, 5000);
     useMeetingStore.setState({ elapsedMs: 186000 });
     useTranslationStore.getState().addTranslation(TRANSLATIONS[6]);

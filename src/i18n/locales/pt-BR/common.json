@@ -92,5 +92,21 @@
       "mac": "do Acesso às Chaves do macOS",
       "linux": "do chaveiro do sistema (Secret Service)"
     }
+  },
+  "statusBar": {
+    "aiOnline": "IA online: {{name}}",
+    "aiLocal": "IA neste PC",
+    "listenYou": "Ouvindo você",
+    "listenThem": "Ouvindo os outros",
+    "listenRoom": "Ouvindo a sala",
+    "onPc": "no PC",
+    "online": "online ({{name}})",
+    "notSet": "não escolhido",
+    "stateReady": "Pronto. O ponto acende em vermelho durante uma reunião.",
+    "stateActive": "Ouvindo agora.",
+    "stateQuiet": "Ligado, esperando uma voz.",
+    "stateMuted": "Silenciado.",
+    "stateAiReady": "Pronta para responder. O ponto acende em vermelho enquanto responde.",
+    "stateAnswering": "Respondendo agora."
   }
 }

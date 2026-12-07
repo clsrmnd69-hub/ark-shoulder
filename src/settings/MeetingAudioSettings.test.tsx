@@ -39,6 +39,12 @@ import { useMeetingStore } from "../stores/meetingStore";
 import { whisperLiveNote } from "../lib/whisperLive";
 import { sttLanguageOptions } from "../lib/sttLanguages";
 
+import { setShowAdvanced } from "./AdvancedSection";
+
+// The controls these tests reach are in the Advanced sections: open them all.
+beforeEach(() => setShowAdvanced(true));
+afterEach(() => setShowAdvanced(false));
+
 const initialConfig: MeetingAudioConfig = {
   you: { role: "You", device_id: 'Studio: USB "Audio"', is_input_device: true, stt_provider: "deepgram" },
   them: { role: "Them", device_id: 'Studio: USB "Audio"', is_input_device: true, stt_provider: "deepgram" },
@@ -115,10 +121,10 @@ it.each([
 ])("allows %s to be selected in Audio & Devices", async (label, locale) => {
   useConfigStore.setState({ sttLanguage: "en-US" });
   render(<MeetingAudioSettings />);
-  await choose(userEvent.setup(), /Transcription language/i, label);
+  await choose(userEvent.setup(), /Meeting language/i, label);
   expect(useConfigStore.getState().sttLanguage).toBe(locale);
   await waitFor(() => expect(invoke).toHaveBeenCalledWith("set_stt_language", { language: locale }));
-  expect(screen.getByRole("combobox", { name: /Transcription language/i })).toHaveTextContent(label);
+  expect(screen.getByRole("combobox", { name: /Meeting language/i })).toHaveTextContent(label);
 });
 
 it("selects Auto-detect and identifies the channel that needs a different STT engine", async () => {
@@ -132,9 +138,9 @@ it("selects Auto-detect and identifies the channel that needs a different STT en
   });
   const user = userEvent.setup();
   render(<MeetingAudioSettings />);
-  const select = () => screen.getByRole("combobox", { name: /Transcription language/i });
+  const select = () => screen.getByRole("combobox", { name: /Meeting language/i });
 
-  await choose(user, /Transcription language/i, "Auto-detect");
+  await choose(user, /Meeting language/i, "Auto-detect");
   expect(useConfigStore.getState().sttLanguage).toBe("auto");
   expect(select()).toHaveAccessibleDescription(
     "Auto-detect won't work for You. See its card below, or pick a language."
@@ -147,7 +153,7 @@ it("selects Auto-detect and identifies the channel that needs a different STT en
     "Choose Deepgram Nova-3, Parakeet TDT 0.6B v3, Groq Whisper or Whisper API for that side, or pick a language."
   );
 
-  await choose(user, /Transcription language/i, "American English");
+  await choose(user, /Meeting language/i, "American English");
   expect(useConfigStore.getState().sttLanguage).toBe("en-US");
   expect(select()).not.toHaveAccessibleDescription();
   expect(screen.queryByRole("alert")).toBeNull();
@@ -155,8 +161,8 @@ it("selects Auto-detect and identifies the channel that needs a different STT en
 
 describe("the controls wait for the saved settings to load", () => {
   const gatedControls = () => [
-    ...within(screen.getByRole("group", { name: "Presets" })).getAllByRole("button"),
-    screen.getByRole("combobox", { name: "You source" }),
+    ...within(screen.getByRole("radiogroup", { name: "Ready-made setups" })).getAllByRole("radio"),
+    screen.getByRole("combobox", { name: "Microphone: You" }),
     screen.getByRole("button", { name: "You speech-to-text provider" }),
     screen.getByRole("button", { name: "Them speech-to-text provider" }),
     screen.getByRole("switch", { name: /record/i }),
@@ -177,7 +183,7 @@ describe("the controls wait for the saved settings to load", () => {
     expect(useConfigStore.getState().meetingAudioConfig).toBe(initialConfig);
 
     act(() => useConfigStore.setState({ _loaded: true }));
-    await waitFor(() => expect(screen.getByRole("combobox", { name: "You source" })).toBeEnabled());
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Microphone: You" })).toBeEnabled());
     for (const control of gatedControls()) expect(control).toBeEnabled();
     save.mockRestore();
   });
@@ -187,15 +193,15 @@ describe("You: the source is one list of microphones and outputs", () => {
   it("keeps the input and output distinct when their names match, and restores the choice", async () => {
     const user = userEvent.setup();
     const view = render(<MeetingAudioSettings />);
-    await waitFor(() => expect(screen.getByRole("combobox", { name: "You source" })).toBeEnabled());
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Microphone: You" })).toBeEnabled());
 
-    await choose(user, "You source", /Speakers or output/);
+    await choose(user, "Microphone: You", /Speakers or output/);
     expect(useConfigStore.getState().meetingAudioConfig?.you).toMatchObject({ device_id: 'Studio: USB "Audio"', is_input_device: false });
 
     view.unmount();
     render(<MeetingAudioSettings />);
-    await waitFor(() => expect(screen.getByRole("combobox", { name: "You source" })).toBeEnabled());
-    await user.click(screen.getByRole("combobox", { name: "You source" }));
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Microphone: You" })).toBeEnabled());
+    await user.click(screen.getByRole("combobox", { name: "Microphone: You" }));
     const list = await screen.findByRole("listbox");
     expect(within(list).getByRole("option", { name: /Speakers or output/ })).toHaveAttribute("aria-selected", "true");
     await user.click(within(list).getByRole("option", { name: /Microphone$/ }));
@@ -205,8 +211,8 @@ describe("You: the source is one list of microphones and outputs", () => {
   it("the default is a microphone", async () => {
     const user = userEvent.setup();
     render(<MeetingAudioSettings />);
-    await waitFor(() => expect(screen.getByRole("combobox", { name: "You source" })).toBeEnabled());
-    await choose(user, "You source", "Default microphone");
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Microphone: You" })).toBeEnabled());
+    await choose(user, "Microphone: You", "Default microphone");
     expect(useConfigStore.getState().meetingAudioConfig?.you).toMatchObject({ device_id: "default", is_input_device: true });
   });
 });
@@ -306,7 +312,7 @@ describe("a language for each side", () => {
     let alerts = screen.getAllByRole("alert");
     expect(alerts).toHaveLength(1);
     expect(alerts[0]).toHaveTextContent("Auto-detect doesn't work with Azure Speech, used for Them.");
-    expect(screen.getByRole("combobox", { name: /Transcription language/i })).toHaveAccessibleDescription(
+    expect(screen.getByRole("combobox", { name: /Meeting language/i })).toHaveAccessibleDescription(
       "Auto-detect won't work for Them. See its card below, or pick a language.",
     );
 
@@ -363,7 +369,7 @@ describe("a language for each side", () => {
     const user = userEvent.setup();
     render(<MeetingAudioSettings />);
     // ARK Shoulder: preset "All Cloud" tolto con la trascrizione in cloud; a local preset instead.
-    await user.click(screen.getByRole("button", { name: /^Fully Offline/ }));
+    await user.click(screen.getByRole("radio", { name: /^On this PC, lightest/ }));
     const saved = useConfigStore.getState().meetingAudioConfig!;
     expect(saved.preset_name).toBe("Fully Offline");
     expect([saved.you.language, saved.them.language]).toEqual(["en-US", "es-ES"]);

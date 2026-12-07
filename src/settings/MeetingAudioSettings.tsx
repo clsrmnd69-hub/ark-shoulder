@@ -1,5 +1,7 @@
-// Settings > Audio & Devices: what NexQ hears on each side of a meeting and which engine writes it down.
-// Two panels, You (left) and Them (right), then recording, echo cancellation and the levels. Speakers and People have their own page.
+// Settings > Audio: what ARK Shoulder hears on each side of a meeting. Ready-made setups and the meeting language,
+// two panels (You and The others) with their source and volume, who is speaking and the people remembered by voice,
+// the noise around you and the recording. The engine and language of each side, echo cancellation and every
+// device's level are in Advanced.
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useConfigStore } from "../stores/configStore";
@@ -30,7 +32,7 @@ import { useSttSetupIssues } from "../hooks/useSttSetupIssues";
 import { sttSetupBlockMessage, sttSetupShort, type SttSetupIssue } from "../lib/sttSetup";
 import { whisperLiveNote } from "../lib/whisperLive";
 import i18n, { useT } from "../i18n";
-import { HelpTip, Select, SettingRow, Switch, Tooltip, type SelectOption } from "../ui";
+import { Select, SettingRow, Switch, type SelectOption } from "../ui";
 import {
   Mic,
   Volume2,
@@ -43,7 +45,6 @@ import {
   CheckCircle,
   AlertTriangle,
   Cpu,
-  Info,
 } from "lucide-react";
 import { BUILT_IN_PRESETS, type MeetingPreset, applyPreset } from "./presets";
 import { ThemListenTo } from "./ThemListenTo";
@@ -53,6 +54,12 @@ import { useAudioMeters } from "../hooks/useAudioMeters";
 import { useAudioApps, useThemSource } from "../hooks/useThemSource";
 import { isSideDevice, isSound, meterFill, themLevel, youLevel } from "../lib/audioLevels";
 import { Cell } from "./PartyCell";
+import { SettingsSection } from "./SettingsSection";
+import { AdvancedSection } from "./AdvancedSection";
+import { ChoiceCards } from "./ChoiceCards";
+import { NoisePresetSettings } from "./NoisePresetSettings";
+import { SpeakersPeopleSettings } from "./SpeakersPeopleSettings";
+import { NOISE_SECTION_ID } from "./settingsNav";
 import { TruncatedText } from "../ui/TruncatedText";
 
 // STT provider options (whisper_cpp is a live engine: voice-activity detection plus fast passes)
@@ -160,8 +167,8 @@ const STT_OPTIONS: {
   },
 ];
 
-/** Green stays on this computer, blue goes online. */
-const groupColor = (id: SttGroupId) => (id === "device" ? "text-emerald-500" : "text-blue-500");
+/** The group icon says where the audio goes; the colour stays quiet. */
+const groupColor = (_id: SttGroupId) => "text-muted-foreground";
 
 function GroupIcon({ id }: { id: SttGroupId }) {
   const Icon = id === "device" ? HardDrive : id === "builtin" ? Globe : Cloud;
@@ -182,26 +189,6 @@ const EXCLUSIVE_FALLBACK_ORDER: STTProviderType[] = [
 function isExclusiveProvider(provider: string): boolean {
   return EXCLUSIVE_PROVIDERS.includes(provider as STTProviderType);
 }
-
-// ── Party color config — must use full Tailwind class strings (no interpolation) ──
-const PARTY_CONFIG = {
-  you: {
-    iconColor: "text-sky-400",
-    iconBg: "bg-sky-500/10",
-    border: "border-sky-500/20",
-    headerGrad: "from-sky-500/10",
-    dot: "bg-sky-400",
-    ping: "bg-sky-400",
-  },
-  them: {
-    iconColor: "text-amber-400",
-    iconBg: "bg-amber-500/10",
-    border: "border-amber-500/20",
-    headerGrad: "from-amber-500/10",
-    dot: "bg-amber-400",
-    ping: "bg-amber-400",
-  },
-} as const;
 
 const DEFAULT_DEVICE = "default";
 
@@ -250,6 +237,9 @@ export function MeetingAudioSettings() {
   const themName = t("party.them");
   const roomName = t("party.room");
   const themLabel = inPerson ? roomName : themName;
+  // The panel titles: "The others" (online or in the room) and "The room" in an in-person meeting.
+  const youTitle = t("party.youTitle");
+  const themTitle = inPerson ? t("party.roomTitle") : t("party.themTitle");
   const sharedLanguageLabel = sttLanguageName(sttLanguage);
   const sideProblems = (party: PartyAudioConfig, language: string, label: string) =>
     sideLanguageProblems(party, language, autoModels, label);
@@ -390,125 +380,101 @@ export function MeetingAudioSettings() {
     </SettingRow>
   );
 
-  return (
-    <div className="flex flex-col gap-4">
-      <p className="ui-meta text-muted-foreground">{t("intro")}</p>
+  // The presets in the order an everyday user reads them: the recommended one first.
+  const presetOrder = ["localOnly", "fullyOffline", "inPerson"];
+  const presets = [...BUILT_IN_PRESETS].sort((a, b) => presetOrder.indexOf(a.id) - presetOrder.indexOf(b.id));
+  const activePreset = presets.find((p) => p.name === config.preset_name)?.id ?? null;
 
-      {/* ── Quick Presets ── */}
-      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border/20 bg-card/40 px-4 py-2.5">
-        <div role="group" aria-label={t("presets.label")} className="flex min-w-0 flex-1 basis-72 flex-wrap items-center gap-2">
-          <span className="mr-1 shrink-0 text-meta font-semibold uppercase tracking-wider text-muted-foreground/60">
-            {t("presets.label")}
-          </span>
-          {BUILT_IN_PRESETS.map((preset) => (
-            <Tooltip key={preset.name} content={t(`presets.${preset.id}.description`)}>
-              <button
-                type="button"
-                onClick={() => handlePresetSelect(preset)}
-                disabled={controlsDisabled}
-                aria-pressed={config.preset_name === preset.name}
-                className={`cursor-pointer rounded-lg border px-3 py-1 text-xs font-medium transition-all duration-150 active:scale-95 disabled:cursor-default disabled:opacity-50 disabled:active:scale-100 ${
-                  config.preset_name === preset.name
-                    ? "border-primary/50 bg-primary/10 text-primary shadow-sm shadow-primary/10"
-                    : "border-border/30 text-muted-foreground/70 hover:border-border/60 hover:bg-accent/40 hover:text-foreground"
-                }`}
-              >
-                {t(`presets.${preset.id}.name`)}
-                {preset.badge && (
-                  <span className="ml-1.5 rounded-full bg-primary/10 px-1.5 py-0.5 text-meta font-medium text-primary">
-                    {t(`presets.${preset.id}.badge`)}
-                  </span>
-                )}
-              </button>
-            </Tooltip>
-          ))}
-        </div>
-        <div data-help-row className="flex shrink-0 items-center gap-1">
-          <span className="ui-meta font-semibold uppercase tracking-wider text-muted-foreground/60">{t("language.label")}</span>
+  return (
+    <div className="flex flex-col gap-6">
+      {/* ── Quick Presets and the meeting language ── */}
+      <SettingsSection>
+        <SettingRow label={t("presets.label")} description={t("presets.description")} help={{ body: t("presets.help") }} layout="stacked">
+          <ChoiceCards
+            label={t("presets.label")}
+            columns={3}
+            value={activePreset}
+            disabled={controlsDisabled}
+            onChange={(id) => {
+              const preset = presets.find((p) => p.id === id);
+              if (preset) handlePresetSelect(preset);
+            }}
+            options={presets.map((preset) => ({
+              value: preset.id,
+              label: t(`presets.${preset.id}.name`),
+              description: t(`presets.${preset.id}.description`),
+              badge: preset.badge ? t(`presets.${preset.id}.badge`) : undefined,
+            }))}
+          />
+        </SettingRow>
+        <SettingRow
+          label={t("language.label")}
+          description={t("language.description")}
+          help={{ body: t("language.help"), defaultValue: sttLanguageName("en-US") }}
+        >
           <Select
             label={t("language.label")}
             value={sttLanguage}
             onChange={(value) => setSTTLanguage(value)}
             options={sttLanguageOptions()}
             describedBy={sttLanguage === AUTO_STT_LANGUAGE ? "audio-stt-auto-description" : undefined}
-            className="min-w-[10rem]"
+            className="min-w-[12rem]"
           />
-          <HelpTip label={t("language.label")} body={t("language.help")} defaultValue={sttLanguageName("en-US")} />
-        </div>
-      </div>
+        </SettingRow>
+        {sttLanguage === AUTO_STT_LANGUAGE && (
+          <p id="audio-stt-auto-description" className={`ui-body ${unsupportedAutoChannels.length ? "text-destructive" : "text-muted-foreground"}`}>
+            {unsupportedAutoChannels.length
+              ? t(unsupportedAutoChannels.length > 1 ? "language.autoWontWorkMany" : "language.autoWontWorkOne", {
+                  sides: unsupportedAutoChannels.join(` ${t("language.and")} `),
+                })
+              : (
+                  (!inPerson && youLanguage === AUTO_STT_LANGUAGE && config.you.stt_provider === "azure_mai_streaming") ||
+                  (themLanguage === AUTO_STT_LANGUAGE && config.them.stt_provider === "azure_mai_streaming")
+                )
+                ? t("language.autoMai")
+                : t("language.autoSwitching")}
+          </p>
+        )}
+      </SettingsSection>
 
-      {sttLanguage === AUTO_STT_LANGUAGE && (
-        <p id="audio-stt-auto-description" className={`mb-3 text-xs ${unsupportedAutoChannels.length ? "text-warning" : "text-muted-foreground"}`}>
-          {unsupportedAutoChannels.length
-            ? t(unsupportedAutoChannels.length > 1 ? "language.autoWontWorkMany" : "language.autoWontWorkOne", {
-                sides: unsupportedAutoChannels.join(` ${t("language.and")} `),
-              })
-            : (
-                (!inPerson && youLanguage === AUTO_STT_LANGUAGE && config.you.stt_provider === "azure_mai_streaming") ||
-                (themLanguage === AUTO_STT_LANGUAGE && config.them.stt_provider === "azure_mai_streaming")
-              )
-              ? t("language.autoMai")
-              : t("language.autoSwitching")}
-        </p>
-      )}
-
-      {/* ── Main two-panel: YOU | THEM. The panels share their rows, so the speech-to-text and language rows sit level. ── */}
+      {/* ── Main two-panel: YOU | THE OTHERS. Each panel shows its source, then its volume right under it. ── */}
       <div className="-mb-4 grid grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-x-4">
         <PartyPanel
-          label={youName}
+          label={youTitle}
           description={t("party.youDescription")}
-          badge={t("party.youBadge")}
           role="you"
           icon={<Mic className="h-4 w-4" />}
-          party={config.you}
           level={youLevel(config.you, devices, levels)}
           peak={youLevel(config.you, devices, peaks)}
           deviceRow={<Cell row={2} className="pt-2">{youDeviceRow}</Cell>}
-          apiKeyStatus={apiKeyStatus}
-          activeWhisperModel={activeWhisperModel}
-          localEngines={localEngines}
-          otherPartyProvider={config.them.stt_provider}
-          otherPartyLabel={themName}
           setupIssue={setupIssues.you}
           autoProblem={youAutoProblem}
-          languageHint={youProblems.hint}
-          // In-person meetings don't transcribe "You": there is nothing to set.
-          showLanguage={!inPerson}
-          sideName={youName}
-          sharedLanguageLabel={sharedLanguageLabel}
-          disabled={controlsDisabled}
           meterRow={3}
-          onChange={(updates) => updateParty("you", updates)}
         />
         <PartyPanel
-          label={themName}
-          labelSuffix={<span className="text-xs font-semibold uppercase tracking-wide text-purple-400">/&nbsp;{roomName}</span>}
+          label={themTitle}
           description={t("party.themDescription")}
           role="them"
           icon={<Volume2 className="h-4 w-4" />}
-          party={config.them}
           level={themLevel({ them: config.them, source: themSource, status: themStatus, devices, apps, levels })}
           peak={themLevel({ them: config.them, source: themSource, status: themStatus, devices, apps, levels: peaks })}
           deviceRow={<ThemListenTo them={config.them} devices={devices} loadingDevices={loadingDevices} inPerson={inPerson} disabled={controlsDisabled} />}
-          apiKeyStatus={apiKeyStatus}
-          activeWhisperModel={activeWhisperModel}
-          localEngines={localEngines}
-          otherPartyProvider={config.you.stt_provider}
-          otherPartyLabel={youName}
           setupIssue={setupIssues.them}
           autoProblem={themAutoProblem}
-          languageHint={themProblems.hint}
-          showLanguage
-          sideName={themLabel}
-          sharedLanguageLabel={sharedLanguageLabel}
-          disabled={controlsDisabled}
           meterRow={4}
-          onChange={(updates) => updateParty("them", updates)}
         />
       </div>
 
+      {/* ── Who is speaking (and the people remembered by voice), right under the others ── */}
+      <SpeakersPeopleSettings />
+
+      {/* ── The noise around you ── */}
+      <div id={NOISE_SECTION_ID}>
+        <NoisePresetSettings />
+      </div>
+
       {/* ── Recording Toggle ── */}
-      <div className="rounded-xl border border-border/20 bg-card/40 px-4">
+      <SettingsSection>
         <SettingRow
           label={t("record.label")}
           description={t("record.description")}
@@ -521,128 +487,213 @@ export function MeetingAudioSettings() {
             disabled={controlsDisabled}
           />
         </SettingRow>
-      </div>
+      </SettingsSection>
 
-      {/* ── Echo Cancellation — needs the other side's output as the reference ── */}
-      {!config.them.is_input_device && (
-        <div className="rounded-xl border border-border/20 bg-card/40 px-4">
-          <SettingRow
-            label={t("echo.label")}
-            description={t("echo.description")}
-            help={{ term: "echoCancellation", defaultValue: t("common:on") }}
-          >
-            <Switch checked={echoCancellation} onChange={setEchoCancellation} aria-label={t("echo.label")} />
-          </SettingRow>
+      {/* ── Advanced: the engine and language of each side, echo cancellation, every device's level ── */}
+      <AdvancedSection description={t("advanced.description")}>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-4">
+          {(["you", "them"] as const).map((side) => (
+            <PartyEngine
+              key={side}
+              role={side}
+              title={side === "you" ? youTitle : themTitle}
+              party={config[side]}
+              apiKeyStatus={apiKeyStatus}
+              activeWhisperModel={activeWhisperModel}
+              localEngines={localEngines}
+              otherPartyProvider={side === "you" ? config.them.stt_provider : config.you.stt_provider}
+              otherPartyLabel={side === "you" ? themName : youName}
+              languageHint={side === "you" ? youProblems.hint : themProblems.hint}
+              // In-person meetings don't transcribe "You": there is nothing to set.
+              showLanguage={side === "them" || !inPerson}
+              sideName={side === "you" ? youName : themLabel}
+              sharedLanguageLabel={sharedLanguageLabel}
+              disabled={controlsDisabled}
+              onChange={(updates) => updateParty(side, updates)}
+            />
+          ))}
         </div>
-      )}
 
-      {/* ── Levels: every device and app, live, and which side uses it ── */}
-      <AudioLevelsBox
-        devices={devices}
-        loadingDevices={loadingDevices}
-        onRefresh={loadDevices}
-        config={config}
-        source={themSource}
-        status={themStatus}
-        apps={apps}
-        appsLoaded={appsLoaded}
-        appsReady={perApp.ready && perApp.supported}
-        appsReason={perApp.ready && !perApp.supported ? (perApp.reason ?? t("listen.needsWindows11Short")) : null}
-        levels={levels}
-        peaks={peaks}
-        inPerson={inPerson}
-        disabled={controlsDisabled}
-        youName={youName}
-        themName={themLabel}
-        onYou={(kind, id) => {
-          // The device it is on already (a saved "default" included): nothing changes, nothing restarts.
-          if (isSideDevice(config.you, kind, id, devices)) return;
-          updateParty("you", { device_id: id, is_input_device: kind === "in" });
-        }}
-        onThemDevice={(kind, id) => changeThemDevice(kind, id, devices)}
-        onThemApp={(app) => changeListenTo("app", { app: { mode: "app", exe: app.exe, name: app.name } })}
-      />
+        {/* Echo Cancellation — needs the other side's output as the reference */}
+        {!config.them.is_input_device && (
+          <SettingsSection>
+            <SettingRow
+              label={t("echo.label")}
+              description={t("echo.description")}
+              help={{ term: "echoCancellation", defaultValue: t("common:on") }}
+            >
+              <Switch checked={echoCancellation} onChange={setEchoCancellation} aria-label={t("echo.label")} />
+            </SettingRow>
+          </SettingsSection>
+        )}
 
-      {/* ── Info Callout ── */}
-      <div className="flex items-start gap-3 rounded-xl border border-border/20 bg-card/40 px-4 py-3">
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground/60" aria-hidden="true" />
-        <p className="text-xs text-muted-foreground/70">
-          <span className="font-medium text-foreground">{t("callout.title")}</span> {t("callout.body")}
-        </p>
-      </div>
+        {/* Levels: every device and app, live, and which side uses it */}
+        <AudioLevelsBox
+          devices={devices}
+          loadingDevices={loadingDevices}
+          onRefresh={loadDevices}
+          config={config}
+          source={themSource}
+          status={themStatus}
+          apps={apps}
+          appsLoaded={appsLoaded}
+          appsReady={perApp.ready && perApp.supported}
+          appsReason={perApp.ready && !perApp.supported ? (perApp.reason ?? t("listen.needsWindows11Short")) : null}
+          levels={levels}
+          peaks={peaks}
+          inPerson={inPerson}
+          disabled={controlsDisabled}
+          youName={youName}
+          themName={themLabel}
+          onYou={(kind, id) => {
+            // The device it is on already (a saved "default" included): nothing changes, nothing restarts.
+            if (isSideDevice(config.you, kind, id, devices)) return;
+            updateParty("you", { device_id: id, is_input_device: kind === "in" });
+          }}
+          onThemDevice={(kind, id) => changeThemDevice(kind, id, devices)}
+          onThemApp={(app) => changeListenTo("app", { app: { mode: "app", exe: app.exe, name: app.name } })}
+        />
+      </AdvancedSection>
     </div>
   );
 }
 
-// ── Party Panel Component ──
+// ── Party Panel: who this side is, where its sound comes from, its volume, and what blocks it ──
 
 function PartyPanel({
   label,
-  labelSuffix,
   description,
-  badge,
   role,
   icon,
-  party,
   level,
   peak,
   deviceRow,
-  apiKeyStatus,
-  activeWhisperModel,
-  localEngines,
-  otherPartyProvider,
-  otherPartyLabel,
   setupIssue,
   autoProblem,
-  languageHint,
-  showLanguage,
-  sideName,
-  sharedLanguageLabel,
-  disabled = false,
   meterRow,
-  onChange,
 }: {
   label: string;
-  labelSuffix?: React.ReactNode;
-  description?: string;
-  badge?: string;
+  description: string;
   role: "you" | "them";
   icon: React.ReactNode;
-  party: PartyAudioConfig;
   level: number;
   peak: number;
   /** The control for this side's source: a device list for You, "Listen to" for Them. */
   deviceRow: React.ReactNode;
-  apiKeyStatus: Record<string, boolean>;
-  activeWhisperModel: string | null;
-  localEngines: LocalSTTEngineInfo[];
-  otherPartyProvider: STTProviderType | null;
-  otherPartyLabel: string;
   /** This side's saved engine cannot run: it is kept, and the meeting will not start on it. */
   setupIssue?: SttSetupIssue;
   /** Why Auto-detect won't work for this side, when it is selected. */
   autoProblem?: string | null;
-  /** What to know about this side's provider and its language, when it isn't Auto-detect. */
-  languageHint?: SideLanguageHint | null;
-  /** Whether this side is transcribed, so its language can be set. */
-  showLanguage?: boolean;
-  /** "You", "Them" or "Room": names the language picker. */
-  sideName: string;
-  /** The shared transcription language's name, which the "Default" option stands for. */
-  sharedLanguageLabel: string;
-  /** The saved config is not read yet: nothing here may be changed. */
-  disabled?: boolean;
   /** The row the level bar sits in: 3 under a single source control (You), 4 under two (Them). */
   meterRow: 3 | 4;
-  onChange: (updates: Partial<PartyAudioConfig>) => void;
 }) {
   const t = useT("audio");
-  const c = PARTY_CONFIG[role];
 
   // The same fill as the Levels box (amplified, then a square root).
   const scaledLv = meterFill(level);
   const isActive = isSound(level);
   const barWidth = isActive ? Math.min(100, Math.round(scaledLv * 100)) : 0;
+
+  return (
+    <div className="mb-4 flex flex-col rounded-xl border border-border/30 bg-card/50 pb-3">
+      {/* ── Header (row 1) ── */}
+      <div style={{ gridRow: 1 }} className="flex items-start gap-3 border-b border-border/20 px-4 py-3">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary">
+          <span className="text-foreground">{icon}</span>
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold uppercase tracking-wide text-foreground">{label}</p>
+          <p className="ui-body mt-0.5 text-muted-foreground">{description}</p>
+        </div>
+      </div>
+
+      {/* The source: rows 2 and 3 (You has one control, Them has two) */}
+      {deviceRow}
+
+      {/* Volume, right under this side's own source */}
+      <Cell row={meterRow} className="pt-2">
+        <div className="flex items-center justify-between gap-2">
+          <span className="ui-body text-foreground">{t("party.volume")}</span>
+          <span data-testid={`party-level-${role}`} className="ui-body tabular-nums text-muted-foreground">
+            {isActive ? t("party.volumeValue", { percent: barWidth }) : t("party.volumeSilent")}
+          </span>
+        </div>
+        <div className="relative mt-1.5 h-2 overflow-hidden rounded-full bg-muted/40" aria-hidden="true">
+          <div
+            className="absolute inset-y-0 left-0 rounded-full audio-level-gradient audio-bar-spring"
+            style={{ width: `${scaledLv * 100}%` }}
+          />
+          {isSound(peak) && (
+            <div
+              className="absolute inset-y-0 w-[2px] rounded-full bg-foreground/50 transition-all duration-150"
+              style={{ left: `${meterFill(peak) * 100}%` }}
+            />
+          )}
+        </div>
+      </Cell>
+
+      {/* What stops this side from being transcribed (row 5) */}
+      <Cell row={5} className="flex flex-col gap-2 pt-2">
+        {setupIssue && (
+          <div role="alert" className="flex items-start gap-2 rounded-lg border border-primary/40 bg-primary/5 px-3 py-2">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <p className="ui-body text-foreground">
+              <span className="font-semibold">{sttSetupShort()}.</span>{" "}
+              {setupIssue.short}. {sttSetupBlockMessage()}
+              {setupIssue.reason === "model" ? ` ${t("party.sttProvidersTab")}` : "."}
+            </p>
+          </div>
+        )}
+        {autoProblem && (
+          <div role="alert" className="flex items-start gap-2 rounded-lg border border-primary/40 bg-primary/5 px-3 py-2">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <p className="ui-body text-foreground">{autoProblem}</p>
+          </div>
+        )}
+      </Cell>
+    </div>
+  );
+}
+
+// ── Advanced: the engine and the language of one side ──
+
+function PartyEngine({
+  role,
+  title,
+  party,
+  apiKeyStatus,
+  activeWhisperModel,
+  localEngines,
+  otherPartyProvider,
+  otherPartyLabel,
+  languageHint,
+  showLanguage,
+  sideName,
+  sharedLanguageLabel,
+  disabled = false,
+  onChange,
+}: {
+  role: "you" | "them";
+  title: string;
+  party: PartyAudioConfig;
+  apiKeyStatus: Record<string, boolean>;
+  activeWhisperModel: string | null;
+  localEngines: LocalSTTEngineInfo[];
+  otherPartyProvider: STTProviderType | null;
+  otherPartyLabel: string;
+  /** What to know about this side's provider and its language, when it isn't Auto-detect. */
+  languageHint?: SideLanguageHint | null;
+  /** Whether this side is transcribed, so its language can be set. */
+  showLanguage?: boolean;
+  /** "You", "The others" or "Room": names the language picker. */
+  sideName: string;
+  /** The shared transcription language's name, which the "Default" option stands for. */
+  sharedLanguageLabel: string;
+  /** The saved config is not read yet: nothing here may be changed. */
+  disabled?: boolean;
+  onChange: (updates: Partial<PartyAudioConfig>) => void;
+}) {
+  const t = useT("audio");
 
   function handleProviderChange(newProvider: STTProviderType) {
     const updates: Partial<PartyAudioConfig> = { stt_provider: newProvider };
@@ -678,169 +729,91 @@ function PartyPanel({
   ];
 
   return (
-    <div className={`mb-4 grid grid-rows-subgrid row-span-7 rounded-xl border bg-card/40 pb-3 ${c.border}`}>
+    <SettingsSection title={t("party.engineTitle", { side: title })}>
+      <SettingRow label={t("party.stt")} layout="stacked" help={{ term: "stt", defaultValue: undefined }}>
+        <ProviderSelect
+          ariaLabel={t("party.sttLabel", { side: sideName })}
+          value={party.stt_provider}
+          isInput={party.is_input_device}
+          apiKeyStatus={apiKeyStatus}
+          localEngines={localEngines}
+          otherPartyProvider={otherPartyProvider}
+          otherPartyLabel={otherPartyLabel}
+          disabled={disabled}
+          onChange={handleProviderChange}
+        />
+      </SettingRow>
 
-      {/* ── Header (row 1) ── */}
-      <div style={{ gridRow: 1 }} className={`flex items-center gap-3 rounded-t-xl bg-gradient-to-r ${c.headerGrad} to-transparent border-b border-border/20 px-4 py-3`}>
-        <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${c.iconBg}`}>
-          <span className={c.iconColor}>{icon}</span>
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <p className={`text-xs font-semibold uppercase tracking-wide ${c.iconColor}`}>{label}</p>
-            {labelSuffix}
-          </div>
-          <p className="mt-0.5 text-meta text-muted-foreground/60">{description ?? t("party.defaultDescription")}</p>
-          {badge && (
-            <span className="mt-1 inline-block rounded px-1.5 py-0.5 text-[10px] font-medium bg-sky-500/10 text-sky-400 border border-sky-500/20">
-              {badge}
-            </span>
-          )}
-        </div>
-        {/* Live activity indicator */}
-        <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
-          <span className="relative flex h-2 w-2">
-            {isActive && (
-              <span className={`absolute inline-flex h-full w-full animate-pulse rounded-full ${c.ping} opacity-40`} />
-            )}
-            <span className={`relative inline-flex h-2 w-2 rounded-full transition-colors duration-150 ${isActive ? c.dot : "bg-muted-foreground/20"}`} />
-          </span>
-          <span data-testid={`party-level-${role}`} className="w-7 text-right text-meta tabular-nums font-medium text-muted-foreground/60">
-            {barWidth}%
-          </span>
-        </div>
-      </div>
-
-      {/* The source: rows 2 and 3 (You has one control, Them has two) */}
-      {deviceRow}
-
-      {/* Level bar, gradient zones: right under this side's own source */}
-      <Cell row={meterRow} className="pt-1">
-        <div className="relative h-3 overflow-hidden rounded-full bg-muted/20" aria-hidden="true">
-          <div
-            className="absolute inset-y-0 left-0 rounded-full audio-level-gradient audio-bar-spring"
-            style={{ width: `${scaledLv * 100}%` }}
-          />
-          {isSound(peak) && (
-            <div
-              className="absolute inset-y-0 w-[2px] rounded-full bg-foreground/50 transition-all duration-150"
-              style={{ left: `${meterFill(peak) * 100}%` }}
-            />
-          )}
-        </div>
-      </Cell>
-
-      {/* STT Provider (row 5) */}
-      <Cell row={5}>
-        <SettingRow label={t("party.stt")} layout="stacked" help={{ term: "stt", defaultValue: undefined }}>
-          <ProviderSelect
-            ariaLabel={t("party.sttLabel", { side: sideName })}
-            value={party.stt_provider}
-            isInput={party.is_input_device}
-            apiKeyStatus={apiKeyStatus}
-            localEngines={localEngines}
-            otherPartyProvider={otherPartyProvider}
-            otherPartyLabel={otherPartyLabel}
+      {/* Language for this side alone; empty follows the meeting language */}
+      {showLanguage && (
+        <SettingRow
+          label={t("party.language")}
+          layout="stacked"
+          help={{ body: t("party.languageHelp"), defaultValue: t("party.languageDefault") }}
+        >
+          <Select
+            label={t("party.languageLabel", { side: sideName })}
+            value={party.language ?? SAME_AS_SHARED_LANGUAGE}
+            onChange={(value) => onChange({ language: value || undefined })}
             disabled={disabled}
-            onChange={handleProviderChange}
+            options={languageOptions}
+            className="w-full"
           />
         </SettingRow>
-      </Cell>
+      )}
 
-      {/* Language for this side alone; empty follows the shared transcription language (row 6) */}
-      <Cell row={6}>
-        {showLanguage && (
-          <SettingRow
-            label={t("party.language")}
-            layout="stacked"
-            help={{ body: t("party.languageHelp"), defaultValue: t("party.languageDefault") }}
-          >
-            <Select
-              label={t("party.languageLabel", { side: sideName })}
-              value={party.language ?? SAME_AS_SHARED_LANGUAGE}
-              onChange={(value) => onChange({ language: value || undefined })}
-              disabled={disabled}
-              options={languageOptions}
-              className="w-full"
-            />
-          </SettingRow>
-        )}
-      </Cell>
+      {party.stt_provider === "gigaam" && (
+        <SettingRow
+          label={t("party.gigaamInterval")}
+          layout="stacked"
+          help={{ body: t("party.gigaamIntervalHelp"), defaultValue: t("party.gigaamIntervalDefault") }}
+        >
+          <Select
+            label={t("party.gigaamIntervalLabel", { side: sideName })}
+            value={String(party.gigaam_context_ms ?? 160)}
+            onChange={(value) => onChange({ gigaam_context_ms: Number(value) as 160 | 320 | 640 })}
+            disabled={disabled}
+            options={[
+              { value: "160", label: t("party.gigaamInterval160") },
+              { value: "320", label: t("party.gigaamInterval320") },
+              { value: "640", label: t("party.gigaamInterval640") },
+            ]}
+            className="w-full"
+          />
+        </SettingRow>
+      )}
 
-      {/* Notes and warnings about this side (row 7) */}
-      <Cell row={7} className="flex flex-col gap-2 pt-1">
-        {party.stt_provider === "gigaam" && (
-          <SettingRow
-            label={t("party.gigaamInterval")}
-            layout="stacked"
-            help={{ body: t("party.gigaamIntervalHelp"), defaultValue: t("party.gigaamIntervalDefault") }}
-          >
-            <Select
-              label={t("party.gigaamIntervalLabel", { side: sideName })}
-              value={String(party.gigaam_context_ms ?? 160)}
-              onChange={(value) => onChange({ gigaam_context_ms: Number(value) as 160 | 320 | 640 })}
-              disabled={disabled}
-              options={[
-                { value: "160", label: t("party.gigaamInterval160") },
-                { value: "320", label: t("party.gigaamInterval320") },
-                { value: "640", label: t("party.gigaamInterval640") },
-              ]}
-              className="w-full"
-            />
-          </SettingRow>
-        )}
+      {party.stt_provider === "whisper_cpp" && (
+        <p data-testid={`whisper-live-note-${role}`} className="ui-body text-muted-foreground">
+          {whisperLiveNote()}
+        </p>
+      )}
 
-        {party.stt_provider === "whisper_cpp" && (
-          <p data-testid={`whisper-live-note-${role}`} className="text-meta leading-relaxed text-muted-foreground/70">
-            {whisperLiveNote()}
+      {/* This side's provider can't handle its language well */}
+      {languageHint && (
+        languageHint.tone === "warning" ? (
+          <div role="alert" className="flex items-start gap-2 rounded-lg border border-primary/40 bg-primary/5 px-3 py-2">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <p className="ui-body text-foreground">{languageHint.text}</p>
+          </div>
+        ) : (
+          <p className="ui-body text-muted-foreground">{languageHint.text}</p>
+        )
+      )}
+
+      {/* Device + Provider mismatch warning */}
+      {(party.stt_provider === "web_speech" || party.stt_provider === "windows_native") &&
+        party.is_input_device &&
+        party.device_id !== "default" && (
+        <div className="flex items-start gap-2 rounded-lg border border-border/40 bg-secondary/40 px-3 py-2">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <p className="ui-body text-foreground">
+            <span className="font-semibold">{t("party.overrideTitle")}</span>{" "}
+            {t("party.overrideBody", { engine: party.stt_provider === "web_speech" ? "Web Speech" : "Windows Speech" })}
           </p>
-        )}
-
-        {setupIssue && (
-          <div role="alert" className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2">
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
-            <p className="text-meta leading-relaxed text-amber-200/80">
-              <span className="font-semibold text-amber-400">{sttSetupShort()}.</span>{" "}
-              {setupIssue.short}. {sttSetupBlockMessage()}
-              {setupIssue.reason === "model" ? ` ${t("party.sttProvidersTab")}` : "."}
-            </p>
-          </div>
-        )}
-
-        {/* This side's provider can't handle its language well */}
-        {languageHint && (
-          languageHint.tone === "warning" ? (
-            <div role="alert" className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
-              <p className="text-meta leading-relaxed text-amber-200/80">{languageHint.text}</p>
-            </div>
-          ) : (
-            <p className="text-meta leading-relaxed text-muted-foreground/70">{languageHint.text}</p>
-          )
-        )}
-
-        {/* Auto-detect can't work with this side's provider or model */}
-        {autoProblem && (
-          <div role="alert" className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2">
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
-            <p className="text-meta leading-relaxed text-amber-200/80">{autoProblem}</p>
-          </div>
-        )}
-
-        {/* Device + Provider mismatch warning */}
-        {(party.stt_provider === "web_speech" || party.stt_provider === "windows_native") &&
-          party.is_input_device &&
-          party.device_id !== "default" && (
-          <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2">
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
-            <p className="text-meta leading-relaxed text-amber-200/80">
-              <span className="font-semibold text-amber-400">{t("party.overrideTitle")}</span>{" "}
-              {t("party.overrideBody", { engine: party.stt_provider === "web_speech" ? "Web Speech" : "Windows Speech" })}
-            </p>
-          </div>
-        )}
-      </Cell>
-    </div>
+        </div>
+      )}
+    </SettingsSection>
   );
 }
 
@@ -1050,9 +1023,9 @@ function ProviderSelect({
           )}
 
           {stealTarget && (
-            <div className="border-t border-border/20 bg-amber-500/5 px-3 py-2.5">
-              <p className="text-meta leading-relaxed text-amber-200/80 mb-2">
-                <span className="font-semibold text-amber-400">
+            <div className="border-t border-border/20 bg-secondary/40 px-3 py-2.5">
+              <p className="ui-body mb-2 text-foreground">
+                <span className="font-semibold">
                   {STT_OPTIONS.find(o => o.value === stealTarget)?.label}
                 </span>{" "}
                 {t("provider.stealPrompt", {
@@ -1066,14 +1039,14 @@ function ProviderSelect({
                 <button
                   type="button"
                   onClick={handleStealConfirm}
-                  className="rounded-lg bg-amber-500/20 border border-amber-500/30 px-3 py-1 text-meta font-semibold text-amber-400 hover:bg-amber-500/30 cursor-pointer"
+                  className="rounded-lg border border-primary/50 bg-primary/15 px-3 py-1 text-sm font-semibold text-foreground hover:bg-primary/25 cursor-pointer"
                 >
                   {t("provider.switch")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setStealTarget(null)}
-                  className="rounded-lg bg-muted/30 px-3 py-1 text-meta font-medium text-muted-foreground hover:bg-muted/50 cursor-pointer"
+                  className="rounded-lg bg-muted/30 px-3 py-1 text-sm font-medium text-muted-foreground hover:bg-muted/50 cursor-pointer"
                 >
                   {t("provider.cancel")}
                 </button>

@@ -93,7 +93,7 @@
   },
   "year": {
     "title": "Tempo in riunione per giorno",
-    "hint": "Ogni quadratino è un giorno; più è scuro, più tempo in riunione.",
+    "hint": "Ogni quadratino è un giorno: più il rosso è acceso, più tempo in riunione.",
     "help": "Ogni quadratino è un giorno degli ultimi 12 mesi, colorato secondo il tempo passato in riunione quel giorno. Non cambia con il periodo.",
     "cell": "{{day}}: {{meetings}}, {{time}}",
     "cellNone": "{{day}}: nessuna riunione",
@@ -104,9 +104,9 @@
   },
   "when": {
     "title": "Quando ti riunisci",
-    "help": "Ogni quadratino è un giorno della settimana e l'ora in cui è iniziata una riunione, nel tuo fuso orario. Gli inizi prima delle 7:00 sono in Presto e quelli dalle 21:00 in Tardi.",
-    "early": "Presto",
-    "late": "Tardi",
+    "help": "Ogni quadratino è un giorno della settimana e l'ora in cui è iniziata una riunione, nel tuo fuso orario. Le riunioni iniziate prima delle 7:00 sono nella riga Prima delle 7, quelle dalle 21:00 nella riga Dalle 21.",
+    "early": "Prima delle 7",
+    "late": "Dalle 21",
     "hourLabel": "{{hour}}:00",
     "spanEarly": "prima delle 7:00",
     "spanLate": "dalle 21:00 in poi",

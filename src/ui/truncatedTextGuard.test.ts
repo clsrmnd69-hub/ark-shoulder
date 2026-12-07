@@ -17,7 +17,7 @@ const ALLOWED: Array<{ file: string; contains: string; why: string }> = [
   { file: "ui/TruncatedText.tsx", contains: "truncate", why: "the component itself" },
   { file: "meeting-prompt/MeetingPrompt.tsx", contains: "placeholder:font-medium", why: "a text input: its value scrolls and is edited in place" },
   { file: "sources/NotesFolderCard.tsx", contains: "bg-transparent text-sm font-medium", why: "a text input: its value scrolls and is edited in place" },
-  { file: "workspace/chat/Composer.tsx", contains: "[&_p]:truncate", why: "short panes show one line of fixed notes; the same notes show in full whenever there is room" },
+  { file: "workspace/chat/Composer.tsx", contains: "[&_p>span]:line-clamp-2", why: "short panes show two lines of fixed notes; the same notes show in full whenever there is room" },
   { file: "talking-points/talkingPoints.css", contains: ".tp-preview p", why: "an aria-hidden sample of a text style: made-up words, and the style's name and description show in full beside it" },
 ];
 

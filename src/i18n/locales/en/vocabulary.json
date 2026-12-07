@@ -1,35 +1,35 @@
 {
-  "intro": "Names, jargon and company terms. Speech recognition favours them, and the AI spells them the way you do. Changes apply to your next meeting.",
+  "intro": "Names, acronyms and the words of your work. ARK Shoulder recognizes them better when it hears them and writes them the way you do. Changes apply from the next meeting.",
   "loading": "Loading",
-  "terms_one": "{{count}} term",
-  "terms_other": "{{count}} terms",
+  "terms_one": "{{count}} word",
+  "terms_other": "{{count}} words",
   "usedNow": {
-    "heading": "Used now",
-    "help": "What each side of a meeting does with this list, with the engines you have chosen. Change an engine under STT Providers.",
+    "heading": "How the list is used now",
+    "help": "What each side of a meeting does with this list, with the engines you have chosen. Change an engine under Transcription.",
     "sides": {
       "you": "You",
       "them": "Them",
       "room": "Room",
       "ai": "AI"
     },
-    "aiDetail": "A short spelling reference: the first {{n}} of {{total}}, about 800 characters.",
-    "aiDetailLoading": "A short spelling reference, about 800 characters."
+    "aiDetail": "A reminder to spell names and acronyms right: the first {{n}} of {{total}}.",
+    "aiDetailLoading": "A reminder to spell names and acronyms right."
   },
   "used": {
     "deepgram_one": "{{engine}}: {{count}} keyterm (first {{max}}).",
     "deepgram_other": "{{engine}}: {{count}} keyterms (first {{max}}).",
-    "deepgramNoList": "{{engine}} has no keyterms. Choose Nova-3 or Flux in STT Providers.",
+    "deepgramNoList": "{{engine}} has no keyterms. Choose Nova-3 or Flux in Transcription.",
     "whisper": "{{engine}}: sent as the prompt, {{n}} of {{total}} terms (about {{tokens}} tokens).",
     "noList": "{{engine}} can't use a word list.",
     "notTranscribed": "Not transcribed in a meeting in person."
   },
   "providers": {
-    "heading": "All providers",
+    "heading": "Details for each service",
     "intro": "What each provider takes from the list (terms first in the list are used first).",
     "deepgramName": "Deepgram (Nova-3 and Flux)",
     "deepgramDetail": "Uses the first {{max}}.",
     "deepgramDetailCount": "Uses the first {{max}}: {{n}} of your {{total}}.",
-    "deepgramNoList": "Your Deepgram model has no keyterms. Choose Nova-3 or Flux in STT Providers.",
+    "deepgramNoList": "Your Deepgram model has no keyterms. Choose Nova-3 or Flux in Transcription.",
     "groqName": "Groq Whisper and OpenAI-compatible Whisper",
     "groqDetail": "Sent as the prompt, about {{tokens}} tokens. Your extra prompt text comes first, then the list.",
     "groqDetailCount": "Sent as the prompt, about {{tokens}} tokens: {{n}} of {{total}}. Your extra prompt text comes first, then the list.",
@@ -52,35 +52,37 @@
     "windowsWhy": "the Windows engine takes no list here"
   },
   "scope": {
-    "label": "List",
+    "label": "Applies to:",
     "select": "Vocabulary list",
-    "help": "A workspace can have terms of its own. They come before the ones for every meeting, so the engines favour them first.",
+    "help": "You can have extra words for one project only (a workspace). They are used before the words for every meeting.",
     "every": "Every meeting",
     "everyDescription": "Used everywhere, after a workspace's own terms",
     "workspaceDescription": "Used first in this workspace's meetings",
-    "hintGlobal": "These terms are used in every meeting. A workspace can add terms of its own; those come first.",
+    "hintGlobal": "These words apply to every meeting. You can have extra words for one project only.",
     "hintWorkspace": "Terms for meetings in this workspace. They come before the ones for every meeting."
   },
   "add": {
-    "label": "Add a term",
+    "label": "Add a word or a name",
     "help": "A name, product or phrase that gets misheard. Press Enter to add it, or paste several lines to add several terms.",
     "placeholder": "A name, product or phrase",
     "button": "Add",
     "buttonHelp": "Adds what you typed to this list. Repeats are skipped, with or without capital letters.",
-    "hint": "Press Enter to add. Paste several lines to add several terms. Up to {{max}} characters each."
+    "hint": "Press Enter to add. Paste several lines to add several words. At most {{max}} characters each."
   },
   "list": {
-    "label": "Terms",
+    "label": "Words",
     "help": "Every term in this list. Select the cross on a term to remove it. Terms first in the list are used first when an engine takes only some.",
-    "empty": "No terms yet. Add the names and words that get misheard: people, products, acronyms.",
+    "empty": "No words yet. Add the names and words that get misheard: people, products, acronyms.",
     "remove": "Remove {{term}}",
-    "importCsv": "Import CSV",
-    "importHelp": "Reads a CSV with one term per line and shows a preview first. Nothing is added until you confirm.",
-    "exportCsv": "Export CSV",
-    "exportHelp": "Saves this list as a CSV file with a term column. Excel opens it correctly.",
-    "removeAll": "Remove all",
-    "removeAllHelp": "Empties this list, after you confirm. You can import a CSV again later.",
-    "chooseFile": "Choose a CSV file to import"
+    "importCsv": "Load a list from a file",
+    "importHelp": "Reads a file with one word per line (CSV, also from Excel) and shows a preview first. Nothing is added until you confirm.",
+    "exportCsv": "Save the list to a file",
+    "exportHelp": "Saves this list to a file that Excel can open too.",
+    "removeAll": "Delete all",
+    "removeAllHelp": "Empties this list, after you confirm.",
+    "chooseFile": "Choose the file with the list",
+    "filesLabel": "List on a file",
+    "filesHelp": "To add many words at once from a file, or to save a copy of the list."
   },
   "preview": {
     "label": "Import preview",
@@ -115,10 +117,10 @@
     "saveFailed": "Couldn't save your vocabulary: {{why}}"
   },
   "clear": {
-    "title": "Remove every term?",
-    "bodyGlobal": "This empties the list for every meeting. You can import a CSV again later.",
-    "bodyWorkspace": "This empties this workspace's list. You can import a CSV again later.",
-    "confirm": "Remove all"
+    "title": "Delete all the words?",
+    "bodyGlobal": "This empties the list for every meeting. You can load it again from a file later.",
+    "bodyWorkspace": "This empties the list of this workspace. You can load it again from a file later.",
+    "confirm": "Delete all"
   },
   "overflow": {
     "title": "Some of your Deepgram keyterms did not fit",
@@ -149,5 +151,8 @@
     "whisperLocal": "Whisper on this PC",
     "zipformerLocal": "Zipformer on this PC",
     "nemotronLocal": "Nemotron on this PC"
+  },
+  "advanced": {
+    "description": "Lists for one project, loading or saving the list as a file, and how each service uses it."
   }
 }

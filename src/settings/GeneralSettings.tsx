@@ -8,6 +8,7 @@ import { MeetingDetectionSettings } from "./MeetingDetectionSettings";
 import { NetworkSettings } from "./NetworkSettings";
 import { RetentionSettings } from "./RetentionSettings";
 import { SettingsSection } from "./SettingsSection";
+import { AdvancedSection, setShowAdvanced, useShowAdvanced } from "./AdvancedSection";
 import { resetWindowPositions } from "../lib/windowReset";
 import { LANGUAGES, useT } from "../i18n";
 import { isLinuxPlatform } from "../lib/shortcutLabel";
@@ -55,6 +56,7 @@ export function GeneralSettings() {
   const setOverlayOpacity = useConfigStore((s) => s.setOverlayOpacity);
 
   const pickExportFolder = useConfigStore((s) => s.pickExportFolder);
+  const showAdvanced = useShowAdvanced();
 
   // the folder is kept by the backend: ask it what it holds whenever this page opens
   useEffect(() => {
@@ -114,13 +116,18 @@ export function GeneralSettings() {
             }))}
           />
         </SettingRow>
+        <SettingRow
+          label={t("advanced.switch.label")}
+          description={t("advanced.switch.description")}
+          help={{ body: t("advanced.switch.help"), defaultValue: t("common:off") }}
+        >
+          <Switch checked={showAdvanced} onChange={setShowAdvanced} aria-label={t("advanced.switch.label")} />
+        </SettingRow>
       </SettingsSection>
 
       <StealthSettings />
 
       <MeetingDetectionSettings />
-
-      <NetworkSettings />
 
       <SettingsSection title={t("general.behavior.title")}>
         <SettingRow
@@ -170,7 +177,7 @@ export function GeneralSettings() {
             >
               <div className="flex items-center gap-2">
                 <div className="min-w-0 flex-1 rounded-lg border border-border/50 bg-secondary/30 px-3.5 py-2">
-                  <TruncatedText as="p" text={autoExport.folder || t("general.export.folder.none")} className="text-xs text-muted-foreground" />
+                  <TruncatedText as="p" text={autoExport.folder || t("general.export.folder.none")} className="ui-body text-muted-foreground" />
                 </div>
                 <Button size="md" onClick={handlePickExportFolder}>
                   <FolderOpen className="h-3.5 w-3.5" aria-hidden />
@@ -199,8 +206,6 @@ export function GeneralSettings() {
         )}
       </SettingsSection>
 
-      <p className="rounded-xl border border-info/20 bg-info/5 px-5 py-3 text-xs text-info/80">{t("general.moved")}</p>
-
       <SettingsSection title={t("general.window.title")}>
         <SettingRow
           label={t("general.opacity.label")}
@@ -224,8 +229,8 @@ export function GeneralSettings() {
                 <span className="w-10 shrink-0 text-right font-mono text-xs text-muted-foreground">{Math.round(overlayOpacity * 100)}%</span>
               </div>
               <div className="mt-1 flex justify-between">
-                <span className="text-meta text-muted-foreground/60">{t("general.opacity.transparent")}</span>
-                <span className="text-meta text-muted-foreground/60">{t("general.opacity.solid")}</span>
+                <span className="ui-body text-muted-foreground">{t("general.opacity.transparent")}</span>
+                <span className="ui-body text-muted-foreground">{t("general.opacity.solid")}</span>
               </div>
             </div>
           )}
@@ -243,6 +248,9 @@ export function GeneralSettings() {
       {/* How long recordings and transcripts are kept (next to where they are stored) */}
       <RetentionSettings />
 
+      <AdvancedSection description={t("general.advancedDescription")}>
+      <NetworkSettings />
+
       <SettingsSection title={t("general.dataDir.title")}>
         <SettingRow
           label={t("general.dataDir.label")}
@@ -252,7 +260,7 @@ export function GeneralSettings() {
         >
           <div className="flex items-center gap-2">
             <div className="min-w-0 flex-1 rounded-lg border border-border/50 bg-secondary/30 px-3.5 py-2">
-              <TruncatedText as="p" text={dataDirectory || t("general.dataDir.default")} className="text-xs text-muted-foreground" />
+              <TruncatedText as="p" text={dataDirectory || t("general.dataDir.default")} className="ui-body text-muted-foreground" />
             </div>
             <Button onClick={handleChangeDataDir}>
               <FolderOpen className="h-3.5 w-3.5" aria-hidden />
@@ -261,6 +269,7 @@ export function GeneralSettings() {
           </div>
         </SettingRow>
       </SettingsSection>
+      </AdvancedSection>
     </div>
   );
 }

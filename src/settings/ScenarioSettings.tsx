@@ -4,10 +4,12 @@ import { useState, useCallback } from "react";
 import { useScenarioStore } from "../stores/scenarioStore";
 import { BUILT_IN_SCENARIOS } from "../lib/scenarios";
 import type { AIScenario, ScenarioTemplate } from "../lib/types";
-import { ChevronDown, ChevronRight, RotateCcw, Plus, Copy, Trash2, Edit2, Check, X } from "lucide-react";
+import { RotateCcw, Plus, Copy, Trash2, Edit2, Check, X } from "lucide-react";
 import { useT } from "../i18n";
-import { Button, IconButton, Select, SettingRow, Tooltip } from "../ui";
+import { Button, SettingRow, Tooltip } from "../ui";
 import { SettingsSection } from "./SettingsSection";
+import { AdvancedSection } from "./AdvancedSection";
+import { ChoiceCards } from "./ChoiceCards";
 
 type PromptKey = keyof Pick<ScenarioTemplate, "system_prompt" | "summary_prompt" | "question_detection_prompt">;
 
@@ -65,8 +67,6 @@ function PromptCard({
     setEditing(false);
   }
 
-  const preview = value.length > 120 ? value.slice(0, 120) + "…" : value;
-
   return (
     <SettingRow
       label={label}
@@ -76,63 +76,59 @@ function PromptCard({
     >
       {({ controlId }) => (
         <div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="min-w-0">
-              {isModified && (
-                <span className="rounded border border-warning/30 bg-warning/10 px-1.5 py-0.5 text-meta font-medium text-warning">{t("scenarios.modified")}</span>
-              )}
-            </span>
-            <span className="flex shrink-0 items-center gap-1">
+          {!open && (
+            <span className="flex flex-wrap items-center gap-2">
+              <Tooltip content={t("scenarios.prompts.editHelp")}>
+                <Button size="sm" onClick={handleEdit} aria-label={t("scenarios.prompts.editAria", { prompt: label })}>
+                  <Edit2 className="h-3.5 w-3.5" aria-hidden />
+                  {t("scenarios.prompts.edit")}
+                </Button>
+              </Tooltip>
+              {isModified && <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground">{t("scenarios.modified")}</span>}
               {isModified && defaultValue !== undefined && (
                 <Tooltip content={t("scenarios.prompts.resetHelp")}>
-                  <IconButton aria-label={t("scenarios.prompts.resetAria", { prompt: label })} onClick={handleReset}>
+                  <Button size="sm" variant="ghost" onClick={handleReset} aria-label={t("scenarios.prompts.resetAria", { prompt: label })}>
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden />
-                  </IconButton>
+                    {t("scenarios.prompts.reset")}
+                  </Button>
                 </Tooltip>
               )}
-              <Tooltip content={t("scenarios.prompts.editHelp")}>
-                <IconButton aria-label={t("scenarios.prompts.editAria", { prompt: label })} onClick={handleEdit}>
-                  <Edit2 className="h-3.5 w-3.5" aria-hidden />
-                </IconButton>
-              </Tooltip>
-              <Tooltip content={open ? t("scenarios.prompts.hideHelp") : t("scenarios.prompts.showHelp")}>
-                <IconButton
-                  aria-label={open ? t("scenarios.prompts.hideAria", { prompt: label }) : t("scenarios.prompts.showAria", { prompt: label })}
-                  aria-expanded={open}
-                  onClick={() => !editing && setOpen((o) => !o)}
-                >
-                  {open ? <ChevronDown className="h-3.5 w-3.5" aria-hidden /> : <ChevronRight className="h-3.5 w-3.5" aria-hidden />}
-                </IconButton>
-              </Tooltip>
             </span>
-          </div>
+          )}
 
-          {open && (
-            <div className="mt-2 rounded-lg border border-border/20 bg-background/40 px-3 py-2.5">
-              {editing ? (
-                <div className="flex flex-col gap-2">
-                  <textarea
-                    id={controlId}
-                    value={draft}
-                    onChange={(e) => setDraft(e.target.value)}
-                    rows={8}
-                    className="w-full resize-y rounded-lg border border-border/40 bg-background/60 px-3 py-2.5 font-mono text-xs leading-relaxed text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
-                    autoFocus
-                  />
-                  <div className="flex items-center justify-end gap-2">
-                    <Button size="sm" onClick={handleCancel}>
-                      <X className="h-3 w-3" aria-hidden />
-                      {t("scenarios.cancel")}
-                    </Button>
-                    <Button size="sm" variant="primary" onClick={handleSave}>
-                      <Check className="h-3 w-3" aria-hidden />
-                      {t("scenarios.save")}
-                    </Button>
-                  </div>
-                </div>
-              ) : (
-                <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-muted-foreground/80">{preview}</pre>
-              )}
+          {open && editing && (
+            <div className="mt-1 flex flex-col gap-2">
+              <textarea
+                id={controlId}
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                rows={8}
+                className="w-full resize-y rounded-lg border border-border/40 bg-background/60 px-3 py-2.5 font-mono text-sm leading-relaxed text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
+                autoFocus
+              />
+              <div className="flex items-center justify-end gap-2">
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    handleCancel();
+                    setOpen(false);
+                  }}
+                >
+                  <X className="h-3 w-3" aria-hidden />
+                  {t("scenarios.cancel")}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="primary"
+                  onClick={() => {
+                    handleSave();
+                    setOpen(false);
+                  }}
+                >
+                  <Check className="h-3 w-3" aria-hidden />
+                  {t("scenarios.save")}
+                </Button>
+              </div>
             </div>
           )}
         </div>
@@ -167,7 +163,7 @@ function NameScenarioForm({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={t("scenarios.form.placeholder")}
-              className="mb-3 w-full rounded-lg border border-border/40 bg-background/60 px-3 py-2 text-xs text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
+              className="mb-3 w-full rounded-lg border border-border/40 bg-background/60 px-3 py-2 text-sm text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
               autoFocus
               onKeyDown={(e) => {
                 if (e.key === "Enter" && name.trim()) onConfirm(name.trim());
@@ -264,133 +260,120 @@ export function ScenarioSettings() {
   );
 
   return (
-    <div className="space-y-5">
-      <SettingsSection
-        action={
-          <span className="flex items-center gap-2">
-            <Tooltip content={t("scenarios.clone.help")}>
-              <Button
-                size="sm"
-                onClick={() => {
-                  setCloneSourceId(activeScenarioId);
-                  setShowCreate(false);
-                }}
-              >
-                <Copy className="h-3.5 w-3.5" aria-hidden />
-                {t("scenarios.clone.label")}
-              </Button>
-            </Tooltip>
-            <Tooltip content={t("scenarios.create.help")}>
-              <Button
-                size="sm"
-                variant="primary"
-                onClick={() => {
-                  setShowCreate(true);
-                  setCloneSourceId(null);
-                }}
-              >
-                <Plus className="h-3.5 w-3.5" aria-hidden />
-                {t("scenarios.create.label")}
-              </Button>
-            </Tooltip>
-          </span>
-        }
-      >
+    <div className="flex flex-col gap-6">
+      <SettingsSection>
         <SettingRow
           label={t("scenarios.active.label")}
           description={t("scenarios.active.description")}
           help={{ body: t("scenarios.active.help"), defaultValue: t("scenarios.builtin.team_meeting.name") }}
+          layout="stacked"
         >
-          <Select
+          <ChoiceCards
             label={t("scenarios.active.label")}
-            className="w-52"
+            columns={2}
             value={activeTemplate.id}
             onChange={(v) => setActiveScenario(v as AIScenario)}
-            options={allScenarios.map((s) => ({
-              value: s.id,
-              label: s.is_custom ? t("scenarios.customSuffix", { name: s.name }) : text.name(s),
+            options={allScenarios.map((sc) => ({
+              value: sc.id,
+              label: sc.is_custom ? t("scenarios.customSuffix", { name: sc.name }) : text.name(sc),
+              description: text.description(sc),
             }))}
           />
         </SettingRow>
 
-        <div>
-          <div className="rounded-lg border border-border/20 bg-background/40 px-3 py-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-foreground">{text.name(currentTemplate)}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground/70">{text.description(currentTemplate)}</p>
-              </div>
-              <div className="flex shrink-0 items-center gap-1.5">
-                {hasAnyOverride && !currentTemplate.is_custom && (
-                  <span className="rounded border border-warning/30 bg-warning/10 px-1.5 py-0.5 text-meta font-medium text-warning">{t("scenarios.modified")}</span>
-                )}
-                {currentTemplate.is_custom && (
-                  <>
-                    <span className="rounded border border-info/30 bg-info/10 px-1.5 py-0.5 text-meta font-medium text-info">{t("scenarios.customBadge")}</span>
-                    <Tooltip content={t("scenarios.delete.help")}>
-                      <IconButton aria-label={t("scenarios.delete.aria")} className="hover:text-destructive" onClick={() => deleteCustomScenario(activeScenarioId)}>
-                        <Trash2 className="h-3.5 w-3.5" aria-hidden />
-                      </IconButton>
-                    </Tooltip>
-                  </>
-                )}
-                {hasAnyOverride && !currentTemplate.is_custom && (
-                  <Tooltip content={t("scenarios.resetAll.help")}>
-                    <Button size="sm" onClick={() => resetScenarioOverrides(activeScenarioId)}>
-                      <RotateCcw className="h-3 w-3" aria-hidden />
-                      {t("scenarios.resetAll.label")}
-                    </Button>
-                  </Tooltip>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {showCreate && <NameScenarioForm mode="create" initialName="" onConfirm={handleCreateCustom} onCancel={() => setShowCreate(false)} />}
-          {cloneSourceId && (
-            <NameScenarioForm
-              mode="clone"
-              initialName={t("scenarios.form.copyName", { name: text.name(currentTemplate) })}
-              onConfirm={handleClone}
-              onCancel={() => setCloneSourceId(null)}
-            />
+        <div className="flex flex-wrap items-center gap-2">
+          <Tooltip content={t("scenarios.create.help")}>
+            <Button
+              size="sm"
+              onClick={() => {
+                setShowCreate(true);
+                setCloneSourceId(null);
+              }}
+            >
+              <Plus className="h-3.5 w-3.5" aria-hidden />
+              {t("scenarios.create.label")}
+            </Button>
+          </Tooltip>
+          <Tooltip content={t("scenarios.clone.help")}>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setCloneSourceId(activeScenarioId);
+                setShowCreate(false);
+              }}
+            >
+              <Copy className="h-3.5 w-3.5" aria-hidden />
+              {t("scenarios.clone.label")}
+            </Button>
+          </Tooltip>
+          {currentTemplate.is_custom && (
+            <Tooltip content={t("scenarios.delete.help")}>
+              <Button size="sm" variant="ghost" aria-label={t("scenarios.delete.aria")} onClick={() => deleteCustomScenario(activeScenarioId)}>
+                <Trash2 className="h-3.5 w-3.5" aria-hidden />
+                {t("scenarios.delete.label")}
+              </Button>
+            </Tooltip>
+          )}
+          {hasAnyOverride && !currentTemplate.is_custom && (
+            <>
+              <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground">{t("scenarios.modified")}</span>
+              <Tooltip content={t("scenarios.resetAll.help")}>
+                <Button size="sm" variant="ghost" onClick={() => resetScenarioOverrides(activeScenarioId)}>
+                  <RotateCcw className="h-3 w-3" aria-hidden />
+                  {t("scenarios.resetAll.label")}
+                </Button>
+              </Tooltip>
+            </>
           )}
         </div>
+
+        {showCreate && <NameScenarioForm mode="create" initialName="" onConfirm={handleCreateCustom} onCancel={() => setShowCreate(false)} />}
+        {cloneSourceId && (
+          <NameScenarioForm
+            mode="clone"
+            initialName={t("scenarios.form.copyName", { name: text.name(currentTemplate) })}
+            onConfirm={handleClone}
+            onCancel={() => setCloneSourceId(null)}
+          />
+        )}
       </SettingsSection>
 
-      <SettingsSection title={t("scenarios.prompts.title")}>
-        {PROMPT_FIELDS.map((field) => (
-          <PromptCard
-            key={field}
-            field={field}
-            value={getFieldValue(field)}
-            defaultValue={getDefaultValue(field)}
-            isModified={isFieldModified(field)}
-            onSave={(val) => {
-              if (currentTemplate.is_custom) {
-                updateCustomScenario({ ...currentTemplate, [field]: val });
-              } else {
-                updatePrompt(activeScenarioId, field, val);
-              }
-            }}
-            onReset={() => {
-              if (!currentTemplate.is_custom) {
-                // Remove this specific override
-                const state = useScenarioStore.getState();
-                const existing = { ...state.scenarioOverrides[activeScenarioId] };
-                delete existing[field];
-                if (Object.keys(existing).length === 0) {
-                  resetScenarioOverrides(activeScenarioId);
+      <AdvancedSection title={t("scenarios.prompts.title")} description={t("scenarios.prompts.advancedDescription", { name: text.name(currentTemplate) })}>
+        <SettingsSection>
+          {PROMPT_FIELDS.map((field) => (
+            <PromptCard
+              key={`${activeScenarioId}-${field}`}
+              field={field}
+              value={getFieldValue(field)}
+              defaultValue={getDefaultValue(field)}
+              isModified={isFieldModified(field)}
+              onSave={(val) => {
+                if (currentTemplate.is_custom) {
+                  updateCustomScenario({ ...currentTemplate, [field]: val });
                 } else {
-                  updatePrompt(activeScenarioId, field, getDefaultValue(field) ?? "");
-                  // Immediately re-reset since updatePrompt would re-add it: use resetOverrides instead
-                  resetScenarioOverrides(activeScenarioId);
+                  updatePrompt(activeScenarioId, field, val);
                 }
-              }
-            }}
-          />
-        ))}
-      </SettingsSection>
+              }}
+              onReset={() => {
+                if (!currentTemplate.is_custom) {
+                  // Remove this specific override
+                  const state = useScenarioStore.getState();
+                  const existing = { ...state.scenarioOverrides[activeScenarioId] };
+                  delete existing[field];
+                  if (Object.keys(existing).length === 0) {
+                    resetScenarioOverrides(activeScenarioId);
+                  } else {
+                    updatePrompt(activeScenarioId, field, getDefaultValue(field) ?? "");
+                    // Immediately re-reset since updatePrompt would re-add it: use resetOverrides instead
+                    resetScenarioOverrides(activeScenarioId);
+                  }
+                }
+              }}
+            />
+          ))}
+        </SettingsSection>
+      </AdvancedSection>
     </div>
   );
 }

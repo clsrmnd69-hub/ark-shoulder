@@ -204,5 +204,10 @@
     "stopFailed": "Non riesco a fermare le note. Riprova.",
     "offUnconfirmed": "Non riesco a confermare se le note sono spente. Controlla di nuovo prima di fidarti.",
     "mayStillRun": "Le note potrebbero essere ancora attive. Prova di nuovo a spegnerle."
+  },
+  "demoBadge": {
+    "label": "Prova",
+    "exit": "Esci dalla prova",
+    "help": "Chiude la prova e torna ai tuoi dati."
   }
 }

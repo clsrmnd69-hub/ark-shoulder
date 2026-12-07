@@ -32,6 +32,20 @@ function installStub() {
 }
 installStub();
 
+// The review machine runs Linux, but the program ships for Windows: the screens show what a Windows user
+// sees (no "not on Linux yet" notes). &os=linux or &os=mac shows that platform instead.
+function pretendPlatform() {
+  const os = new URLSearchParams(window.location.search).get("os") ?? "windows";
+  const agents: Record<string, string> = {
+    // Only the platform word matters to the checks (isLinuxPlatform, isMacPlatform).
+    windows: "Windows-NT-10.0",
+    mac: "Macintosh",
+  };
+  const ua = agents[os];
+  if (ua) Object.defineProperty(navigator, "userAgent", { get: () => ua, configurable: true });
+}
+pretendPlatform();
+
 export default function SettingsHarness() {
   const params = new URLSearchParams(window.location.search);
   const tab = params.get("tab");

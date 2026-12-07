@@ -12,8 +12,8 @@
     "summarize": "Resuma \"{{title}}\" em cinco linhas.",
     "lastAsked": "O que {{name}} me pediu por último?",
     "cameUp": "O que surgiu em \"{{title}}\" que eu não acompanhei?",
-    "workspaceFallback": "Espaço de trabalho",
-    "tryAsking": "Experimente perguntar"
+    "tryAsking": "Experimente perguntar",
+    "heading": "Faça uma pergunta sobre suas reuniões e documentos"
   },
   "announcer": {
     "answering": "Respondendo",
@@ -41,15 +41,12 @@
     },
     "text": {
       "lean": {
-        "withLimit": "Rápida e barata. Examina até {{n}} tokens do seu material.",
         "noLimit": "Rápida e barata. Examina uma pequena quantidade do seu material."
       },
       "balanced": {
-        "withLimit": "Para a maioria das perguntas. Até {{n}} tokens, e para quando nada mais é relevante.",
         "noLimit": "Para a maioria das perguntas. Para quando nada mais é relevante."
       },
       "deep": {
-        "withLimit": "Pesquisa amplamente, até {{n}} tokens. Mais lenta e custa mais.",
         "noLimit": "Pesquisa amplamente. Mais lenta e custa mais."
       }
     }
@@ -128,9 +125,6 @@
     "effortColon": "Esforço:",
     "model": "Modelo",
     "defaultModel": "Padrão",
-    "estimate": "Cerca de {{used}} tokens de {{budget}}",
-    "estimating": "Estimando",
-    "noEstimate": "Sem estimativa",
     "stop": "Parar",
     "stopping": "Parando",
     "ask": "Perguntar",
@@ -144,7 +138,8 @@
     "passagesOnly": "O {{provider}} não consegue abrir pastas, usar ferramentas nem pedir mais. Ele responde com base nos trechos encontrados nas suas reuniões e documentos, buscados com as palavras da sua pergunta e palavras relacionadas.",
     "askMore": "O {{provider}} começa com uma seleção das suas reuniões e arquivos e pode pedir mais enquanto responde: ele pode buscar, ler transcrições inteiras e abrir arquivos. Não consegue abrir pastas nem usar ferramentas (servidores MCP).",
     "smallWindow": "A janela deste modelo é pequena ({{window}} tokens), então as respostas veem menos do seu material.",
-    "depthHint": "{{depth}}: {{text}}"
+    "depthHint": "{{depth}}: {{text}}",
+    "almostFull": "Chat quase cheio"
   },
   "approval": {
     "needsAnswer": "Precisa da sua resposta",
@@ -268,7 +263,9 @@
       "deleted": "Algo que esta resposta usou foi excluído, então ela foi interrompida.",
       "moved": "Algo que esta resposta usou foi movido para fora deste espaço de trabalho, então ela foi interrompida.",
       "gone": "Algo que esta resposta usou não está mais disponível aqui, então ela foi interrompida."
-    }
+    },
+    "details": "Detalhes",
+    "detailsHelp": "Detalhes técnicos desta resposta: {{meta}}"
   },
   "steps": {
     "title_one": "{{count}} etapa",

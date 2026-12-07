@@ -1,110 +1,106 @@
 {
   "style": {
-    "title": "Stile delle risposte",
-    "description": "Come l'AI impagina e scrive le sue risposte",
+    "title": "Come ti risponde l'AI",
+    "description": "Vale per tutti i suggerimenti durante la riunione.",
     "tone": {
       "label": "Tono",
-      "help": "Decide la voce delle risposte, da Professionale per le chiamate con i clienti a Informale per le riunioni di squadra. Clicca di nuovo sul tono scelto per toglierlo.",
-      "default": "Nessuno",
+      "help": "Decide il modo di parlare delle risposte, da Professionale per le chiamate con i clienti a Informale per le riunioni di squadra. Nessuna preferenza lascia scegliere all'AI.",
       "options": {
         "Professional": "Professionale",
         "Casual": "Informale",
         "Formal": "Formale",
         "Friendly": "Cordiale",
         "Direct": "Diretto"
-      }
+      },
+      "description": "Il modo di parlare delle risposte.",
+      "none": "Nessuna preferenza"
     },
     "format": {
       "label": "Formato",
-      "help": "Come sono impaginate le risposte: punti per gli appunti, paragrafi per le spiegazioni, elenco numerato per i passaggi, una riga da leggere al volo. Clicca di nuovo sul formato scelto per toglierlo.",
-      "default": "Nessuno",
+      "help": "Punti per gli appunti, paragrafi per le spiegazioni, elenco numerato per i passaggi, una riga da leggere al volo. Nessuna preferenza lascia scegliere all'AI.",
       "options": {
         "bullets": "Punti elenco",
         "paragraphs": "Paragrafi",
         "numbered": "Elenco numerato",
         "oneliner": "Una riga"
-      }
+      },
+      "description": "Come sono impaginate le risposte.",
+      "none": "Nessuna preferenza"
     },
     "length": {
       "label": "Lunghezza",
-      "help": "Breve è 1 o 2 frasi, Normale è da 3 a 5, Dettagliata è una lettura completa. Le risposte corte si leggono prima durante una chiamata. Clicca di nuovo sulla lunghezza scelta per toglierla.",
+      "help": "Breve è 1 o 2 frasi, Normale da 3 a 5, Dettagliata è una lettura completa. Le risposte corte si leggono prima durante una riunione. Clicca di nuovo sulla lunghezza scelta per toglierla.",
       "default": "Nessuna",
       "options": {
         "brief": "Breve",
         "standard": "Normale",
         "detailed": "Dettagliata"
+      },
+      "descriptions": {
+        "brief": "1 o 2 frasi",
+        "standard": "Da 3 a 5 frasi",
+        "detailed": "Una risposta completa"
       }
     },
     "perspective": {
       "label": "Punto di vista",
-      "help": "Solo fatti tiene le risposte a quello che c'è nella trascrizione e nei tuoi documenti. Aggiungi il mio parere mette in fondo una breve sezione \"Il mio parere\" con l'opinione dell'AI.",
-      "default": "Solo fatti",
+      "help": "Solo i fatti tiene le risposte a quello che c'è nella trascrizione e nei tuoi documenti. Anche consigli dell'AI aggiunge in fondo una breve sezione con il parere dell'AI.",
+      "default": "Solo i fatti",
       "options": {
-        "factual": "Solo fatti",
-        "add": "Aggiungi il mio parere"
+        "factual": "Solo i fatti",
+        "add": "Anche consigli dell'AI"
+      },
+      "descriptions": {
+        "factual": "Solo quello che è stato detto e quello che c'è nei tuoi documenti",
+        "add": "In fondo l'AI dice anche cosa ne pensa"
       }
     },
-    "summary": {
-      "label": "Attivo",
-      "tone": "Tono {{tone}}.",
-      "bullets": "Usa punti elenco.",
-      "paragraphs": "Usa paragrafi.",
-      "numbered": "Usa un elenco numerato.",
-      "oneliner": "Stai in una riga.",
-      "brief": "Risposte brevi.",
-      "standard": "Risposte di lunghezza normale.",
-      "detailed": "Risposte dettagliate.",
-      "opinion": "Aggiunge una sezione 'Il mio parere' con l'analisi dell'AI."
-    },
     "instructions": {
-      "label": "Istruzioni in più",
-      "chars": "{{n}} caratteri",
-      "tokens": "~{{n}} token",
-      "placeholder": "Aggiungi istruzioni oltre alle scelte qui sopra…",
-      "help": "Testo libero aggiunto a ogni richiesta all'AI: il tuo ruolo, parole da conoscere, regole di stile. Costa token a ogni risposta, quindi tienilo corto e cancellalo se ripete una scelta già fatta.",
-      "default": "Vuoto"
+      "label": "Altre indicazioni per l'AI (facoltativo)",
+      "placeholder": "Es.: dammi del lei, cita sempre i numeri",
+      "help": "Testo libero aggiunto a ogni richiesta all'AI: il tuo ruolo, parole da conoscere, regole di stile. Tienilo corto: un testo lungo rallenta ogni risposta.",
+      "default": "Vuoto",
+      "description": "Scrivile come le diresti a un assistente."
     }
   },
   "behavior": {
-    "title": "Comportamento dell'AI",
-    "description": "Gestisci l'automatismo e il carattere delle risposte",
+    "title": "Durante la riunione",
+    "description": "Cosa fa l'AI da sola.",
     "questionDetection": {
-      "label": "Riconosci le domande",
-      "help": "Mostra nel pannello le domande dell'altra parte come schede; cliccane una per avere la risposta. Spegnilo per nascondere le schede, puoi sempre chiedere con i pulsanti del pannello."
+      "label": "Segnala quando qualcuno ti fa una domanda",
+      "help": "Mostra nel pannello le domande dell'altra parte come schede; cliccane una per avere la risposta. Spegnilo per nascondere le schede: puoi sempre chiedere con i pulsanti del pannello.",
+      "description": "Le domande degli altri compaiono nel pannello: cliccane una per avere la risposta."
     },
     "autoAnswer": {
-      "label": "Risposta automatica",
-      "help": "Risponde da solo all'ultima domanda riconosciuta quando l'altra parte fa una pausa (subito con Cartesia o Deepgram Flux). Se chiedi tu qualcosa, prendi il comando.",
-      "disabledReason": "Accendi Riconosci le domande per usarla."
+      "label": "Prepara subito una risposta",
+      "help": "Risponde da sola all'ultima domanda riconosciuta quando l'altra parte fa una pausa. Se chiedi tu qualcosa, prendi il comando.",
+      "disabledReason": "Accendi «Segnala quando qualcuno ti fa una domanda» per usarla.",
+      "description": "Quando l'altra persona fa una pausa, l'AI scrive da sola la risposta all'ultima domanda."
     },
     "temperature": {
-      "label": "Temperatura",
-      "help": "Valori bassi danno risposte precise e costanti; valori alti variano di più e vanno bene per cercare idee. Per la maggior parte delle riunioni va bene circa 0.3.",
-      "precise": "Preciso 0.0",
-      "creative": "Creativo 1.0"
+      "label": "Stile: Preciso ↔ Creativo",
+      "help": "Preciso dà risposte costanti e attente ai fatti; Creativo varia di più ed è utile per cercare idee. Per quasi tutte le riunioni tienilo verso Preciso.",
+      "precise": "Preciso",
+      "creative": "Creativo",
+      "default": "Preciso",
+      "balanced": "Equilibrato"
     },
     "cliUnused": "Non usata con Claude CLI"
   },
   "context": {
-    "title": "Finestra di contesto",
-    "description": "Quali dati considera l'AI quando risponde",
+    "title": "Dettagli delle risposte",
     "transcriptWindow": {
-      "label": "Finestra della trascrizione",
-      "help": "Quanti minuti degli ultimi discorsi legge l'AI prima di rispondere. Corta è più veloce e mirata, lunga tiene presenti anche i punti di prima.",
+      "label": "L'AI considera gli ultimi",
+      "help": "Quanti minuti degli ultimi discorsi legge l'AI prima di rispondere. Corto è più veloce e mirato, lungo tiene presenti anche i punti di prima.",
       "value": "{{n}} min",
       "scaleMin": "1 min",
-      "scaleMax": "30 min"
-    },
-    "ragChunks": {
-      "label": "Brani dai documenti (RAG)",
-      "help": "Quanti brani dei tuoi documenti entrano in ogni risposta si decide una volta sola in Strategia del contesto. Ogni azione può cambiarlo in Cambia i valori predefiniti.",
-      "pointer": "Si imposta in Strategia del contesto",
-      "description": "I brani dei documenti per ogni domanda si regolano con \"Risultati da recuperare (top-K)\" in Strategia del contesto. Le eccezioni per singola azione sono in Cambia i valori predefiniti di ogni azione."
+      "scaleMax": "30 min",
+      "minutes": "{{n}} minuti della riunione"
     }
   },
   "actions": {
-    "title": "Azioni",
-    "description": "Azioni dell'AI già pronte e create da te",
+    "title": "Pulsanti del pannello",
+    "description": "Le azioni dell'AI che compaiono come pulsanti nel pannello della riunione. Puoi nasconderle o cambiare cosa fanno.",
     "builtIn": "Già pronte ({{n}})",
     "custom": "Create da te ({{n}})",
     "noCustom": "Ancora nessuna azione creata da te",
@@ -117,7 +113,7 @@
       "AskQuestion": "Scrivi una domanda libera e l'AI risponde in base al contesto"
     },
     "row": {
-      "help": "Mostra o nasconde questa azione nel pannello. Aprila per cambiarne il prompt e quello che legge.",
+      "help": "Mostra o nasconde questo pulsante nel pannello. Aprilo per cambiarne le istruzioni e quello che legge.",
       "visibleLabel": "Mostra {{name}} nel pannello",
       "expand": "Mostra le impostazioni di {{name}}",
       "collapse": "Nascondi le impostazioni di {{name}}",
@@ -127,23 +123,23 @@
       "deleteTip": "Elimina questa azione creata da te. Non si può annullare."
     },
     "prompt": {
-      "label": "Prompt di sistema",
-      "help": "L'istruzione fissa che l'AI riceve per questa azione. Modificala per cambiare quello che fa l'azione; Ripristina rimette il testo originale.",
+      "label": "Istruzioni per l'AI",
+      "help": "Il testo fisso che l'AI riceve per questa azione. Modificalo per cambiare quello che fa l'azione; Ripristina rimette il testo originale.",
       "reset": "Ripristina",
-      "resetTip": "Rimetti il prompt originale"
+      "resetTip": "Rimetti le istruzioni originali"
     },
     "sources": {
       "transcript": {
         "label": "Trascrizione",
-        "help": "Aggiunge al prompt di questa azione la conversazione recente. Spegnilo per un'azione che non deve vedere la riunione."
+        "help": "Fa leggere a questa azione la conversazione recente. Spegnilo per un'azione che non deve vedere la riunione."
       },
       "ragChunks": {
-        "label": "Brani dai documenti (RAG)",
-        "help": "Aggiunge i brani dei tuoi documenti che corrispondono. Più contesto può rendere la risposta più precisa ma usa più token."
+        "label": "Brani dai tuoi documenti",
+        "help": "Aggiunge i brani dei tuoi documenti che corrispondono. Più materiale può rendere la risposta più precisa, ma più lenta."
       },
       "customInstructions": {
         "label": "Istruzioni personali",
-        "help": "Aggiunge al prompt di questa azione le tue Istruzioni in più (in Stile delle risposte)."
+        "help": "Aggiunge a questa azione le tue «Altre indicazioni per l'AI»."
       },
       "detectedQuestion": {
         "label": "Domanda riconosciuta",
@@ -161,34 +157,34 @@
       "default": "Predefinito",
       "all": "Tutti",
       "window": {
-        "label": "Finestra della trascrizione",
-        "switch": "Cambia la finestra della trascrizione",
-        "help": "Usa una lunghezza di trascrizione diversa solo per questa azione. Spento vuol dire che vale la Finestra della trascrizione generale.",
+        "label": "Quanta riunione legge",
+        "switch": "Cambia quanta riunione legge",
+        "help": "Usa una quantità di riunione diversa solo per questa azione. Spento vuol dire che vale «L'AI considera gli ultimi».",
         "scaleMax": "30 min"
       },
       "topK": {
-        "label": "RAG top-K",
-        "switch": "Cambia il top-K RAG",
-        "select": "Brani da recuperare",
-        "help": "Quanti brani dei documenti può usare questa azione. Più brani danno più dettagli ma usano più token."
+        "label": "Brani dai documenti",
+        "switch": "Cambia il numero di brani",
+        "select": "Brani da usare",
+        "help": "Quanti brani dei tuoi documenti può usare questa azione. Più brani danno più dettagli ma rallentano la risposta."
       },
       "temperature": {
-        "label": "Temperatura",
-        "switch": "Cambia la temperatura",
-        "help": "Usa un livello di creatività diverso solo per questa azione. Spento vuol dire che vale la Temperatura generale."
+        "label": "Stile: Preciso ↔ Creativo",
+        "switch": "Cambia lo stile",
+        "help": "Usa uno stile diverso solo per questa azione. Spento vuol dire che vale lo Stile generale."
       }
     },
     "new": {
       "open": "Aggiungi un'azione tua",
-      "openTip": "Crea un'azione tua con il suo prompt",
+      "openTip": "Crea un'azione tua con le sue istruzioni",
       "name": {
         "label": "Nome dell'azione",
         "placeholder": "Nome dell'azione",
-        "help": "Un nome breve per la tua azione. Diventa anche il suo codice di modalità."
+        "help": "Il nome che compare sul pulsante nel pannello."
       },
       "prompt": {
-        "label": "Prompt di sistema",
-        "placeholder": "Prompt di sistema per questa azione…",
+        "label": "Istruzioni per l'AI",
+        "placeholder": "Cosa deve fare l'AI quando premi questo pulsante…",
         "help": "Cosa deve fare l'AI ogni volta che usi questa azione, in parole semplici. Puoi cambiarlo dopo."
       },
       "add": "Aggiungi",
@@ -219,5 +215,8 @@
     "total": "Token totali stimati",
     "parameters": "Parametri",
     "temperature": "Temperatura"
+  },
+  "advanced": {
+    "description": "Impaginazione e stile delle risposte, quanta riunione legge l'AI, i pulsanti del pannello. Per esperti."
   }
 }

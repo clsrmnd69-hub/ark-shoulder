@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from "react";
+import { useMemo } from "react";
 import { AppWindow, Mic, Monitor } from "lucide-react";
 import { AudioAppIcon } from "../components/AudioAppIcon";
 import { useAudioApps, useThemSource } from "../hooks/useThemSource";
@@ -8,9 +8,9 @@ import { Cell } from "./PartyCell";
 import { useT } from "../i18n";
 import { useConfigStore } from "../stores/configStore";
 import { useMeetingStore } from "../stores/meetingStore";
-import { Combobox, Segmented, Select, SettingRow, type SelectOption } from "../ui";
+import { Combobox, Select, SettingRow, type SelectOption } from "../ui";
+import { ChoiceCards } from "./ChoiceCards";
 import type { AudioDeviceList, AudioApp, PartyAudioConfig, ThemAudioSource } from "../lib/types";
-import { TruncatedText } from "../ui/TruncatedText";
 
 const DEFAULT_DEVICE = "default";
 const AUTO_VALUE = "auto";
@@ -101,24 +101,11 @@ export function ThemListenTo({
     change("app", { app: source });
   };
 
-  // One line at any card width: an icon and a short word each. The longer words are the hover help.
-  const segment = (icon: ReactNode, text: string) => (
-    <>
-      <span aria-hidden="true" className="shrink-0">
-        {icon}
-      </span>
-      <TruncatedText text={text} className="min-w-0" />
-    </>
-  );
-  const segments = [
-    { value: "pc" as const, label: segment(<Monitor className="h-3 w-3" />, t("listen.pc")), tip: t("listen.pcTip"), disabled },
-    {
-      value: "app" as const,
-      label: segment(<AppWindow className="h-3 w-3" />, t("listen.app")),
-      tip: t("listen.appTip"),
-      disabled: disabled || !appsReady || inPerson,
-    },
-    { value: "mic" as const, label: segment(<Mic className="h-3 w-3" />, t("listen.mic")), tip: t("listen.micTip"), disabled },
+  // Three choices one under the other, each with its full name: nothing is cut at any card width.
+  const choices = [
+    { value: "pc" as const, label: t("listen.pc"), icon: <Monitor className="h-4 w-4" />, disabled },
+    { value: "app" as const, label: t("listen.app"), icon: <AppWindow className="h-4 w-4" />, disabled: disabled || !appsReady || inPerson },
+    { value: "mic" as const, label: t("listen.mic"), icon: <Mic className="h-4 w-4" />, disabled },
   ];
 
   const note = inPerson ? t("listen.inPersonNote") : unsupportedReason;
@@ -135,7 +122,7 @@ export function ThemListenTo({
           disabledReason={note ?? undefined}
           help={{ title: t("listen.label"), body: t("listen.help"), defaultValue: t("listen.pc") }}
         >
-          <Segmented<ListenTo> fill label={t("listen.label")} value={choice} onChange={(to) => change(to)} options={segments} />
+          <ChoiceCards<ListenTo> label={t("listen.label")} value={choice} onChange={(to) => change(to)} options={choices} className="gap-1.5" />
         </SettingRow>
       </Cell>
 

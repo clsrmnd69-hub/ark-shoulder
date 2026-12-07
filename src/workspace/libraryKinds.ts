@@ -25,9 +25,8 @@ export interface KindLook {
 }
 
 /*
- * One neutral (a file you added: the common case), then three quiet accents that each mean one thing:
- * violet is text you wrote, the info blue is a place on your disk, green is a live connection.
- * Never a fill stronger than a 12% tint, never the only cue: the word is always beside the icon.
+ * All neutral (ARK style: no blue, violet or green that means nothing): the icon and the word say the kind.
+ * Colour is kept for a problem (a missing file, a failed read), which the status line shows.
  */
 // `word` is read when a row draws (a getter), so a language switch shows at once.
 export const KIND_LOOK: Record<LibraryKind, KindLook> = {
@@ -44,23 +43,23 @@ export const KIND_LOOK: Record<LibraryKind, KindLook> = {
       return i18n.t("workspace:kind.note");
     },
     Icon: NotebookPen,
-    text: "text-violet-500",
-    tile: "bg-[hsl(var(--violet-text)/0.12)]",
+    text: "text-muted-foreground",
+    tile: "bg-muted",
   },
   folder: {
     get word() {
       return i18n.t("workspace:kind.folder");
     },
     Icon: Folder,
-    text: "text-info",
-    tile: "bg-[hsl(var(--info-text)/0.12)]",
+    text: "text-muted-foreground",
+    tile: "bg-muted",
   },
   tool: {
     get word() {
       return i18n.t("workspace:kind.tool");
     },
     Icon: Plug2,
-    text: "text-success",
-    tile: "bg-[hsl(var(--success-text)/0.12)]",
+    text: "text-muted-foreground",
+    tile: "bg-muted",
   },
 };

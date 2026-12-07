@@ -4,7 +4,7 @@
 
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi, beforeAll, afterAll } from "vitest";
 import type { ModelInfo, OpenRouterModel } from "../lib/types";
 
 vi.mock("@tauri-apps/api/event", () => ({ listen: async () => () => {} }));
@@ -41,6 +41,11 @@ import { OpenRouterModelCatalog } from "./openrouter/OpenRouterModelCatalog";
 import { resetAgentStoreForTests } from "../stores/agentStore";
 import { DEFAULT_CLI_AGENT_CONFIGS, useConfigStore } from "../stores/configStore";
 import { expectHelpOnEveryControl } from "../test/helpCoverage";
+import { setShowAdvanced } from "./AdvancedSection";
+
+// The expert parts of the page are in closed "Advanced" sections: these tests look at every control, so they open them.
+beforeAll(() => setShowAdvanced(true));
+afterAll(() => setShowAdvanced(false));
 
 function orModel(i: number, over: Partial<OpenRouterModel> = {}): OpenRouterModel {
   return {
@@ -87,6 +92,9 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+// The header of a closed "Advanced" section explains itself on its second line: it needs no hover help.
+const ADVANCED_HEADERS = { allow: [/^(Advanced|Other services \(advanced\))/] };
+
 function pick(name: RegExp) {
   fireEvent.click(screen.getByRole("button", { name }));
 }
@@ -94,45 +102,45 @@ function pick(name: RegExp) {
 describe("LLM providers: help on every control", () => {
   it("API provider in use (key, connection, model)", async () => {
     const { container } = render(<LLMSettings />);
-    await screen.findByPlaceholderText(/API key$/);
-    expectHelpOnEveryControl(container, {});
+    await screen.findByPlaceholderText(/access key here$/);
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
   it("a cloud provider that is only viewed (adds the Use buttons) with its models loaded", async () => {
     const { container } = render(<LLMSettings />);
-    pick(/^Anthropic\b/);
-    await screen.findByPlaceholderText(/API key$/);
-    fireEvent.click(screen.getByRole("button", { name: /Load Models/ }));
-    await screen.findByRole("combobox", { name: "Model" });
-    expect(screen.getByRole("button", { name: "Use Anthropic" })).toBeInTheDocument();
-    expectHelpOnEveryControl(container, {});
+    pick(/^Claude \(Anthropic\)/);
+    await screen.findByPlaceholderText(/access key here$/);
+    fireEvent.click(screen.getByRole("button", { name: /Refresh the list/ }));
+    await screen.findByRole("combobox", { name: "AI version" });
+    expect(screen.getByRole("button", { name: "Use Claude (Anthropic)" })).toBeInTheDocument();
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
   it("a local provider", async () => {
     const { container } = render(<LLMSettings />);
     pick(/^Ollama\b/);
-    await screen.findByText(/localhost:11434/);
-    expectHelpOnEveryControl(container, {});
+    await screen.findByText(/^Ollama (runs on this PC|is off)/);
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
   it("Custom, with a token", async () => {
     const { container } = render(<LLMSettings />);
     pick(/^Custom\b/);
     await screen.findByPlaceholderText("Bearer token…");
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
     // Auth type None hides the token box and stays covered.
     fireEvent.click(screen.getByRole("combobox", { name: "Auth Type" }));
     fireEvent.click(await screen.findByRole("option", { name: "None" }));
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
   it("OpenRouter with the model catalog open", async () => {
     const { container } = render(<LLMSettings />);
     pick(/^OpenRouter\b/);
-    await screen.findByPlaceholderText(/API key$/);
-    fireEvent.click(screen.getByRole("button", { name: /Load Models/ }));
+    await screen.findByPlaceholderText(/access key here$/);
+    fireEvent.click(screen.getByRole("button", { name: /Refresh the list/ }));
     await screen.findByPlaceholderText("Search models…");
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 });
 
@@ -144,14 +152,14 @@ describe("OpenRouter catalog: help on every control", () => {
     expect(screen.getByText("★ Favorites")).toBeInTheDocument();
     expect(screen.getByText("Recently Used")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Show more/ })).toBeInTheDocument();
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
   it("the empty state offers a Reset filters button with help", async () => {
     const { container } = render(<OpenRouterModelCatalog models={models} />);
     fireEvent.change(screen.getByPlaceholderText("Search models…"), { target: { value: "zzz-no-such-model" } });
     await waitFor(() => expect(screen.getByText("No models match your filters")).toBeInTheDocument());
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
   it("uses a translated count with a plural", () => {

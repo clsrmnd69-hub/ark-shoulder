@@ -26,6 +26,8 @@ export const MINI_WAVE_BELOW = 600;
 export const BAR_ICONS_BELOW = 940;
 /** Under this the bar has no room for Add recording beside Start (long translated crumbs would run under it); the full header still has it. */
 export const BAR_ADD_RECORDING_FROM = 560;
+/** From this width the bar's Add recording keeps a short word ("Recording") beside its icon. */
+export const BAR_SHORT_RECORDING_FROM = 620;
 
 /** "Online, team meeting": what Start will use, said under the button. */
 export function startHint(remembered: { audioMode: string; scenario: string } | null, workspace: WorkspaceSummary): string {
@@ -56,7 +58,7 @@ function StartButton({ starting, onStart, small }: { starting: boolean; onStart:
  * "Add recording": turns an audio or video file into a meeting. It sits beside Start meeting, as the
  * secondary action of the same row: a quiet button with an icon and a word (the icon alone in the bar).
  */
-function AddRecordingButton({ small, iconOnly }: { small?: boolean; iconOnly?: boolean }) {
+function AddRecordingButton({ small, iconOnly, short }: { small?: boolean; iconOnly?: boolean; short?: boolean }) {
   const t = useT("workspace");
   const show = useImportDialog((s) => s.show);
   return (
@@ -68,7 +70,7 @@ function AddRecordingButton({ small, iconOnly }: { small?: boolean; iconOnly?: b
       ) : (
         <Button variant="quiet" size={small ? "md" : "lg"} onClick={() => show()} aria-label={t("meetings.addRecordingLabel")}>
           <FileAudio className="h-4 w-4" aria-hidden="true" />
-          {t("meetings.addRecording")}
+          {short ? t("meetings.addRecordingShort") : t("meetings.addRecording")}
         </Button>
       )}
     </Tooltip>
@@ -240,7 +242,7 @@ export function WorkspaceHeader(p: WorkspaceHeaderProps) {
       )}
       {!showMini && <div className="flex-1" />}
       {barTools}
-      {p.width >= BAR_ADD_RECORDING_FROM && <AddRecordingButton small iconOnly={p.width < BAR_ICONS_BELOW} />}
+      {p.width >= BAR_ADD_RECORDING_FROM && <AddRecordingButton small short iconOnly={p.width < BAR_SHORT_RECORDING_FROM} />}
       <StartButton starting={p.starting} onStart={p.onStart} small />
     </div>
   );
@@ -264,16 +266,28 @@ export function WorkspaceHeader(p: WorkspaceHeaderProps) {
         <div className="min-w-0 flex-1 basis-48">
           <div className="flex min-w-0 items-center gap-3">
             <VoiceprintMark id={workspace.id} hue={workspace.color} size={26} />
-            <TruncatedText as="h1" text={workspaceName} className="ui-title min-w-0 text-foreground" dir="auto" />
+            <TruncatedText as="h1" lines={2} text={workspaceName} className="ui-title min-w-0 text-foreground" dir="auto" />
           </div>
           {workspace.description && <p className="ui-body ui-measure mt-1.5 text-muted-foreground">{workspace.description}</p>}
         </div>
-        <div className="flex items-start gap-2">
-          <AddRecordingButton iconOnly={nameOnly} />
-          <div className="flex flex-col items-end gap-1">
+        <div className="flex flex-col items-end gap-1.5">
+          <div className="flex items-start gap-2">
+            <AddRecordingButton iconOnly={nameOnly} />
             <StartButton starting={p.starting} onStart={p.onStart} />
-            <span className="ui-meta text-muted-foreground">{startHint(remembered, workspace)}</span>
           </div>
+          {/* What to do before pressing Start, in plain words; the keyboard way under it. */}
+          <p className="ui-body max-w-[24rem] text-right text-foreground">{t("header.startBefore")}</p>
+          <Tooltip
+            content={
+              remembered
+                ? t("header.lastUsed", { hint: startHint(remembered, workspace) })
+                : t("help.startMeeting", { shortcut: formatShortcut("CmdOrCtrl+M") })
+            }
+          >
+            <span tabIndex={0} className="ui-meta rounded text-muted-foreground outline-none ui-focus ui-focus-sm">
+              {t("header.orPress", { shortcut: formatShortcut("CmdOrCtrl+M") })}
+            </span>
+          </Tooltip>
         </div>
       </div>
 
@@ -281,7 +295,7 @@ export function WorkspaceHeader(p: WorkspaceHeaderProps) {
         <div className="min-w-0 flex-1 pb-3">
           {p.wave.length > 0 ? (
             <>
-              <MeetingWave meetings={p.wave} hue={workspace.color} onOpen={open} height={30} />
+              {/* The big decorative wave is gone from the full header (too much before the chat); the bar keeps its mini wave. */}
               <StatsInline
                 workspaceId={workspace.id}
                 className="mt-1"

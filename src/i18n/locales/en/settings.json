@@ -8,32 +8,32 @@
     "set": "Shortcut set to {{keys}}"
   },
   "hotkeys": {
-    "title": "Keyboard shortcuts",
-    "description": "These keys run the AI actions during a meeting while a ARK Shoulder window is focused. Click a binding, then press the new key. Escape cancels.",
+    "title": "Keys for help in a meeting",
+    "description": "They work when an ARK Shoulder window is in front. Press Change, then the new key. Esc cancels.",
     "reset": {
-      "label": "Reset to defaults",
+      "label": "Restore the original keys",
       "aria": "Reset all hotkeys to defaults",
-      "help": "Puts all six action keys back to their original keys. Shortcuts under General are not changed."
+      "help": "Puts the six action keys back as they were. The other keys do not change."
     },
     "badKey": "That key can't be used. Try a letter, number, Space, F-key or arrow.",
     "alreadyUsed": "{{keys}} is already used by \"{{action}}\"",
     "nowIs": "{{action}} is now {{keys}}",
-    "resetDone": "Hotkeys reset to defaults",
+    "resetDone": "Keys restored to the original ones",
     "pressFor": "Press a key for {{action}}. Escape cancels.",
     "pressKey": "Press a key…",
     "changeFor": "Change hotkey for {{action}}, currently {{keys}}",
     "cancel": "Cancel",
     "footer": "Changes are saved automatically. Action keys don't fire while you type in a text box. A key marked \"any app\" is taken from all other apps while ARK Shoulder runs. Turn its switch off to give it back.",
     "names": {
-      "mode_assist": "Assist",
+      "mode_assist": "Suggest an answer",
       "mode_say": "What to Say",
       "mode_shorten": "Shorten",
       "mode_followup": "Follow-Up",
       "mode_recap": "Recap",
       "mode_ask": "Ask Question",
-      "assistAnyApp": "Assist from any app",
+      "assistAnyApp": "Suggest an answer from any app",
       "capture": "Capture screen into Ask",
-      "stealth": "Hide from screen share",
+      "stealth": "Invisible when sharing",
       "settings": "Open settings",
       "bookmark": "Add bookmark",
       "stats": "Speaker stats",
@@ -77,15 +77,9 @@
       }
     },
     "other": {
-      "title": "Other shortcuts",
-      "description": "These keys are set elsewhere or fixed, so they are listed for reference.",
+      "title": "Other keys",
+      "description": "Fixed keys, listed for convenience. You can turn off the ones other programs need.",
       "fixedHelp": "A fixed key that cannot be changed here.",
-      "assistAnyApp": "Assist from any app (change in General)",
-      "assistAnyAppHelp": "Asks for an answer without switching to ARK Shoulder. Change it in General, under Hide from screen share.",
-      "capture": "Capture screen into Ask (change in General)",
-      "captureHelp": "Attaches the screen your mouse is on to the Ask box. Change it in General.",
-      "stealth": "Hide from screen share (change in General)",
-      "stealthHelp": "Shows or hides ARK Shoulder in screen sharing and recordings, from any app. Change it in General.",
       "startEnd": "Start / end meeting (any app)",
       "startEndHelp": "Starts a meeting, or ends the running one, from any app. Turn it off to give {{keys}} back to other apps.",
       "switchView": "Switch between overlay and dashboard (any app)",
@@ -99,7 +93,14 @@
       "muteHelp": "Mutes or unmutes your microphone for ARK Shoulder. Other people on the call are not affected.",
       "notesHelp": "Asks the live notes to update right now instead of waiting.",
       "closePanelsHelp": "Closes any open panel and goes back to the transcript.",
-      "settingsHelp": "Opens this Settings screen from anywhere in ARK Shoulder. Turn it off to give {{keys}} back to other apps."
+      "settingsHelp": "Opens this Settings screen from anywhere in ARK Shoulder. Turn it off to give {{keys}} back to other apps.",
+      "on": "On",
+      "off": "Off"
+    },
+    "change": "Change",
+    "anyApp": {
+      "title": "Keys that work in any app",
+      "description": "They work even when another app is in front. Press Change, then the new combination."
     }
   },
   "retention": {
@@ -142,25 +143,25 @@
   },
   "stealth": {
     "names": {
-      "assist": "Assist",
+      "assist": "Suggest an answer",
       "capture": "Capture screen into Ask",
-      "stealth": "Hide from screen share"
+      "stealth": "Invisible when sharing"
     },
     "toggleFailed": "Couldn't change screen-share visibility: {{error}}",
     "hide": {
-      "label": "Hide from screen share",
-      "description": "ARK Shoulder stays on your screen but won't appear in screen sharing, recordings or screenshots (Zoom, Teams, Meet, OBS and others). Use it only where that's allowed.",
+      "label": "Invisible when you share your screen",
+      "description": "Others do not see ARK Shoulder when you share your screen or record (Zoom, Teams, Meet). You still see it. Use it only where it is allowed.",
       "help": "Hides ARK Shoulder's windows from other people's view while you keep seeing them. It works for most screen-sharing and recording tools.",
       "unsupported": "Not available on this computer."
     },
     "shortcut": {
-      "label": "Shortcut",
-      "description": "Works from any app. Also in the tray menu and the meeting overlay.",
+      "label": "Invisible when sharing, on or off",
+      "description": "Turns \"Invisible when you share your screen\" on or off, from any app.",
       "help": "The key that turns Hide from screen share on and off from any app. Pick one no other program uses."
     },
     "assist": {
-      "label": "Assist from any app",
-      "description": "During a meeting, asks for an answer without switching to ARK Shoulder. Space works only in the overlay.",
+      "label": "Suggest an answer, from any app",
+      "description": "During a meeting, asks for an answer without switching to ARK Shoulder.",
       "help": "Asks the AI for an answer while another app is in front, so you never switch windows mid-call."
     },
     "capture": {
@@ -254,8 +255,8 @@
       "off": "Don't ask"
     },
     "enabled": {
-      "label": "Detect meetings",
-      "description": "When a call starts in one of these apps, a small prompt offers to start ARK Shoulder, named after the call. ARK Shoulder only checks which app is using your microphone; it never listens until you start.",
+      "label": "Tell me when a call starts",
+      "description": "ARK Shoulder does not listen until you press Start.",
       "help": "Watches which apps use your microphone and offers to start a meeting when a call app does. It never records or listens until you say start."
     },
     "apps": {
@@ -300,7 +301,7 @@
   "general": {
     "language": {
       "label": "Language",
-      "description": "The language of ARK Shoulder's own screens. English is the default.",
+      "description": "The language of menus and screens.",
       "help": "Changes the words in ARK Shoulder's screens, right away, without a restart. Languages marked Preview are machine translated and not yet reviewed; license and privacy text stays English.",
       "preview": "{{name}} (Preview)"
     },
@@ -310,7 +311,7 @@
       "help": "Dark, light, or follow Windows. It only changes colors.",
       "dark": "Dark",
       "light": "Light",
-      "system": "System"
+      "system": "Same as Windows"
     },
     "behavior": {
       "title": "Behavior"
@@ -357,7 +358,6 @@
         }
       }
     },
-    "moved": "Context Window, Question Detection, Auto-Answer, and AI instructions have moved to the AI Actions tab.",
     "window": {
       "title": "Windows"
     },
@@ -382,10 +382,11 @@
       "default": "Default app data directory",
       "change": "Change",
       "pickerTitle": "Select Data Directory"
-    }
+    },
+    "advancedDescription": "Network (proxy) and the data folder."
   },
   "about": {
-    "tagline": "AI Meeting Assistant & Real-Time Interview Copilot",
+    "tagline": "Helps you during meetings, in real time",
     "chips": {
       "tauri": "Tauri 2",
       "stack": "React + Rust",
@@ -404,7 +405,7 @@
       "help": "Shows whether this copy of ARK Shoulder is the newest and lets you check by hand. Updates are downloaded from GitHub and checked against ARK Shoulder's signature before they install.",
       "justNow": "just now",
       "lastChecked": "Last checked {{when}}",
-      "notChecked": "Not checked yet",
+      "notChecked": "Press Check now to find out whether there is a new version.",
       "upToDate": "You're up to date",
       "checking": "Checking for updates…",
       "connecting": "Connecting to GitHub",
@@ -419,7 +420,7 @@
       "unknownError": "Unknown error",
       "available": "v{{version}} available",
       "autoOff": "Automatic updates are off",
-      "check": "Check for updates",
+      "check": "Check now",
       "checkHelp": "Asks GitHub whether a newer version exists. Nothing is installed until you say so, or until you quit with automatic updates on.",
       "whatsNew": "What's new",
       "whatsNewHelp": "Shows what changed in the new version, with the button to install it.",
@@ -436,7 +437,8 @@
         "label": "Automatic updates",
         "description": "Download in the background and install when you quit",
         "help": "Downloads new versions quietly and installs them when you quit ARK Shoulder, never in the middle of a meeting. Turn it off to update only when you choose."
-      }
+      },
+      "notCheckedTitle": "Updates not checked yet"
     },
     "diagnostics": {
       "title": "Diagnostics",
@@ -448,9 +450,6 @@
         "help": "Opens the folder that holds ARK Shoulder's log files in Explorer."
       },
       "copy": {
-        "label": "Recent log",
-        "action": "Copy recent log",
-        "done": "Copied",
         "help": "Copies the last 400 lines of the log to the clipboard, ready to paste into a bug report. API keys are already removed."
       },
       "verbose": {
@@ -481,13 +480,27 @@
     "licenses": {
       "label": "Open source licenses",
       "help": "Opens the list of open source projects ARK Shoulder uses and their licenses."
+    },
+    "version": "Version {{version}}",
+    "help": {
+      "title": "Need help?",
+      "description": "If something does not work, tell the person who helps you.",
+      "report": {
+        "label": "Report a problem",
+        "description": "Copies the useful details, ready to paste into your message to the person who helps you. Access keys are removed.",
+        "action": "Copy the details",
+        "done": "Copied"
+      }
+    },
+    "technical": {
+      "title": "Technical details",
+      "description": "Components, problem log and licenses."
     }
   },
   "scenarios": {
     "cancel": "Cancel",
     "save": "Save",
     "modified": "Modified",
-    "customBadge": "Custom",
     "customSuffix": "{{name}} (custom)",
     "builtin": {
       "team_meeting": {
@@ -512,32 +525,33 @@
       }
     },
     "custom": {
-      "description": "Custom scenario"
+      "description": "Meeting type of your own"
     },
     "active": {
-      "label": "Active Scenario",
-      "description": "Shapes how the AI interprets the meeting context",
+      "label": "What kind of meeting is it?",
+      "description": "The AI helps you differently depending on the kind of meeting.",
       "help": "The kind of meeting the AI assumes. It changes the instructions behind live answers, summaries and question detection."
     },
     "clone": {
       "label": "Clone",
-      "help": "Makes an editable copy of the active scenario, so you can change its prompts without touching the original."
+      "help": "Makes a copy of the chosen meeting type that you can change without touching the original."
     },
     "create": {
-      "label": "Create Custom",
-      "help": "Starts a new scenario of your own with plain starter prompts that you can edit."
+      "label": "New meeting type",
+      "help": "Creates a meeting type of your own, with simple starting instructions you can change."
     },
     "delete": {
-      "aria": "Delete this custom scenario",
-      "help": "Deletes this custom scenario. Built-in scenarios cannot be deleted."
+      "aria": "Delete this meeting type of your own",
+      "help": "Deletes this custom scenario. Built-in scenarios cannot be deleted.",
+      "label": "Delete"
     },
     "resetAll": {
       "label": "Reset all",
       "help": "Puts every prompt of this scenario back to ARK Shoulder's original text."
     },
     "form": {
-      "cloneLabel": "Clone scenario as:",
-      "createLabel": "New scenario name:",
+      "cloneLabel": "Copy the meeting type as:",
+      "createLabel": "Name of the new meeting type:",
       "cloneHelp": "The name of the copy. You can rename it later by editing the custom scenario.",
       "createHelp": "The name shown in the scenario list and in the start window.",
       "placeholder": "e.g. Sales Call, 1:1 Meeting",
@@ -546,15 +560,11 @@
       "copyName": "{{name}} (copy)"
     },
     "prompts": {
-      "title": "Prompts",
+      "title": "Edit the AI's instructions (for experts)",
       "resetHelp": "Puts this prompt back to ARK Shoulder's original text.",
       "resetAria": "Reset {{prompt}} to default",
       "editHelp": "Opens this prompt for editing. Changes apply to the next answer.",
       "editAria": "Edit {{prompt}}",
-      "showHelp": "Shows the current text of this prompt.",
-      "hideHelp": "Hides the text of this prompt.",
-      "showAria": "Show {{prompt}}",
-      "hideAria": "Hide {{prompt}}",
       "system_prompt": {
         "label": "System Prompt",
         "description": "Instructions for the AI's role and behavior during the meeting",
@@ -569,45 +579,48 @@
         "label": "Question Detection",
         "description": "Rules for detecting and prioritizing questions from transcript",
         "help": "Rules the AI follows to spot questions in the conversation and decide which ones matter."
-      }
+      },
+      "advancedDescription": "The text that tells the AI how to help in \"{{name}}\".",
+      "edit": "Edit",
+      "reset": "Reset"
     }
   },
   "noise": {
-    "label": "Noise Environment",
-    "description": "Primarily affects in-person meetings",
-    "help": "Tunes how sensitive ARK Shoulder is to speech and how much background noise it ignores. Pick the room you are in; leave it on Default if unsure.",
+    "label": "Where are you usually?",
+    "description": "Matters most in in-person meetings.",
+    "help": "Sets how sensitive ARK Shoulder is to voices and how much background noise it ignores. If you are not sure, leave Quiet room.",
     "none": {
-      "name": "Default",
-      "description": "No noise filtering, use provider defaults"
+      "name": "Quiet room",
+      "description": "No noise filter: right for a quiet room."
     },
-    "summary": "{{name}}: speech sensitivity {{vad}}%, noise gate {{gate}} dB",
     "presets": {
       "quiet_office": {
-        "name": "Quiet Office",
-        "description": "Low noise, high sensitivity, catches soft speech"
+        "name": "Office",
+        "description": "A little noise. Also hears people who speak softly."
       },
       "classroom": {
-        "name": "Classroom",
-        "description": "Moderate noise, echo tolerant, handles shuffling and chatter"
+        "name": "Classroom or meeting room",
+        "description": "Some noise and echo, people moving around."
       },
       "conference_hall": {
-        "name": "Conference Hall",
-        "description": "High noise, aggressive filtering, large rooms and reverb"
+        "name": "Large hall",
+        "description": "A lot of noise and echo: filters more."
       },
       "cafe": {
-        "name": "Café / Open Space",
-        "description": "Variable noise, balanced sensitivity, music and conversations nearby"
+        "name": "Noisy place (café, open space)",
+        "description": "Music and conversations nearby."
       }
-    }
+    },
+    "title": "Noise around you"
   },
   "liveNotes": {
     "notesTitle": "Live notes",
     "notesDescription": "A tidy page of topics, decisions, tasks and questions, written while you talk.",
-    "briefTitle": "Brief",
-    "briefDescription": "A short sheet of what the workspace knows about the topic, kept fresh for live answers. Turn it on per workspace from the Brief panel.",
+    "briefTitle": "Project reminder",
+    "briefDescription": "What you already know about the topic, always in sight during the meeting, so live answers use it too. You turn it on for each workspace from the Live brief panel in the meeting window.",
     "enabled": {
       "label": "Take live notes",
-      "description": "Sends only the transcript of the call to the model you choose. Never your documents, folders or workspace.",
+      "description": "To write the notes the AI reads only the transcript, never your documents.",
       "help": "Writes notes while the meeting runs. Only the call's transcript goes to the AI you pick, and nothing else from your PC."
     },
     "scope": {
@@ -620,8 +633,9 @@
       "label": "Updates",
       "automatic": "Automatic",
       "manual": "Manual",
-      "description": "Manual updates when you press Update now or N in the meeting window.",
-      "help": "Automatic keeps the notes up to date as the meeting goes on. Manual only updates when you ask, which uses less of the AI."
+      "description": "Press Update now or the N key.",
+      "help": "Automatic keeps the notes up to date as the meeting goes on. Manual only updates when you ask, which uses less of the AI.",
+      "automaticDescription": "They update on their own while people talk."
     },
     "detail": {
       "label": "Detail",
@@ -635,7 +649,7 @@
       "help": "The language the notes are written in. The default follows the language spoken in the meeting."
     },
     "languages": {
-      "meeting": "The meeting's language",
+      "meeting": "Same as the meeting",
       "en": "English",
       "es": "Spanish",
       "fr": "French",
@@ -658,92 +672,130 @@
       "help": "Which AI writes the brief. Automatic picks a model for you; a cloud model sends what the workspace knows to that provider."
     },
     "cap": {
-      "label": "Limit per meeting",
+      "label": "Spending limit per meeting",
       "tokens": "{{amount}} tokens",
       "notesDescription": "At the limit, notes pause and ask whether to keep going.",
-      "briefDescription": "At the limit, the brief pauses and asks whether to keep going.",
-      "help": "The most AI text one meeting may use for notes. It keeps the cost predictable.",
-      "briefHelp": "The most AI text one meeting may use for the brief. It keeps the cost predictable."
+      "briefDescription": "At the limit, the reminder stops and asks whether to go on.",
+      "help": "How much AI one meeting can use at most for the notes. This keeps the cost predictable.",
+      "briefHelp": "How much AI one meeting can use at most for the project reminder. This keeps the cost predictable.",
+      "levels": {
+        "veryLow": "Very low",
+        "low": "Low",
+        "medium": "Medium (recommended)",
+        "high": "High",
+        "veryHigh": "Very high"
+      },
+      "custom": "Custom"
     },
     "colors": {
       "label": "Colour people and places",
       "description": "Dates and numbers are set in heavier type either way.",
       "help": "Highlights names of people and places in color so they are easy to spot in the notes."
-    }
+    },
+    "advancedDescription": "Which AI writes the notes and the reminder, the spending limit and the colors."
   },
   "nav": {
     "title": "Settings",
     "navLabel": "Settings navigation",
-    "back": "Back",
-    "backAria": "Back to launcher",
+    "back": "Close settings",
+    "backAria": "Close settings and go back",
     "backHelp": "Leave Settings and go back to where you were.",
-    "wizard": "Run Setup Wizard",
-    "wizardAria": "Run setup wizard",
+    "wizard": "Guided setup",
+    "wizardAria": "Open the guided setup",
     "wizardHelp": "Opens the first-run wizard again to pick your microphone, speech and AI. Your current settings stay until you change them.",
     "closeAria": "Close settings",
     "closeHelp": "Close Settings (Esc).",
     "groups": {
-      "meeting": "Meeting",
-      "providers": "Providers",
-      "intelligence": "Intelligence",
-      "system": "System"
+      "meeting": "Your meeting",
+      "live": "Live help",
+      "services": "Connected services",
+      "program": "Program"
     },
     "tabs": {
-      "meeting_audio": "Audio & Devices",
-      "vocabulary": "Vocabulary",
+      "meeting_audio": "Audio",
+      "vocabulary": "Words to recognize",
       "calendar": "Calendar",
-      "speakers": "Speakers & People",
-      "llm": "LLM Providers",
-      "stt": "STT Providers",
+      "llm": "Artificial intelligence",
+      "stt": "Transcription",
       "translation": "Translation",
-      "ai_actions": "AI Actions",
-      "context_strategy": "Context Strategy",
+      "ai_actions": "Suggestions",
       "personal_sources": "Personal Sources",
-      "live_notes": "Live Notes and Brief",
+      "live_notes": "Automatic notes",
       "other_apps": "Connect AI apps",
-      "scenarios": "AI Scenarios",
-      "noise_presets": "Noise Presets",
-      "confidence": "Confidence",
-      "hotkeys": "Hotkeys",
+      "scenarios": "Meeting type",
+      "hotkeys": "Shortcut keys",
       "general": "General",
-      "about": "About"
+      "about": "About and help"
     },
     "intros": {
-      "meeting_audio": "Choose what ARK Shoulder listens to on each side of a call.",
-      "vocabulary": "Teach ARK Shoulder the names and terms your meetings use.",
-      "calendar": "Show your upcoming meetings by adding a calendar link.",
-      "speakers": "Tell voices apart and manage the people ARK Shoulder remembers.",
-      "llm": "Choose the AI that answers questions and writes summaries.",
-      "stt": "Choose the speech-to-text engines that turn audio into words.",
-      "translation": "Translate the transcript as people speak.",
-      "ai_actions": "Set how the AI writes its answers and which actions it offers.",
-      "context_strategy": "Decide how your documents reach the AI.",
+      "meeting_audio": "Choose what ARK Shoulder listens to: your voice and the others' voices.",
+      "vocabulary": "Names and terms ARK Shoulder should recognize and write correctly.",
+      "calendar": "See your next meeting on the home screen.",
+      "llm": "The AI service that answers questions and writes summaries.",
+      "stt": "How speech is turned into written words.",
+      "translation": "Translate what is said while people speak.",
+      "ai_actions": "How the AI writes the answers it suggests during the meeting.",
       "personal_sources": "Let the AI read your notes folders and connected tools.",
-      "live_notes": "Notes and a brief that update while you talk.",
+      "live_notes": "Notes the AI writes for you while the meeting goes on.",
       "other_apps": "Let Claude, Cursor, Codex and others read your meetings.",
-      "scenarios": "Pick the kind of meeting and edit its instructions.",
-      "noise_presets": "Match ARK Shoulder to the room you are in.",
-      "confidence": "Mark words the transcript is unsure about.",
-      "hotkeys": "Keys that run AI actions during a meeting.",
-      "general": "Appearance, privacy, storage and everyday behavior.",
-      "about": "Version, updates and help."
+      "scenarios": "Tell the AI what kind of meeting it is, so it helps the right way.",
+      "hotkeys": "Keys that do things quickly, without the mouse.",
+      "general": "Language, appearance, privacy and where meetings are kept.",
+      "about": "Version, updates and what to do if something does not work."
     }
   },
   "confidence": {
-    "title": "Confidence highlighting",
+    "title": "Uncertain words",
     "enabled": {
-      "label": "Highlight Low Confidence",
-      "description": "Put a dotted underline under text that may be wrong",
+      "label": "Mark uncertain words",
+      "description": "Words that may be wrong get a dotted underline in the transcript, so you know where to check.",
       "help": "Underlines words the speech engine was not sure about, so you know where to double-check. It only changes how the transcript looks."
     },
     "threshold": {
-      "label": "Confidence Threshold",
+      "label": "Exact threshold",
       "description": "Words below this score get a dotted underline",
       "help": "How sure the engine must be before a word goes unmarked. A higher value underlines more words; a lower one only the doubtful ones.",
       "disabledReason": "Turn on highlighting to change this.",
       "never": "0% (never)",
       "half": "50%",
       "always": "100% (always)"
+    },
+    "advancedTitle": "Uncertain words: advanced",
+    "level": {
+      "label": "How many to mark",
+      "help": "Few marks only the words that are most likely wrong. Many marks more words, including some that are right.",
+      "few": "Few",
+      "normal": "Normal",
+      "many": "Many"
     }
+  },
+  "advanced": {
+    "title": "Advanced",
+    "show": "Details for experts. You do not need them for everyday use.",
+    "hide": "Click here to close the details for experts.",
+    "switch": {
+      "label": "Show advanced settings",
+      "description": "Opens the Advanced part of every page. When it is off, each page shows only the essentials.",
+      "help": "For people who want to adjust the details (engines, limits, network). You can still open Advanced on a single page by clicking it."
+    }
+  },
+  "documents": {
+    "title": "Documents (advanced)",
+    "description": "How your documents reach the AI: on your PC or online."
+  },
+  "keys": {
+    "Space": "Space",
+    "Shift": "Shift",
+    "Enter": "Enter",
+    "Delete": "Delete",
+    "Escape": "Esc",
+    "Up": "Up",
+    "Down": "Down",
+    "Left": "Left",
+    "Right": "Right",
+    "ArrowUp": "Up",
+    "ArrowDown": "Down",
+    "ArrowLeft": "Left",
+    "ArrowRight": "Right"
   }
 }

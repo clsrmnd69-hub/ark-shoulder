@@ -2,7 +2,7 @@ import { memo, useId, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import type { SourceActivity, WorkspaceCitation, WorkspaceMessage } from "../../lib/types";
 import type { AnswerExtras, Turn } from "../../stores/workspaceChatStore";
-import { Button, buttonClasses } from "../../ui";
+import { Button, Tooltip, buttonClasses } from "../../ui";
 import { useMeetingStore } from "../../stores/meetingStore";
 import i18n, { useT } from "../../i18n";
 import { cn } from "../../lib/utils";
@@ -208,7 +208,16 @@ export const SavedTurn = memo(function SavedTurn({
               )}
             </p>
           )}
-          <p className="ui-meta mt-2 min-h-[1.1rem] text-muted-foreground">{meta}</p>
+          {/* Which model answered and how much it read are technical: in the hover help of a quiet "Details", not on the page. */}
+          <p className="ui-meta mt-2 min-h-[1.1rem] text-muted-foreground">
+            {meta && (
+              <Tooltip content={t("turn.detailsHelp", { meta })}>
+                <span tabIndex={0} data-answer-meta={meta} className="cursor-help rounded underline decoration-dotted underline-offset-2 outline-none ui-focus ui-focus-sm">
+                  {t("turn.details")}
+                </span>
+              </Tooltip>
+            )}
+          </p>
           <AnswerActions
             workspaceId={ctx.workspaceId}
             message={answer}

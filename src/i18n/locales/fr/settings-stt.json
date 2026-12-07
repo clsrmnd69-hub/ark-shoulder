@@ -1,22 +1,19 @@
 {
   "setup": {
-    "title": "Configuration requise.",
-    "body": "Téléchargez le modèle ou choisissez un fournisseur. Une réunion ne démarrera pas tant que chaque côté ne peut pas fonctionner.",
-    "item": "{{side}} ({{provider}}) : {{issue}}",
     "side": {
       "you": "Vous",
       "them": "Autres",
       "room": "Salle"
     },
     "reason": {
-      "model": "Modèle non téléchargé",
-      "microphone_only": "Écoute uniquement un microphone",
-      "shared_microphone": "Les deux côtés ne peuvent pas partager un même moteur de microphone"
+      "model": "Le modèle doit encore être téléchargé",
+      "microphone_only": "Ce moteur n'écoute qu'un microphone",
+      "shared_microphone": "Les deux côtés ne peuvent pas utiliser le même moteur de microphone"
     }
   },
   "provider": {
-    "title": "Moteur de reconnaissance vocale",
-    "description": "Le moteur qui vous écoute. Celui de l'autre partie se choisit dans Audio et appareils.",
+    "title": "Autres moteurs de transcription",
+    "description": "Le moteur choisi ici écoute votre voix. Pour les autres, choisissez dans Audio, section Avancé.",
     "groups": {
       "device": {
         "label": "Sur cet ordinateur",
@@ -24,28 +21,28 @@
         "help": "Ces moteurs fonctionnent sur ce PC, votre audio ne le quitte donc jamais. Vous téléchargez un modèle une fois, puis ils fonctionnent sans Internet."
       },
       "builtin": {
-        "label": "Intégré",
-        "note": "Gratuit · Sans clé · L'audio passe en ligne",
+        "label": "Inclus dans Windows",
+        "note": "Gratuit · Votre voix part en ligne chez Microsoft",
         "help": "Ils sont fournis avec votre système et n'ont pas besoin de clé, mais ils envoient l'audio de votre microphone en ligne. Ils n'entendent jamais l'autre partie."
       },
       "cloud": {
-        "label": "Cloud",
-        "note": "Clé d'API requise",
+        "label": "Services en ligne",
+        "note": "Un compte et une clé d'accès sont nécessaires",
         "help": "Ils envoient votre audio à l'entreprise qui les exploite et nécessitent une clé d'API. Ce sont généralement les plus précis et ils sont facturés par cette entreprise."
       }
     },
     "badge": {
       "ready": "Prêt",
-      "noKey": "Sans clé",
-      "noModel": "Sans modèle",
-      "notTested": "Non testé"
+      "noKey": "Clé nécessaire",
+      "noModel": "À télécharger",
+      "notTested": "Non vérifié"
     },
     "web_speech": {
       "description": "Reconnaissance vocale du navigateur, votre micro uniquement",
       "help": "Utilise la reconnaissance vocale intégrée au moteur du navigateur, pour votre microphone uniquement. Gratuit et sans configuration, mais l'audio passe en ligne."
     },
     "windows_native": {
-      "description": "Reconnaissance vocale en ligne de Microsoft, votre micro uniquement",
+      "description": "Votre voix est envoyée à Microsoft pour être transcrite",
       "help": "Utilise la reconnaissance vocale de Windows, pour votre microphone uniquement. Gratuit et sans clé, mais l'audio passe en ligne."
     },
     "sherpa_onnx": {
@@ -57,7 +54,7 @@
       "help": "Des modèles de streaming qui fonctionnent sur ce PC via ONNX Runtime. Gratuit et hors ligne une fois un modèle téléchargé."
     },
     "whisper_cpp": {
-      "description": "Peut prendre du retard sur la plupart des PC. Parakeet est plus rapide en direct.",
+      "description": "Plus lent sur les PC moins puissants",
       "help": "Les modèles Whisper d'OpenAI qui fonctionnent sur ce PC. Précis, mais les plus gros modèles peuvent prendre du retard sur une réunion en direct sur la plupart des PC."
     },
     "parakeet_tdt": {
@@ -190,37 +187,37 @@
   },
   "language": {
     "label": "Langue de transcription",
-    "help": "La langue que les gens parlent. Les deux côtés l'utilisent, sauf si l'un a la sienne dans Audio et appareils. La détection automatique ne fonctionne qu'avec certains moteurs.",
-    "ownNote": "{{side}} : {{language}}, défini dans Audio et appareils.",
-    "themSet": "Autres (défini dans Audio et appareils)",
-    "roomSet": "Salle (défini dans Audio et appareils)",
+    "help": "La langue parlée. Les deux côtés l'utilisent, sauf si l'un a la sienne dans Audio. La reconnaissance automatique ne fonctionne qu'avec certains moteurs.",
+    "ownNote": "{{side}} : {{language}}, défini dans Audio.",
+    "themSet": "Les autres (défini dans Audio)",
+    "roomSet": "La salle (défini dans Audio)",
     "autoMai": "MAI-Transcribe-2-Streaming utilise par défaut le mode multilingue avec détection automatique de la langue.",
     "autoNova3": "Nova-3 peut transcrire plusieurs langues au sein d'une même phrase.",
     "autoOther": "Pour une parole qui change de langue en pleine phrase, utilisez Deepgram Nova-3.",
     "cartesia": "Cartesia détecte seul l'anglais, le français, l'hindi, le japonais et l'espagnol."
   },
   "connection": {
-    "title": "Connexion",
-    "label": "Tester la connexion",
+    "title": "Vérification",
+    "label": "Vérifier que ça marche",
     "description": "Vérifie que ce moteur est prêt à écouter.",
     "help": "Vérifie que le moteur peut démarrer et, pour les moteurs locaux, qu'un modèle est téléchargé. Aucun paramètre n'est modifié.",
-    "button": "Tester la connexion",
-    "testing": "Test en cours…",
+    "button": "Vérifier que ça marche",
+    "testing": "Vérification…",
     "noModel": "Aucun modèle téléchargé. Téléchargez d'abord un modèle ci-dessous.",
     "readyModels_one": "Prêt : {{count}} modèle disponible",
     "readyModels_many": "Prêt : {{count}} de modèles disponibles",
     "readyModels_other": "Prêt : {{count}} modèles disponibles",
     "ready": "Prêt",
-    "failed": "Échec de la connexion"
+    "failed": "Pas de réponse"
   },
   "pause": {
-    "label": "Durée de pause pour une nouvelle ligne",
-    "description": "Démarre une nouvelle ligne de transcription quand aucun mot n'est entendu pendant cette durée. S'applique à tous les fournisseurs STT.",
+    "label": "Pause avant une nouvelle ligne",
+    "description": "Commence une nouvelle ligne de la transcription après ce temps sans paroles. Pareil pour tous les moteurs.",
     "help": "Des valeurs plus basses créent des lignes plus nombreuses et plus courtes ; des valeurs plus hautes donnent des paragraphes plus longs. C'est identique pour tous les moteurs.",
-    "default": "3,0 s",
-    "short": "0,5 s (plus de lignes)",
-    "long": "5,0 s (paragraphes plus longs)",
-    "seconds": "{{value}} s"
+    "default": "3,0 s",
+    "short": "0,5 s (plus de lignes)",
+    "long": "5,0 s (paragraphes plus longs)",
+    "seconds": "{{value}} s"
   },
   "dualPass": {
     "title": "Réglage de la transcription",
@@ -447,5 +444,30 @@
         "description": "Horodatages des mots et données de segments"
       }
     }
+  },
+  "inUse": {
+    "title": "Utilisé",
+    "you": "Votre voix",
+    "them": "Les autres",
+    "room": "La salle",
+    "ready": "Prête",
+    "note": "Le choix ci-dessous vaut pour votre voix. Pour les autres, choisissez dans Audio, section Avancé.",
+    "blocked": "La réunion ne démarre pas tant que chaque côté utilisé n'est pas prêt : téléchargez le modèle ci-dessous ou choisissez un autre moteur dans Avancé.",
+    "engine": {
+      "parakeet_tdt": "Sur le PC, la plus précise",
+      "whisper_cpp": "Sur le PC (Whisper)",
+      "gigaam": "Sur le PC (russe et anglais)",
+      "sherpa_onnx": "Sur le PC (Sherpa)",
+      "ort_streaming": "Sur le PC (ORT)",
+      "windows_native": "Windows, en ligne chez Microsoft",
+      "web_speech": "Navigateur, en ligne",
+      "online": "{{name}}, en ligne"
+    }
+  },
+  "recommended": {
+    "title": "Transcription sur le PC (recommandée)",
+    "description": "La plus précise, et le son ne quitte jamais l'ordinateur. Téléchargez-la une fois avec le bouton ci-dessous.",
+    "name": "Sur le PC, la plus précise",
+    "selected": "Votre voix"
   }
 }

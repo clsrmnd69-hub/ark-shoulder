@@ -8,7 +8,6 @@ import { STTSettings } from "./STTSettings";
 import { HotkeySettings } from "./HotkeySettings";
 import { MeetingAudioSettings } from "./MeetingAudioSettings";
 import { ScenarioSettings } from "./ScenarioSettings";
-import { NoisePresetSettings } from "./NoisePresetSettings";
 import { ConfidenceSettings } from "./ConfidenceSettings";
 import {
   X,
@@ -20,14 +19,9 @@ import {
   Headphones,
   Wand2,
   ArrowLeft,
-  Database,
   Theater,
-  Volume2,
-  BarChart2,
   Globe,
-  SpellCheck,
   CalendarDays,
-  Users,
 } from "lucide-react";
 import { ContextStrategySettings } from "./ContextStrategySettings";
 import { AIActionsSettings } from "./AIActionsSettings";
@@ -38,23 +32,23 @@ import { PersonalSourcesEditor } from "../sources/PersonalSourcesEditor";
 import { VocabularySettings } from "./VocabularySettings";
 import { OtherAppsSettings } from "./OtherAppsSettings";
 import { CalendarSettings } from "./CalendarSettings";
-import { SpeakersPeopleSettings } from "./SpeakersPeopleSettings";
+import { AdvancedSection } from "./AdvancedSection";
 import { useT } from "../i18n";
 import { Tooltip } from "../ui";
-import { onOpenSettingsTab } from "./settingsNav";
+import { CONFIDENCE_SECTION_ID, DOCUMENTS_SECTION_ID, NOISE_SECTION_ID, SPEAKERS_CARD_ID, onOpenSettingsTab } from "./settingsNav";
 import { PEOPLE_SETTINGS_FALLBACK_TAB, PEOPLE_SETTINGS_TAB } from "./peopleSettings";
 import { TruncatedText } from "../ui/TruncatedText";
 
-type SettingsTab = "meeting_audio" | "vocabulary" | "calendar" | "speakers" | "llm" | "stt" | "translation" | "ai_actions" | "context_strategy" | "scenarios" | "noise_presets" | "confidence" | "personal_sources" | "live_notes" | "other_apps" | "hotkeys" | "general" | "about";
+type SettingsTab = "meeting_audio" | "vocabulary" | "calendar" | "llm" | "stt" | "translation" | "ai_actions" | "scenarios" | "personal_sources" | "live_notes" | "other_apps" | "hotkeys" | "general" | "about";
 
-// ── Tab groups for sidebar (contextually organized, importance-ordered) ──
+// ── Tab groups for sidebar: everyday things first, then the services set up once, then the program ──
 interface TabItem {
   id: SettingsTab;
   icon: React.ReactNode;
 }
 
 interface TabGroup {
-  id: "meeting" | "providers" | "intelligence" | "system";
+  id: "meeting" | "live" | "services" | "program";
   items: TabItem[];
 }
 
@@ -63,35 +57,31 @@ const TAB_GROUPS: TabGroup[] = [
     id: "meeting",
     items: [
       { id: "meeting_audio", icon: <Headphones className="h-4 w-4" /> },
-      { id: "vocabulary", icon: <SpellCheck className="h-4 w-4" /> },
       { id: "calendar", icon: <CalendarDays className="h-4 w-4" /> },
-      { id: "speakers", icon: <Users className="h-4 w-4" /> },
+      { id: "vocabulary", icon: <BookOpen className="h-4 w-4" /> },
     ],
   },
   {
-    id: "providers",
+    id: "live",
     items: [
-      { id: "llm", icon: <Brain className="h-4 w-4" /> },
-      { id: "stt", icon: <Mic className="h-4 w-4" /> },
+      { id: "ai_actions", icon: <Sparkles className="h-4 w-4" /> },
+      { id: "scenarios", icon: <Theater className="h-4 w-4" /> },
+      { id: "live_notes", icon: <NotebookText className="h-4 w-4" /> },
       { id: "translation", icon: <Globe className="h-4 w-4" /> },
     ],
   },
   {
-    id: "intelligence",
+    id: "services",
     items: [
-      { id: "ai_actions", icon: <Sparkles className="h-4 w-4" /> },
-      { id: "context_strategy", icon: <Database className="h-4 w-4" /> },
-      { id: "live_notes", icon: <NotebookText className="h-4 w-4" /> },
-      { id: "scenarios", icon: <Theater className="h-4 w-4" /> },
-      { id: "noise_presets", icon: <Volume2 className="h-4 w-4" /> },
-      { id: "confidence", icon: <BarChart2 className="h-4 w-4" /> },
+      { id: "llm", icon: <Brain className="h-4 w-4" /> },
+      { id: "stt", icon: <Mic className="h-4 w-4" /> },
     ],
   },
   {
-    id: "system",
+    id: "program",
     items: [
-      { id: "hotkeys", icon: <Keyboard className="h-4 w-4" /> },
       { id: "general", icon: <SlidersHorizontal className="h-4 w-4" /> },
+      { id: "hotkeys", icon: <Keyboard className="h-4 w-4" /> },
       { id: "about", icon: <Info className="h-4 w-4" /> },
     ],
   },
@@ -100,12 +90,27 @@ const TAB_GROUPS: TabGroup[] = [
 // Flat list for modal tabs (same order)
 const ALL_TABS: TabItem[] = TAB_GROUPS.flatMap((g) => g.items);
 
-/** The tab to show for a requested id: itself when it exists, the page the People settings used to be on while
- *  that page does not exist yet, else nothing (an unknown tab is ignored, never shown blank). */
+// Pages that were joined into another one: the old id (used by links elsewhere in the app) opens the page
+// that holds it now, scrolled to the part it names.
+const MERGED_TABS: Record<string, { tab: SettingsTab; anchor: string }> = {
+  speakers: { tab: "meeting_audio", anchor: SPEAKERS_CARD_ID },
+  noise_presets: { tab: "meeting_audio", anchor: NOISE_SECTION_ID },
+  confidence: { tab: "stt", anchor: CONFIDENCE_SECTION_ID },
+  context_strategy: { tab: "llm", anchor: DOCUMENTS_SECTION_ID },
+};
+
+// The tab to show for a requested id: itself when it exists, the page that holds it now when it was joined
+// into another one, the page the People settings are on, else nothing (an unknown tab is ignored, never shown blank).
 function tabOrFallback(requested: string | null): SettingsTab | null {
   if (!requested) return null;
   if (ALL_TABS.some((i) => i.id === requested)) return requested as SettingsTab;
+  if (MERGED_TABS[requested]) return MERGED_TABS[requested].tab;
   return requested === PEOPLE_SETTINGS_TAB ? (PEOPLE_SETTINGS_FALLBACK_TAB as SettingsTab) : null;
+}
+
+// The part of the page an old (joined) tab id stands for, when the caller names none.
+function anchorFor(requested: string | null, anchorId?: string): string | undefined {
+  return anchorId ?? (requested ? MERGED_TABS[requested]?.anchor : undefined);
 }
 
 interface SettingsOverlayProps {
@@ -119,6 +124,8 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
   const setCurrentView = useMeetingStore((s) => s.setCurrentView);
   const previousView = useMeetingStore((s) => s.previousView);
   const [activeTab, setActiveTab] = useState<SettingsTab>(() => tabOrFallback(useMeetingStore.getState().settingsTab) ?? "meeting_audio");
+  // The part of the page an old tab id named when Settings opened (e.g. "confidence" is now on Transcription).
+  const [initialAnchor] = useState(() => anchorFor(useMeetingStore.getState().settingsTab));
   // The requested tab applies to this opening only.
   useEffect(() => {
     useMeetingStore.setState({ settingsTab: null });
@@ -126,7 +133,7 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
   // The box that scrolls (the content area, or the panel in the small layout). It starts at the top on every tab.
   const scrollRef = useRef<HTMLElement | null>(null);
   // A link can name a card on the tab it opens: it is scrolled into view once the tab is drawn.
-  const [anchorRequest, setAnchorRequest] = useState<{ id: string; n: number } | null>(null);
+  const [anchorRequest, setAnchorRequest] = useState<{ id: string; n: number } | null>(() => (initialAnchor ? { id: initialAnchor, n: 1 } : null));
   // A page can ask for another tab ("Edit vocabulary" on the Deepgram card).
   useEffect(
     () =>
@@ -134,7 +141,8 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
         const shown = tabOrFallback(tab);
         if (!shown) return;
         setActiveTab(shown);
-        setAnchorRequest((prev) => (anchorId ? { id: anchorId, n: (prev?.n ?? 0) + 1 } : null));
+        const anchor = anchorFor(tab, anchorId);
+        setAnchorRequest((prev) => (anchor ? { id: anchor, n: (prev?.n ?? 0) + 1 } : null));
       }),
     [],
   );
@@ -198,14 +206,22 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
         return <VocabularySettings />;
       case "calendar":
         return <CalendarSettings />;
-      case "speakers":
-        return <SpeakersPeopleSettings />;
       case "llm":
-        return <LLMSettings />;
+        return (
+          <div className="flex flex-col gap-6">
+            <LLMSettings />
+            <AdvancedSection
+              id={DOCUMENTS_SECTION_ID}
+              title={t("documents.title")}
+              description={t("documents.description")}
+              forceOpen={anchorRequest?.id === DOCUMENTS_SECTION_ID}
+            >
+              <ContextStrategySettings />
+            </AdvancedSection>
+          </div>
+        );
       case "ai_actions":
         return <AIActionsSettings />;
-      case "context_strategy":
-        return <ContextStrategySettings />;
       case "personal_sources":
         return <PersonalSourcesEditor variant="full" />;
       case "live_notes":
@@ -214,12 +230,16 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
         return <OtherAppsSettings />;
       case "scenarios":
         return <ScenarioSettings />;
-      case "noise_presets":
-        return <NoisePresetSettings />;
-      case "confidence":
-        return <ConfidenceSettings />;
       case "stt":
-        return <STTSettings />;
+        return (
+          <STTSettings
+            beforeAdvanced={
+              <div id={CONFIDENCE_SECTION_ID}>
+                <ConfidenceSettings forceOpen={anchorRequest?.id === CONFIDENCE_SECTION_ID} />
+              </div>
+            }
+          />
+        );
       case "translation":
         return <TranslationSettings />;
       case "hotkeys":
@@ -246,8 +266,8 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
   const currentTabLabel = tabLabel(activeTab);
   const currentTabIntro = t(`nav.intros.${activeTab}`);
 
-  // Wider content area for two-column settings pages
-  const contentMaxW = activeTab === "ai_actions" || activeTab === "translation" ? "max-w-4xl" : "max-w-2xl";
+  // Every page has the same width and margin.
+  const contentMaxW = "max-w-3xl";
 
   // ─── Modal mode: render as overlay dialog ───
   if (isModal) {
@@ -335,9 +355,9 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
   return (
     <div className="flex h-full w-full bg-background">
       {/* Sidebar */}
-      <aside className="flex w-64 shrink-0 flex-col border-r border-border/30 bg-card/50">
+      <aside className="flex h-full min-h-0 w-64 shrink-0 flex-col border-r border-border/30 bg-card/50">
         {/* Back Button */}
-        <div className="flex items-center gap-3 border-b border-border/20 px-4 py-4">
+        <div className="flex shrink-0 items-center gap-3 border-b border-border/20 px-4 py-4">
           <Tooltip content={t("nav.backHelp")}>
             <button
               onClick={handleBack}
@@ -351,13 +371,13 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
         </div>
 
         {/* Grouped Navigation */}
-        <nav className="flex-1 overflow-y-auto px-3 pt-3 pb-1" role="tablist" aria-label={t("nav.navLabel")}>
+        <nav className="min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-3" role="tablist" aria-label={t("nav.navLabel")}>
           {TAB_GROUPS.map((group, gi) => (
-            <div key={group.id} className={gi > 0 ? "mt-4" : ""}>
+            <div key={group.id} className={gi > 0 ? "mt-6" : ""}>
               {/* Group label */}
-              <div className="mb-1 px-3 flex items-center gap-2">
-                <TruncatedText text={t(`nav.groups.${group.id}`)} className="min-w-0 text-meta font-semibold uppercase tracking-wider text-muted-foreground/70" />
-                <div className="flex-1 h-px bg-primary/10" />
+              <div className="mb-1.5 px-3 flex items-center gap-2">
+                <TruncatedText text={t(`nav.groups.${group.id}`)} className="min-w-0 text-xs font-semibold uppercase tracking-wider text-muted-foreground" />
+                <div className="flex-1 h-px bg-border/30" />
               </div>
 
               {/* Group items */}
@@ -396,15 +416,15 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
         </nav>
 
         {/* Bottom: Wizard re-run */}
-        <div className="border-t border-border/20 px-3 py-3">
+        <div className="shrink-0 border-t border-border/20 px-3 py-2">
           <Tooltip content={t("nav.wizardHelp")}>
             <button
               onClick={handleRunWizard}
-              className="ui-focus flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground cursor-pointer"
+              className="ui-focus flex w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground cursor-pointer"
               aria-label={t("nav.wizardAria")}
             >
               <Wand2 className="h-4 w-4 shrink-0" />
-              <span className="min-w-0 text-left leading-snug">{t("nav.wizard")}</span>
+              <TruncatedText text={t("nav.wizard")} className="min-w-0 text-left" />
             </button>
           </Tooltip>
         </div>

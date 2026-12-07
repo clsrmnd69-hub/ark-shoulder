@@ -30,7 +30,7 @@ import {
 import { ProviderLogo } from "../icons/ProviderLogos";
 import { useT } from "../../i18n";
 import { useSecretStore } from "../../lib/secretStore";
-import { HelpTip } from "../../ui";
+import { HelpTip, Tooltip } from "../../ui";
 import { ChatGptPlanCard } from "../../settings/ChatGptPlanCard";
 import type { LLMProviderType, ModelInfo } from "../../lib/types";
 import {
@@ -46,6 +46,7 @@ import {
   Brain,
   RefreshCw,
   Terminal,
+  ChevronDown,
 } from "lucide-react";
 
 interface LLMSetupStepProps {
@@ -128,6 +129,8 @@ export function LLMSetupStep({
   const [connectionMessage, setConnectionMessage] = useState("");
   const [models, setModels] = useState<ModelInfo[]>([]);
   const [modelsLoading, setModelsLoading] = useState(false);
+  /** "Other services and API key": closed at first; a choice made in there keeps it open. */
+  const [advancedOpen, setAdvancedOpen] = useState(false);
 
   // Auto-load models for local providers
   useEffect(() => {
@@ -142,6 +145,8 @@ export function LLMSetupStep({
     selectedProvider
   );
   const isCliProvider = isCliAgent(selectedProvider);
+  // A provider that needs a key (or a sign-in in a terminal) lives under "Other services": choosing one opens it.
+  const showAdvanced = advancedOpen;
   const agent = isCliAgent(selectedProvider) ? cliAgentInfo(selectedProvider) : null;
   const agentStatus = isCliAgent(selectedProvider) ? agentStatuses[selectedProvider] : undefined;
   // A Claude that is too old can't start, whatever its login says.
@@ -189,6 +194,7 @@ export function LLMSetupStep({
 
   async function handleProviderSelect(provider: LLMProviderType) {
     setSelectedProvider(provider);
+    if (CLOUD_PROVIDERS.some((p) => p.type === provider) || isCliAgent(provider)) setAdvancedOpen(true);
     setSelectedModel("");
     setModels([]);
     setConnectionStatus("idle");
@@ -273,60 +279,48 @@ export function LLMSetupStep({
   return (
     <div className="flex flex-col items-center">
       <div className="mb-8 text-center">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 shadow-md shadow-primary/10">
-          <Brain className="h-7 w-7 text-primary" />
-        </div>
+        <Brain className="mx-auto mb-4 h-8 w-8 text-primary" aria-hidden="true" />
         <h2 className="text-2xl font-bold text-foreground">{t("llm.title")}</h2>
-        <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{t("llm.intro")}</p>
+        <p className="mt-2 text-base text-muted-foreground leading-relaxed">{t("llm.intro")}</p>
       </div>
 
       <div className="w-full max-w-lg space-y-6">
-        {/* Local LLM Detection Banner */}
-        {hasLocalLLM && (
-          <div className="rounded-xl border border-success/20 bg-success/5 px-5 py-4">
-            <div className="flex items-center gap-2">
-              <Server className="h-4 w-4 text-success" />
-              <p className="text-sm font-medium text-success">
-                {t("llm.localDetected")}
-              </p>
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {[
-                ollamaRunning && t("llm.ollamaRunning", { count: ollamaModels.length }),
-                lmStudioRunning && t("llm.lmStudioRunning", { count: lmStudioModels.length }),
-                t("llm.dataStaysLocal"),
-              ]
-                .filter(Boolean)
-                .join(" ")}
-            </p>
-          </div>
-        )}
+        {/* The practical difference between the two main choices, in two lines. */}
+        <div className="space-y-1 rounded-xl border border-border bg-secondary/20 px-5 py-3.5 text-sm leading-relaxed">
+          <p className="text-foreground">
+            <span className="font-semibold">{t("llm.compareLocalName")}</span> {t("llm.compareLocal")}
+          </p>
+          <p className="text-foreground">
+            <span className="font-semibold">{t("llm.compareChatGptName")}</span> {t("llm.compareChatGpt")}
+          </p>
+        </div>
 
-        {/* Local Provider Cards */}
+        {/* The assistant on this PC: one plain name; the program behind it is in its help. */}
         {hasLocalLLM && (
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-sm font-semibold text-foreground">
               {t("llm.localProviders")}
             </p>
             <div className="grid gap-2">
               {ollamaRunning && (
                 <ProviderButton
-                  label="Ollama"
-                  description={t("llm.modelsAvailable", { count: ollamaModels.length })}
+                  label={t("llm.localName")}
+                  description={lmStudioRunning ? t("llm.localDescNamed", { app: "Ollama" }) : t("llm.localDesc")}
                   icon={<Server className="h-5 w-5" />}
                   selected={selectedProvider === "ollama"}
                   recommended
-                  help={t("llm.help.ollama")}
+                  help={t("llm.help.ollama", { n: ollamaModels.length })}
                   onClick={() => handleProviderSelect("ollama")}
                 />
               )}
               {lmStudioRunning && (
                 <ProviderButton
-                  label="LM Studio"
-                  description={t("llm.modelsAvailable", { count: lmStudioModels.length })}
+                  label={t("llm.localName")}
+                  description={ollamaRunning ? t("llm.localDescNamed", { app: "LM Studio" }) : t("llm.localDesc")}
                   icon={<Server className="h-5 w-5" />}
                   selected={selectedProvider === "lm_studio"}
-                  help={t("llm.help.lm_studio")}
+                  recommended={!ollamaRunning}
+                  help={t("llm.help.lm_studio", { n: lmStudioModels.length })}
                   onClick={() => handleProviderSelect("lm_studio")}
                 />
               )}
@@ -340,6 +334,26 @@ export function LLMSetupStep({
           onUseApiKey={() => void handleProviderSelect("openai")}
         />
 
+        {/* Other services (an API key, a paid account): closed at first, opened by a choice that needs them. */}
+        <div className="rounded-xl border border-border">
+          <Tooltip content={t("llm.advancedHelp")}>
+            <button
+              type="button"
+              onClick={() => setAdvancedOpen((o) => !o)}
+              aria-expanded={showAdvanced}
+              aria-controls="wizard-llm-advanced"
+              aria-describedby="wizard-llm-advanced-hint"
+              className="ui-focus flex w-full items-center justify-between gap-3 rounded-xl px-5 py-3.5 text-left outline-none hover:bg-accent/40"
+            >
+              <span>
+                <span className="block text-sm font-semibold text-foreground">{t("llm.advanced")}</span>
+                <span id="wizard-llm-advanced-hint" aria-hidden="true" className="block text-sm text-muted-foreground">{t("llm.advancedHint")}</span>
+              </span>
+              <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${showAdvanced ? "rotate-180" : ""}`} aria-hidden="true" />
+            </button>
+          </Tooltip>
+          {showAdvanced && (
+        <div id="wizard-llm-advanced" className="space-y-6 border-t border-border px-5 py-5">
         {/* Subscription (local CLI): the agents found on this PC (never in ARK Shoulder) */}
         {installedAgents.length > 0 && (
           <div className="space-y-2">
@@ -521,7 +535,7 @@ export function LLMSetupStep({
 
         {/* Cloud Provider Cards */}
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-sm font-semibold text-foreground">
             {t("llm.cloudProviders")}
           </p>
           <div className="grid gap-2">
@@ -631,6 +645,9 @@ export function LLMSetupStep({
             )}
           </div>
         )}
+        </div>
+          )}
+        </div>
 
         {/* Model Selection */}
         {!isCliProvider && models.length > 0 && (
@@ -651,22 +668,12 @@ export function LLMSetupStep({
               {models.map((m) => (
                 <option key={m.id} value={m.id}>
                   {m.name}
-                  {m.context_window
-                    ? ` ${t("llm.contextSize", { size: Math.round(m.context_window / 1000) })}`
-                    : ""}
                 </option>
               ))}
             </select>
+            <p className="text-sm text-muted-foreground">{t("llm.selectModelHint")}</p>
           </div>
         )}
-
-        {/* Recommendation */}
-        <div className="rounded-xl border border-border/20 bg-secondary/20 px-5 py-4">
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            <span className="font-medium text-foreground">{t("llm.tip")} </span>
-            {hasLocalLLM ? t("llm.tipLocal") : t("llm.tipCloud")}
-          </p>
-        </div>
       </div>
     </div>
   );
@@ -712,16 +719,21 @@ function ProviderButton({
         {icon}
       </div>
       <div className="flex-1">
-        <p className="text-sm font-medium text-foreground">{label}</p>
-        <p className="text-xs text-muted-foreground">{description}</p>
+        <p className="text-sm font-semibold text-foreground">{label}</p>
+        <p className="text-sm text-muted-foreground">{description}</p>
       </div>
-      {recommended && (
-        <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-meta font-medium text-primary">
-          {t("llm.recommended")}
+      {/* "Chosen" is said in words (a check alone read as "recommended"); "Recommended" is a quiet grey note. */}
+      {selected ? (
+        <span className="flex shrink-0 items-center gap-1 text-sm font-semibold text-foreground">
+          <CheckCircle className="h-4 w-4 text-primary" aria-hidden="true" />
+          {recommended ? t("llm.chosenRecommended") : t("llm.chosen")}
         </span>
-      )}
-      {selected && (
-        <CheckCircle className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+      ) : (
+        recommended && (
+          <span className="shrink-0 rounded-md border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground">
+            {t("llm.recommended")}
+          </span>
+        )
       )}
     </button>
     <HelpTip label={label} body={help} />

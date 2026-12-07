@@ -227,7 +227,7 @@ export function HelpTip({ label, className, title, defaultValue, learnMore, term
         }}
         className={cn(
           "ui-focus ui-r-md inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md align-middle text-muted-foreground outline-none transition-[opacity,color] duration-150",
-          "opacity-40 hover:text-foreground hover:opacity-100 focus-visible:opacity-100 group-focus-within/row:opacity-100 group-hover/row:opacity-100",
+          "opacity-75 hover:text-foreground hover:opacity-100 focus-visible:opacity-100 group-focus-within/row:opacity-100 group-hover/row:opacity-100",
           open && "text-foreground opacity-100",
           className,
         )}

@@ -2,9 +2,9 @@
   "stt": {
     "speakers": {
       "label": "Distinguer les intervenants distants",
-      "description": "Un seul réglage pour tous les moteurs, sur la page Intervenants et personnes.",
-      "help": "Étiquette chaque personne de l'autre partie comme Intervenant 1, 2 et ainsi de suite. Il se règle une fois pour tous les moteurs, sur la page Intervenants et personnes.",
-      "open": "Ouvrir Intervenants et personnes"
+      "description": "Un seul réglage pour tous les moteurs, sur la page Audio.",
+      "help": "Étiquette chaque personne de l'autre partie comme Intervenant 1, 2 et ainsi de suite. Il se règle une fois pour tous les moteurs, sur la page Audio.",
+      "open": "Ouvrir Audio"
     },
     "groqPrompt": {
       "label": "Prompt supplémentaire (facultatif)",
@@ -74,7 +74,8 @@
     },
     "pickFolderTitle": "Choisissez le dossier contenant le modèle ONNX",
     "pickFileTitle": "Choisissez un fichier de modèle whisper.cpp",
-    "whisperFileFilter": "Modèle whisper.cpp (ggml .bin)"
+    "whisperFileFilter": "Modèle whisper.cpp (ggml .bin)",
+    "downloadSize": "Télécharger ({{size}})"
   },
   "toolbar": {
     "group": "Trier et filtrer les modèles",
@@ -185,7 +186,7 @@
       "notInstalled": "{{product}} n'est pas installé sur ce PC",
       "outdated": "{{line}}. {{note}}",
       "signIn": "Non connecté : connectez-vous depuis les paramètres",
-      "pickModel": "Choisissez un modèle pour chaque niveau dans Paramètres > Fournisseurs LLM",
+      "pickModel": "Choisissez un modèle pour chaque niveau dans Paramètres > Intelligence artificielle",
       "npmOnly": "Une installation npm de Claude Code a été trouvée. ARK Shoulder nécessite l'installateur natif."
     },
     "login": {

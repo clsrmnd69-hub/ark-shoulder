@@ -1,19 +1,17 @@
 {
   "section": "Kontext",
-  "nothingYet": "noch nichts",
   "strip": {
     "label": "{{heading}}: {{numbers}}. Details anzeigen.",
-    "tokens": "{{used}} / {{budget}}",
-    "help": "Wie viel vom Token-Budget die nächste Antwort brauchen würde. Klicken Sie, um die Details im Bereich „Kontext“ der Bibliothek zu sehen.",
-    "helpEstimate": "Eine Schätzung, wie viel vom Token-Budget die nächste Antwort brauchen würde. Die tatsächliche Zahl kann höher sein. Klicken Sie, um die Details im Bereich „Kontext“ der Bibliothek zu sehen."
+    "scope": "Suchen in: {{scope}}",
+    "details": "Was die KI erhält",
+    "almostFull": "Chat fast voll: besser einen neuen beginnen",
+    "plainHelp": "Zeigt rechts im Bereich, was die KI mit der nächsten Frage erhält. Verwendete KI: {{model}}."
   },
   "heading": {
     "estimate": "Was die nächste Antwort sehen wird",
     "answer": "Was die letzte Antwort gesehen hat",
     "live": "Was diese Antwort gerade sieht"
   },
-  "numbers": "{{used}} von {{budget}}",
-  "numbersEstimate": "Etwa {{used}} von {{budget}} (Schätzung)",
   "estimating": "Wird geschätzt",
   "noEstimate": "Keine Schätzung",
   "strategy": {
@@ -109,5 +107,12 @@
     "useAll": "Nimmt alle ausgeschlossenen Meetings wieder in diesen Chat auf.",
     "estimate": "Eine Schätzung aus dem Inhalt des Arbeitsbereichs, bis Sie die erste Frage stellen. Die Größe der Meeting-Zusammenfassungen, Auszüge und Transkripte und die Frage selbst fehlen darin, die tatsächliche Zahl kann also höher sein.",
     "estimatePreview": "Eine Vorschau darauf, womit die nächste Antwort beginnt, aus dem, was dieser Chat enthält und was Sie bisher getippt haben. Die tatsächliche Zahl kann abweichen: Sie richtet sich nach Ihrer endgültigen Frage, und was das Modell beim Antworten nachschlägt, kommt hinzu."
+  },
+  "plain": {
+    "title": "Mit jeder Frage erhält die KI:",
+    "full": "alles aus diesem Arbeitsbereich: Anweisungen, Besprechungen und Dokumente.",
+    "ladder": "Ihre Anweisungen, die Zusammenfassungen der letzten Besprechungen und die Teile von Besprechungen und Dokumenten, die zur Frage passen.",
+    "ladder_agent": "Ihre Anweisungen und die Liste der Besprechungen; dann öffnet sie selbst, was sie braucht.",
+    "details": "Technische Details"
   }
 }

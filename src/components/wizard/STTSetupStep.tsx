@@ -10,7 +10,7 @@ import type { STTProviderType, MeetingAudioConfig } from "../../lib/types";
 import { useT } from "../../i18n";
 import { HelpTip } from "../../ui";
 import { cn } from "../../lib/utils";
-import { Globe, Cloud, Zap, CheckCircle, AlertCircle } from "lucide-react";
+import { Globe, Cloud, Zap, CheckCircle, AlertCircle, FileAudio } from "lucide-react";
 import { LocalSpeechCard } from "./LocalSpeechCard";
 import { radioArrowKeys } from "./radioKeys";
 
@@ -94,11 +94,9 @@ export function STTSetupStep() {
   return (
     <div className="flex flex-col items-center">
       <div className="mb-8 text-center">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 shadow-md shadow-primary/10">
-          <Globe className="h-7 w-7 text-primary" aria-hidden="true" />
-        </div>
+        <FileAudio className="mx-auto mb-4 h-8 w-8 text-primary" aria-hidden="true" />
         <h2 className="text-2xl font-bold text-foreground">{t("stt.title")}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("stt.intro")}</p>
+        <p className="mt-2 text-base leading-relaxed text-muted-foreground">{t("stt.intro")}</p>
       </div>
 
       <div className="w-full max-w-lg space-y-6">

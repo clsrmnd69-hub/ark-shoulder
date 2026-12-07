@@ -2,9 +2,9 @@
   "stt": {
     "speakers": {
       "label": "Sprecher der Gegenseite unterscheiden",
-      "description": "Eine Einstellung für alle Engines, auf der Seite „Sprecher und Personen“.",
-      "help": "Beschriftet jede Person auf der anderen Seite als Sprecher 1, 2 und so weiter. Die Einstellung gilt für alle Engines und wird auf der Seite „Sprecher und Personen“ festgelegt.",
-      "open": "Sprecher und Personen öffnen"
+      "description": "Eine Einstellung für alle Engines, auf der Seite „Audio“.",
+      "help": "Beschriftet jede Person auf der anderen Seite als Sprecher 1, 2 und so weiter. Die Einstellung gilt für alle Engines und wird auf der Seite „Audio“ festgelegt.",
+      "open": "Audio öffnen"
     },
     "groqPrompt": {
       "label": "Zusätzlicher Prompt (optional)",
@@ -74,7 +74,8 @@
     },
     "pickFolderTitle": "Ordner mit dem ONNX-Modell auswählen",
     "pickFileTitle": "whisper.cpp-Modelldatei auswählen",
-    "whisperFileFilter": "whisper.cpp-Modell (ggml .bin)"
+    "whisperFileFilter": "whisper.cpp-Modell (ggml .bin)",
+    "downloadSize": "Herunterladen ({{size}})"
   },
   "toolbar": {
     "group": "Modelle sortieren und filtern",
@@ -185,7 +186,7 @@
       "notInstalled": "{{product}} ist auf diesem PC nicht installiert",
       "outdated": "{{line}}. {{note}}",
       "signIn": "Nicht angemeldet: Melden Sie sich in den Einstellungen an",
-      "pickModel": "Wählen Sie unter Einstellungen > LLM-Anbieter für jede Stufe ein Modell aus",
+      "pickModel": "Wählen Sie unter Einstellungen > Künstliche Intelligenz für jede Stufe ein Modell aus",
       "npmOnly": "Es wurde eine npm-Installation von Claude Code gefunden. ARK Shoulder benötigt das native Installationsprogramm."
     },
     "login": {

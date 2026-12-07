@@ -60,6 +60,12 @@ import { expectHelpOnEveryControl } from "../test/helpCoverage";
 import { expectNoAxeViolations } from "../test/axe";
 import { findTitleAttributes } from "../test/titleAttr";
 
+import { setShowAdvanced } from "./AdvancedSection";
+
+// The controls these tests reach are in the Advanced sections: open them all.
+beforeEach(() => setShowAdvanced(true));
+afterEach(() => setShowAdvanced(false));
+
 const you: PartyAudioConfig = { role: "You", device_id: "default", is_input_device: true, stt_provider: "deepgram" };
 const them: PartyAudioConfig = { role: "Them", device_id: "default", is_input_device: false, stt_provider: "deepgram" };
 const audio = (over: Partial<MeetingAudioConfig> = {}): MeetingAudioConfig => ({
@@ -232,7 +238,7 @@ describe("Audio & Devices: help on every control and axe (no allowlist)", () => 
   it("Speakers & People page, Speakers on, voice model on this PC", async () => {
     useConfigStore.setState({ speakers: { enabled: true, localOnly: true, recognizePeople: false } });
     const { container } = render(<SpeakersPeopleSettings />);
-    await screen.findByRole("switch", { name: "Tell speakers apart" });
+    await screen.findByRole("switch", { name: "Recognize who is speaking" });
     await check(container);
   });
 });

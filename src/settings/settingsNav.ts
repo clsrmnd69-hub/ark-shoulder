@@ -7,6 +7,10 @@ const EVENT = "nexq:settings-tab";
 /** Ids on the Speakers & People page that links from other pages scroll to: openSettingsTab("speakers", SPEAKERS_CARD_ID). */
 export const SPEAKERS_CARD_ID = "settings-speakers-card";
 export const PEOPLE_SECTION_ID = "settings-people-section";
+/** Parts of pages that used to be pages of their own (an old tab id opens the page and scrolls to them). */
+export const NOISE_SECTION_ID = "settings-noise-section";
+export const CONFIDENCE_SECTION_ID = "settings-confidence-section";
+export const DOCUMENTS_SECTION_ID = "settings-documents-section";
 
 interface TabRequest {
   tab: string;

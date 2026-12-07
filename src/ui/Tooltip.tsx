@@ -25,7 +25,7 @@ export const BUBBLE_MAX_WIDTH = "20rem";
  * right edge is shifted left by `placeBox` and never squeezed into a narrow tall column.
  */
 export const BUBBLE_SURFACE =
-  "ui-fade-in ui-meta w-max max-w-[min(20rem,calc(100vw_-_1rem))] [overflow-wrap:anywhere] rounded-lg border border-border bg-popover px-2.5 py-1.5 text-popover-foreground shadow-[0_8px_24px_-10px_rgba(0,0,0,0.5)]";
+  "ui-fade-in ui-tip w-max max-w-[min(22rem,calc(100vw_-_1rem))] [overflow-wrap:anywhere] rounded-lg px-3 py-2 text-popover-foreground shadow-[0_8px_24px_-10px_rgba(0,0,0,0.6)]";
 
 /** The z-index of every bubble: above dialogs and popovers (60). */
 export const BUBBLE_Z = 90;

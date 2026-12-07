@@ -1,31 +1,33 @@
 {
   "banner": {
-    "active": "Aktiv: {{provider}} · {{language}}",
-    "usedFor": "Dieser Anbieter wird für die Transkriptübersetzung verwendet",
+    "active": "In Verwendung: {{provider}}, Zielsprache {{language}}",
+    "usedFor": "Die Übersetzung schalten Sie während des Meetings im Meeting-Panel mit der Schaltfläche Übersetzen ein.",
     "connected": "Verbunden"
   },
   "provider": {
-    "title": "Übersetzungsanbieter",
+    "title": "Wer übersetzt",
     "local": {
-      "title": "Lokal und offline",
-      "tag": "Kostenlos · Kein API-Schlüssel · Privat",
-      "help": "Diese übersetzen auf diesem PC, Ihr Transkripttext verlässt ihn also nie. Wählen Sie einen und verwenden Sie dann Aktivieren."
+      "title": "Auf dem PC (privat)",
+      "tag": "Kostenlos und ohne Internet: Der Text verlässt Ihren PC nie.",
+      "help": "Übersetzt auf diesem PC, das Transkript verlässt ihn also nie. Sie laden jedes Sprachpaar einmal herunter (zum Beispiel Englisch nach Italienisch) und wählen es dann unten aus."
     },
     "cloud": {
       "title": "Cloud-Anbieter",
       "tag": "Erfordert API-Schlüssel",
       "help": "Diese senden Ihren Transkripttext zum Übersetzen an das genannte Unternehmen. Sie brauchen Ihren eigenen API-Schlüssel, und die kostenlose Stufe hat ein Monatslimit."
     },
-    "activeDot": "Aktiver Anbieter, {{status}}",
+    "activeDot": "In Verwendung, {{status}}",
     "opusMt": {
-      "help": "Übersetzt auf diesem PC mit kleinen herunterladbaren Modellen, eines pro Sprachpaar. Kostenlos und privat, aber Sie laden für jedes benötigte Paar ein Modell herunter.",
+      "help": "Übersetzt auf diesem PC mit kleinen Dateien zum Herunterladen, eine pro Sprachpaar. Kostenlos und privat.",
       "offlinePrivate": "Komplett offline · Privat",
-      "withCounts": "{{models}} Modelle · {{languages}} Sprachen · Komplett offline · Privat"
+      "withCounts": "{{models}} Modelle · {{languages}} Sprachen · Komplett offline · Privat",
+      "label": "Übersetzer auf dem PC",
+      "modelsTitle": "Herunterzuladende Sprachpaare"
     },
     "llm": {
-      "label": "LLM-Übersetzung",
-      "description": "Verwendet Ihren aktiven LLM-Anbieter",
-      "help": "Lässt Ihren aktiven KI-Anbieter übersetzen und braucht daher keinen zusätzlichen Schlüssel. Es verbraucht die Tokens dieses Anbieters, und der Text geht dorthin, wo diese KI läuft."
+      "label": "Übersetzung mit KI",
+      "description": "Nutzt den gewählten KI-Dienst",
+      "help": "Bittet den gewählten KI-Dienst um die Übersetzung: kein weiterer Schlüssel nötig. Der Dienst wird wie bei jeder Antwort genutzt, und der Text geht dorthin, wo diese KI läuft."
     },
     "microsoft": {
       "description": "179 Sprachen · 2 Mio. kostenlos/Monat",
@@ -38,14 +40,21 @@
     "deepl": {
       "description": "31 Sprachen · 500 Tsd. kostenlos/Monat",
       "help": "Sendet Transkripttext an DeepL. Braucht einen API-Schlüssel. Die kostenlose Stufe deckt 500.000 Zeichen pro Monat ab."
-    }
+    },
+    "description": "Wählen Sie eines aus. Das verwendete hat ein Häkchen.",
+    "ai": {
+      "title": "Mit der gewählten KI (kann online gehen)",
+      "tag": "Nutzt den unter Künstliche Intelligenz gewählten Dienst: Ist er online, geht der Text dorthin.",
+      "help": "Bittet den gewählten KI-Dienst um die Übersetzung, es wird also nichts weiter benötigt. Läuft dieser Dienst online, geht das Transkript dorthin."
+    },
+    "inUse": "In Verwendung"
   },
   "badge": {
     "available": "Verfügbar",
     "ready": "Bereit",
     "models_one": "{{count}} Modell",
     "models_other": "{{count}} Modelle",
-    "noModels": "Keine Modelle",
+    "noModels": "Herunterladen nötig",
     "notReady": "Nicht bereit",
     "hasKey": "Schlüssel vorhanden",
     "noKey": "Kein Schlüssel"
@@ -78,9 +87,9 @@
     "label": "Verbindung testen",
     "help": "Prüft, ob Ihr aktiver KI-Anbieter übersetzen kann. Es wird nichts gespeichert.",
     "testHelp": "Sendet eine kleine Testübersetzung über Ihren aktiven KI-Anbieter.",
-    "makeActive": "Aktivieren",
     "makeActiveHelp": "Verwendet diesen Anbieter für alle neuen Übersetzungen. Frühere Übersetzungen bleiben unverändert.",
-    "setActive": "{{provider}} als aktiven Übersetzungsanbieter festlegen"
+    "setActive": "{{provider}} zum Übersetzen verwenden",
+    "onlyAi": "Der Übersetzungstest gilt für „Übersetzung mit KI“: Wählen Sie diese oben aus, um ihn hier zu sehen."
   },
   "status": {
     "testing": "Wird getestet…",
@@ -91,36 +100,36 @@
     "testFailed": "Test fehlgeschlagen"
   },
   "language": {
-    "title": "Sprache",
+    "title": "Sprachen",
     "activateHint": "Aktivieren Sie {{provider}}, um die unterstützten Sprachen zu sehen",
     "target": {
-      "label": "Zielsprache",
-      "description": "Transkripte in diese Sprache übersetzen",
-      "help": "Die Sprache, in die Ihr Transkript übersetzt wird. Mit OPUS-MT folgt sie dem Modell, das Sie aktivieren."
+      "label": "Übersetzen in",
+      "description": "Die Sprache, in der Sie die Übersetzung lesen",
+      "help": "Die Sprache, in die das Transkript übersetzt wird. Beim Übersetzer auf dem PC folgt sie dem Sprachpaar, das Sie verwenden."
     },
     "source": {
-      "label": "Ausgangssprache",
-      "description": "Die Ausgangssprache automatisch erkennen oder ausdrücklich festlegen",
-      "help": "Die gesprochene Sprache. Die automatische Erkennung funktioniert bei den meisten Meetings. Legen Sie sie selbst fest, wenn kurze oder gemischtsprachige Zeilen falsch erraten werden.",
+      "label": "Gesprochene Sprache",
+      "description": "Die Sprache der Sprechenden. Sie wird meist von selbst erkannt.",
+      "help": "Die gesprochene Sprache. Die automatische Erkennung reicht für die meisten Meetings; wählen Sie sie selbst, wenn kurze Sätze oder gemischte Sprachen schlecht erkannt werden.",
       "auto": "Automatisch erkennen (empfohlen)"
     }
   },
   "behavior": {
-    "title": "Verhalten",
+    "title": "Weitere Optionen",
     "selection": {
-      "label": "Symbolleiste zum Übersetzen der Auswahl",
-      "description": "Eine Übersetzen-Schaltfläche anzeigen, wenn Text im Transkript ausgewählt wird",
+      "label": "Schaltfläche „Übersetzen“ beim Markieren von Text",
+      "description": "Markieren Sie einen Satz im Transkript und übersetzen Sie nur diesen.",
       "help": "Eine kleine Schaltfläche erscheint, wenn Sie Transkripttext auswählen, damit Sie nur diesen Teil übersetzen können. Aus: Übersetzen nur über die Meeting-Menüs."
     },
     "postMeeting": {
-      "label": "Übersetzungen in früheren Meetings anzeigen",
-      "description": "Übersetzungsleiste und zwischengespeicherte Übersetzungen beim Ansehen früherer Meetings anzeigen",
+      "label": "Übersetzungen in vergangenen Meetings",
+      "description": "Zeigt die Übersetzungen, wenn Sie ein beendetes Meeting öffnen.",
       "help": "Zeigt die Übersetzungsleiste und alle gespeicherten Übersetzungen, wenn Sie ein früheres Meeting öffnen. Aus: Frühere Meetings zeigen nur den Originaltext."
     },
     "cache": {
-      "label": "Übersetzungen zwischenspeichern",
+      "label": "Übersetzungen aufbewahren",
       "description": "Übersetzten Text lokal speichern, um denselben Inhalt nicht erneut zu übersetzen",
-      "help": "Behält übersetzten Text auf diesem PC, damit dieselbe Zeile nicht noch einmal übersetzt wird. Das spart Zeit und Kontingent, aber alte Übersetzungen werden weiterverwendet, wenn Sie den Anbieter wechseln."
+      "help": "Bewahrt übersetzten Text auf diesem PC auf, damit dieselbe Zeile nicht erneut übersetzt wird. Spart Zeit, aber wenn Sie wechseln, wer übersetzt, werden alte Übersetzungen wiederverwendet."
     }
   },
   "lang": {
@@ -162,5 +171,8 @@
     "uk": "Ukrainisch",
     "ur": "Urdu",
     "vi": "Vietnamesisch"
+  },
+  "advanced": {
+    "description": "Übersetzungen auf dem PC aufbewahren und die KI-Übersetzung testen. Für Fachleute."
   }
 }

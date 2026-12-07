@@ -1,5 +1,5 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi, beforeAll, afterAll } from "vitest";
 import type { MeetingAudioConfig } from "../lib/types";
 import type * as IPC from "../lib/ipc";
 
@@ -34,6 +34,11 @@ vi.mock("../lib/ipc", async (importOriginal) => ({
 import { STTSettings } from "./STTSettings";
 import { useConfigStore } from "../stores/configStore";
 import { useMeetingStore } from "../stores/meetingStore";
+import { setShowAdvanced } from "./AdvancedSection";
+
+// The expert parts of the page are in closed "Advanced" sections: these tests look at every control, so they open them.
+beforeAll(() => setShowAdvanced(true));
+afterAll(() => setShowAdvanced(false));
 
 const config: MeetingAudioConfig = {
   you: { role: "You", device_id: "default", is_input_device: true, stt_provider: "web_speech" },
@@ -82,7 +87,7 @@ it("checks the Them side too, and says nothing when both can detect the language
     meetingAudioConfig: { ...config, you: { ...config.you, stt_provider: "deepgram" }, them: { ...config.them, stt_provider: "azure_speech" } },
   });
   render(<STTSettings />);
-  expect(screen.getByText(/doesn't work with Azure Speech, used for Them \(set in Audio & Devices\)\. Choose /)).toBeInTheDocument();
+  expect(screen.getByText(/doesn't work with Azure Speech, used for The others \(set in Audio\)\. Choose /)).toBeInTheDocument();
   expect(screen.queryByText(/used for You/)).toBeNull();
 
   cleanup();
@@ -151,7 +156,7 @@ it("says which sides are transcribed in a language of their own, under the share
     meetingAudioConfig: { ...config, them: { ...config.them, language: "es-ES" } },
   });
   render(<STTSettings />);
-  expect(screen.getByText("Them: Spanish, set in Audio & Devices.")).toBeInTheDocument();
+  expect(screen.getByText("Them: Spanish, set in Audio.")).toBeInTheDocument();
   expect(screen.queryByText(/^You: /)).toBeNull();
 
   cleanup();
@@ -163,14 +168,14 @@ it("says which sides are transcribed in a language of their own, under the share
     },
   });
   render(<STTSettings />);
-  expect(screen.getByText("You: British English, set in Audio & Devices.")).toBeInTheDocument();
-  expect(screen.getByText("Them: Spanish, set in Audio & Devices.")).toBeInTheDocument();
+  expect(screen.getByText("You: British English, set in Audio.")).toBeInTheDocument();
+  expect(screen.getByText("Them: Spanish, set in Audio.")).toBeInTheDocument();
 
   // In-person meetings transcribe the room only.
   cleanup();
   useMeetingStore.setState({ audioMode: "in_person" });
   render(<STTSettings />);
-  expect(screen.getByText("Room: Spanish, set in Audio & Devices.")).toBeInTheDocument();
+  expect(screen.getByText("Room: Spanish, set in Audio.")).toBeInTheDocument();
   expect(screen.queryByText(/^You: /)).toBeNull();
 });
 
@@ -207,6 +212,6 @@ it("does not claim GigaAM is ready when its model is missing", async () => {
   });
   render(<STTSettings />);
   const card = screen.getByRole("button", { name: /GigaAM Streaming/ });
-  expect(within(card).getByText("No Model")).toBeInTheDocument();
+  expect(within(card).getByText("To download")).toBeInTheDocument();
   expect(screen.getByText("GigaAM Streaming models")).toBeInTheDocument();
 });

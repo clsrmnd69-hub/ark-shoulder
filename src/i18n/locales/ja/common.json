@@ -84,5 +84,21 @@
       "mac": "macOSのキーチェーン",
       "linux": "システムのキーリング（Secret Service）"
     }
+  },
+  "statusBar": {
+    "aiOnline": "オンラインAI: {{name}}",
+    "aiLocal": "このPCのAI",
+    "listenYou": "あなたの声",
+    "listenThem": "相手の声",
+    "listenRoom": "部屋の音声",
+    "onPc": "PC上で処理",
+    "online": "オンライン ({{name}})",
+    "notSet": "未選択",
+    "stateReady": "準備完了。会議中は点が赤く光ります。",
+    "stateActive": "聞き取り中です。",
+    "stateQuiet": "オン。声を待っています。",
+    "stateMuted": "ミュート中です。",
+    "stateAiReady": "回答の準備ができています。回答中は点が赤く光ります。",
+    "stateAnswering": "回答中です。"
   }
 }

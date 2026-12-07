@@ -122,15 +122,16 @@ describe("the header condenses with the chat's scroll", () => {
     expect(Number(pane(container).dataset.progress)).toBeCloseTo(30 / 148, 2);
   });
 
-  it("names the meeting buttons the same in the mini wave, and exposes one wave and one Start at a time", async () => {
+  it("names the meeting buttons in the bar's mini wave, keeps the full header free of the wave, and exposes one Start at a time", async () => {
     calm(true);
     mount(true);
+    scrollTo(400);
     expect(await screen.findByRole("button", { name: /^Weekly sync, .*30 min$/ })).toBeInTheDocument();
     expect(screen.getAllByRole("group", { name: /oldest to newest/i })).toHaveLength(1);
     expect(screen.getAllByRole("button", { name: "Start meeting" })).toHaveLength(1);
     scrollTo(0);
-    expect(screen.getByRole("button", { name: /^Weekly sync, .*30 min$/ })).toBeInTheDocument();
-    expect(screen.getAllByRole("group", { name: /oldest to newest/i })).toHaveLength(1);
+    // the full header has only the name and the two actions: the decorative wave is gone from it
+    expect(screen.queryAllByRole("group", { name: /oldest to newest/i })).toHaveLength(0);
     expect(screen.getAllByRole("button", { name: "Start meeting" })).toHaveLength(1);
   });
 

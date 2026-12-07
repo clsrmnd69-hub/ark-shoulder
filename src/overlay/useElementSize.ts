@@ -29,5 +29,5 @@ export function useElementSize<T extends HTMLElement>() {
 export const SHORT_TRANSCRIPT_PX = 320;
 /** Below this height the assistant hides its text-size rows. */
 export const SHORT_ASSISTANT_PX = 260;
-/** A question card narrower than this puts its Assist button on its own line. */
-export const NARROW_CARD_PX = 300;
+/** A question card narrower than this puts its "Suggest an answer" button on its own line (its label is long). */
+export const NARROW_CARD_PX = 440;

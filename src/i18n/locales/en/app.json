@@ -163,7 +163,7 @@
     "provider": "Provider",
     "capability": {
       "tools": "Reads your meetings and folders itself",
-      "ask": "Can ask for more of your material",
+      "ask": "The AI can search your documents by itself",
       "passages": "Uses passages found by search"
     },
     "toolsOff": "Tools that change things are off with this version",

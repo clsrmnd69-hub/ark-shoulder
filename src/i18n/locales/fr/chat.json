@@ -12,8 +12,8 @@
     "summarize": "Résumez « {{title}} » en cinq lignes.",
     "lastAsked": "Qu'est-ce que {{name}} m'a demandé en dernier ?",
     "cameUp": "Qu'est-ce qui a été abordé dans « {{title}} » sans que j'y aie donné suite ?",
-    "workspaceFallback": "Espace de travail",
-    "tryAsking": "Essayez de demander"
+    "tryAsking": "Essayez de demander",
+    "heading": "Posez une question sur vos réunions et vos documents"
   },
   "announcer": {
     "answering": "Réponse en cours",
@@ -41,15 +41,12 @@
     },
     "text": {
       "lean": {
-        "withLimit": "Rapide et économique. Examine jusqu'à {{n}} jetons de votre contenu.",
         "noLimit": "Rapide et économique. Examine une petite partie de votre contenu."
       },
       "balanced": {
-        "withLimit": "Pour la plupart des questions. Jusqu'à {{n}} jetons, et il s'arrête quand plus rien n'est pertinent.",
         "noLimit": "Pour la plupart des questions. Il s'arrête quand plus rien n'est pertinent."
       },
       "deep": {
-        "withLimit": "Cherche largement, jusqu'à {{n}} jetons. Plus lent et plus coûteux.",
         "noLimit": "Cherche largement. Plus lent et plus coûteux."
       }
     }
@@ -128,9 +125,6 @@
     "effortColon": "Effort :",
     "model": "Modèle",
     "defaultModel": "Par défaut",
-    "estimate": "Environ {{used}} jetons sur {{budget}}",
-    "estimating": "Estimation en cours",
-    "noEstimate": "Pas d'estimation",
     "stop": "Arrêter",
     "stopping": "Arrêt en cours",
     "ask": "Demander",
@@ -144,7 +138,8 @@
     "passagesOnly": "{{provider}} ne peut pas ouvrir de dossiers, utiliser d'outils ni demander plus. Il répond à partir des passages trouvés dans vos réunions et documents, recherchés avec les mots de votre question et des mots proches.",
     "askMore": "{{provider}} part d'une sélection de vos réunions et fichiers et peut demander plus pendant qu'il répond : il peut chercher, lire des transcriptions entières et ouvrir des fichiers. Il ne peut pas ouvrir de dossiers ni utiliser d'outils (serveurs MCP).",
     "smallWindow": "La fenêtre de ce modèle est petite ({{window}} jetons), donc les réponses voient moins de votre contenu.",
-    "depthHint": "{{depth}} : {{text}}"
+    "depthHint": "{{depth}} : {{text}}",
+    "almostFull": "Discussion presque pleine"
   },
   "approval": {
     "needsAnswer": "Votre réponse est attendue",
@@ -268,7 +263,9 @@
       "deleted": "Un élément utilisé par cette réponse a été supprimé, elle a donc été arrêtée.",
       "moved": "Un élément utilisé par cette réponse a été déplacé hors de cet espace de travail, elle a donc été arrêtée.",
       "gone": "Un élément utilisé par cette réponse n'est plus disponible ici, elle a donc été arrêtée."
-    }
+    },
+    "details": "Détails",
+    "detailsHelp": "Détails techniques de cette réponse : {{meta}}"
   },
   "steps": {
     "title_one": "{{count}} étape",

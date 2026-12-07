@@ -96,13 +96,15 @@ const AI_RESPONSE = `**Lecture Recap \u2014 Consensus Algorithms**
 // Helpers
 // ---------------------------------------------------------------------------
 
-function makeSegment(data: (typeof SEGMENTS)[number]): TranscriptSegment {
+// A demo line at its offset from the meeting start. Transcript times are epoch ms, as in a real
+// meeting: the line's clock shows (timestamp - meeting start), so a bare offset showed 0:00 everywhere.
+function makeSegment(data: (typeof SEGMENTS)[number], meetingStartMs: number): TranscriptSegment {
   return {
     id: data.id,
     text: data.text,
     speaker: data.speaker,
     speaker_id: data.speakerId,
-    timestamp_ms: data.ms,
+    timestamp_ms: meetingStartMs + data.ms,
     is_final: true,
     confidence: 0.95,
   };
@@ -187,7 +189,7 @@ function populate(): void {
   // 3. Transcript \u2014 7 segments
   const { appendSegment } = useTranscriptStore.getState();
   for (const seg of SEGMENTS) {
-    appendSegment(makeSegment(seg));
+    appendSegment(makeSegment(seg, now - 210000));
   }
 
   // 4. Topic sections
@@ -203,7 +205,7 @@ function populate(): void {
   });
 
   // 5. Bookmark
-  useBookmarkStore.getState().addBookmark(90000, 'Leader election explanation', 'demo-seg-203');
+  useBookmarkStore.getState().addBookmark(now - 210000 + 90000, 'Leader election explanation', 'demo-seg-203');
 
   // 6. Action item
   useActionItemStore.getState().addItem({
@@ -248,7 +250,7 @@ function play(): () => void {
     activeMeeting: {
       id: 'demo-lecture-001',
       title: 'CS 301 \u2014 Distributed Systems',
-      start_time: new Date(now).toISOString(),
+      start_time: new Date(now - 30000).toISOString(),
       end_time: null,
       duration_seconds: null,
       transcript: [],
@@ -279,33 +281,33 @@ function play(): () => void {
 
   // 0.5s \u2014 First segment
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[0]));
+    appendSegment(makeSegment(SEGMENTS[0], now - 30000));
     useSpeakerStore.getState().updateStats('them', 10, 5000);
     useMeetingStore.setState({ elapsedMs: 60000 });
   }, 500);
 
   // 2s \u2014 Second segment
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[1]));
+    appendSegment(makeSegment(SEGMENTS[1], now - 30000));
     useSpeakerStore.getState().updateStats('them', 18, 5000);
     useMeetingStore.setState({ elapsedMs: 90000 });
   }, 2000);
 
   // 3.5s \u2014 Third segment (leader election)
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[2]));
+    appendSegment(makeSegment(SEGMENTS[2], now - 30000));
     useSpeakerStore.getState().updateStats('them', 12, 5000);
     useMeetingStore.setState({ elapsedMs: 90000 });
   }, 3500);
 
   // 4.5s \u2014 Bookmark on the leader election segment
   schedule(() => {
-    useBookmarkStore.getState().addBookmark(90000, 'Leader election explanation', 'demo-seg-203');
+    useBookmarkStore.getState().addBookmark(now - 30000 + 90000, 'Leader election explanation', 'demo-seg-203');
   }, 4500);
 
   // 5.5s \u2014 Fourth segment (homework mention)
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[3]));
+    appendSegment(makeSegment(SEGMENTS[3], now - 30000));
     useSpeakerStore.getState().updateStats('them', 16, 5000);
     useMeetingStore.setState({ elapsedMs: 120000 });
   }, 5500);
@@ -322,7 +324,7 @@ function play(): () => void {
 
   // 7.5s \u2014 Fifth segment (Paxos introduction)
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[4]));
+    appendSegment(makeSegment(SEGMENTS[4], now - 30000));
     useSpeakerStore.getState().updateStats('them', 11, 5000);
     useMeetingStore.setState({ elapsedMs: 150000 });
   }, 7500);
@@ -338,14 +340,14 @@ function play(): () => void {
 
   // 9.5s \u2014 Sixth segment
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[5]));
+    appendSegment(makeSegment(SEGMENTS[5], now - 30000));
     useSpeakerStore.getState().updateStats('them', 10, 5000);
     useMeetingStore.setState({ elapsedMs: 180000 });
   }, 9500);
 
   // 11s \u2014 Seventh segment (final)
   schedule(() => {
-    appendSegment(makeSegment(SEGMENTS[6]));
+    appendSegment(makeSegment(SEGMENTS[6], now - 30000));
     useSpeakerStore.getState().updateStats('them', 11, 5000);
     useMeetingStore.setState({ elapsedMs: 210000 });
   }, 11000);

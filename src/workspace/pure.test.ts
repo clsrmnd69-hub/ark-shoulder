@@ -110,15 +110,15 @@ describe("the upgrade note", () => {
 
 describe("library rows", () => {
   it("says each state in words", () => {
-    expect(itemStatus(item()).text).toBe("Ready, 1.2k tokens");
+    expect(itemStatus(item()).text).toBe("Ready");
     expect(itemStatus(item({ status: "missing" })).text).toMatch(/^Missing/);
     expect(itemStatus(item({ status: "off" })).text).toBe("Off in Settings");
     expect(itemStatus(item({ status: "indexing" }), { done: 3, total: 12 }).text).toBe("Indexing 3 of 12");
     expect(itemStatus(item({ status: "indexing", detail: READING })).text).toBe("Reading its text");
-    expect(itemStatus(item({ kind: "folder" })).text).toBe("Indexed");
+    expect(itemStatus(item({ kind: "folder" })).text).toBe("Ready");
     const now = 10_000_000;
-    expect(itemStatus(item({ kind: "folder" }), null, { folder_id: "f", files: 638, indexed_at: now - 600_000 }, now).text).toBe("Indexed · 638 files");
-    expect(itemStatus(item({ kind: "folder" }), null, { folder_id: "f", files: 1, indexed_at: now - 600_000 }, now).text).toBe("Indexed · 1 file");
+    expect(itemStatus(item({ kind: "folder" }), null, { folder_id: "f", files: 638, indexed_at: now - 600_000 }, now).text).toBe("Ready · 638 files");
+    expect(itemStatus(item({ kind: "folder" }), null, { folder_id: "f", files: 1, indexed_at: now - 600_000 }, now).text).toBe("Ready · 1 file");
     expect(itemStatus(item({ kind: "folder" }), null, { folder_id: "f", files: 638, indexed_at: now - 5_000 }, now).text).toBe("Updated just now");
     expect(itemStatus(item({ kind: "folder", status: "indexing" }), { done: 120, total: 638 }, { folder_id: "f", files: 638, indexed_at: now }, now).text).toBe("Indexing 120 of 638");
     expect(itemStatus(item({ kind: "server" })).text).toBe("Ready");

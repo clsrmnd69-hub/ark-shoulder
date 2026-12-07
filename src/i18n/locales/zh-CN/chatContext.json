@@ -1,19 +1,17 @@
 {
   "section": "上下文",
-  "nothingYet": "暂无",
   "strip": {
     "label": "{{heading}}：{{numbers}}。显示详情。",
-    "tokens": "{{used}} / {{budget}}",
-    "help": "下一条回答会占用多少 Token 预算。点击可在资料库的“上下文”部分查看详情。",
-    "helpEstimate": "对下一条回答会占用多少 Token 预算的估算，实际数量可能更高。点击可在资料库的“上下文”部分查看详情。"
+    "scope": "搜索范围：{{scope}}",
+    "details": "AI 收到的内容",
+    "almostFull": "聊天快满了：最好开始新的聊天",
+    "plainHelp": "在右侧面板中显示 AI 随下一个问题收到的内容。当前 AI：{{model}}。"
   },
   "heading": {
     "estimate": "下一个回答会看到什么",
     "answer": "上一个回答看到了什么",
     "live": "此回答正在看到什么"
   },
-  "numbers": "{{used}}/{{budget}}",
-  "numbersEstimate": "约 {{used}}/{{budget}}（估算）",
   "estimating": "正在估算",
   "noEstimate": "无法估算",
   "strategy": {
@@ -107,5 +105,12 @@
     "useAll": "把你排除的所有会议放回此聊天。",
     "estimate": "在你提出第一个问题之前，这是根据工作区内容做出的估算。其中不含会议摘要、摘录和转录文本的大小，也不含问题本身，因此实际数字可能更高。",
     "estimatePreview": "根据此聊天的内容和你目前输入的文字，预览下一个回答的起点。实际数字可能不同：它取决于你最终提出的问题，回答期间模型查阅的内容也会计入。"
+  },
+  "plain": {
+    "title": "每次提问时 AI 会收到：",
+    "full": "此工作区的全部内容：指示、会议和文档。",
+    "ladder": "你的指示、最近会议的摘要，以及与问题相关的会议和文档片段。",
+    "ladder_agent": "你的指示和会议列表；之后它会自行打开需要的内容。",
+    "details": "技术细节"
   }
 }

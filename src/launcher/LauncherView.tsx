@@ -22,7 +22,8 @@ import { SkipLinks, useRegionKeys } from "../workspace/regions";
 import { DatabaseProblemScreen } from "../workspace/DatabaseProblemScreen";
 import type { AudioMode, AIScenario } from "../lib/types";
 import { SttSetupBlockedError } from "../lib/sttSetup";
-import { Settings, Radio } from "lucide-react";
+import { Settings, Radio, CircleHelp } from "lucide-react";
+import { HelpDialog } from "./HelpDialog";
 import { LauncherStealthButton } from "./LauncherStealthButton";
 import { ImportRecordingDialog } from "./import/ImportRecordingDialog";
 import { MediaDropLayer } from "./import/MediaDropLayer";
@@ -58,6 +59,7 @@ export function LauncherView() {
   useEffect(() => setStartError(null), [meetingAudioConfig]);
   const [showConflictPrompt, setShowConflictPrompt] = useState(false);
   const [showMeetingSetup, setShowMeetingSetup] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   // What was chosen in the setup dialog while a meeting still runs: used when "End and start new" goes ahead.
   const pendingMeetingSetup = useRef<PendingSetup | null>(null);
 
@@ -165,23 +167,43 @@ export function LauncherView() {
           {activeMeeting && (
             <button
               onClick={handleReturnToMeeting}
-              className="flex max-w-[24rem] cursor-pointer items-center gap-2 rounded-full border border-success/30 bg-success/10 py-1 pl-3 pr-1.5 outline-none transition-colors hover:bg-success/15 ui-focus ui-focus-pill"
+              className="flex max-w-[24rem] cursor-pointer items-center gap-2 rounded-full border border-primary/40 bg-primary/10 py-1 pl-3 pr-1.5 outline-none transition-colors hover:bg-primary/20 ui-focus ui-focus-pill"
             >
-              <Radio className="h-3 w-3 shrink-0 text-success" aria-hidden="true" />
+              <Radio className="h-3 w-3 shrink-0 animate-pulse text-primary" aria-hidden="true" />
               <TruncatedText text={activeMeeting.title} className="ui-meta font-medium text-foreground" />
-              <span className="ui-meta rounded-full bg-success/20 px-2 py-0.5 font-semibold text-success">{t("view.returnToMeeting")}</span>
+              <span className="ui-meta rounded-full bg-primary/20 px-2 py-0.5 font-semibold text-foreground">{t("view.returnToMeeting")}</span>
             </button>
           )}
 
-          <div className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center gap-1">
+            {/* Always says whether ARK is listening: grey "Not listening" at rest (the live meeting has its own pill). */}
+            {!activeMeeting && (
+              <Tooltip content={t("view.notListeningHelp")}>
+                <span tabIndex={0} className="ui-focus ui-r-md mr-2 inline-flex items-center gap-1.5 rounded-md px-1 text-sm text-muted-foreground outline-none">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-muted-foreground/60" />
+                  {t("view.notListening")}
+                </span>
+              </Tooltip>
+            )}
+            <Tooltip content={t("view.helpHelp")}>
+              <button
+                onClick={() => setHelpOpen(true)}
+                aria-haspopup="dialog"
+                className="ui-focus ui-r-lg inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground"
+              >
+                <CircleHelp className="h-4 w-4" aria-hidden="true" />
+                {t("view.help")}
+              </button>
+            </Tooltip>
             <LauncherStealthButton />
             <Tooltip content={<KeyActionTip name={t("view.settingsName")} shortcut={formatShortcut("CmdOrCtrl+,")} effect={t("help.settings")} />}>
               <button
                 onClick={() => setCurrentView("settings")}
-                className="cursor-pointer rounded-lg p-2 text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground ui-focus ui-r-lg"
+                className="ui-focus ui-r-lg inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground"
                 aria-label={t("view.settings", { shortcut: formatShortcut("CmdOrCtrl+,") })}
               >
                 <Settings className="h-4 w-4" aria-hidden="true" />
+                <span aria-hidden="true">{t("view.settingsName")}</span>
               </button>
             </Tooltip>
           </div>
@@ -215,6 +237,7 @@ export function LauncherView() {
           </div>
         </footer>
 
+        <HelpDialog open={helpOpen} onClose={() => setHelpOpen(false)} />
         <ImportRecordingDialog />
         <MediaDropLayer />
 

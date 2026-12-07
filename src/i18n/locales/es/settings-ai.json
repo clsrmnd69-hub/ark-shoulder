@@ -1,110 +1,106 @@
 {
   "style": {
-    "title": "Estilo de respuesta",
-    "description": "Cómo da formato y redacta sus respuestas la IA",
+    "title": "Cómo te responde la IA",
+    "description": "Se aplica a todas las sugerencias durante la reunión.",
     "tone": {
       "label": "Tono",
-      "help": "Establece la voz de las respuestas de la IA, desde Profesional para llamadas con clientes hasta Informal para reuniones de equipo. Haz clic de nuevo en el tono elegido para quitarlo.",
-      "default": "Ninguno",
+      "help": "Define la forma de hablar de las respuestas, de Profesional para llamadas con clientes a Informal para reuniones de equipo. Sin preferencia deja elegir a la IA.",
       "options": {
         "Professional": "Profesional",
         "Casual": "Informal",
         "Formal": "Formal",
         "Friendly": "Cercano",
         "Direct": "Directo"
-      }
+      },
+      "description": "La forma de hablar de las respuestas.",
+      "none": "Sin preferencia"
     },
     "format": {
       "label": "Formato",
-      "help": "Cómo se presentan las respuestas: viñetas para notas, párrafos para explicaciones, una lista numerada para pasos, una línea para echar un vistazo. Haz clic de nuevo en el formato elegido para quitarlo.",
-      "default": "Ninguno",
+      "help": "Viñetas para notas, párrafos para explicaciones, lista numerada para pasos, una línea para leer de un vistazo. Sin preferencia deja elegir a la IA.",
       "options": {
         "bullets": "Viñetas",
         "paragraphs": "Párrafos",
         "numbered": "Lista numerada",
         "oneliner": "Una línea"
-      }
+      },
+      "description": "Cómo se presentan las respuestas.",
+      "none": "Sin preferencia"
     },
     "length": {
       "label": "Extensión",
-      "help": "Breve son 1 o 2 frases, Estándar son de 3 a 5 y Detallada es una lectura completa. Las respuestas más cortas se leen más rápido durante una llamada. Haz clic de nuevo en la extensión elegida para quitarla.",
+      "help": "Breve son 1 o 2 frases, Normal de 3 a 5, Detallada es una lectura completa. Las respuestas cortas se leen antes durante una reunión. Haz clic de nuevo en la longitud elegida para quitarla.",
       "default": "Ninguna",
       "options": {
         "brief": "Breve",
         "standard": "Estándar",
         "detailed": "Detallada"
+      },
+      "descriptions": {
+        "brief": "1 o 2 frases",
+        "standard": "De 3 a 5 frases",
+        "detailed": "Una respuesta completa"
       }
     },
     "perspective": {
       "label": "Perspectiva",
-      "help": "Solo hechos limita las respuestas a lo que hay en la transcripción y en tus documentos. Agregar mi opinión añade una breve sección \"Mi opinión\" con el punto de vista de la propia IA.",
-      "default": "Solo hechos",
+      "help": "Solo los hechos limita las respuestas a lo que hay en la transcripción y en tus documentos. También consejos de la IA añade al final una breve sección con la opinión de la IA.",
+      "default": "Solo los hechos",
       "options": {
-        "factual": "Solo hechos",
-        "add": "Agregar mi opinión"
+        "factual": "Solo los hechos",
+        "add": "También consejos de la IA"
+      },
+      "descriptions": {
+        "factual": "Solo lo que se dijo y lo que hay en tus documentos",
+        "add": "Al final la IA también dice lo que opina"
       }
     },
-    "summary": {
-      "label": "Activo",
-      "tone": "Tono {{tone}}.",
-      "bullets": "Usar viñetas.",
-      "paragraphs": "Usar párrafos.",
-      "numbered": "Usar una lista numerada.",
-      "oneliner": "Limitarse a una línea.",
-      "brief": "Respuestas breves.",
-      "standard": "Respuestas de extensión estándar.",
-      "detailed": "Respuestas detalladas.",
-      "opinion": "Agrega una sección 'Mi opinión' con el análisis propio de la IA."
-    },
     "instructions": {
-      "label": "Instrucciones adicionales",
-      "chars": "{{n}} caracteres",
-      "tokens": "~{{n}} tokens",
-      "placeholder": "Agrega instrucciones adicionales a los ajustes de arriba…",
-      "help": "Texto libre que se agrega a cada prompt de IA: tu rol, términos que conocer, reglas de estilo. Cuesta tokens en cada respuesta, así que mantenlo corto y bórralo si repite algo de un ajuste predefinido.",
-      "default": "Vacío"
+      "label": "Otras indicaciones para la IA (opcional)",
+      "placeholder": "Ej.: trátame de usted, cita siempre las cifras",
+      "help": "Texto libre que se añade a cada petición a la IA: tu función, palabras que conocer, reglas de estilo. Mantenlo corto: un texto largo hace más lenta cada respuesta.",
+      "default": "Vacío",
+      "description": "Escríbelas como se las dirías a un asistente."
     }
   },
   "behavior": {
-    "title": "Comportamiento de la IA",
-    "description": "Controla la automatización y las características de las respuestas",
+    "title": "Durante la reunión",
+    "description": "Lo que la IA hace por su cuenta.",
     "questionDetection": {
-      "label": "Detección de preguntas",
-      "help": "Muestra las preguntas de la otra parte como tarjetas en la superposición; haz clic en una para obtener una respuesta. Desactívala para ocultar las tarjetas; aun así puedes preguntar con los botones de la superposición."
+      "label": "Avisar cuando alguien te hace una pregunta",
+      "help": "Muestra en el panel las preguntas de la otra parte como tarjetas; haz clic en una para obtener la respuesta. Apágalo para ocultar las tarjetas: siempre puedes preguntar con los botones del panel.",
+      "description": "Las preguntas de los demás aparecen en el panel: haz clic en una para obtener la respuesta."
     },
     "autoAnswer": {
-      "label": "Respuesta automática",
-      "help": "Responde por sí sola a la pregunta detectada más reciente cuando la otra parte hace una pausa (al instante con Cartesia o Deepgram Flux). Pide algo por tu cuenta para tomar el control.",
-      "disabledReason": "Activa la Detección de preguntas para usar esto."
+      "label": "Preparar una respuesta enseguida",
+      "help": "Responde sola a la última pregunta reconocida cuando la otra parte hace una pausa. Si preguntas tú algo, tomas el control.",
+      "disabledReason": "Activa «Avisar cuando alguien te hace una pregunta» para usarla.",
+      "description": "Cuando la otra persona hace una pausa, la IA escribe sola la respuesta a la última pregunta."
     },
     "temperature": {
-      "label": "Temperatura",
-      "help": "Los valores bajos dan respuestas precisas y estables; los altos varían más y sirven para lluvia de ideas. La mayoría de las reuniones van bien con un valor cercano a 0.3.",
-      "precise": "Preciso 0.0",
-      "creative": "Creativo 1.0"
+      "label": "Estilo: Preciso ↔ Creativo",
+      "help": "Preciso da respuestas constantes y atentas a los hechos; Creativo varía más y ayuda a buscar ideas. Para casi todas las reuniones, déjalo cerca de Preciso.",
+      "precise": "Preciso",
+      "creative": "Creativo",
+      "default": "Preciso",
+      "balanced": "Equilibrado"
     },
     "cliUnused": "No se usa con Claude CLI"
   },
   "context": {
-    "title": "Ventana de contexto",
-    "description": "Qué datos tiene en cuenta la IA al responder",
+    "title": "Detalles de las respuestas",
     "transcriptWindow": {
-      "label": "Ventana de transcripción",
-      "help": "Cuántos minutos de conversación reciente lee la IA antes de responder. Una ventana corta es más rápida y centrada; una larga mantiene a la vista los puntos anteriores.",
+      "label": "La IA tiene en cuenta los últimos",
+      "help": "Cuántos minutos de la última conversación lee la IA antes de responder. Corto es más rápido y preciso; largo tiene en cuenta también lo anterior.",
       "value": "{{n}} min",
       "scaleMin": "1 min",
-      "scaleMax": "30 min"
-    },
-    "ragChunks": {
-      "label": "Fragmentos RAG",
-      "help": "Cuántos pasajes de tus documentos entran en cada respuesta se establece una sola vez en Estrategia de contexto. Cada acción puede reemplazarlo en Reemplazar valores predeterminados.",
-      "pointer": "Se establece en Estrategia de contexto",
-      "description": "Los fragmentos de documento por consulta se controlan con \"Resultados que recuperar (top-K)\" en Estrategia de contexto. Los reemplazos por acción están en Reemplazar valores predeterminados de cada acción."
+      "scaleMax": "30 min",
+      "minutes": "{{n}} minutos de la reunión"
     }
   },
   "actions": {
-    "title": "Acciones",
-    "description": "Modos de acción de IA integrados y personalizados",
+    "title": "Botones del panel",
+    "description": "Las acciones de la IA que aparecen como botones en el panel de la reunión. Puedes ocultarlas o cambiar lo que hacen.",
     "builtIn": "Integradas ({{n}})",
     "custom": "Personalizadas ({{n}})",
     "noCustom": "Todavía no hay acciones personalizadas",
@@ -117,7 +113,7 @@
       "AskQuestion": "Escribes una pregunta libre y la IA responde a partir del contexto"
     },
     "row": {
-      "help": "Muestra u oculta esta acción en la superposición. Ábrela para cambiar su prompt y lo que lee.",
+      "help": "Muestra u oculta este botón en el panel. Ábrelo para cambiar sus instrucciones y lo que lee.",
       "visibleLabel": "Mostrar {{name}} en la superposición",
       "expand": "Mostrar la configuración de {{name}}",
       "collapse": "Ocultar la configuración de {{name}}",
@@ -127,23 +123,23 @@
       "deleteTip": "Elimina esta acción personalizada. No se puede deshacer."
     },
     "prompt": {
-      "label": "Prompt del sistema",
-      "help": "La instrucción permanente que recibe la IA para esta acción. Edítala para cambiar lo que hace la acción; Restablecer restaura el texto integrado.",
+      "label": "Instrucciones para la IA",
+      "help": "El texto fijo que recibe la IA para esta acción. Cámbialo para cambiar lo que hace la acción; Restablecer vuelve a poner el texto original.",
       "reset": "Restablecer",
-      "resetTip": "Restaurar el prompt integrado"
+      "resetTip": "Volver a las instrucciones originales"
     },
     "sources": {
       "transcript": {
         "label": "Transcripción",
-        "help": "Agrega la conversación reciente al prompt de esta acción. Desactívala en una acción que no deba ver la reunión."
+        "help": "Da a esta acción la conversación reciente. Apágalo para una acción que no debe ver la reunión."
       },
       "ragChunks": {
-        "label": "Fragmentos RAG",
-        "help": "Agrega pasajes de tus documentos que coinciden. Más contexto puede mejorar la precisión, pero usa más tokens."
+        "label": "Fragmentos de tus documentos",
+        "help": "Añade los fragmentos de tus documentos que coinciden. Más material puede hacer la respuesta más precisa, pero más lenta."
       },
       "customInstructions": {
         "label": "Instrucciones personalizadas",
-        "help": "Agrega tus Instrucciones adicionales (en Estilo de respuesta) al prompt de esta acción."
+        "help": "Añade a esta acción tus «Otras indicaciones para la IA»."
       },
       "detectedQuestion": {
         "label": "Pregunta detectada",
@@ -161,34 +157,34 @@
       "default": "Predeterminado",
       "all": "Todo",
       "window": {
-        "label": "Ventana de transcripción",
-        "switch": "Reemplazar la ventana de transcripción",
-        "help": "Usa una longitud de transcripción distinta solo para esta acción. Desactivado significa que se aplica la Ventana de transcripción global.",
+        "label": "Cuánto de la reunión lee",
+        "switch": "Cambiar cuánto de la reunión lee",
+        "help": "Usa otra cantidad de la reunión solo para esta acción. Apagado significa que vale «La IA tiene en cuenta los últimos».",
         "scaleMax": "30 min"
       },
       "topK": {
-        "label": "RAG top-K",
-        "switch": "Reemplazar el top-K de RAG",
-        "select": "Fragmentos que recuperar",
-        "help": "Cuántos fragmentos de documento puede usar esta acción. Más fragmentos dan más detalle, pero usan más tokens."
+        "label": "Fragmentos de documentos",
+        "switch": "Cambiar el número de fragmentos",
+        "select": "Fragmentos a usar",
+        "help": "Cuántos fragmentos de tus documentos puede usar esta acción. Más fragmentos dan más detalle, pero hacen la respuesta más lenta."
       },
       "temperature": {
-        "label": "Temperatura",
-        "switch": "Reemplazar la temperatura",
-        "help": "Usa un nivel de creatividad distinto solo para esta acción. Desactivado significa que se aplica la Temperatura global."
+        "label": "Estilo: Preciso ↔ Creativo",
+        "switch": "Cambiar el estilo",
+        "help": "Usa otro estilo solo para esta acción. Apagado significa que vale el Estilo general."
       }
     },
     "new": {
       "open": "Agregar acción personalizada",
-      "openTip": "Crea tu propia acción con su propio prompt",
+      "openTip": "Crea una acción propia con sus instrucciones",
       "name": {
         "label": "Nombre de la acción",
         "placeholder": "Nombre de la acción",
-        "help": "Un nombre corto para tu acción. También se convierte en su id de modo."
+        "help": "El nombre que aparece en el botón del panel."
       },
       "prompt": {
-        "label": "Prompt del sistema",
-        "placeholder": "Prompt del sistema para esta acción…",
+        "label": "Instrucciones para la IA",
+        "placeholder": "Qué debe hacer la IA cuando pulses este botón…",
         "help": "Lo que debe hacer la IA cada vez que se ejecuta esta acción, en palabras sencillas. Puedes cambiarlo más tarde."
       },
       "add": "Agregar",
@@ -219,5 +215,8 @@
     "total": "Total estimado de tokens",
     "parameters": "Parámetros",
     "temperature": "Temperatura"
+  },
+  "advanced": {
+    "description": "Formato y estilo de las respuestas, cuánto de la reunión lee la IA, los botones del panel. Para expertos."
   }
 }

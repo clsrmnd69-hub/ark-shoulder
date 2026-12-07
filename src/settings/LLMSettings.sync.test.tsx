@@ -7,7 +7,7 @@
 
 import "@testing-library/jest-dom/vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi, beforeAll, afterAll } from "vitest";
 import type { ClaudeCliStatus } from "../lib/types";
 
 vi.mock("@tauri-apps/api/event", () => ({ listen: async () => () => {} }));
@@ -53,6 +53,11 @@ import { ServiceStatusBar } from "../components/ServiceStatusBar";
 import { resetAgentStoreForTests } from "../stores/agentStore";
 import { useStreamStore } from "../stores/streamStore";
 import { DEFAULT_CLI_AGENT_CONFIGS, useConfigStore } from "../stores/configStore";
+import { setShowAdvanced } from "./AdvancedSection";
+
+// The expert parts of the page are in closed "Advanced" sections: these tests look at every control, so they open them.
+beforeAll(() => setShowAdvanced(true));
+afterAll(() => setShowAdvanced(false));
 
 const LOGGED_IN: ClaudeCliStatus = {
   installed: true,

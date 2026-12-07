@@ -45,21 +45,24 @@ interface MeetingCardProps {
 
 type Tone = "primary" | "success" | "warning" | "info" | "muted";
 
-/** The colours of a status pill, all from the theme: the fill is the same hue at 15%, the text its readable token. */
+/**
+ * The look of a status pill. ARK style: grey chips with a white word (a summary is good news, not an alarm);
+ * only a meeting being recorded now is lit red. The icon and the word always say what it is.
+ */
 const TONES: Record<Tone, string> = {
-  primary: "bg-primary/15 text-primary",
-  success: "bg-success/15 text-success",
-  warning: "bg-warning/15 text-warning",
-  info: "bg-info/15 text-info",
+  primary: "bg-muted text-foreground",
+  success: "bg-primary/20 text-foreground",
+  warning: "bg-muted text-foreground",
+  info: "bg-muted text-foreground",
   muted: "bg-muted text-muted-foreground",
 };
 
-/** The left edge of a row, in the colour of what the meeting has: quiet at rest, stronger on hover. */
+/** The left edge of a row: a quiet grey line, red only while the meeting is live. */
 const ACCENTS: Record<Tone, string> = {
-  primary: "before:bg-primary/50 hover:before:bg-primary",
-  success: "before:bg-success hover:before:bg-success",
-  warning: "before:bg-warning/50 hover:before:bg-warning",
-  info: "before:bg-info/50 hover:before:bg-info",
+  primary: "before:bg-border hover:before:bg-muted-foreground/60",
+  success: "before:bg-primary hover:before:bg-primary",
+  warning: "before:bg-border hover:before:bg-muted-foreground/60",
+  info: "before:bg-border hover:before:bg-muted-foreground/60",
   muted: "before:bg-border hover:before:bg-muted-foreground/60",
 };
 

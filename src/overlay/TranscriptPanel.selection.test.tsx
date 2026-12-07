@@ -265,14 +265,14 @@ describe("the action bar", () => {
     render(<TranscriptPanel />);
     fireEvent.click(circle(0));
     fireEvent.click(circle(1));
-    fireEvent.click(within(bar()).getByRole("button", { name: /^Assist/ }));
+    fireEvent.click(within(bar()).getByRole("button", { name: /^Suggestion/ }));
     expect(run).toHaveBeenLastCalledWith("Assist", undefined, undefined, { segmentIds: ["a", "b"], count: 2 });
     expect(ids()).toEqual([]);
     fireEvent.click(circle(2));
-    fireEvent.click(within(bar()).getByRole("button", { name: /^Say/ }));
+    fireEvent.click(within(bar()).getByRole("button", { name: /^What to say/ }));
     expect(run).toHaveBeenLastCalledWith("WhatToSay", undefined, undefined, { segmentIds: ["c"], count: 1 });
     fireEvent.click(circle(2));
-    fireEvent.click(within(bar()).getByRole("button", { name: /^F\/U/ }));
+    fireEvent.click(within(bar()).getByRole("button", { name: /^Questions to ask/ }));
     expect(run).toHaveBeenLastCalledWith("FollowUp", undefined, undefined, { segmentIds: ["c"], count: 1 });
   });
 
@@ -304,7 +304,7 @@ describe("the action bar", () => {
   it("names the actions with their keys, like the assistant's buttons", () => {
     render(<TranscriptPanel />);
     fireEvent.click(circle(0));
-    expect(within(bar()).getByRole("button", { name: /^Assist \(.+\), about the selected lines$/ })).toBeTruthy();
+    expect(within(bar()).getByRole("button", { name: /^Suggestion \(.+\), about the selected lines$/ })).toBeTruthy();
   });
 });
 

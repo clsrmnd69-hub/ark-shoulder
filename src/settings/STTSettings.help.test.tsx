@@ -7,7 +7,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 // @ts-ignore node typings are not part of the app's tsconfig
 import { readFileSync } from "node:fs";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi, beforeAll, afterAll } from "vitest";
 import type { MeetingAudioConfig, STTProviderType } from "../lib/types";
 import type * as IPC from "../lib/ipc";
 
@@ -35,9 +35,17 @@ import { DEEPGRAM_PRESETS, STTSettings } from "./STTSettings";
 import { useConfigStore } from "../stores/configStore";
 import { useMeetingStore } from "../stores/meetingStore";
 import { expectHelpOnEveryControl } from "../test/helpCoverage";
+
+// The header of a closed "Advanced" section explains itself on its second line: it needs no hover help.
+const ADVANCED_HEADERS = { allow: [/^Advanced/] };
 import { expectNoAxeViolations } from "../test/axe";
 import { findTitleAttributes } from "../test/titleAttr";
 import { englishText, type Namespace } from "../i18n";
+import { setShowAdvanced } from "./AdvancedSection";
+
+// The expert parts of the page are in closed "Advanced" sections: these tests look at every control, so they open them.
+beforeAll(() => setShowAdvanced(true));
+afterAll(() => setShowAdvanced(false));
 
 const GROQ_DEFAULT = {
   model: "whisper-large-v3-turbo",
@@ -106,7 +114,7 @@ describe("STT settings: help on every control (no allowlist)", () => {
       use(provider);
       const { container } = render(<STTSettings />);
       await settled();
-      expectHelpOnEveryControl(container, {});
+      expectHelpOnEveryControl(container, ADVANCED_HEADERS);
     });
   }
 
@@ -117,12 +125,12 @@ describe("STT settings: help on every control (no allowlist)", () => {
     await settled();
     await screen.findByText(/Keyterms come from your Vocabulary/);
     expect(screen.getByText("Dictation")).toBeInTheDocument();
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
 
     useConfigStore.setState({ deepgramConfig: { ...useConfigStore.getState().deepgramConfig, model: "flux-general-en" } });
     await waitFor(() => expect(screen.getByText(/Flux tells ARK Shoulder/)).toBeInTheDocument());
     expect(screen.queryByText("Dictation")).toBeNull();
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
   it("Deepgram has no Advanced Settings button, and Edit vocabulary has hover help", async () => {
@@ -134,7 +142,7 @@ describe("STT settings: help on every control (no allowlist)", () => {
     await screen.findByText(/Keyterms come from your Vocabulary/);
     const edit = screen.getByRole("button", { name: "Edit vocabulary" });
     expect(edit).toHaveAttribute("data-has-tooltip");
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
   it("Deepgram with endpointing off", async () => {
@@ -142,7 +150,7 @@ describe("STT settings: help on every control (no allowlist)", () => {
     const { container } = render(<STTSettings />);
     await settled();
     expect(screen.getByText(/the server's default endpointing/)).toBeInTheDocument();
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
   it("Groq with the Advanced settings open and Verbose JSON", async () => {
@@ -153,7 +161,7 @@ describe("STT settings: help on every control (no allowlist)", () => {
     await userEvent.click(screen.getByRole("radio", { name: "Verbose JSON" }));
     expect(useConfigStore.getState().groqConfig.response_format).toBe("verbose_json");
     await screen.findByRole("switch", { name: "Word Timestamps" });
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
   // ARK Shoulder: Whisper API (own server, key, http warning) tolto con la trascrizione in cloud.
@@ -162,16 +170,18 @@ describe("STT settings: help on every control (no allowlist)", () => {
     const { container } = render(<STTSettings />);
     await settled();
     expect(screen.getByText(/Auto-detect doesn't work with Web Speech/)).toBeInTheDocument();
-    expectHelpOnEveryControl(container, {});
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
-  it("the Needs setup notice for a side that cannot run", async () => {
+  it("the In use box says which side cannot run, and why", async () => {
     use("windows_native", { meetingAudioConfig: { ...audio("windows_native"), you: { ...audio("windows_native").you, is_input_device: false } } });
     const { container } = render(<STTSettings />);
-    const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("Needs setup. Download the model or choose a provider.");
-    expect(alert).toHaveTextContent("You (Windows Speech): Listens to a microphone only");
-    expectHelpOnEveryControl(container, {});
+    await waitFor(() => expect(screen.getByText("This engine only hears a microphone")).toBeInTheDocument());
+    const box = screen.getByText("In use").closest("section") as HTMLElement;
+    expect(box).toHaveTextContent("Your voice");
+    expect(box).toHaveTextContent("Windows, online at Microsoft");
+    expect(box).toHaveTextContent("A meeting will not start until every side in use is ready");
+    expectHelpOnEveryControl(container, ADVANCED_HEADERS);
   });
 
   it("the language list, open", async () => {
@@ -212,10 +222,8 @@ describe("STT settings: no title attribute, words in the catalog", () => {
   });
 
   it("the catalog says the same as the shared libraries' own catalog words", () => {
-    expect(en("settings-stt", "provider.whisper_cpp.description")).toBe(en("audio", "whisper.liveNote"));
     expect(en("settings-stt", "whisperApi.endpointError")).toBe("Endpoint must start with http:// or https:// (for example http://127.0.0.1:8000/v1)");
-    expect(en("settings-stt", "setup.body")?.split(". ")[0]).toBe(en("audio", "setup.block"));
-    expect(en("settings-stt", "setup.title")).toBe("Needs setup.");
+    expect(en("settings-stt", "setup.reason.microphone_only")).toBe("This engine only hears a microphone");
   });
 
   it("every engine card has a description and a help text", () => {

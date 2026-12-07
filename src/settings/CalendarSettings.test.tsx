@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { CalendarStatus } from "../lib/types";
 
@@ -19,8 +20,8 @@ import { englishText } from "../i18n";
 import { expectHelpOnEveryControl } from "../test/helpCoverage";
 import { expectNoAxeViolations } from "../test/axe";
 
-const GOOGLE_STEPS = englishText("calendar", "where.google")!;
-const OUTLOOK_STEPS = englishText("calendar", "where.outlook")!;
+const GOOGLE_STEP_4 = englishText("calendar", "where.googleSteps.4")!;
+const OUTLOOK_STEP_3 = englishText("calendar", "where.outlookSteps.3")!;
 
 beforeEach(() => {
   Object.values(ipc).forEach((f) => f.mockReset());
@@ -40,24 +41,24 @@ describe("CalendarSettings", () => {
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 (Windows NT 10.0; Win64; x64)");
   });
 
-  it("names the store of the platform it runs on", () => {
-    vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 (X11; Linux x86_64)");
-    const linux = render(<CalendarSettings />);
-    expect(screen.getByText(/in your system keyring \(Secret Service\), not in settings/)).toBeInTheDocument();
-    linux.unmount();
-    vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)");
+  it("says in plain words that the address is kept safe, and names the store of the platform in the help", async () => {
+    const user = userEvent.setup();
     render(<CalendarSettings />);
-    expect(screen.getByText(/in the macOS Keychain, not in settings/)).toBeInTheDocument();
+    expect(screen.getByText(/The address is kept safely on this PC/)).toBeInTheDocument();
+    // No technical store name on the page itself (it was "Secret Service" on Linux)
+    expect(document.body.textContent).not.toMatch(/Secret Service|Credential Manager/);
+    await user.click(screen.getByRole("button", { name: "About Calendar address" }));
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(/in the Windows Credential Manager/);
   });
 
   it("explains where the link is for Google and for Outlook, and that it is a secret", () => {
     render(<CalendarSettings />);
-    expect(GOOGLE_STEPS).toMatch(/Secret address in iCal format/);
-    expect(OUTLOOK_STEPS).toMatch(/Publish a calendar/);
-    expect(screen.getByText(GOOGLE_STEPS)).toBeInTheDocument();
-    expect(screen.getByText(OUTLOOK_STEPS)).toBeInTheDocument();
-    expect(screen.getByText(/in the Windows Credential Manager, not in settings/)).toBeInTheDocument();
-    expect(screen.getAllByText(/Anyone who has the link/).length).toBeGreaterThan(0);
+    expect(GOOGLE_STEP_4).toMatch(/Secret address in iCal format/);
+    expect(OUTLOOK_STEP_3).toMatch(/Publish a calendar/);
+    // Open from the start, as numbered steps for each calendar
+    expect(screen.getByText(GOOGLE_STEP_4)).toBeInTheDocument();
+    expect(screen.getByText(OUTLOOK_STEP_3)).toBeInTheDocument();
+    expect(screen.getAllByText(/Anyone who has the address/).length).toBeGreaterThan(0);
   });
 
   it("has hover help on every control, empty and with a calendar, and no accessibility violations", async () => {
@@ -74,13 +75,13 @@ describe("CalendarSettings", () => {
 
   it("names the link field by its label and says the link is a secret in the help", () => {
     render(<CalendarSettings />);
-    expect(screen.getByRole("textbox", { name: "Calendar link" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "About Calendar link" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Calendar address" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "About Calendar address" })).toBeInTheDocument();
   });
 
   it("adds a pasted link, clears the field and shows only the masked form with its status line", async () => {
     render(<CalendarSettings />);
-    const field = screen.getByRole("textbox", { name: "Calendar link" });
+    const field = screen.getByRole("textbox", { name: "Calendar address" });
     expect(screen.getByRole("button", { name: "Add" })).toBeDisabled();
     const secret = "https://calendar.google.com/calendar/ical/a/private-0123456789abcdef0123456789abcdef/basic.ics";
     fireEvent.change(field, { target: { value: `  ${secret}  ` } });
@@ -95,7 +96,7 @@ describe("CalendarSettings", () => {
   it("shows the reason a link was refused and keeps what was typed", async () => {
     ipc.addCalendarFeed.mockRejectedValue("That link doesn't lead to a calendar");
     render(<CalendarSettings />);
-    const field = screen.getByRole("textbox", { name: "Calendar link" }) as HTMLInputElement;
+    const field = screen.getByRole("textbox", { name: "Calendar address" }) as HTMLInputElement;
     fireEvent.change(field, { target: { value: "https://example.com/x" } });
     fireEvent.keyDown(field, { key: "Enter" });
     expect(await screen.findByRole("alert")).toHaveTextContent("That link doesn't lead to a calendar");
@@ -125,6 +126,6 @@ describe("CalendarSettings", () => {
     ipc.getCalendarStatus.mockResolvedValue(status(feeds));
     render(<CalendarSettings />);
     expect(await screen.findByText(/up to 5 calendars/)).toBeInTheDocument();
-    expect(screen.getByRole("textbox", { name: "Calendar link" })).toBeDisabled();
+    expect(screen.getByRole("textbox", { name: "Calendar address" })).toBeDisabled();
   });
 });

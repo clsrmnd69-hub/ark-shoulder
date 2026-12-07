@@ -1,7 +1,6 @@
 {
-  "intro": "选择 ARK Shoulder 在会议两方各听什么，以及用哪个引擎把它记录下来。",
   "presets": {
-    "label": "预设",
+    "label": "预设配置",
     "applied": "已应用预设“{{name}}”",
     "free": {
       "name": "免费",
@@ -12,51 +11,51 @@
       "description": "Deepgram 云端，最快也最准确。你的会议音频会发送给 Deepgram。"
     },
     "fullyOffline": {
-      "name": "完全离线",
-      "description": "Sherpa-ONNX：无需联网",
-      "badge": "免费"
+      "name": "在本机，最轻量",
+      "description": "适合性能较弱的电脑。无需联网，主要适合英语。"
     },
     "allCloud": {
       "name": "全部云端",
       "description": "两方都用 Deepgram"
     },
     "localOnly": {
-      "name": "仅本地（Parakeet）",
-      "description": "两方都用 Parakeet TDT，离线且免费（需一次性下载模型）",
+      "name": "在本机，最准确",
+      "description": "在你的电脑上转录，无需联网。只需下载一次。",
       "badge": "推荐"
     },
     "inPerson": {
-      "name": "线下",
-      "description": "两方都使用麦克风输入：你用 Web Speech，第二个麦克风用 Parakeet TDT（需一次性下载模型）"
-    }
+      "name": "线下会议",
+      "description": "一个麦克风收录整个房间。在本机转录。"
+    },
+    "description": "一键设置麦克风、其他人的声音和转录。",
+    "help": "每个配置会一次性为双方选择设备和转录方式。你仍可以在下方或“高级”中修改每一项。已选的语言保持不变。"
   },
   "language": {
-    "label": "转录语言",
+    "label": "会议语言",
     "help": "两方所用的书写语言，除非某一方自行选择语言。自动检测只适用于少数引擎。",
     "and": "和",
     "defaultOption": "默认：{{language}}",
     "autoWontWorkOne": "自动检测不适用于：{{sides}}。请查看下方对应的卡片，或选择一种语言。",
     "autoWontWorkMany": "自动检测不适用于：{{sides}}。请查看下方对应的卡片，或选择一种语言。",
     "autoMai": "Azure MAI Streaming 默认使用多语言模式，并自动检测语言。",
-    "autoSwitching": "如果说话时会在句中切换语言，请使用 Deepgram Nova-3。"
+    "autoSwitching": "如果说话时会在句中切换语言，请使用 Deepgram Nova-3。",
+    "description": "会议中所说的语言，用于正确写出转录内容。"
   },
   "party": {
-    "youDescription": "你的麦克风，用于在线会议",
-    "youBadge": "仅限在线会议",
-    "themDescription": "远程一方（在线）或现场麦克风（线下）",
+    "youDescription": "你的麦克风。线下会议时，ARK Shoulder 会收听现场的麦克风（右侧）。",
+    "themDescription": "与你交谈的人，线上或在现场。",
     "you": "你",
     "them": "对方",
     "room": "现场",
     "speakerN": "说话人 {{n}}",
-    "defaultDescription": "音频来源与识别",
-    "source": "来源",
+    "source": "麦克风",
     "sourceHelpYou": "你的声音来自哪里。默认是你的 Windows 默认麦克风。",
-    "sourceLabel": "{{side}}：来源",
-    "stt": "语音转文字",
+    "sourceLabel": "麦克风：{{side}}",
+    "stt": "转录引擎",
     "sttLabel": "{{side}}：语音转文字提供商",
-    "sttProvidersTab": "（STT 提供商）。",
+    "sttProvidersTab": "（转录页）。",
     "language": "语言",
-    "languageHelp": "这一方所用的书写语言。默认跟随上方的转录语言。",
+    "languageHelp": "这一方的转录语言。默认跟随上面的会议语言。",
     "languageDefault": "与上方相同",
     "languageLabel": "{{side}}：语言",
     "overrideTitle": "设备覆盖已生效。",
@@ -67,7 +66,14 @@
     "gigaamIntervalLabel": "{{side}}：GigaAM 处理间隔",
     "gigaamInterval160": "160 ms（更新最快）",
     "gigaamInterval320": "320 ms",
-    "gigaamInterval640": "640 ms（更新最少）"
+    "gigaamInterval640": "640 ms（更新最少）",
+    "youTitle": "你",
+    "themTitle": "其他人",
+    "roomTitle": "现场",
+    "volume": "音量",
+    "volumeSilent": "无声音",
+    "volumeValue": "{{percent}}%",
+    "engineTitle": "转录：{{side}}"
   },
   "device": {
     "loading": "正在加载…",
@@ -79,8 +85,8 @@
     "notConnected": "{{name}}（未连接）"
   },
   "record": {
-    "label": "录制到文件",
-    "description": "将会议音频保存为 WAV",
+    "label": "录制音频",
+    "description": "将会议录音保存在这台电脑上。",
     "help": "把会议的声音与转录文本保存在一起，方便你回听并重新转录。关闭则不保留任何音频。",
     "on": "已启用音频录制",
     "off": "已停用音频录制",
@@ -106,15 +112,11 @@
     "autoNote": "“对方”跟随 ARK Shoulder 找到的通话应用。",
     "noDevices": "未找到设备"
   },
-  "callout": {
-    "title": "两种用法。",
-    "body": "在线会议中，“你”是你的麦克风，“对方”是此电脑的声音（或某个应用）。线下会议中，一个麦克风收录现场，“说话人和人员”页面可以为各个声音命名。"
-  },
   "provider": {
     "noFallback": "没有可用的备用 STT 引擎。请先配置 API 密钥或下载本地模型。",
     "moved": "{{engine}} 已移到“{{side}}”。“{{other}}”已改用 {{fallback}}。",
     "inUse": "使用方：{{side}}",
-    "none": "没有就绪的提供商：请在“STT 提供商”选项卡中配置",
+    "none": "没有可用的引擎：请在转录页中设置",
     "stealPrompt": "一次只能用于一个来源。要切换到这一方吗？另一方将改用 {{fallback}}。",
     "noEngine": "没有可用的引擎",
     "switch": "切换",
@@ -122,11 +124,11 @@
     "parakeetBest": "Parakeet TDT（最佳本地）"
   },
   "listen": {
-    "label": "收听",
+    "label": "其他人的声音来自哪里",
     "help": "对方收听的内容。在会议中更改会立即生效，转录不会中断。",
-    "pc": "电脑声音",
-    "app": "单个应用",
-    "mic": "麦克风",
+    "pc": "电脑的全部声音",
+    "app": "只听一个应用（Zoom、Teams…）",
+    "mic": "一个麦克风",
     "needsWindows11": "单个应用需要 Windows 11。",
     "needsWindows11Short": "需要 Windows 11",
     "inPersonNote": "线下会议不使用此项：现场只有一个麦克风。",
@@ -172,20 +174,17 @@
     "popoverLabel": "对方收听的内容",
     "chipHelp": "对方此刻听到的内容。你可以只为本次会议选择其他来源，设置中保存的选择不会改变。",
     "appsHeading": "应用",
-    "micNote": "对方使用麦克风。请在“设置 > 音频和设备”中更改。",
+    "micNote": "对方使用麦克风。请在“设置 > 音频”中更改。",
     "useAllSound": "使用此电脑的所有声音",
     "dismiss": "忽略：{{text}}",
     "switchFailed": "无法切换音频：{{error}}",
     "allSoundHint": "此电脑播放的所有内容",
-    "noAppsShort": "没有通话应用在运行，也没有其他应用在播放声音。",
-    "pcTip": "此电脑播放的所有声音，ARK Shoulder 就是这样听到通话的。音乐和其他标签页的声音也会被听到。",
-    "appTip": "只收听一个应用，因此音乐和其他标签页不会混入。需要 Windows 11。",
-    "micTip": "为对方使用的麦克风，例如现场麦克风或虚拟线缆。"
+    "noAppsShort": "没有通话应用在运行，也没有其他应用在播放声音。"
   },
   "speakers": {
     "title": "说话人",
-    "switchLabel": "区分说话人",
-    "switchDescription": "把对方的每个声音依次命名为说话人 1、说话人 2 等。你可以随时重命名它们。你自己的声音始终标为“你”。",
+    "switchLabel": "识别谁在说话",
+    "switchDescription": "为其他人的每个声音分别命名：说话人 1、说话人 2 等。你可以在会议中或之后在转录里为每个人命名。你的声音始终是“你”。",
     "off": "关",
     "howLabel": "方式",
     "howHelp": "“最佳可用”会在语音引擎能做到时交给它（Deepgram Nova），否则用此电脑。“仅在此电脑上”绝不使用在线服务。",
@@ -307,5 +306,8 @@
     "forgetAllHelp": "从此电脑删除所有人、你自己的声音和所有声纹。会议中已有的名称会保留。",
     "forgetAllTitle": "忘掉所有人？",
     "failed": "无法更新人物。请重试。"
+  },
+  "advanced": {
+    "description": "每一方的转录引擎和语言、回声消除以及每个设备的音量。"
   }
 }

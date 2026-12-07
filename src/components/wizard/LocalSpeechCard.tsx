@@ -29,13 +29,33 @@ export function localSides(you: string | undefined, them: string | undefined): "
   return y && t ? "both" : y ? "you" : t ? "them" : "none";
 }
 
+/**
+ * The model the speech step is about and where its download stands. The wizard's footer reads it too,
+ * so "Next" can say "Download and continue" while the model is not on this PC yet.
+ */
+export function useLocalModel() {
+  const config = useConfigStore((s) => s.meetingAudioConfig);
+  const engines = useSttSetupStore((s) => s.engines);
+  const byKey = useLocalDownloadStore((s) => s.byKey);
+  // The model the person is looking at: the one a side already uses, else the recommended one.
+  const configured = [config?.you, config?.them].find((p) => p?.stt_provider === FRESH_INSTALL_ENGINE)?.local_model_id;
+  const modelId = MODELS.some((m) => m.id === configured) ? (configured as string) : LARGE_MODEL;
+  const info = engines?.find((e) => e.engine === FRESH_INSTALL_ENGINE)?.models.find((m) => m.id === modelId);
+  const downloaded = info?.is_downloaded ?? null; // null: not read yet
+  const download = selectDownload(byKey, FRESH_INSTALL_ENGINE, modelId);
+  const busy = isBusy(download);
+  const ready = downloaded === true || download.phase === "complete";
+  const start = () => void useLocalDownloadStore.getState().start(FRESH_INSTALL_ENGINE, modelId);
+  /** Not on this PC and not downloading: the step's main action is to download it. */
+  const needsDownload = downloaded === false && !busy && !ready;
+  return { modelId, info, downloaded, download, busy, ready, start, needsDownload };
+}
+
 export function LocalSpeechCard() {
   const t = useT("wizard");
   const config = useConfigStore((s) => s.meetingAudioConfig);
   const setMeetingAudioConfig = useConfigStore((s) => s.setMeetingAudioConfig);
   const setActiveModelForEngine = useConfigStore((s) => s.setActiveModelForEngine);
-  const engines = useSttSetupStore((s) => s.engines);
-  const byKey = useLocalDownloadStore((s) => s.byKey);
 
   useEffect(() => {
     void ensureListening();
@@ -43,16 +63,8 @@ export function LocalSpeechCard() {
   }, []);
 
   const used = localSides(config?.you.stt_provider, config?.them.stt_provider);
-  // The model the person is looking at: the one a side already uses, else the recommended one.
-  const configured = [config?.you, config?.them].find((p) => p?.stt_provider === FRESH_INSTALL_ENGINE)?.local_model_id;
-  const modelId = MODELS.some((m) => m.id === configured) ? (configured as string) : LARGE_MODEL;
-
-  const engine = engines?.find((e) => e.engine === FRESH_INSTALL_ENGINE);
-  const info = engine?.models.find((m) => m.id === modelId);
-  const downloaded = info?.is_downloaded ?? null; // null: not read yet
+  const { modelId, info, downloaded, download, busy, ready, start } = useLocalModel();
   const size = mb(info?.size_bytes ?? (MODELS.find((m) => m.id === modelId)?.fallbackMb ?? 465) * 1024 * 1024);
-  const download = selectDownload(byKey, FRESH_INSTALL_ENGINE, modelId);
-  const busy = isBusy(download);
 
   // A finished download: read the models again, so "needs setup" goes away everywhere.
   useEffect(() => {
@@ -74,10 +86,8 @@ export function LocalSpeechCard() {
     [setMeetingAudioConfig, setActiveModelForEngine],
   );
 
-  const start = () => void useLocalDownloadStore.getState().start(FRESH_INSTALL_ENGINE, modelId);
   const cancel = () => void useLocalDownloadStore.getState().cancel(FRESH_INSTALL_ENGINE, modelId);
   const sizeLabel = `${size} MB`;
-  const ready = downloaded === true || download.phase === "complete";
 
   let status: string | null = null;
   let tone: "ok" | "warn" | "plain" = "plain";
@@ -108,9 +118,7 @@ export function LocalSpeechCard() {
       )}
     >
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <Cpu className="h-5 w-5" aria-hidden="true" />
-        </span>
+        <Cpu className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 id="wizard-local-heading" className="text-base font-semibold text-foreground">
@@ -118,38 +126,51 @@ export function LocalSpeechCard() {
             </h3>
             <HelpTip label={t("stt.local.heading")} body={t("stt.local.help")} />
           </div>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t("stt.local.blurb")}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("stt.local.blurb")}</p>
         </div>
       </div>
 
-      <div className="mt-4">
-        <p id="wizard-local-models" className="mb-2 flex items-center text-xs font-medium text-foreground/80">
+      {/* The help next to the label covers both choices (their technical names are in it). */}
+      <div data-help-row="" className="mt-4">
+        <p id="wizard-local-models" className="mb-2 flex items-center text-sm font-semibold text-foreground">
           {t("stt.local.modelsLabel")}
           <HelpTip label={t("stt.local.modelsLabel")} body={t("stt.local.modelsHelp")} className="ml-0.5" />
         </p>
-        <div role="radiogroup" aria-labelledby="wizard-local-models" onKeyDown={radioArrowKeys} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {/* One column: the names are sentences ("Full version: understands Italian and 24 more languages"). */}
+        <div role="radiogroup" aria-labelledby="wizard-local-models" onKeyDown={radioArrowKeys} className="grid grid-cols-1 gap-2">
           {MODELS.map((m) => {
             const selected = modelId === m.id;
             return (
-              <div key={m.id} data-help-row="" className={cn("flex items-start gap-1 rounded-xl border pr-1", selected ? "border-primary bg-primary/5 ring-1 ring-primary/20" : "border-border/40 hover:border-border/60")}>
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => choose(m.id)}
-                  className="ui-focus min-w-0 flex-1 rounded-xl px-3.5 py-3 text-left outline-none"
+              <button
+                key={m.id}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                tabIndex={selected ? 0 : -1}
+                aria-labelledby={`wizard-model-${m.key}`}
+                aria-describedby={`wizard-model-${m.key}-detail`}
+                onClick={() => choose(m.id)}
+                className={cn(
+                  "ui-focus flex min-w-0 items-start gap-3 rounded-xl border px-4 py-3 text-left outline-none transition-colors",
+                  selected ? "border-primary bg-primary/10" : "border-border hover:border-[hsl(var(--control-edge))]",
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn("mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2", selected ? "border-primary" : "border-[hsl(var(--control-edge))]")}
                 >
-                  <span className="block text-sm font-medium text-foreground">
-                    {t(`stt.local.model.${m.key}.name`)}
+                  {selected && <span className="h-2 w-2 rounded-full bg-primary" />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold text-foreground">
+                    <span id={`wizard-model-${m.key}`}>{t(`stt.local.model.${m.key}.name`)}</span>
                     {m.key === "large" && (
-                      <span className="ml-2 rounded-md bg-success/10 px-1.5 py-0.5 align-middle text-meta font-semibold text-success">{t("stt.local.recommended")}</span>
+                      <span className="ml-2 rounded-md border border-border px-1.5 py-0.5 align-middle text-xs font-medium text-foreground">{t("stt.local.recommended")}</span>
                     )}
                   </span>
-                  <span className="mt-0.5 block text-xs text-muted-foreground">{t(`stt.local.model.${m.key}.detail`)}</span>
-                </button>
-                <HelpTip label={t(`stt.local.model.${m.key}.name`)} body={t(`stt.local.model.${m.key}.help`)} className="mt-2" />
-              </div>
+                  <span id={`wizard-model-${m.key}-detail`} className={cn("mt-0.5 block text-sm", m.key === "small" ? "text-destructive" : "text-muted-foreground")}>{t(`stt.local.model.${m.key}.detail`)}</span>
+                </span>
+              </button>
             );
           })}
         </div>
@@ -181,13 +202,14 @@ export function LocalSpeechCard() {
         )}
 
         {status && (
-          <p role="status" className={cn("flex items-center gap-1.5 text-xs leading-relaxed", tone === "ok" ? "text-success" : tone === "warn" ? "text-amber-700 dark:text-warning" : "text-muted-foreground")}>
-            {tone === "ok" && <CheckCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+          <p role="status" className={cn("flex items-center gap-1.5 text-sm leading-relaxed", tone === "ok" ? "text-success" : tone === "warn" ? "text-amber-700 dark:text-warning" : "text-muted-foreground")}>
+            {tone === "ok" && <CheckCircle className="h-4 w-4 shrink-0" aria-hidden="true" />}
             {status}
           </p>
         )}
-        {download.cancelling && <p role="status" className="text-xs text-muted-foreground">{t("stt.local.status.cancelling")}</p>}
-        {busy && <p className="text-meta text-muted-foreground">{t("stt.local.keepsGoing")}</p>}
+        {downloaded === false && !busy && !ready && <p className="text-sm text-muted-foreground">{t("stt.local.downloadTime")}</p>}
+        {download.cancelling && <p role="status" className="text-sm text-muted-foreground">{t("stt.local.status.cancelling")}</p>}
+        {busy && <p className="text-sm text-muted-foreground">{t("stt.local.keepsGoing")}</p>}
 
         <div className="flex flex-wrap items-center gap-2 pt-1">
           {busy ? (
@@ -199,14 +221,14 @@ export function LocalSpeechCard() {
             </HelpedButton>
           ) : ready ? null : download.phase === "error" || download.phase === "cancelled" ? (
             <HelpedButton help={t("stt.local.retryHelp")} name={t("stt.local.retry")}>
-              <Button variant="primary" size="sm" onClick={start}>
+              <Button variant="quiet" size="sm" onClick={start}>
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("stt.local.retry")}
               </Button>
             </HelpedButton>
           ) : (
             <HelpedButton help={t("stt.local.downloadHelp")} name={t("stt.local.download", { size: sizeLabel })}>
-              <Button variant="primary" size="sm" onClick={start} disabled={downloaded === null}>
+              <Button variant="quiet" size="sm" onClick={start} disabled={downloaded === null}>
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("stt.local.download", { size: sizeLabel })}
               </Button>
@@ -220,7 +242,7 @@ export function LocalSpeechCard() {
             </HelpedButton>
           )}
         </div>
-        <p className="text-meta text-muted-foreground">{t(`stt.local.usedFor.${used}`)}</p>
+        <p className="text-sm text-muted-foreground">{t(`stt.local.usedFor.${used}`)}</p>
       </div>
     </section>
   );

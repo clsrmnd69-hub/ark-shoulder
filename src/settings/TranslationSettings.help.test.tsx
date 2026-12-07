@@ -26,6 +26,10 @@ vi.mock("./OpusMtModelManager", () => ({ OpusMtModelManager: () => <div data-tes
 import { TranslationSettings } from "./TranslationSettings";
 import { useTranslationStore } from "../stores/translationStore";
 import { expectHelpOnEveryControl } from "../test/helpCoverage";
+import { setShowAdvanced } from "./AdvancedSection";
+
+// The "Advanced" opener is a disclosure button: the line under it says what is inside.
+const ALLOW = { allow: [/^Advanced/] };
 
 async function renderTab() {
   let utils!: ReturnType<typeof render>;
@@ -45,27 +49,49 @@ beforeEach(() => {
   // ARK Shoulder: cloud translation tolta (Microsoft, Google, DeepL); OPUS-MT is the active provider here.
   useTranslationStore.setState({ provider: "opus-mt" });
 });
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  setShowAdvanced(false);
+});
 
 describe("Translation settings help coverage", () => {
   it("the local providers, with no key to ask for", async () => {
     const { container } = await renderTab();
     expect(container.querySelector("input[type=password]")).toBeNull();
-    expectHelpOnEveryControl(container);
+    expectHelpOnEveryControl(container, ALLOW);
   });
 
   it("the LLM provider with Make Active offered", async () => {
     const { container } = await renderTab();
-    fireEvent.click(screen.getByRole("button", { name: /LLM Translation/ }));
-    expect(screen.getByRole("button", { name: /Make Active/ })).toBeInTheDocument();
-    expectHelpOnEveryControl(container);
+    fireEvent.click(screen.getByRole("button", { name: /Translation with the AI/ }));
+    expect(screen.getByRole("button", { name: /Use Translation with the AI to translate/ })).toBeInTheDocument();
+    expectHelpOnEveryControl(container, ALLOW);
   });
 
   it("OPUS-MT selected", async () => {
     const { container } = await renderTab();
-    fireEvent.click(screen.getByRole("button", { name: /OPUS-MT/ }));
+    fireEvent.click(screen.getByRole("button", { name: /On-PC translator/ }));
     expect(screen.getByTestId("opus-mt-manager")).toBeInTheDocument();
-    expectHelpOnEveryControl(container);
+    expectHelpOnEveryControl(container, ALLOW);
+  });
+
+  it("asks for the spoken language before the one to translate into", async () => {
+    await renderTab();
+    const names = screen.getAllByRole("combobox").map((c) => c.getAttribute("aria-label") ?? c.textContent);
+    const spoken = names.findIndex((n) => /Spoken language/.test(n ?? ""));
+    const into = names.findIndex((n) => /Translate into/.test(n ?? ""));
+    expect(spoken).toBeGreaterThan(-1);
+    expect(into).toBeGreaterThan(spoken);
+  });
+
+  it("keeps the expert options in Advanced, reachable", async () => {
+    useTranslationStore.setState({ provider: "llm" });
+    const { container } = await renderTab();
+    expect(screen.queryByRole("switch", { name: "Keep translations" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /^Advanced/ }));
+    expect(screen.getByRole("switch", { name: "Keep translations" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Test connection/ })).toBeInTheDocument();
+    expectHelpOnEveryControl(container, ALLOW);
   });
 
   it("has no title attributes", async () => {

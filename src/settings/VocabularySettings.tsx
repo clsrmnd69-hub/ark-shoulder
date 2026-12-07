@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
-import { Check, ChevronDown, Download, Minus, Upload, X } from "lucide-react";
+import { Check, Download, Minus, Trash2, Upload, X } from "lucide-react";
 import { getVocabulary, getVocabularyUsage, setVocabulary } from "../lib/ipc";
 import type { VocabularyUsage } from "../lib/types";
 import {
@@ -21,7 +21,8 @@ import { useMeetingStore } from "../stores/meetingStore";
 import { skipYouStt } from "../lib/audioMode";
 import { useT } from "../i18n";
 import { Button, ConfirmDialog, HelpTip, IconButton, SettingRow, Select, Tooltip } from "../ui";
-import { fieldClass, hintClass } from "../workspace/styles";
+import { fieldClass } from "../workspace/styles";
+import { AdvancedSection } from "./AdvancedSection";
 import { VocabularyOverflowNotice } from "./VocabularyOverflowNotice";
 import { workspaceDisplayName } from "../lib/displayNames";
 
@@ -201,7 +202,7 @@ export function VocabularySettings() {
     const a = document.createElement("a");
     a.href = url;
     const workspace = workspaces.find((w) => w.id === scope);
-    a.download = `nexq-vocabulary${workspace ? `-${workspace.name.replace(/[^\w.-]+/g, "_")}` : ""}.csv`;
+    a.download = `ark-shoulder-vocabulary${workspace ? `-${workspace.name.replace(/[^\w.-]+/g, "_")}` : ""}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -221,47 +222,13 @@ export function VocabularySettings() {
   const lines = usedNow(audioConfig, deepgramModel, usage, inPerson);
 
   return (
-    <div className="flex flex-col gap-8">
-      <section aria-label={t("usedNow.heading")} className="flex flex-col gap-3">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-3">
         <p className="ui-body text-muted-foreground">{t("intro")}</p>
         <VocabularyOverflowNotice />
+      </div>
 
-        <div className="ui-raised rounded-xl p-4" data-testid="vocabulary-used-now">
-          <div className="flex items-center">
-            <h2 className="ui-section">{t("usedNow.heading")}</h2>
-            <HelpTip label={t("usedNow.heading")} term="vocabulary" body={t("usedNow.help")} className="ml-0.5" />
-          </div>
-          <ul className="mt-2 grid grid-cols-[max-content_1fr] items-baseline gap-x-3 gap-y-1.5">
-            {lines.map(({ side, use }) => (
-              <li key={side} role="listitem" className="ui-body contents">
-                <span className="font-medium">{t(`usedNow.sides.${side}`)}</span>
-                <span className="text-muted-foreground">{t(use.key, use.values)}</span>
-              </li>
-            ))}
-            <li role="listitem" className="ui-body contents">
-              <span className="font-medium">{t("usedNow.sides.ai")}</span>
-              <span className="text-muted-foreground">
-                {usage ? t("usedNow.aiDetail", { n: usage.ai, total: usage.total }) : t("usedNow.aiDetailLoading")}
-              </span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section aria-label={t("list.label")} className="flex flex-col gap-4">
-        <SettingRow label={t("scope.label")} layout="stacked" help={{ body: t("scope.help"), defaultValue: t("scope.every") }}>
-          <div className="max-w-sm">
-            <Select
-              label={t("scope.select")}
-              value={scope}
-              onChange={(v) => setScope(v)}
-              options={scopeOptions}
-              filterable={scopeOptions.length > 8}
-            />
-          </div>
-          <p className={`${hintClass} mt-1.5`}>{scope === GLOBAL ? t("scope.hintGlobal") : t("scope.hintWorkspace")}</p>
-        </SettingRow>
-
+      <section aria-label={t("list.label")} className="flex flex-col gap-4 rounded-xl border border-border/30 bg-card/50 px-5 py-4">
         <SettingRow label={t("add.label")} layout="stacked" help={{ term: "vocabulary", body: t("add.help") }}>
           {({ controlId }) => (
             <div className="flex flex-col gap-2">
@@ -285,10 +252,10 @@ export function VocabularySettings() {
                   </Button>
                 </Tooltip>
               </div>
-              <p id="vocab-add-hint" className={hintClass}>
+              <p id="vocab-add-hint" className="ui-body text-muted-foreground">
                 {t("add.hint", { max: MAX_TERM_CHARS })}
               </p>
-              <p role="status" aria-live="polite" className={`${hintClass} min-h-[1rem] text-foreground/80`}>
+              <p role="status" aria-live="polite" className="ui-body min-h-[1rem] text-foreground/80">
                 {note}
               </p>
               {problem && (
@@ -308,35 +275,14 @@ export function VocabularySettings() {
               </div>
               <HelpTip label={t("list.label")} body={t("list.help")} className="ml-0.5" />
             </div>
-            <div className="flex items-center gap-1.5">
-              <input
-                ref={fileInput}
-                type="file"
-                accept=".csv,text/csv,text/plain"
-                className="sr-only"
-                tabIndex={-1}
-                aria-hidden="true"
-                aria-label={t("list.chooseFile")}
-                onChange={(e) => void onFile(e.target.files?.[0])}
-              />
-              <Tooltip content={t("list.importHelp")}>
-                <Button size="sm" variant="quiet" onClick={() => fileInput.current?.click()}>
-                  <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                  {t("list.importCsv")}
-                </Button>
-              </Tooltip>
-              <Tooltip content={t("list.exportHelp")}>
-                <Button size="sm" variant="quiet" onClick={exportCsv} disabled={terms.length === 0}>
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  {t("list.exportCsv")}
-                </Button>
-              </Tooltip>
+            {terms.length > 0 && (
               <Tooltip content={t("list.removeAllHelp")}>
-                <Button size="sm" variant="ghost" onClick={() => setConfirmClear(true)} disabled={terms.length === 0}>
+                <Button size="sm" variant="quiet" onClick={() => setConfirmClear(true)}>
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   {t("list.removeAll")}
                 </Button>
               </Tooltip>
-            </div>
+            )}
           </div>
 
           {preview && (
@@ -360,7 +306,7 @@ export function VocabularySettings() {
                   </li>
                 )}
               </ul>
-              <p className={hintClass}>{t("preview.rules", { max: MAX_TERM_CHARS })}</p>
+              <p className="ui-body text-muted-foreground">{t("preview.rules", { max: MAX_TERM_CHARS })}</p>
               <div className="flex gap-2">
                 <Tooltip content={t("preview.confirmHelp")}>
                   <Button size="sm" variant="primary" onClick={confirmImport} disabled={preview.result.added === 0}>
@@ -398,12 +344,72 @@ export function VocabularySettings() {
         </div>
       </section>
 
-      <details className="group/providers" data-testid="vocabulary-providers">
-        <summary className="ui-dialog-title flex cursor-pointer list-none items-center gap-1.5 rounded-md outline-none ui-focus">
-          <ChevronDown className="h-4 w-4 transition-transform group-open/providers:rotate-180" aria-hidden="true" />
-          {t("providers.heading")}
-        </summary>
-        <div className="mt-3 flex flex-col gap-3">
+      <AdvancedSection description={t("advanced.description")}>
+        <div className="flex flex-col gap-4 rounded-xl border border-border/30 bg-card/50 px-5 py-4">
+          <SettingRow label={t("scope.label")} layout="stacked" help={{ body: t("scope.help"), defaultValue: t("scope.every") }}>
+            <div className="max-w-sm">
+              <Select
+                label={t("scope.select")}
+                value={scope}
+                onChange={(v) => setScope(v)}
+                options={scopeOptions}
+                filterable={scopeOptions.length > 8}
+              />
+            </div>
+            <p className="ui-body mt-1.5 text-muted-foreground">{scope === GLOBAL ? t("scope.hintGlobal") : t("scope.hintWorkspace")}</p>
+          </SettingRow>
+
+          <SettingRow label={t("list.filesLabel")} layout="stacked" help={{ body: t("list.filesHelp") }}>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                ref={fileInput}
+                type="file"
+                accept=".csv,text/csv,text/plain"
+                className="sr-only"
+                tabIndex={-1}
+                aria-hidden="true"
+                aria-label={t("list.chooseFile")}
+                onChange={(e) => void onFile(e.target.files?.[0])}
+              />
+              <Tooltip content={t("list.importHelp")}>
+                <Button size="sm" variant="quiet" onClick={() => fileInput.current?.click()}>
+                  <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t("list.importCsv")}
+                </Button>
+              </Tooltip>
+              <Tooltip content={t("list.exportHelp")}>
+                <Button size="sm" variant="quiet" onClick={exportCsv} disabled={terms.length === 0}>
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t("list.exportCsv")}
+                </Button>
+              </Tooltip>
+            </div>
+          </SettingRow>
+        </div>
+
+        <div className="rounded-xl border border-border/30 bg-card/50 px-5 py-4" data-testid="vocabulary-used-now">
+          <div className="flex items-center">
+            <h3 className="text-sm font-semibold text-foreground">{t("usedNow.heading")}</h3>
+            <HelpTip label={t("usedNow.heading")} term="vocabulary" body={t("usedNow.help")} className="ml-0.5" />
+          </div>
+          <ul className="mt-2 grid grid-cols-[max-content_1fr] items-baseline gap-x-3 gap-y-1.5">
+            {lines.map(({ side, use }) => (
+              <li key={side} role="listitem" className="ui-body contents">
+                <span className="font-medium">{t(`usedNow.sides.${side}`)}</span>
+                <span className="text-muted-foreground">{t(use.key, use.values)}</span>
+              </li>
+            ))}
+            <li role="listitem" className="ui-body contents">
+              <span className="font-medium">{t("usedNow.sides.ai")}</span>
+              <span className="text-muted-foreground">
+                {usage ? t("usedNow.aiDetail", { n: usage.ai, total: usage.total }) : t("usedNow.aiDetailLoading")}
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="flex flex-col gap-3 rounded-xl border border-border/30 bg-card/50 px-5 py-4" data-testid="vocabulary-providers">
+          <h3 className="text-sm font-semibold text-foreground">{t("providers.heading")}</h3>
           <p className="ui-body text-muted-foreground">{t("providers.intro")}</p>
           <ul className="flex flex-col gap-2">
             <Use
@@ -455,7 +461,7 @@ export function VocabularySettings() {
             </ul>
           </div>
         </div>
-      </details>
+      </AdvancedSection>
 
       <ConfirmDialog
         open={confirmClear}

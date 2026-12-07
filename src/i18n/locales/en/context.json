@@ -27,7 +27,7 @@
       "placeholder": "Add custom instructions for AI responses…"
     },
     "upload": {
-      "choose": "Choose files",
+      "choose": "Add documents",
       "adding": "Adding files",
       "hint": "PDF, Word, Excel, PowerPoint, OpenDocument, text, Markdown, CSV, web pages and RTF. You can also drop them on this window.",
       "aboutAdding": "adding files",
@@ -218,13 +218,13 @@
       "saveAllReviewed": "Save all reviewed",
       "saveAllReviewedCount": "Save all reviewed ({{count}})",
       "loadFailed": "Couldn't load memory: {{error}}",
-      "empty": "Nothing remembered yet.",
+      "empty": "The AI will keep the important things about you and your work here.",
       "listLabel": "Memory items",
       "listNoun": "memory items",
-      "suggestAfterMeetings": "Suggest after meetings",
+      "suggestAfterMeetings": "After each meeting, suggest what to remember",
       "aboutSuggesting": "suggesting after meetings",
       "suggestingInfo": "After a meeting here, its transcript goes to {{model}} in up to 4 calls (a very long meeting keeps its start and end). It proposes up to 8 items. Nothing is kept until you save it.",
-      "model": "Model",
+      "model": "Choose the AI",
       "modelFor": "Model for suggestions: {{model}}",
       "changeFailed": "Couldn't change it: {{error}}",
       "forgetFailed": "Couldn't forget it: {{error}}",
@@ -242,10 +242,10 @@
       "saveFailed": "Couldn't save the model. Try again."
     },
     "suggestFromMeeting": {
-      "button": "Suggest from this meeting",
+      "button": "Suggest what to remember from this meeting",
       "reading": "Reading the meeting",
       "fileFirst": "File this meeting in a workspace first.",
-      "model": "Model",
+      "model": "Choose the AI",
       "modelFor": "Model for suggestions: {{model}}",
       "waiting_one": "{{count}} suggestion waiting in this workspace's memory",
       "waiting_other": "{{count}} suggestions waiting in this workspace's memory",

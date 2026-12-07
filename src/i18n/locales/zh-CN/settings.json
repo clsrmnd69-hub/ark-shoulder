@@ -80,12 +80,6 @@
       "title": "其他快捷键",
       "description": "这些按键在别处设置或是固定的，在此列出仅供参考。",
       "fixedHelp": "固定的按键，无法在这里更改。",
-      "assistAnyApp": "在任意应用中协助（在“常规”中更改）",
-      "assistAnyAppHelp": "不用切换到 ARK Shoulder 就能请求回答。请在“常规”的“共享屏幕时隐藏”下更改。",
-      "capture": "把屏幕截图放入提问框（在“常规”中更改）",
-      "captureHelp": "把鼠标所在的屏幕附加到提问框。请在“常规”中更改。",
-      "stealth": "共享屏幕时隐藏（在“常规”中更改）",
-      "stealthHelp": "在任意应用中显示或隐藏 ARK Shoulder 在屏幕共享和录制中的画面。请在“常规”中更改。",
       "startEnd": "开始/结束会议（任意应用）",
       "startEndHelp": "在任意应用中开始会议，或结束正在进行的会议。关闭后，{{keys}} 会还给其他应用。",
       "switchView": "在悬浮窗和仪表板之间切换（任意应用）",
@@ -99,7 +93,14 @@
       "muteHelp": "为 ARK Shoulder 静音或取消静音你的麦克风。通话中的其他人不受影响。",
       "notesHelp": "让实时笔记立即更新，而不是等待。",
       "closePanelsHelp": "关闭所有打开的面板并回到转录文本。",
-      "settingsHelp": "在 ARK Shoulder 的任何位置打开此“设置”界面。关闭后，{{keys}} 会还给其他应用。"
+      "settingsHelp": "在 ARK Shoulder 的任何位置打开此“设置”界面。关闭后，{{keys}} 会还给其他应用。",
+      "on": "开启",
+      "off": "关闭"
+    },
+    "change": "更改",
+    "anyApp": {
+      "title": "在任何应用中都可用的按键",
+      "description": "即使前面是其他应用也能使用。点击“更改”，然后按下新的组合键。"
     }
   },
   "retention": {
@@ -357,7 +358,6 @@
         }
       }
     },
-    "moved": "上下文窗口、问题检测、自动回答和 AI 指令已移到“AI 操作”选项卡。",
     "window": {
       "title": "窗口"
     },
@@ -382,7 +382,8 @@
       "default": "默认的应用数据目录",
       "change": "更改",
       "pickerTitle": "选择数据目录"
-    }
+    },
+    "advancedDescription": "网络（代理）和数据文件夹。"
   },
   "about": {
     "tagline": "AI 会议助手与实时面试副驾驶",
@@ -436,7 +437,8 @@
         "label": "自动更新",
         "description": "在后台下载，并在你退出时安装",
         "help": "在后台悄悄下载新版本，并在你退出 ARK Shoulder 时安装，绝不会在会议进行中安装。关闭后，只有在你选择时才会更新。"
-      }
+      },
+      "notCheckedTitle": "尚未检查更新"
     },
     "diagnostics": {
       "title": "诊断",
@@ -448,9 +450,6 @@
         "help": "在资源管理器中打开保存 ARK Shoulder 日志文件的文件夹。"
       },
       "copy": {
-        "label": "最近的日志",
-        "action": "复制最近的日志",
-        "done": "已复制",
         "help": "把日志的最后 400 行复制到剪贴板，可直接粘贴到问题报告中。API 密钥已被移除。"
       },
       "verbose": {
@@ -481,13 +480,27 @@
     "licenses": {
       "label": "开源许可证",
       "help": "打开 ARK Shoulder 所用开源项目及其许可证的列表。"
+    },
+    "version": "版本 {{version}}",
+    "help": {
+      "title": "需要帮助？",
+      "description": "如果有问题，请告诉为你提供帮助的人。",
+      "report": {
+        "label": "报告问题",
+        "description": "复制有用的信息，方便粘贴到发给帮助你的人的消息中。访问密钥会被去除。",
+        "action": "复制信息",
+        "done": "已复制"
+      }
+    },
+    "technical": {
+      "title": "技术细节",
+      "description": "组件、问题日志和许可证。"
     }
   },
   "scenarios": {
     "cancel": "取消",
     "save": "保存",
     "modified": "已修改",
-    "customBadge": "自定义",
     "customSuffix": "{{name}}（自定义）",
     "builtin": {
       "team_meeting": {
@@ -529,7 +542,8 @@
     },
     "delete": {
       "aria": "删除此自定义场景",
-      "help": "删除此自定义场景。内置场景无法删除。"
+      "help": "删除此自定义场景。内置场景无法删除。",
+      "label": "删除"
     },
     "resetAll": {
       "label": "全部重置",
@@ -551,10 +565,6 @@
       "resetAria": "把{{prompt}}重置为默认值",
       "editHelp": "打开此提示词进行编辑。更改会应用到下一个回答。",
       "editAria": "编辑{{prompt}}",
-      "showHelp": "显示此提示词的当前文本。",
-      "hideHelp": "隐藏此提示词的文本。",
-      "showAria": "显示{{prompt}}",
-      "hideAria": "隐藏{{prompt}}",
       "system_prompt": {
         "label": "系统提示词",
         "description": "会议期间 AI 的角色和行为指令",
@@ -569,7 +579,10 @@
         "label": "问题检测",
         "description": "从转录文本中检测问题并排定优先级的规则",
         "help": "AI 遵循的规则，用来发现对话中的问题，并判断哪些问题重要。"
-      }
+      },
+      "advancedDescription": "告诉 AI 在“{{name}}”中如何帮助你的文字。",
+      "edit": "编辑",
+      "reset": "恢复"
     }
   },
   "noise": {
@@ -580,7 +593,6 @@
       "name": "默认",
       "description": "不做噪声过滤，使用提供商的默认设置"
     },
-    "summary": "{{name}}：语音灵敏度 {{vad}}%，噪声门限 {{gate}} dB",
     "presets": {
       "quiet_office": {
         "name": "安静的办公室",
@@ -598,7 +610,8 @@
         "name": "咖啡馆 / 开放空间",
         "description": "噪声多变，灵敏度均衡，附近有音乐和交谈声"
       }
-    }
+    },
+    "title": "你周围的噪音"
   },
   "liveNotes": {
     "notesTitle": "实时笔记",
@@ -621,7 +634,8 @@
       "automatic": "自动",
       "manual": "手动",
       "description": "手动更新：点击“立即更新”，或在会议窗口中按 N。",
-      "help": "“自动”会在会议进行时让笔记保持最新。“手动”只在你要求时更新，使用的 AI 用量更少。"
+      "help": "“自动”会在会议进行时让笔记保持最新。“手动”只在你要求时更新，使用的 AI 用量更少。",
+      "automaticDescription": "在说话时自动更新。"
     },
     "detail": {
       "label": "详细程度",
@@ -663,87 +677,125 @@
       "notesDescription": "达到上限时，笔记会暂停并询问是否继续。",
       "briefDescription": "达到上限时，简报会暂停并询问是否继续。",
       "help": "一场会议最多可为笔记使用多少 AI 文本。这让费用可以预测。",
-      "briefHelp": "一场会议最多可为简报使用多少 AI 文本。这让费用可以预测。"
+      "briefHelp": "一场会议最多可为简报使用多少 AI 文本。这让费用可以预测。",
+      "levels": {
+        "veryLow": "很低",
+        "low": "低",
+        "medium": "中（推荐）",
+        "high": "高",
+        "veryHigh": "很高"
+      },
+      "custom": "自定义"
     },
     "colors": {
       "label": "为人物和地点着色",
       "description": "无论是否着色，日期和数字都会用较粗的字体显示。",
       "help": "用颜色突出显示人名和地名，方便在笔记中一眼看到。"
-    }
+    },
+    "advancedDescription": "由哪个 AI 写笔记和提醒、花费上限以及颜色。"
   },
   "nav": {
     "title": "设置",
     "navLabel": "设置导航",
-    "back": "返回",
-    "backAria": "返回启动器",
+    "back": "关闭设置",
+    "backAria": "关闭设置并返回",
     "backHelp": "离开设置，回到你之前所在的位置。",
-    "wizard": "运行设置向导",
-    "wizardAria": "运行设置向导",
+    "wizard": "引导设置",
+    "wizardAria": "打开引导设置",
     "wizardHelp": "重新打开首次运行向导，以选择你的麦克风、语音和 AI。你当前的设置会保留，直到你更改它们。",
     "closeAria": "关闭设置",
     "closeHelp": "关闭设置（Esc）。",
     "groups": {
-      "meeting": "会议",
-      "providers": "提供商",
-      "intelligence": "智能",
-      "system": "系统"
+      "meeting": "你的会议",
+      "live": "实时帮助",
+      "services": "已连接的服务",
+      "program": "程序"
     },
     "tabs": {
-      "meeting_audio": "音频和设备",
-      "vocabulary": "词汇表",
+      "meeting_audio": "音频",
+      "vocabulary": "要识别的词语",
       "calendar": "日历",
-      "speakers": "说话人和人员",
-      "llm": "LLM 提供商",
-      "stt": "STT 提供商",
+      "llm": "人工智能",
+      "stt": "转录",
       "translation": "翻译",
-      "ai_actions": "AI 操作",
-      "context_strategy": "上下文策略",
+      "ai_actions": "建议",
       "personal_sources": "个人来源",
-      "live_notes": "实时笔记和简报",
+      "live_notes": "自动笔记",
       "other_apps": "连接 AI 应用",
-      "scenarios": "AI 场景",
-      "noise_presets": "噪声预设",
-      "confidence": "置信度",
+      "scenarios": "会议类型",
       "hotkeys": "快捷键",
       "general": "常规",
-      "about": "关于"
+      "about": "关于与帮助"
     },
     "intros": {
-      "meeting_audio": "选择 ARK Shoulder 在通话两方各听什么。",
-      "vocabulary": "让 ARK Shoulder 学会你的会议中使用的名称和术语。",
-      "calendar": "添加日历链接，显示你即将进行的会议。",
-      "speakers": "区分不同的声音，并管理 ARK Shoulder 记住的人员。",
-      "llm": "选择回答问题和撰写摘要的 AI。",
-      "stt": "选择把音频变成文字的语音转文字引擎。",
-      "translation": "在人们说话时翻译转录文本。",
-      "ai_actions": "设置 AI 如何撰写回答，以及它提供哪些操作。",
-      "context_strategy": "决定你的文档如何提供给 AI。",
+      "meeting_audio": "选择 ARK Shoulder 要听的声音：你的声音和其他人的声音。",
+      "vocabulary": "ARK Shoulder 需要识别并正确书写的名称和术语。",
+      "calendar": "在主屏幕上查看你的下一个会议。",
+      "llm": "回答问题并撰写摘要的 AI 服务。",
+      "stt": "语音如何变成文字。",
+      "translation": "在大家说话时翻译所说的内容。",
+      "ai_actions": "AI 在会议中为你建议回答的写法。",
       "personal_sources": "让 AI 读取你的笔记文件夹和已连接的工具。",
-      "live_notes": "在你说话时同步更新的笔记和简报。",
+      "live_notes": "会议进行时 AI 为你写的笔记。",
       "other_apps": "让 Claude、Cursor、Codex 等应用读取你的会议。",
-      "scenarios": "选择会议类型并编辑它的指令。",
-      "noise_presets": "让 ARK Shoulder 适应你所在的房间。",
-      "confidence": "标出转录文本不确定的词。",
-      "hotkeys": "在会议中运行 AI 操作的按键。",
-      "general": "外观、隐私、存储和日常行为。",
-      "about": "版本、更新和帮助。"
+      "scenarios": "告诉 AI 这是什么类型的会议，它就能更好地帮你。",
+      "hotkeys": "无需鼠标即可快速操作的按键。",
+      "general": "语言、外观、隐私以及会议的保存位置。",
+      "about": "版本、更新，以及出现问题时该怎么办。"
     }
   },
   "confidence": {
-    "title": "置信度高亮",
+    "title": "不确定的词",
     "enabled": {
-      "label": "高亮低置信度",
-      "description": "在可能有误的文字下加点状下划线",
+      "label": "标记不确定的词",
+      "description": "可能有误的词会在转录中加上虚线下划线，方便你知道该检查哪里。",
       "help": "给语音引擎不确定的词加下划线，让你知道该在哪里再核对。它只改变转录文本的外观。"
     },
     "threshold": {
-      "label": "置信度阈值",
+      "label": "精确阈值",
       "description": "低于此分数的词会加点状下划线",
       "help": "引擎要有多大把握，一个词才不被标记。数值越高，加下划线的词越多；越低，则只标出可疑的词。",
       "disabledReason": "请先开启高亮才能更改。",
       "never": "0%（从不）",
       "half": "50%",
       "always": "100%（始终）"
+    },
+    "advancedTitle": "不确定的词：高级",
+    "level": {
+      "label": "标记多少",
+      "help": "“少”只标记最可能出错的词；“多”会标记更多的词，其中也可能有正确的词。",
+      "few": "少",
+      "normal": "适中",
+      "many": "多"
     }
+  },
+  "advanced": {
+    "title": "高级",
+    "show": "面向专家的细节，日常使用不需要。",
+    "hide": "点击此处关闭专家细节。",
+    "switch": {
+      "label": "显示高级设置",
+      "description": "打开每个页面的“高级”部分。关闭时，每个页面只显示基本内容。",
+      "help": "适合想调整细节（引擎、上限、网络）的人。你也可以单独点击某个页面的“高级”来打开。"
+    }
+  },
+  "documents": {
+    "title": "文档（高级）",
+    "description": "你的文档如何交给 AI：在你的电脑上或在线。"
+  },
+  "keys": {
+    "Space": "空格",
+    "Shift": "Shift",
+    "Enter": "回车",
+    "Delete": "Delete",
+    "Escape": "Esc",
+    "Up": "↑",
+    "Down": "↓",
+    "Left": "←",
+    "Right": "→",
+    "ArrowUp": "↑",
+    "ArrowDown": "↓",
+    "ArrowLeft": "←",
+    "ArrowRight": "→"
   }
 }

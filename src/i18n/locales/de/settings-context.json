@@ -3,16 +3,16 @@
     "rebuild": "Neuaufbau"
   },
   "strategy": {
-    "label": "Kontextstrategie",
-    "description": "Wie Ihre Dokumente während eines Meetings zur KI gelangen.",
-    "help": "Lokales RAG durchsucht Ihre Dokumente auf diesem PC und sendet nur die besten Treffer. Gemini Context Cache lädt sie einmal zu Google hoch. Ist keines von beiden gewählt, sendet ARK Shoulder die Dokumente vollständig.",
+    "label": "Wo Ihre Dokumente durchsucht werden",
+    "description": "Die Dokumente sind die Dateien, die Sie auf dem Startbildschirm zur Bibliothek hinzufügen. Die KI liest im Meeting die nützlichen Teile.",
+    "help": "Auf meinem PC: ARK Shoulder durchsucht Ihre Dokumente auf diesem Computer und sendet der KI nur die passenden Teile. Online mit Google Gemini: Die Dokumente werden einmal zu Google hochgeladen und Gemini liest sie dort.",
     "localRag": {
-      "title": "Lokales RAG",
-      "description": "Dokumente lokal über Ollama einbetten, hybride semantische und Stichwortsuche"
+      "title": "Auf meinem PC (privat)",
+      "description": "Die Dokumente bleiben auf diesem Computer. Ollama wird benötigt."
     },
     "geminiCache": {
-      "title": "Gemini Context Cache",
-      "description": "Dokumente einmal in Gemini zwischenspeichern, lokales Einbetten ganz überspringen"
+      "title": "Online mit Google Gemini (die Dokumente gehen an Google)",
+      "description": "Auf dem PC ist nichts vorzubereiten. Ein Gemini-Zugangsschlüssel wird benötigt."
     }
   },
   "presets": {
@@ -48,7 +48,7 @@
     "models_one": "({{count}} Modell)",
     "models_other": "({{count}} Modelle)",
     "disconnected": "Ollama getrennt",
-    "startOllama": "Starten Sie Ollama, um Embeddings zu nutzen",
+    "startOllama": "Öffnen Sie Ollama auf Ihrem PC, um die Dokumente vorzubereiten",
     "modelAvailable": "{{model}} verfügbar",
     "modelMissing": "{{model}} nicht gefunden, laden Sie es unten herunter",
     "embeddingModel": {
@@ -133,7 +133,7 @@
     "threshold": {
       "label": "Ähnlichkeitsschwelle",
       "only": "nur semantisch",
-      "low": "0,0 · alles einbeziehen",
+      "low": "0,0 · alles",
       "high": "0,9 · streng",
       "help": "Die niedrigste Trefferbewertung, die eine Textstelle braucht, um verwendet zu werden. Sie gilt nur für die rein semantische Suche, halten Sie sie bei Hybrid niedrig."
     },
@@ -141,8 +141,8 @@
       "label": "Semantische Gewichtung",
       "only": "nur hybrid",
       "readout": "{{semantic}} % semantisch / {{keyword}} % Stichwort",
-      "low": "0,0 · Stichwort",
-      "high": "1,0 · semantisch",
+      "low": "0,0 · Wörter",
+      "high": "1,0 · Bedeutung",
       "help": "Das Gleichgewicht zwischen Bedeutung und exakten Wörtern bei der Hybridsuche. Höher bevorzugt die Bedeutung, niedriger bevorzugt Namen und Codes."
     },
     "url": {
@@ -164,7 +164,7 @@
   },
   "meetingNote": {
     "lead": "Während Meetings:",
-    "body": "Das Live-Transkript wird als gleitendes Kontextfenster gesendet (unter Einstellungen → KI-Aktionen festgelegt) und nicht im RAG-Index gespeichert. RAG ruft die {{count}} relevantesten Abschnitte aus Ihren vorab indizierten Dokumenten ab. Beides wird gemeinsam in den LLM-Prompt eingefügt."
+    "body": "Das Live-Transkript wird als gleitendes Kontextfenster gesendet (unter Einstellungen → Vorschläge festgelegt) und nicht im RAG-Index gespeichert. RAG ruft die {{count}} relevantesten Abschnitte aus Ihren vorab indizierten Dokumenten ab. Beides wird gemeinsam in den LLM-Prompt eingefügt."
   },
   "gemini": {
     "title": "Gemini Context Cache",

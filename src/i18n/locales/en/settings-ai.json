@@ -1,110 +1,106 @@
 {
   "style": {
-    "title": "Response Style",
-    "description": "How the AI formats and phrases its answers",
+    "title": "How the AI answers you",
+    "description": "Applies to every suggestion during the meeting.",
     "tone": {
       "label": "Tone",
-      "help": "Sets the voice of AI answers, from Professional for client calls to Casual for team syncs. Click the chosen tone again to clear it.",
-      "default": "None",
+      "help": "Sets the voice of the answers, from Professional for client calls to Casual for team meetings. No preference lets the AI choose.",
       "options": {
         "Professional": "Professional",
         "Casual": "Casual",
         "Formal": "Formal",
         "Friendly": "Friendly",
         "Direct": "Direct"
-      }
+      },
+      "description": "The voice of the answers.",
+      "none": "No preference"
     },
     "format": {
       "label": "Format",
-      "help": "How answers are laid out: bullets for notes, paragraphs for explanations, a numbered list for steps, one line to glance at. Click the chosen format again to clear it.",
-      "default": "None",
+      "help": "Bullets for notes, paragraphs for explanations, a numbered list for steps, one line to read at a glance. No preference lets the AI choose.",
       "options": {
         "bullets": "Bullet Points",
         "paragraphs": "Paragraphs",
         "numbered": "Numbered List",
         "oneliner": "One-liner"
-      }
+      },
+      "description": "How answers are laid out.",
+      "none": "No preference"
     },
     "length": {
       "label": "Length",
-      "help": "Brief is 1 to 2 sentences, Standard is 3 to 5, Detailed is a thorough read. Shorter answers are quicker to scan during a call. Click the chosen length again to clear it.",
+      "help": "Short is 1 or 2 sentences, Normal is 3 to 5, Detailed is a full read. Short answers are quicker to read during a call. Click the chosen length again to clear it.",
       "default": "None",
       "options": {
         "brief": "Brief",
         "standard": "Standard",
         "detailed": "Detailed"
+      },
+      "descriptions": {
+        "brief": "1 or 2 sentences",
+        "standard": "3 to 5 sentences",
+        "detailed": "A full answer"
       }
     },
     "perspective": {
       "label": "Perspective",
-      "help": "Factual only keeps answers to what is in the transcript and your documents. Add my take appends a short \"My Take\" section with the AI's own view.",
-      "default": "Factual only",
+      "help": "Facts only keeps answers to what is in the transcript and your documents. Also AI advice adds a short \"My take\" section at the end with the AI's opinion.",
+      "default": "Facts only",
       "options": {
-        "factual": "Factual only",
-        "add": "Add my take"
+        "factual": "Facts only",
+        "add": "Also AI advice"
+      },
+      "descriptions": {
+        "factual": "Only what was said and what is in your documents",
+        "add": "At the end, the AI also says what it thinks"
       }
     },
-    "summary": {
-      "label": "Active",
-      "tone": "{{tone}} tone.",
-      "bullets": "Use bullet points.",
-      "paragraphs": "Use paragraphs.",
-      "numbered": "Use a numbered list.",
-      "oneliner": "Keep it to one line.",
-      "brief": "Brief responses.",
-      "standard": "Standard length responses.",
-      "detailed": "Detailed responses.",
-      "opinion": "Adds a 'My Take' section with the AI's own analysis."
-    },
     "instructions": {
-      "label": "Additional Instructions",
-      "chars": "{{n}} chars",
-      "tokens": "~{{n}} tokens",
-      "placeholder": "Add extra instructions beyond the presets above…",
-      "help": "Free text added to every AI prompt: your role, terms to know, style rules. It costs tokens on every answer, so keep it short and clear it if it repeats a preset.",
-      "default": "Empty"
+      "label": "Other directions for the AI (optional)",
+      "placeholder": "E.g.: be formal with me, always quote the numbers",
+      "help": "Free text added to every request to the AI: your role, words to know, style rules. Keep it short: a long text makes every answer slower.",
+      "default": "Empty",
+      "description": "Write them as you would tell an assistant."
     }
   },
   "behavior": {
-    "title": "AI Behavior",
-    "description": "Control automation and response characteristics",
+    "title": "During the meeting",
+    "description": "What the AI does on its own.",
     "questionDetection": {
-      "label": "Question Detection",
-      "help": "Shows questions from the other side as cards in the overlay; click one to get an answer. Turn it off to hide the cards, you can still ask with the overlay buttons."
+      "label": "Point out when someone asks you a question",
+      "help": "Shows the other side's questions in the panel as cards; click one to get its answer. Turn it off to hide the cards: you can still ask with the panel's buttons.",
+      "description": "The other people's questions show up in the panel: click one to get an answer."
     },
     "autoAnswer": {
-      "label": "Auto-Answer",
-      "help": "Answers the newest detected question on its own once the other side pauses (right away with Cartesia or Deepgram Flux). Ask for anything yourself to take over.",
-      "disabledReason": "Turn on Question Detection to use this."
+      "label": "Prepare an answer right away",
+      "help": "Answers the last recognized question by itself when the other side pauses. If you ask something yourself, you take over.",
+      "disabledReason": "Turn on \"Point out when someone asks you a question\" to use it.",
+      "description": "When the other person pauses, the AI writes the answer to the last question by itself."
     },
     "temperature": {
-      "label": "Temperature",
-      "help": "Lower values give precise, steady answers; higher values vary more and suit brainstorming. Most meetings do well around 0.3.",
-      "precise": "Precise 0.0",
-      "creative": "Creative 1.0"
+      "label": "Style: Precise ↔ Creative",
+      "help": "Precise gives steady answers that stick to the facts; Creative varies more and helps when looking for ideas. For most meetings keep it towards Precise.",
+      "precise": "Precise",
+      "creative": "Creative",
+      "default": "Precise",
+      "balanced": "Balanced"
     },
     "cliUnused": "Not used with Claude CLI"
   },
   "context": {
-    "title": "Context Window",
-    "description": "What data the AI considers when responding",
+    "title": "Answer details",
     "transcriptWindow": {
-      "label": "Transcript Window",
-      "help": "How many minutes of recent talk the AI reads before answering. Short is faster and focused, long keeps earlier points in view.",
+      "label": "The AI considers the last",
+      "help": "How many minutes of the latest conversation the AI reads before answering. Short is faster and more focused; long also keeps earlier points in mind.",
       "value": "{{n}} min",
       "scaleMin": "1 min",
-      "scaleMax": "30 min"
-    },
-    "ragChunks": {
-      "label": "RAG Chunks",
-      "help": "How many passages from your documents go into each answer is set once in Context Strategy. Each action can override it under Override Defaults.",
-      "pointer": "Set in Context Strategy",
-      "description": "Document chunks per query are controlled by \"Results to Retrieve (top-K)\" in Context Strategy. Per-action overrides are in each action's Override Defaults."
+      "scaleMax": "30 min",
+      "minutes": "{{n}} minutes of the meeting"
     }
   },
   "actions": {
-    "title": "Actions",
-    "description": "Built-in and custom AI action modes",
+    "title": "Panel buttons",
+    "description": "The AI actions shown as buttons in the meeting panel. You can hide them or change what they do.",
     "builtIn": "Built-in ({{n}})",
     "custom": "Custom ({{n}})",
     "noCustom": "No custom actions yet",
@@ -117,7 +113,7 @@
       "AskQuestion": "You type a free-form question and the AI answers from context"
     },
     "row": {
-      "help": "Shows or hides this action in the overlay. Open it to change its prompt and what it reads.",
+      "help": "Shows or hides this button in the panel. Open it to change its instructions and what it reads.",
       "visibleLabel": "Show {{name}} in overlay",
       "expand": "Show settings for {{name}}",
       "collapse": "Hide settings for {{name}}",
@@ -127,23 +123,23 @@
       "deleteTip": "Delete this custom action. This cannot be undone."
     },
     "prompt": {
-      "label": "System Prompt",
-      "help": "The standing instruction the AI gets for this action. Edit it to change what the action does; Reset puts the built-in text back.",
+      "label": "Instructions for the AI",
+      "help": "The fixed text the AI receives for this action. Change it to change what the action does; Reset puts back the original text.",
       "reset": "Reset",
-      "resetTip": "Put the built-in prompt back"
+      "resetTip": "Put back the original instructions"
     },
     "sources": {
       "transcript": {
         "label": "Transcript",
-        "help": "Adds the recent conversation to this action's prompt. Turn it off for an action that should not see the meeting."
+        "help": "Gives this action the recent conversation. Turn it off for an action that must not see the meeting."
       },
       "ragChunks": {
-        "label": "RAG Chunks",
-        "help": "Adds matching passages from your documents. More context can improve accuracy but uses more tokens."
+        "label": "Passages from your documents",
+        "help": "Adds the matching passages of your documents. More material can make the answer more precise, but slower."
       },
       "customInstructions": {
         "label": "Custom Instructions",
-        "help": "Adds your Additional Instructions (under Response Style) to this action's prompt."
+        "help": "Adds your \"Other directions for the AI\" to this action."
       },
       "detectedQuestion": {
         "label": "Detected Question",
@@ -161,34 +157,34 @@
       "default": "Default",
       "all": "All",
       "window": {
-        "label": "Transcript Window",
-        "switch": "Override transcript window",
-        "help": "Uses a different transcript length for this action only. Off means the global Transcript Window applies.",
+        "label": "How much of the meeting it reads",
+        "switch": "Change how much of the meeting it reads",
+        "help": "Use a different amount of the meeting for this action only. Off means it follows \"The AI considers the last\".",
         "scaleMax": "30 min"
       },
       "topK": {
-        "label": "RAG Top-K",
-        "switch": "Override RAG top-K",
-        "select": "Chunks to retrieve",
-        "help": "How many document chunks this action may use. More chunks give more detail but use more tokens."
+        "label": "Passages from documents",
+        "switch": "Change the number of passages",
+        "select": "Passages to use",
+        "help": "How many passages of your documents this action can use. More passages give more detail but make the answer slower."
       },
       "temperature": {
-        "label": "Temperature",
-        "switch": "Override temperature",
-        "help": "Uses a different creativity level for this action only. Off means the global Temperature applies."
+        "label": "Style: Precise ↔ Creative",
+        "switch": "Change the style",
+        "help": "Use a different style for this action only. Off means it follows the general Style."
       }
     },
     "new": {
       "open": "Add Custom Action",
-      "openTip": "Create your own action with its own prompt",
+      "openTip": "Create an action of your own, with its instructions",
       "name": {
         "label": "Action name",
         "placeholder": "Action name",
-        "help": "A short name for your action. It also becomes its mode id."
+        "help": "The name shown on the button in the panel."
       },
       "prompt": {
-        "label": "System prompt",
-        "placeholder": "System prompt for this action…",
+        "label": "Instructions for the AI",
+        "placeholder": "What the AI should do when you press this button…",
         "help": "What the AI should do each time this action runs, in plain words. You can change it later."
       },
       "add": "Add",
@@ -219,5 +215,8 @@
     "total": "Estimated total tokens",
     "parameters": "Parameters",
     "temperature": "Temperature"
+  },
+  "advanced": {
+    "description": "Layout and style of the answers, how much of the meeting the AI reads, the panel's buttons. For experts."
   }
 }

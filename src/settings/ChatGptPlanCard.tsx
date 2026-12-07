@@ -77,7 +77,7 @@ export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey }: Props
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-2.5">
             {connected ? (
-              <CheckCircle className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+              <CheckCircle className="h-4 w-4 shrink-0 text-success" aria-hidden />
             ) : (
               <span className="h-2 w-2 shrink-0 rounded-full bg-muted-foreground/40" aria-hidden />
             )}
@@ -115,8 +115,8 @@ export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey }: Props
           )}
           <HelpTip label={t("chatgpt.title")} body={t("chatgpt.help")} />
         </div>
-        <p className="text-xs leading-relaxed text-muted-foreground">{t("chatgpt.privacy")}</p>
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="ui-body text-muted-foreground">{t("chatgpt.privacy")}</p>
+        <p className="ui-body text-muted-foreground">
           {t("chatgpt.quotaHint")}{" "}
           {onUseApiKey && (
             <button type="button" onClick={onUseApiKey} className="ui-focus text-foreground underline-offset-2 hover:underline">

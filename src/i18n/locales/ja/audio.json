@@ -1,7 +1,6 @@
 {
-  "intro": "会議の各側でARK Shoulderが何を聞き取るか、どのエンジンが文字に起こすかを選びます。",
   "presets": {
-    "label": "プリセット",
+    "label": "おすすめの設定",
     "applied": "プリセット「{{name}}」を適用しました",
     "free": {
       "name": "無料",
@@ -12,51 +11,51 @@
       "description": "Deepgramクラウドで、最速かつ最も高精度です。会議の音声はDeepgramに送信されます。"
     },
     "fullyOffline": {
-      "name": "完全オフライン",
-      "description": "Sherpa-ONNX: インターネット接続は不要です",
-      "badge": "無料"
+      "name": "PC 内で最も軽い",
+      "description": "性能の低い PC 向け。インターネット不要で、主に英語向けです。"
     },
     "allCloud": {
       "name": "すべてクラウド",
       "description": "両側ともDeepgram"
     },
     "localOnly": {
-      "name": "ローカルのみ（Parakeet）",
-      "description": "両側ともParakeet TDT。オフラインで無料です（モデルの初回ダウンロードのみ）",
-      "badge": "推奨"
+      "name": "PC 内で最も正確",
+      "description": "PC 内で文字起こしし、インターネットは不要です。ダウンロードは一度だけです。",
+      "badge": "おすすめ"
     },
     "inPerson": {
-      "name": "対面",
-      "description": "両側ともマイク入力：自分はWeb Speech、2本目のマイクはParakeet TDT（モデルの初回ダウンロードのみ）"
-    }
+      "name": "対面の会議",
+      "description": "1 本のマイクで部屋全体を聞き取ります。文字起こしは PC 内で行います。"
+    },
+    "description": "ワンクリックでマイク、相手の音声、文字起こしを設定します。",
+    "help": "各設定は両側のデバイスと文字起こしを一度に選びます。各項目は下や詳細設定でいつでも変更できます。選んだ言語はそのままです。"
   },
   "language": {
-    "label": "文字起こしの言語",
+    "label": "会議の言語",
     "help": "両側の文字起こしに使う言語です。側ごとに言語を選んだ場合はそちらが優先されます。自動検出に対応しているエンジンは一部のみです。",
     "and": "と",
     "defaultOption": "既定：{{language}}",
     "autoWontWorkOne": "{{sides}}では自動検出を使用できません。下のカードを確認するか、言語を選択してください。",
     "autoWontWorkMany": "{{sides}}では自動検出を使用できません。下のカードを確認するか、言語を選択してください。",
     "autoMai": "Azure MAI Streamingは、既定で多言語モードと自動言語検出を使用します。",
-    "autoSwitching": "文の途中で言語が切り替わる音声には、Deepgram Nova-3を使用してください。"
+    "autoSwitching": "文の途中で言語が切り替わる音声には、Deepgram Nova-3を使用してください。",
+    "description": "話される言語です。文字起こしを正しく書くために使います。"
   },
   "party": {
-    "youDescription": "マイクです。オンライン会議で使用します",
-    "youBadge": "オンライン会議のみ",
-    "themDescription": "リモートの相手（オンライン）または会場のマイク（対面）",
+    "youDescription": "あなたのマイクです。対面の会議では ARK Shoulder は会場のマイク（右側）を聞きます。",
+    "themDescription": "あなたと話す人です。オンラインでも会場でも。",
     "you": "自分",
     "them": "相手",
     "room": "会場",
     "speakerN": "話者{{n}}",
-    "defaultDescription": "音声ソースと認識",
-    "source": "ソース",
+    "source": "マイク",
     "sourceHelpYou": "自分の声の入力元です。既定ではWindowsの既定のマイクを使用します。",
-    "sourceLabel": "{{side}}のソース",
-    "stt": "音声認識",
+    "sourceLabel": "マイク：{{side}}",
+    "stt": "文字起こしエンジン",
     "sttLabel": "{{side}}の音声認識プロバイダー",
-    "sttProvidersTab": "（STTプロバイダー）。",
+    "sttProvidersTab": "（文字起こしタブ）。",
     "language": "言語",
-    "languageHelp": "この側の文字起こしに使う言語です。既定では、上の文字起こしの言語に従います。",
+    "languageHelp": "この側を書き起こす言語です。既定では上の会議の言語に従います。",
     "languageDefault": "上と同じ",
     "languageLabel": "{{side}}の言語",
     "overrideTitle": "デバイスの上書きが有効です。",
@@ -67,7 +66,14 @@
     "gigaamIntervalLabel": "{{side}}のGigaAM処理間隔",
     "gigaamInterval160": "160 ms（更新が最も早い）",
     "gigaamInterval320": "320 ms",
-    "gigaamInterval640": "640 ms（更新が最も少ない）"
+    "gigaamInterval640": "640 ms（更新が最も少ない）",
+    "youTitle": "自分",
+    "themTitle": "相手",
+    "roomTitle": "会場",
+    "volume": "音量",
+    "volumeSilent": "音なし",
+    "volumeValue": "{{percent}}%",
+    "engineTitle": "文字起こし：{{side}}"
   },
   "device": {
     "loading": "読み込み中…",
@@ -79,8 +85,8 @@
     "notConnected": "{{name}}（未接続）"
   },
   "record": {
-    "label": "ファイルに録音",
-    "description": "会議の音声をWAVで保存",
+    "label": "音声を録音",
+    "description": "会議の録音をこの PC に保存します。",
     "help": "会議の音声を文字起こしの隣に保存するので、後から聞き返したり、もう一度文字起こししたりできます。オフにすると音声は保存されません。",
     "on": "音声の録音を有効にしました",
     "off": "音声の録音を無効にしました",
@@ -106,15 +112,11 @@
     "autoNote": "「相手」はARK Shoulderが見つけた通話アプリに追従します。",
     "noDevices": "デバイスが見つかりません"
   },
-  "callout": {
-    "title": "使い方は2通りあります。",
-    "body": "オンライン会議では、「自分」がマイク、「相手」がこのPCの音声（または特定のアプリ）です。対面の会議では、1本のマイクが会場の音を聞き取り、「話者と人物」で声に名前を付けられます。"
-  },
   "provider": {
     "noFallback": "使用できる代替のSTTエンジンがありません。先にAPIキーを設定するか、ローカルモデルをダウンロードしてください。",
     "moved": "{{engine}}を「{{side}}」に移しました。「{{other}}」は{{fallback}}に切り替わりました。",
     "inUse": "「{{side}}」が使用中",
-    "none": "使用できるプロバイダーがありません。「STTプロバイダー」タブで設定してください",
+    "none": "使えるエンジンがありません。文字起こしタブで設定してください",
     "stealPrompt": "は同時に1つのソースでしか実行できません。この側に切り替えますか？もう一方の側は{{fallback}}に切り替わります。",
     "noEngine": "使用できるエンジンがありません",
     "switch": "切り替える",
@@ -122,10 +124,10 @@
     "parakeetBest": "Parakeet TDT（ローカルで最高精度）"
   },
   "listen": {
-    "label": "聞き取る対象",
+    "label": "相手の声の入力元",
     "help": "「相手」が聞き取る音声です。会議中に変更するとすぐに反映され、文字起こしは継続します。",
-    "pc": "PC音声",
-    "app": "特定アプリ",
+    "pc": "パソコンのすべての音",
+    "app": "1 つのアプリだけ（Zoom、Teams…）",
     "mic": "マイク",
     "needsWindows11": "特定のアプリを使うにはWindows 11が必要です。",
     "needsWindows11Short": "Windows 11が必要",
@@ -172,20 +174,17 @@
     "popoverLabel": "「相手」の聞き取り対象",
     "chipHelp": "「相手」が今聞き取っている音声です。この会議だけ別のソースを選べます。設定で保存した選択はそのままです。",
     "appsHeading": "アプリ",
-    "micNote": "「相手」はマイクです。設定の「音声とデバイス」で変更できます。",
+    "micNote": "「相手」はマイクです。設定の「音声」で変更できます。",
     "useAllSound": "このPCのすべての音声を使用",
     "dismiss": "閉じる：{{text}}",
     "switchFailed": "音声を切り替えられませんでした：{{error}}",
     "allSoundHint": "このPCが再生するすべての音",
-    "noAppsShort": "実行中の通話アプリがなく、他に音を出しているものもありません。",
-    "pcTip": "このPCが再生するすべての音で、ARK Shoulderはこれで通話を聞き取ります。音楽や他のタブの音も入ります。",
-    "appTip": "1つのアプリの音だけを聞き取るので、音楽や他のタブの音は入りません。Windows 11が必要です。",
-    "micTip": "相手側に使うマイクです。たとえば会場のマイクや仮想ケーブルです。"
+    "noAppsShort": "実行中の通話アプリがなく、他に音を出しているものもありません。"
   },
   "speakers": {
     "title": "話者",
-    "switchLabel": "話者を区別",
-    "switchDescription": "相手側の声を「話者1」「話者2」のように名前を付けて区別します。名前はいつでも変更できます。自分の声は常に「自分」になります。",
+    "switchLabel": "話している人を区別する",
+    "switchDescription": "相手の声ごとに別の名前（話者 1、話者 2…）を付けます。名前は会議中でも、あとで文字起こしの中でも付けられます。あなたの声は常に「自分」です。",
     "off": "オフ",
     "howLabel": "方法",
     "howHelp": "「利用可能な最良の方法」は、音声認識エンジンが対応していればそれを使い（Deepgram Nova）、対応していなければこのPCで処理します。「このPCのみ」は、オンラインサービスを一切使用しません。",
@@ -307,5 +306,8 @@
     "forgetAllHelp": "すべての人、自分の声、すべての声の署名をこのPCから削除します。会議にすでにある名前はそのまま残ります。",
     "forgetAllTitle": "全員を削除しますか？",
     "failed": "人物を更新できませんでした。もう一度お試しください。"
+  },
+  "advanced": {
+    "description": "各側の文字起こしエンジンと言語、エコー除去、各デバイスの音量レベル。"
   }
 }

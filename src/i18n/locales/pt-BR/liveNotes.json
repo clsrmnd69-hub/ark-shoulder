@@ -204,5 +204,10 @@
     "stopFailed": "Não foi possível parar as notas. Tente de novo.",
     "offUnconfirmed": "Não foi possível confirmar se as notas estão desativadas. Verifique de novo antes de confiar nelas.",
     "mayStillRun": "As notas podem ainda estar em execução. Tente desativá-las de novo."
+  },
+  "demoBadge": {
+    "label": "Teste",
+    "exit": "Sair do teste",
+    "help": "Fecha o teste e volta para os seus dados."
   }
 }

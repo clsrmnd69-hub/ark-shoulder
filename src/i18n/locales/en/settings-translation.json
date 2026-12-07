@@ -1,31 +1,33 @@
 {
   "banner": {
-    "active": "Active: {{provider}} · {{language}}",
-    "usedFor": "This provider will be used for transcript translation",
+    "active": "In use: {{provider}}, translating into {{language}}",
+    "usedFor": "You turn translation on during the meeting, from the meeting panel with the Translate button.",
     "connected": "Connected"
   },
   "provider": {
-    "title": "Translation provider",
+    "title": "Who translates",
     "local": {
-      "title": "Local & Offline",
-      "tag": "Free · No API Key · Private",
-      "help": "These translate on this PC, so your transcript text never leaves it. Pick one, then use Make Active."
+      "title": "On the PC (private)",
+      "tag": "Free and without internet: the text never leaves your PC.",
+      "help": "Translates on this PC, so the transcript never leaves it. You download each pair of languages once (for example English to Italian), then pick it below."
     },
     "cloud": {
       "title": "Cloud Providers",
       "tag": "Requires API Key",
       "help": "These send your transcript text to the company named so it can translate. You need your own API key, and their free tier has a monthly limit."
     },
-    "activeDot": "Active provider, {{status}}",
+    "activeDot": "In use, {{status}}",
     "opusMt": {
-      "help": "Translates on this PC with small downloadable models, one per language pair. Free and private, but you download a model for each pair you need.",
+      "help": "Translates on this PC with small files to download, one per pair of languages. Free and private.",
       "offlinePrivate": "Fully offline · Private",
-      "withCounts": "{{models}} models · {{languages}} langs · Fully offline · Private"
+      "withCounts": "{{models}} models · {{languages}} langs · Fully offline · Private",
+      "label": "On-PC translator",
+      "modelsTitle": "Language pairs to download"
     },
     "llm": {
-      "label": "LLM Translation",
-      "description": "Uses your active LLM provider",
-      "help": "Asks your active AI provider to translate, so it needs no extra key. It uses that provider's tokens, and the text goes wherever that AI runs."
+      "label": "Translation with the AI",
+      "description": "Uses the AI service you chose",
+      "help": "Asks the AI service you chose to translate: no other key needed. It uses that service like any other answer, and the text goes where that AI runs."
     },
     "microsoft": {
       "description": "179 langs · 2M free/mo",
@@ -38,14 +40,21 @@
     "deepl": {
       "description": "31 langs · 500K free/mo",
       "help": "Sends transcript text to DeepL. Needs an API key; the free tier covers 500,000 characters a month."
-    }
+    },
+    "description": "Pick one. The one in use has a check mark.",
+    "ai": {
+      "title": "With the chosen AI (may go online)",
+      "tag": "Uses the AI service chosen in Artificial intelligence: if it is online, the text goes there.",
+      "help": "Asks the AI service you chose to translate, so nothing else is needed. If that service runs online, the transcript goes to it."
+    },
+    "inUse": "In use"
   },
   "badge": {
     "available": "Available",
     "ready": "Ready",
     "models_one": "{{count}} Model",
     "models_other": "{{count}} Models",
-    "noModels": "No Models",
+    "noModels": "To download",
     "notReady": "Not Ready",
     "hasKey": "Has Key",
     "noKey": "No Key"
@@ -78,9 +87,9 @@
     "label": "Test connection",
     "help": "Checks that your active AI provider can translate. Nothing is saved.",
     "testHelp": "Send a small test translation through your active AI provider.",
-    "makeActive": "Make Active",
     "makeActiveHelp": "Use this provider for all new translations. Past translations stay as they are.",
-    "setActive": "Set {{provider}} as Active Translation Provider"
+    "setActive": "Use {{provider}} to translate",
+    "onlyAi": "The translation test is for \"Translation with the AI\": choose it above to see it here."
   },
   "status": {
     "testing": "Testing…",
@@ -91,36 +100,36 @@
     "testFailed": "Test failed"
   },
   "language": {
-    "title": "Language",
+    "title": "Languages",
     "activateHint": "Activate {{provider}} to see its supported languages",
     "target": {
-      "label": "Target Language",
-      "description": "Translate transcripts into this language",
-      "help": "The language your transcript is translated into. With OPUS-MT it follows the model you activate."
+      "label": "Translate into",
+      "description": "The language you read the translation in",
+      "help": "The language the transcript is translated into. With the on-PC translator it follows the language pair you set as in use."
     },
     "source": {
-      "label": "Source Language",
-      "description": "Detect source language automatically or set explicitly",
-      "help": "The language being spoken. Auto-detect works for most meetings; set it yourself if short or mixed-language lines are guessed wrong.",
-      "auto": "Auto-detect (recommended)"
+      "label": "Spoken language",
+      "description": "The language people speak. It is usually recognized on its own.",
+      "help": "The language being spoken. Automatic recognition works for most meetings; choose it yourself if short sentences or mixed languages are recognized badly.",
+      "auto": "Recognize it automatically (recommended)"
     }
   },
   "behavior": {
-    "title": "Behavior",
+    "title": "Other options",
     "selection": {
-      "label": "Select-to-translate toolbar",
-      "description": "Show a translate button when selecting text in the transcript",
+      "label": "\"Translate\" button when you select text",
+      "description": "Select a sentence in the transcript and translate just that.",
       "help": "A small button appears when you select transcript text, so you can translate just that part. Off: translate only from the meeting menus."
     },
     "postMeeting": {
-      "label": "Show translations in post-meeting review",
-      "description": "Display translation toolbar and cached translations when reviewing past meetings",
+      "label": "Translations in past meetings",
+      "description": "Shows the translations when you open a meeting that has ended.",
       "help": "Shows the translation toolbar and any saved translations when you open a past meeting. Off: past meetings show only the original text."
     },
     "cache": {
-      "label": "Cache translations",
+      "label": "Keep translations",
       "description": "Store translated text locally to avoid re-translating the same content",
-      "help": "Keeps translated text on this PC so the same line is not translated again. That saves time and quota, but old translations are reused if you change provider."
+      "help": "Keeps translated text on this PC so the same line is not translated again. Saves time, but if you change who translates the old translations are reused."
     }
   },
   "lang": {
@@ -162,5 +171,8 @@
     "uk": "Ukrainian",
     "ur": "Urdu",
     "vi": "Vietnamese"
+  },
+  "advanced": {
+    "description": "Keeping translations on this PC and testing the AI translation. For experts."
   }
 }

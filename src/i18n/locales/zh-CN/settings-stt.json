@@ -1,22 +1,19 @@
 {
   "setup": {
-    "title": "需要设置。",
-    "body": "请下载模型或选择提供商。每一方都能运行之后，会议才能开始。",
-    "item": "{{side}}（{{provider}}）：{{issue}}",
     "side": {
       "you": "你",
       "them": "对方",
       "room": "现场"
     },
     "reason": {
-      "model": "模型未下载",
-      "microphone_only": "只能收听麦克风",
-      "shared_microphone": "两方不能共用同一个麦克风引擎"
+      "model": "模型尚需下载",
+      "microphone_only": "此引擎只能听麦克风",
+      "shared_microphone": "双方不能使用同一个麦克风引擎"
     }
   },
   "provider": {
-    "title": "语音转文字引擎",
-    "description": "聆听你的引擎。对方的引擎在“音频和设备”中选择。",
+    "title": "其他转录引擎",
+    "description": "这里选择的引擎会听你的声音。其他人的引擎在“音频”的“高级”部分选择。",
     "groups": {
       "device": {
         "label": "在此电脑上",
@@ -24,28 +21,28 @@
         "help": "这些引擎在此电脑上运行，所以你的音频不会离开它。只需下载一次模型，之后无需联网即可使用。"
       },
       "builtin": {
-        "label": "内置",
-        "note": "免费 · 无需密钥 · 音频会传到网上",
+        "label": "Windows 自带",
+        "note": "免费 · 你的声音会在线发送给 Microsoft",
         "help": "这些引擎随系统提供，无需密钥，但会把你的麦克风音频发送到网上。它们听不到对方。"
       },
       "cloud": {
-        "label": "云",
-        "note": "需要 API 密钥",
+        "label": "在线服务",
+        "note": "需要账户和访问密钥",
         "help": "这些引擎会把你的音频发送给运营它们的公司，并且需要 API 密钥。它们通常最准确，由该公司计费。"
       }
     },
     "badge": {
       "ready": "就绪",
-      "noKey": "没有密钥",
-      "noModel": "没有模型",
-      "notTested": "未测试"
+      "noKey": "需要密钥",
+      "noModel": "待下载",
+      "notTested": "未检查"
     },
     "web_speech": {
       "description": "浏览器语音，仅限你的麦克风",
       "help": "使用浏览器引擎内置的语音识别，仅限你的麦克风。免费且无需设置，但音频会传到网上。"
     },
     "windows_native": {
-      "description": "Microsoft 在线语音，仅限你的麦克风",
+      "description": "你的声音会发送给 Microsoft 进行转录",
       "help": "使用 Windows 语音识别，仅限你的麦克风。免费且无需密钥，但音频会传到网上。"
     },
     "sherpa_onnx": {
@@ -57,7 +54,7 @@
       "help": "通过 ONNX Runtime 在此电脑上运行的流式模型。下载模型后免费且可离线使用。"
     },
     "whisper_cpp": {
-      "description": "在大多数电脑上可能会滞后。实时转录用 Parakeet 更快。",
+      "description": "在性能较弱的电脑上较慢",
       "help": "在此电脑上运行 OpenAI 的 Whisper 模型。准确，但较大的模型在大多数电脑上可能跟不上实时会议。"
     },
     "parakeet_tdt": {
@@ -190,30 +187,30 @@
   },
   "language": {
     "label": "转录语言",
-    "help": "人们所说的语言。两方都使用它，除非某一方在“音频和设备”中有自己的语言。自动检测只适用于部分引擎。",
-    "ownNote": "{{side}}：{{language}}，在“音频和设备”中设置。",
-    "themSet": "对方（在“音频和设备”中设置）",
-    "roomSet": "现场（在“音频和设备”中设置）",
+    "help": "说话所用的语言。双方都使用它，除非某一方在“音频”中设置了自己的语言。自动识别只适用于部分引擎。",
+    "ownNote": "{{side}}：{{language}}，在“音频”中设置。",
+    "themSet": "其他人（在“音频”中设置）",
+    "roomSet": "现场（在“音频”中设置）",
     "autoMai": "MAI-Transcribe-2-Streaming 默认使用多语言模式，并自动检测语言。",
     "autoNova3": "Nova-3 可以在同一个句子中转录多种语言。",
     "autoOther": "如果说话时会在句中切换语言，请使用 Deepgram Nova-3。",
     "cartesia": "Cartesia 能自行检测英语、法语、印地语、日语和西班牙语。"
   },
   "connection": {
-    "title": "连接",
-    "label": "测试连接",
+    "title": "检查",
+    "label": "检查能否使用",
     "description": "检查此引擎是否已准备好收听。",
     "help": "检查引擎能否启动，对于本地引擎还会检查模型是否已下载。它不会更改任何设置。",
-    "button": "测试连接",
-    "testing": "正在测试…",
+    "button": "检查能否使用",
+    "testing": "正在检查…",
     "noModel": "尚未下载模型。请先在下方下载模型。",
     "readyModels_other": "就绪：有 {{count}} 个模型可用",
     "ready": "就绪",
-    "failed": "连接失败"
+    "failed": "没有响应"
   },
   "pause": {
-    "label": "换行停顿时长",
-    "description": "在这么长时间内听不到任何词后，开始新的转录行。适用于所有 STT 提供商。",
+    "label": "换行前的停顿",
+    "description": "在这么长时间没有说话后，转录会另起一行。所有引擎都一样。",
     "help": "数值越低，行越多越短；数值越高，段落越长。对所有引擎都一样。",
     "default": "3.0 秒",
     "short": "0.5 秒（行更多）",
@@ -445,5 +442,30 @@
         "description": "词时间戳 + 片段数据"
       }
     }
+  },
+  "inUse": {
+    "title": "使用中",
+    "you": "你的声音",
+    "them": "其他人",
+    "room": "现场",
+    "ready": "已就绪",
+    "note": "下方的选择适用于你的声音。其他人的选择在“音频”的“高级”部分。",
+    "blocked": "在所有使用中的一方就绪之前，会议不会开始：请在下方下载模型，或在“高级”中选择其他引擎。",
+    "engine": {
+      "parakeet_tdt": "在电脑上，最准确",
+      "whisper_cpp": "在电脑上（Whisper）",
+      "gigaam": "在电脑上（俄语和英语）",
+      "sherpa_onnx": "在电脑上（Sherpa）",
+      "ort_streaming": "在电脑上（ORT）",
+      "windows_native": "Windows，在 Microsoft 在线处理",
+      "web_speech": "浏览器，在线",
+      "online": "{{name}}，在线"
+    }
+  },
+  "recommended": {
+    "title": "在电脑上转录（推荐）",
+    "description": "最准确，而且音频绝不会离开这台电脑。用下方按钮下载一次即可。",
+    "name": "在电脑上，最准确",
+    "selected": "你的声音"
   }
 }

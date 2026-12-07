@@ -186,7 +186,13 @@
     "showAll": "Afficher les {{n}}",
     "search": "Rechercher : {{noun}}",
     "noMatch": "Aucun résultat.",
-    "all": "Liste complète : {{noun}}"
+    "all": "Liste complète : {{noun}}",
+    "subtitle": {
+      "library": "Documents et notes que l'IA peut utiliser. Ils restent sur le PC : seule la partie utile part vers l'IA.",
+      "instructions": "Comment l'IA doit répondre.",
+      "talkingPoints": "Ce que vous voulez aborder en réunion.",
+      "memory": "Ce que l'IA retient de vous et de votre travail."
+    }
   },
   "kind": {
     "document": "Document",
@@ -209,7 +215,6 @@
     "indexedFiles_other": "Indexé · {{count}} fichiers",
     "indexed": "Indexé",
     "ready": "Prêt",
-    "readyTokens": "Prêt, {{tokens}} jetons",
     "folderRemoved": "Un dossier qui a été retiré",
     "toolRemoved": "Un outil qui a été retiré",
     "documentRemoved": "Un document qui a été retiré"
@@ -389,7 +394,9 @@
     "keptOutOfAi": "Cette réunion est tenue à l'écart de l'IA",
     "allowedForAi": "L'IA peut de nouveau utiliser cette réunion",
     "summaryStarted": "Rédaction du résumé en cours. Il est enregistré avec la réunion.",
-    "summaryFailed": "Impossible de rédiger le résumé : {{error}}"
+    "summaryFailed": "Impossible de rédiger le résumé : {{error}}",
+    "addRecordingShort": "Enregistrement",
+    "showFilter": "Afficher : {{filter}}"
   },
   "chip": {
     "noticeHome": "Les réponses utilisent désormais {{name}}. Ce qui a déjà été dit reste dans cet appel.",
@@ -523,7 +530,10 @@
     "noMeetings": "Aucune réunion pour le moment. Chaque réunion tenue ici devient une barre.",
     "unavailable": "Les espaces de travail ne sont pas disponibles pour le moment. Tout est dans Général et ARK Shoulder fonctionne comme avant.",
     "startHint": "{{mode}}, {{scenario}}",
-    "customScenario": "scénario personnalisé"
+    "customScenario": "scénario personnalisé",
+    "startBefore": "Ouvrez d'abord Zoom, Teams, Meet ou WhatsApp, puis appuyez ici.",
+    "orPress": "ou appuyez sur {{shortcut}}",
+    "lastUsed": "Reprend vos derniers choix : {{hint}}"
   },
   "store": {
     "setupFailed": "Impossible de configurer les espaces de travail."

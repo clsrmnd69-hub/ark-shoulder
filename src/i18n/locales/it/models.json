@@ -2,9 +2,9 @@
   "stt": {
     "speakers": {
       "label": "Distingui le voci dell'altra parte",
-      "description": "Un'unica impostazione per tutti i motori, nella pagina Voci e persone.",
-      "help": "Etichetta ogni persona dell'altra parte come Voce 1, 2 e così via. Si imposta una volta per tutti i motori, nella pagina Voci e persone.",
-      "open": "Apri Voci e persone"
+      "description": "Un'unica impostazione per tutti i motori, nella scheda Audio.",
+      "help": "Etichetta ogni persona dell'altra parte come Voce 1, 2 e così via. Si imposta una volta per tutti i motori, nella scheda Audio.",
+      "open": "Apri la scheda Audio"
     },
     "groqPrompt": {
       "label": "Istruzioni aggiuntive (facoltative)",
@@ -74,7 +74,8 @@
     },
     "pickFolderTitle": "Scegli la cartella con il modello ONNX",
     "pickFileTitle": "Scegli un file di modello whisper.cpp",
-    "whisperFileFilter": "Modello whisper.cpp (ggml .bin)"
+    "whisperFileFilter": "Modello whisper.cpp (ggml .bin)",
+    "downloadSize": "Scarica ({{size}})"
   },
   "toolbar": {
     "group": "Ordina e filtra i modelli",

@@ -1,4 +1,5 @@
-// Noise preset settings: the audio environment of in-person meetings.
+// The noise around you (on the Audio page): how sensitive ARK Shoulder is to voices and how much background
+// noise it ignores, picked by the kind of place you are in.
 
 import { useConfigStore } from "../stores/configStore";
 import { NOISE_PRESETS } from "../lib/scenarios";
@@ -18,15 +19,15 @@ export function NoisePresetSettings() {
   const descriptionOf = (id: string) => t(`noise.presets.${id}.description`);
 
   return (
-    <SettingsSection>
+    <SettingsSection title={t("noise.title")} description={t("noise.description")}>
       <SettingRow
         label={t("noise.label")}
-        description={t("noise.description")}
+        description={current ? descriptionOf(current.id) : t("noise.none.description")}
         help={{ body: t("noise.help"), defaultValue: t("noise.none.name") }}
       >
         <Select
           label={t("noise.label")}
-          className="w-56"
+          className="w-64"
           value={current ? current.id : NONE}
           onChange={(v) => setNoisePreset(v === NONE ? null : (v as typeof noisePreset))}
           options={[
@@ -35,16 +36,6 @@ export function NoisePresetSettings() {
           ]}
         />
       </SettingRow>
-
-      <p className="ui-meta tabular-nums text-muted-foreground" aria-live="polite">
-        {current
-          ? t("noise.summary", {
-              name: nameOf(current.id),
-              vad: Math.round(current.vad_sensitivity * 100),
-              gate: current.noise_gate_db,
-            })
-          : t("noise.none.description")}
-      </p>
     </SettingsSection>
   );
 }

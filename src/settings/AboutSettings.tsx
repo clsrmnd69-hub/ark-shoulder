@@ -19,6 +19,7 @@ import { open } from "@tauri-apps/plugin-shell";
 import { formatDate, formatRelative, useT } from "../i18n";
 import { Button, SettingRow, Switch, Tooltip } from "../ui";
 import { SettingsSection } from "./SettingsSection";
+import { AdvancedSection } from "./AdvancedSection";
 import { TruncatedText } from "../ui/TruncatedText";
 
 import { NEXQ_REPO_URL } from "../lib/links";
@@ -36,7 +37,8 @@ function formatBuildDate(dateStr: string): string {
 }
 
 /** The app log: where it is, a copy of its end for bug reports, verbose mode. */
-function Diagnostics() {
+/** `help`: the "Need help?" card (report a problem). `log`: the log folder and the verbose log, for Advanced. */
+function Diagnostics({ part }: { part: "help" | "log" }) {
   const t = useT("settings");
   const [info, setInfo] = useState<LogInfo | null>(null);
   const [copied, setCopied] = useState(false);
@@ -65,23 +67,29 @@ function Diagnostics() {
 
   const openFolder = () => openLogFolder().catch((err) => showToast(String(err), "error"));
 
+  if (part === "help") {
+    return (
+      <SettingsSection title={t("about.help.title")} description={t("about.help.description")}>
+        <SettingRow label={t("about.help.report.label")} description={t("about.help.report.description")} help={{ body: t("about.diagnostics.copy.help") }}>
+          <Button variant="primary" onClick={copyRecent} disabled={!info}>
+            {copied ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
+            {copied ? t("about.help.report.done") : t("about.help.report.action")}
+          </Button>
+        </SettingRow>
+      </SettingsSection>
+    );
+  }
+
   return (
     <SettingsSection title={t("about.diagnostics.title")} description={t("about.diagnostics.description")}>
       <SettingRow
         label={t("about.diagnostics.folder.label")}
-        description={info ? <TruncatedText text={info.file} className="block font-mono text-meta text-muted-foreground/70" /> : undefined}
+        description={info ? <TruncatedText text={info.file} className="block font-mono text-sm text-muted-foreground" /> : undefined}
         help={{ body: t("about.diagnostics.folder.help") }}
       >
         <Button onClick={openFolder} disabled={!info}>
           <FolderOpen className="h-3.5 w-3.5" aria-hidden />
           {t("about.diagnostics.folder.open")}
-        </Button>
-      </SettingRow>
-
-      <SettingRow label={t("about.diagnostics.copy.label")} help={{ body: t("about.diagnostics.copy.help") }}>
-        <Button onClick={copyRecent} disabled={!info}>
-          {copied ? <Check className="h-3.5 w-3.5 text-success" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
-          {copied ? t("about.diagnostics.copy.done") : t("about.diagnostics.copy.action")}
         </Button>
       </SettingRow>
 
@@ -99,7 +107,7 @@ function Diagnostics() {
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="rounded-xl border border-border/30 bg-card/50 p-4">
-      <p className="text-meta text-muted-foreground/60">{label}</p>
+      <p className="ui-body text-muted-foreground">{label}</p>
       <p className="mt-1 text-sm font-medium text-foreground">{children}</p>
     </div>
   );
@@ -123,8 +131,8 @@ export function AboutSettings() {
   const pct = progress.total && progress.total > 0 ? Math.min(100, Math.round((progress.received / progress.total) * 100)) : null;
   const since = (ms: number) => (Date.now() - ms < 60_000 ? t("about.updates.justNow") : formatRelative(ms));
 
-  let dotClass = "bg-success";
-  let title = t("about.updates.upToDate");
+  let dotClass = lastChecked ? "bg-success" : "bg-muted-foreground/50";
+  let title = lastChecked ? t("about.updates.upToDate") : t("about.updates.notCheckedTitle");
   let detail = lastChecked ? t("about.updates.lastChecked", { when: since(lastChecked) }) : t("about.updates.notChecked");
   let action: { label: string; help: string; onClick: () => void; primary?: boolean; disabled?: boolean } | null = {
     label: t("about.updates.check"),
@@ -176,25 +184,10 @@ export function AboutSettings() {
           <img src="/ark-shoulder-logo.png" alt="ARK Shoulder" className="h-14 w-14 shrink-0 object-contain" />
           <div>
             <h3 className="text-lg font-bold text-foreground">ARK Shoulder</h3>
-            <p className="text-xs text-muted-foreground">v{NEXQ_VERSION}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{BASED_ON_NEXQ}</p>
-            <p className="mt-2 text-sm text-muted-foreground">{t("about.tagline")}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              {(["tauri", "stack", "platform"] as const).map((k) => (
-                <span key={k} className="inline-flex items-center rounded-full bg-secondary/50 px-3 py-1 text-meta font-medium text-muted-foreground">
-                  {t(`about.chips.${k}`)}
-                </span>
-              ))}
-            </div>
+            <p className="ui-body text-muted-foreground">{t("about.version", { version: NEXQ_VERSION })}</p>
+            <p className="ui-body mt-2 text-foreground">{t("about.tagline")}</p>
           </div>
         </div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
-        <Fact label={t("about.facts.buildDate")}>{formatBuildDate(NEXQ_BUILD_DATE)}</Fact>
-        <Fact label={t("about.facts.developer")}>{NEXQ_DEVELOPER}</Fact>
-        <Fact label={t("about.facts.architecture")}>{t("about.facts.architectureValue")}</Fact>
-        <Fact label={t("about.facts.license")}>{t("about.facts.licenseValue")}</Fact>
       </div>
 
       {/* Updates */}
@@ -231,7 +224,7 @@ export function AboutSettings() {
         </SettingRow>
       </SettingsSection>
 
-      <Diagnostics />
+      <Diagnostics part="help" />
 
       {/* Quick links */}
       {links.length > 0 && (
@@ -244,27 +237,47 @@ export function AboutSettings() {
               className="ui-focus flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-border/30 bg-card/50 p-4 transition-colors hover:bg-secondary/30"
             >
               {icon}
-              <span className="text-meta font-medium text-muted-foreground">{t(`about.links.${id}.label`)}</span>
+              <span className="ui-body font-medium text-muted-foreground">{t(`about.links.${id}.label`)}</span>
             </button>
           </Tooltip>
         ))}
       </div>
       )}
 
-      <div className="rounded-xl border border-border/30 bg-card/50 p-5">
-        <p className="text-xs leading-relaxed text-muted-foreground/60">{t("about.footer")}</p>
-        {GITHUB_URL && (
-        <Tooltip content={t("about.licenses.help")}>
-          <button
-            type="button"
-            onClick={() => open(`${GITHUB_URL}/blob/main/THIRD_PARTY_NOTICES.md`)}
-            className="ui-focus mt-2 cursor-pointer rounded text-xs text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
-          >
-            {t("about.licenses.label")}
-          </button>
-        </Tooltip>
-        )}
-      </div>
+      <AdvancedSection title={t("about.technical.title")} description={t("about.technical.description")}>
+        <div className="flex flex-wrap items-center gap-2">
+          {(["tauri", "stack", "platform"] as const).map((k) => (
+            <span key={k} className="inline-flex items-center rounded-full bg-secondary/50 px-3 py-1 text-sm font-medium text-muted-foreground">
+              {t(`about.chips.${k}`)}
+            </span>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <Fact label={t("about.facts.buildDate")}>{formatBuildDate(NEXQ_BUILD_DATE)}</Fact>
+          <Fact label={t("about.facts.developer")}>{NEXQ_DEVELOPER}</Fact>
+          <Fact label={t("about.facts.architecture")}>{t("about.facts.architectureValue")}</Fact>
+          <Fact label={t("about.facts.license")}>{t("about.facts.licenseValue")}</Fact>
+        </div>
+
+        <Diagnostics part="log" />
+
+        <div className="rounded-xl border border-border/30 bg-card/50 p-5">
+          <p className="ui-body text-muted-foreground">{t("about.footer")}</p>
+          <p className="ui-body mt-1 text-muted-foreground">{BASED_ON_NEXQ}</p>
+          {GITHUB_URL && (
+          <Tooltip content={t("about.licenses.help")}>
+            <button
+              type="button"
+              onClick={() => open(`${GITHUB_URL}/blob/main/THIRD_PARTY_NOTICES.md`)}
+              className="ui-focus mt-2 cursor-pointer rounded text-sm text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
+            >
+              {t("about.licenses.label")}
+            </button>
+          </Tooltip>
+          )}
+        </div>
+      </AdvancedSection>
     </div>
   );
 }

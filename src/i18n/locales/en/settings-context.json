@@ -3,16 +3,16 @@
     "rebuild": "rebuild"
   },
   "strategy": {
-    "label": "Context strategy",
-    "description": "How your documents reach the AI during a meeting.",
-    "help": "Local RAG searches your documents on this PC and sends only the best matches; Gemini Context Cache uploads them to Google once. With neither chosen, ARK Shoulder sends the documents whole.",
+    "label": "Where your documents are searched",
+    "description": "The documents are the files you add to the Library on the home screen. The AI reads the useful parts during a meeting.",
+    "help": "On your PC: ARK Shoulder searches your documents on this computer and sends the AI only the parts that fit the question. Online with Google Gemini: the documents are uploaded to Google once and Gemini reads them there.",
     "localRag": {
-      "title": "Local RAG",
-      "description": "Embed documents locally via Ollama, hybrid semantic+keyword search"
+      "title": "On my PC (private)",
+      "description": "The documents stay on this computer. Needs Ollama."
     },
     "geminiCache": {
-      "title": "Gemini Context Cache",
-      "description": "Cache docs in Gemini once, skip local embedding entirely"
+      "title": "Online with Google Gemini (the documents go to Google)",
+      "description": "Nothing to prepare on the PC. Needs a Gemini access key."
     }
   },
   "presets": {
@@ -48,7 +48,7 @@
     "models_one": "({{count}} model)",
     "models_other": "({{count}} models)",
     "disconnected": "Ollama Disconnected",
-    "startOllama": "Start Ollama to use embedding",
+    "startOllama": "Open Ollama on your PC to prepare the documents",
     "modelAvailable": "{{model}} available",
     "modelMissing": "{{model}} not found, pull it below",
     "embeddingModel": {
@@ -133,7 +133,7 @@
     "threshold": {
       "label": "Similarity Threshold",
       "only": "semantic only",
-      "low": "0.0 · include all",
+      "low": "0.0 · everything",
       "high": "0.9 · strict",
       "help": "The lowest match score a passage needs to be used. It only applies to Semantic Only search; keep it low in Hybrid."
     },
@@ -141,8 +141,8 @@
       "label": "Semantic Weight",
       "only": "hybrid only",
       "readout": "{{semantic}}% semantic / {{keyword}}% keyword",
-      "low": "0.0 · keyword",
-      "high": "1.0 · semantic",
+      "low": "0.0 · words",
+      "high": "1.0 · meaning",
       "help": "The balance between meaning and exact words in Hybrid search. Higher favours meaning, lower favours names and codes."
     },
     "url": {
@@ -164,7 +164,7 @@
   },
   "meetingNote": {
     "lead": "During meetings:",
-    "body": "The live transcript is sent as a rolling context window (configured in Settings → AI Actions), not stored in the RAG index. RAG retrieves the top-{{count}} relevant chunks from your pre-indexed documents. Both are injected into the LLM prompt together."
+    "body": "The live transcript is sent as a rolling context window (configured in Settings → Suggestions), not stored in the RAG index. RAG retrieves the top-{{count}} relevant chunks from your pre-indexed documents. Both are injected into the LLM prompt together."
   },
   "gemini": {
     "title": "Gemini Context Cache",

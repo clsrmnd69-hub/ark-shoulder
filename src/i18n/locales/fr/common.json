@@ -92,5 +92,21 @@
       "mac": "du Trousseau d'accès de macOS",
       "linux": "du trousseau de clés du système (Secret Service)"
     }
+  },
+  "statusBar": {
+    "aiOnline": "IA en ligne : {{name}}",
+    "aiLocal": "IA sur ce PC",
+    "listenYou": "Je vous écoute",
+    "listenThem": "J'écoute les autres",
+    "listenRoom": "J'écoute la salle",
+    "onPc": "sur le PC",
+    "online": "en ligne ({{name}})",
+    "notSet": "pas encore choisi",
+    "stateReady": "Prêt. Le point s'allume en rouge pendant une réunion.",
+    "stateActive": "À l'écoute en ce moment.",
+    "stateQuiet": "Allumé, en attente d'une voix.",
+    "stateMuted": "Coupé.",
+    "stateAiReady": "Prête à répondre. Le point s'allume en rouge pendant qu'elle répond.",
+    "stateAnswering": "Répond en ce moment."
   }
 }

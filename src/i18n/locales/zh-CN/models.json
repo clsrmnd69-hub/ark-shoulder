@@ -2,9 +2,9 @@
   "stt": {
     "speakers": {
       "label": "区分远程说话人",
-      "description": "所有引擎共用一个设置，位于“说话人和人员”页面。",
-      "help": "把对方的每个人标为说话人 1、2 等。它对所有引擎统一设置，位于“说话人和人员”页面。",
-      "open": "打开“说话人和人员”"
+      "description": "所有引擎共用一个设置，位于“音频”页面。",
+      "help": "把对方的每个人标为说话人 1、2 等。它对所有引擎统一设置，位于“音频”页面。",
+      "open": "打开“音频”"
     },
     "groqPrompt": {
       "label": "额外提示词（可选）",
@@ -74,7 +74,8 @@
     },
     "pickFolderTitle": "选择包含 ONNX 模型的文件夹",
     "pickFileTitle": "选择 whisper.cpp 模型文件",
-    "whisperFileFilter": "whisper.cpp 模型（ggml .bin）"
+    "whisperFileFilter": "whisper.cpp 模型（ggml .bin）",
+    "downloadSize": "下载（{{size}}）"
   },
   "toolbar": {
     "group": "排序和筛选模型",
@@ -185,7 +186,7 @@
       "notInstalled": "此电脑上未安装 {{product}}",
       "outdated": "{{line}}。{{note}}",
       "signIn": "未登录：请在“设置”中登录",
-      "pickModel": "请在“设置 > LLM 提供商”中为每个档位选择模型",
+      "pickModel": "请在“设置 > 人工智能”中为每个档位选择模型",
       "npmOnly": "检测到通过 npm 安装的 Claude Code。ARK Shoulder 需要原生安装程序。"
     },
     "login": {

@@ -17,6 +17,9 @@ const INPUT =
  * The link goes straight to the system credential store (Credential Manager, Keychain or keyring): this page
  * never gets it back, only a masked form, so removing and pasting again is the way to change it.
  */
+/** The numbered steps shown for each calendar (their text is `calendar:where.<app>Steps.<n>`). */
+const WHERE_STEPS = { google: ["1", "2", "3", "4"], outlook: ["1", "2", "3", "4"] } as const;
+
 export function CalendarSettings() {
   const t = useT("calendar");
   const secretStore = useSecretStore();
@@ -85,12 +88,13 @@ export function CalendarSettings() {
   }, []);
 
   return (
-    <div className="space-y-2 rounded-xl border border-border/30 bg-card/50 p-5">
+    <div className="flex flex-col gap-6">
+    <div className="space-y-3 rounded-xl border border-border/30 bg-card/50 p-5">
       <div className="flex gap-2.5">
         <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-medium text-foreground">{t("title")}</h3>
-          <p className="mt-0.5 text-xs text-muted-foreground">{t("intro", secretStore)}</p>
+          <p className="ui-body text-foreground">{t("intro")}</p>
+          <p className="ui-body mt-1 text-muted-foreground">{t("safe")}</p>
         </div>
       </div>
 
@@ -100,7 +104,7 @@ export function CalendarSettings() {
             <li key={feed.slot} data-help-row="" className="flex items-center justify-between gap-3 px-3 py-2">
               <div className="min-w-0">
                 <TruncatedText as="p" text={feed.masked} className="text-sm text-foreground" />
-                <p className={`text-meta ${feed.error ? "text-warning" : "text-muted-foreground"}`}>{feedStatusLine(feed)}</p>
+                <p className={`ui-body ${feed.error ? "text-destructive" : "text-muted-foreground"}`}>{feedStatusLine(feed)}</p>
               </div>
               <div className="flex shrink-0 items-center gap-0.5">
                 <Button variant="ghost" size="sm" onClick={() => void remove(feed.slot)} aria-label={t("removeNamed", { name: feed.masked })}>
@@ -133,7 +137,7 @@ export function CalendarSettings() {
                   setError(null);
                 }}
                 onKeyDown={(e) => e.key === "Enter" && void add()}
-                placeholder="https://calendar.google.com/calendar/ical/.../basic.ics"
+                placeholder={t("link.placeholder")}
                 spellCheck={false}
                 autoComplete="off"
                 disabled={full || busy === "add"}
@@ -146,7 +150,7 @@ export function CalendarSettings() {
               </Button>
             </div>
             {error && (
-              <p id={errorId} role="alert" className="mt-1.5 text-meta text-destructive">
+              <p id={errorId} role="alert" className="ui-body mt-1.5 text-destructive">
                 {error}
               </p>
             )}
@@ -164,20 +168,23 @@ export function CalendarSettings() {
         </SettingRow>
       )}
 
-      <details className="group pt-1 text-xs text-muted-foreground">
-        <summary className="cursor-pointer select-none rounded font-medium text-foreground/80 outline-none ui-focus">{t("where.summary")}</summary>
-        <div className="mt-2 space-y-2.5">
-          <p>
-            <span className="font-medium text-foreground/80">{t("where.googleName")} </span>
-            {t("where.google")}
-          </p>
-          <p>
-            <span className="font-medium text-foreground/80">{t("where.outlookName")} </span>
-            {t("where.outlook")}
-          </p>
-          <p>{t("where.secret")}</p>
-        </div>
-      </details>
+    </div>
+
+      {/* Where the address is: the hardest step, so it is open and split into steps for each calendar. */}
+      <section aria-labelledby="calendar-where" className="space-y-4 rounded-xl border border-border/30 bg-card/50 p-5">
+        <h3 id="calendar-where" className="text-sm font-semibold text-foreground">{t("where.summary")}</h3>
+        {(["google", "outlook"] as const).map((app) => (
+          <div key={app}>
+            <p className="ui-body font-medium text-foreground">{t(`where.${app}Name`)}</p>
+            <ol className="ui-body mt-1 list-decimal space-y-0.5 pl-5 text-muted-foreground">
+              {WHERE_STEPS[app].map((n) => (
+                <li key={n}>{t(`where.${app}Steps.${n}`)}</li>
+              ))}
+            </ol>
+          </div>
+        ))}
+        <p className="ui-body text-muted-foreground">{t("where.secret")}</p>
+      </section>
     </div>
   );
 }

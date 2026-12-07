@@ -10,7 +10,7 @@
 */
 @layer utilities {
   .text-meta {
-    font-size: 0.625rem; /* 10px */
+    font-size: 0.6875rem; /* 11px */
     line-height: 1rem;   /* 16px */
   }
 }
@@ -78,14 +78,15 @@
     --card-foreground: 350 14% 91%;
     --popover: 0 0% 5%;
     --popover-foreground: 350 14% 91%;
-    --primary: 355 45% 16%;
-    --primary-foreground: 350 14% 91%;
+    /* The filled red of the one main action (and of an "on" switch, a progress bar): white label 6:1. */
+    --primary: 355 78% 42%;
+    --primary-foreground: 0 0% 100%;
     --primary-text: 355 80% 76%;
     --primary-text-hover: 355 85% 86%;
     --secondary: 0 0% 9%;
     --secondary-foreground: 350 10% 88%;
     --muted: 0 0% 9%;
-    --muted-foreground: 350 6% 64%;
+    --muted-foreground: 350 6% 70%;
     --accent: 0 0% 12%;
     --accent-foreground: 350 10% 88%;
     --destructive: 0 72% 46%;
@@ -770,7 +771,7 @@ select option {
 .ui-section { font-size: 0.8125rem; line-height: 1.4; font-weight: 600; }
 .ui-dialog-title { font-size: 0.9375rem; line-height: 1.35; font-weight: 600; }
 .ui-body { font-size: 0.84375rem; line-height: 1.55; }
-.ui-meta { font-size: 0.71875rem; line-height: 1.4; }
+.ui-meta { font-size: 0.78125rem; line-height: 1.45; }
 .ui-measure { max-width: 72ch; }
 .ui-kbd { font-family: inherit; font-size: 0.71875rem; line-height: 1; font-weight: 500; }
 
@@ -794,6 +795,9 @@ select option {
   transition: background-color 150ms var(--ui-ease), border-color 150ms var(--ui-ease);
 }
 .ui-field:hover:not(:disabled) { background: hsl(var(--ui-field-hover)); }
+/* A secondary (outlined) button: an edge you can see, quieter than the red main action. */
+button.ui-field { border-color: hsl(var(--control-edge) / 0.6); }
+button.ui-field:hover:not(:disabled) { border-color: hsl(var(--control-edge)); }
 .ui-field[aria-expanded="true"] { border-color: hsl(var(--control-edge)); }
 .ui-raised { background: hsl(var(--ui-raised)); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 0 0 1px hsl(var(--border)); }
 
@@ -894,14 +898,15 @@ select option {
 .ui-r-xl { --ui-r: 12px; }
 .ui-r-sm { --ui-r: 6px; }
 
-/* The primary action of the UI kit. ARK style: a dark ember fill with a lit red edge (the red is
-   light, never a big fill); its white label reaches 4.5:1. */
+/* The primary action of the UI kit: the ONE main action of a screen, a full red fill with a soft glow.
+   Its white label reaches 6:1 (hover 5:1). Secondary actions are outlined (quiet), tertiary are text (ghost). */
 :root, .dark {
-  --primary-solid: 355 45% 18%;
-  --primary-solid-hover: 355 50% 22%;
-  --primary-solid-active: 355 55% 26%;
+  --primary-solid: 355 78% 42%;
+  --primary-solid-hover: 355 80% 47%;
+  --primary-solid-active: 355 78% 37%;
 }
-.ui-solid { background: hsl(var(--primary-solid)); color: #fff; box-shadow: inset 0 0 0 1px hsl(355 90% 55% / 0.55), 0 0 12px -2px hsl(355 90% 55% / 0.45); }
+.ui-solid { background: hsl(var(--primary-solid)); color: #fff; font-weight: 600; box-shadow: inset 0 0 0 1px hsl(355 90% 62% / 0.6), 0 0 14px -3px hsl(355 90% 55% / 0.55); }
+.ui-solid:disabled { background: hsl(var(--ui-field)); color: hsl(var(--muted-foreground)); box-shadow: inset 0 0 0 1px hsl(var(--border)); }
 .ui-solid:hover:not(:disabled) { background: hsl(var(--primary-solid-hover)); }
 .ui-solid:active:not(:disabled) { background: hsl(var(--primary-solid-active)); }
 
@@ -1053,6 +1058,7 @@ fieldset:disabled { opacity: 0.65; }
 
 /* The pressed/active control: its edge lights up (the fill stays dark). */
 [aria-pressed="true"].ui-focus,
+[role="radio"][aria-checked="true"].ui-focus:not(.ui-chosen),
 [aria-selected="true"][role="tab"] {
   box-shadow: inset 0 0 0 1px hsl(var(--glow, 355 90% 55%) / 0.45);
 }
@@ -1061,7 +1067,42 @@ fieldset:disabled { opacity: 0.65; }
   .ark-logo-breath { animation: none; filter: drop-shadow(0 0 5px hsl(var(--glow, 355 90% 55%) / 0.5)); }
 }
 
-/* A switch that is on: dark fill, lit red edge. */
+/* The chosen item of a group (Segmented, a toggle row, a pressed choice): a soft red wash, a lit red edge and white
+   text, so the current choice is always visible; the other choices stay grey (muted text, no fill). */
+.ui-chosen {
+  background: hsl(355 85% 50% / 0.16);
+  color: hsl(var(--foreground));
+  box-shadow: inset 0 0 0 1px hsl(355 90% 58% / 0.75);
+}
+.dark .ui-chosen { color: #fff; }
+.ui-chosen:hover:not(:disabled) { background: hsl(355 85% 50% / 0.22); }
+
+/* The stats calendar: from a visible grey (no meetings) to a bright red (the busiest days), four steps easy to tell apart. */
+:root {
+  --heat-0: 214 20% 88%;
+  --heat-1: 355 50% 84%;
+  --heat-2: 355 62% 70%;
+  --heat-3: 355 72% 54%;
+  --heat-4: 355 85% 40%;
+}
+.dark {
+  --heat-0: 0 0% 16%;
+  --heat-1: 355 40% 26%;
+  --heat-2: 355 58% 37%;
+  --heat-3: 355 75% 48%;
+  --heat-4: 355 95% 62%;
+}
+
+/* Hover bubbles: a readable body size, a surface one step above any panel and an edge you can see. */
+.ui-tip {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  background: hsl(var(--popover));
+  border: 1px solid hsl(var(--control-edge) / 0.55);
+}
+.dark .ui-tip { background: hsl(0 0% 9%); }
+
+/* A switch that is on: red fill, lit red edge. */
 .toggle-switch[data-checked="true"],
 [role="switch"][aria-checked="true"]:not([data-chip]) {
   box-shadow: inset 0 0 0 1px hsl(var(--ring) / 0.65), 0 0 8px -2px hsl(var(--ring) / 0.5);

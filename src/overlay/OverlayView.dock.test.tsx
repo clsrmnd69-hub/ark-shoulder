@@ -46,7 +46,16 @@ function renderOverlay(meetingId = `dock-meeting-${++seq}`) {
 const panel = (id: string) => document.querySelector<HTMLElement>(`[data-dock-panel="${id}"]`)!;
 const shown = (id: string) => panel(id).getAttribute("data-visible") === "true";
 const key = (k: string, init: KeyboardEventInit = {}) => act(() => void fireEvent.keyDown(window, { key: k, ...init }));
-const headerBtn = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+/** A header control that now lives, by name, in the More menu: open More and pick it. */
+const moreItem = (name: string | RegExp) => {
+  fireEvent.click(screen.getByRole("button", { name: "More" }));
+  const items = [...screen.queryAllByRole("menuitem"), ...screen.queryAllByRole("menuitemcheckbox")];
+  const it = items.find((i) => (typeof name === "string" ? i.textContent?.startsWith(name) : name.test(i.textContent ?? "")));
+  if (!it) throw new Error(`no More item ${name}`);
+  fireEvent.click(it);
+};
+const headerBtn = (name: string) => moreItem(name);
+const isAsk = (b: HTMLElement) => b.getAttribute("aria-label")?.startsWith("Type a question");
 
 beforeAll(() => {
   mockWindows("overlay");
@@ -94,29 +103,47 @@ describe("the meeting window's dock", () => {
     }
   });
 
-  it("keeps header, status bar and the controls outside the dock, in the old order", () => {
+  it("keeps header, status bar and the controls outside the dock, the essentials named and in order", () => {
     renderOverlay();
     const dock = screen.getByRole("group", { name: "Meeting panels" });
-    for (const name of ["Mute mic (You)", "Mute them", "Settings", "End meeting", "Layout"]) {
+    for (const name of ["Mute mic (You)", "Mute them", "Add a bookmark now", "More", "End meeting"]) {
       const b = screen.getByRole("button", { name });
       expect(dock.contains(b)).toBe(false);
     }
     const names = screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"));
     const at = (n: string) => names.findIndex((x) => x?.startsWith(n));
-    expect(at("Mute mic")).toBeLessThan(at("Focus AI panel"));
-    expect(at("Focus AI panel")).toBeLessThan(at("Layout"));
-    expect(at("Layout")).toBeLessThan(at("Speaker Stats"));
-    expect(at("Speaker Stats")).toBeLessThan(at("Bookmarks"));
-    expect(at("Bookmarks")).toBeLessThan(at("AI Call Log"));
-    expect(at("AI Call Log")).toBeLessThan(at("Dev Log"));
-    expect(at("Dev Log")).toBeLessThan(at("End meeting"));
+    expect(at("Mute mic")).toBeLessThan(at("Mute them"));
+    expect(at("Mute them")).toBeLessThan(at("Add a bookmark"));
+    expect(at("Add a bookmark")).toBeLessThan(at("Translation"));
+    expect(at("Translation")).toBeLessThan(at("More"));
+    expect(at("More")).toBeLessThan(at("End meeting"));
+    // The rest is in More, by name, in this order.
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    const items = [...screen.getAllByRole("menuitem"), ...screen.getAllByRole("menuitemcheckbox")]
+      .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      .map((i) => i.textContent ?? "");
+    const pos = (n: string) => items.findIndex((x) => x.startsWith(n));
+    for (const [a, b] of [
+      ["Focus AI panel", "Panel layout"],
+      ["Panel layout", "Text appearance"],
+      ["Text appearance", "Speaker stats"],
+      ["Speaker stats", "Saved bookmarks"],
+      ["Saved bookmarks", "Requests sent to the AI"],
+      ["Requests sent to the AI", "Hide from screen sharing"],
+      ["Hide from screen sharing", "Transparency"],
+      ["Transparency", "Settings"],
+      ["Settings", "Technical log"],
+    ]) {
+      expect(pos(a), a).toBeGreaterThanOrEqual(0);
+      expect(pos(a), `${a} before ${b}`).toBeLessThan(pos(b));
+    }
   });
 
   it("the header buttons and S / K / Ctrl+Shift+L show and hide their panels", () => {
     renderOverlay();
-    headerBtn("Speaker Stats (S)");
+    headerBtn("Speaker stats");
     expect(shown("stats")).toBe(true);
-    headerBtn("Speaker Stats (S)");
+    headerBtn("Speaker stats");
     expect(shown("stats")).toBe(false);
 
     key("s");
@@ -127,10 +154,12 @@ describe("the meeting window's dock", () => {
     expect(shown("bookmarks")).toBe(true);
     key("L", { ctrlKey: true, shiftKey: true });
     expect(shown("devlog")).toBe(true);
-    headerBtn("AI Call Log");
+    headerBtn("Requests sent to the AI");
     expect(shown("calllog")).toBe(true);
-    expect(screen.getByRole("button", { name: "AI Call Log" }).getAttribute("aria-pressed")).toBe("true");
-    headerBtn("AI Call Log");
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    expect(screen.getByRole("menuitemcheckbox", { name: /Requests sent to the AI/ }).getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    headerBtn("Requests sent to the AI");
     expect(shown("calllog")).toBe(false);
   });
 
@@ -175,14 +204,14 @@ describe("the meeting window's dock", () => {
 
   it("the assistant is mounted once: nothing in it remounts when panels move or collapse", () => {
     renderOverlay();
-    const ask = screen.getAllByRole("button").find((b) => b.getAttribute("aria-label")?.startsWith("Ask"));
+    const ask = screen.getAllByRole("button").find(isAsk);
     expect(ask).toBeTruthy();
     key("s");
     headerBtn("Focus AI panel");
     headerBtn("Focus Transcript");
     headerBtn("Split view");
     expect(ask!.isConnected).toBe(true);
-    expect(screen.getAllByRole("button").find((b) => b.getAttribute("aria-label")?.startsWith("Ask"))).toBe(ask);
+    expect(screen.getAllByRole("button").find(isAsk)).toBe(ask);
   });
 
   it("the Ask key brings a hidden assistant back", () => {
@@ -224,14 +253,14 @@ describe("the meeting window's dock", () => {
     expect(document.querySelectorAll('[data-dock-surface][data-reading="true"]').length).toBe(2);
   });
 
-  it("the eye cycles the levels and shows a small level indicator", () => {
+  it("Transparency (in More) cycles the levels and shows a small level indicator", () => {
     useConfigStore.setState({ overlayOpacity: 0.85 });
     renderOverlay();
     expect(screen.queryByTestId("opacity-level")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /^Transparency: 85%/ }));
+    moreItem(/^Transparency: 85%/);
     expect(useConfigStore.getState().overlayOpacity).toBe(0.65);
     expect(screen.getByTestId("opacity-level").textContent).toContain("65%");
-    fireEvent.click(screen.getByRole("button", { name: /^Transparency: 65%/ }));
+    moreItem(/^Transparency: 65%/);
     expect(useConfigStore.getState().overlayOpacity).toBe(0.45);
     expect(screen.getByTestId("opacity-level").textContent).toContain("45%");
   });
@@ -290,34 +319,34 @@ describe("idle cost (a meeting open, nothing happening)", () => {
 });
 
 describe("Settings from the header", () => {
-  it("gives focus back to the Settings button when the meeting view returns", () => {
+  it("gives focus back to More (where Settings is) when the meeting view returns", () => {
     const first = renderOverlay("settings-focus");
-    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    moreItem("Settings");
     first.unmount();
     renderOverlay("settings-focus");
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Settings" }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "More" }));
   });
 });
 
 describe("a narrow header", () => {
-  it("moves the view toggles into one menu, all still reachable with their state and keys", () => {
+  it("keeps the essentials as icons, still named for screen readers and in tooltips, the rest in More", () => {
     const w = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "clientWidth")!;
     Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 500 });
     try {
       renderOverlay();
-      expect(screen.queryByRole("button", { name: "Speaker Stats (S)" })).toBeNull();
-      fireEvent.click(screen.getByRole("button", { name: "More view options" }));
+      const mic = screen.getByRole("button", { name: "Mute mic (You)" });
+      expect(mic.textContent).toBe("");
+      for (const name of ["Mute them", "Add a bookmark now", "More", "End meeting"]) {
+        expect(screen.getByRole("button", { name })).toBeTruthy();
+      }
+      fireEvent.click(screen.getByRole("button", { name: "More" }));
       const items = screen.getAllByRole("menuitem").concat(screen.getAllByRole("menuitemcheckbox"));
       const names = items.map((i) => i.textContent);
-      for (const n of ["Speaker stats", "Bookmarks", "AI call log", "Dev log", "Transparency", "Focus AI panel"]) {
-        expect(names.some((t) => t?.includes(n))).toBe(true);
+      for (const n of ["Speaker stats", "Saved bookmarks", "Requests sent to the AI", "Technical log", "Transparency", "Focus AI panel", "Settings"]) {
+        expect(names.some((t) => t?.includes(n)), n).toBe(true);
       }
       fireEvent.click(screen.getByRole("menuitemcheckbox", { name: /Speaker stats/ }));
       expect(shown("stats")).toBe(true);
-      // the always-needed controls stay out of the menu
-      for (const name of ["Mute mic (You)", "Layout", "Settings", "End meeting"]) {
-        expect(screen.getByRole("button", { name })).toBeTruthy();
-      }
     } finally {
       Object.defineProperty(HTMLElement.prototype, "clientWidth", w);
     }

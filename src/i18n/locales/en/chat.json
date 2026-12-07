@@ -12,8 +12,8 @@
     "summarize": "Summarize \"{{title}}\" in five lines.",
     "lastAsked": "What did {{name}} last ask me for?",
     "cameUp": "What came up in \"{{title}}\" that I haven't followed up?",
-    "workspaceFallback": "Workspace",
-    "tryAsking": "Try asking"
+    "tryAsking": "Try asking",
+    "heading": "Ask a question about your meetings and documents"
   },
   "announcer": {
     "answering": "Answering",
@@ -34,22 +34,19 @@
   "removedItem": "Removed item",
   "depth": {
     "label": {
-      "lean": "Lean",
-      "balanced": "Balanced",
-      "deep": "Deep"
+      "lean": "Quick",
+      "balanced": "Normal",
+      "deep": "Thorough (slower)"
     },
     "text": {
       "lean": {
-        "withLimit": "Quick and cheap. Looks at up to {{n}} tokens of your material.",
-        "noLimit": "Quick and cheap. Looks at a small amount of your material."
+        "noLimit": "A quick, short answer: looks at a little of your material."
       },
       "balanced": {
-        "withLimit": "For most questions. Up to {{n}} tokens, and it stops when nothing more is relevant.",
-        "noLimit": "For most questions. It stops when nothing more is relevant."
+        "noLimit": "Right for almost every question."
       },
       "deep": {
-        "withLimit": "Searches widely, up to {{n}} tokens. Slower, and it costs more.",
-        "noLimit": "Searches widely. Slower, and it costs more."
+        "noLimit": "Searches all your material in depth. Slower and costs more."
       }
     }
   },
@@ -114,14 +111,11 @@
     "howMuch": "How much to look at"
   },
   "composer": {
-    "depth": "Depth",
+    "depth": "Kind of answer",
     "effort": "Effort",
     "effortColon": "Effort:",
-    "model": "Model",
+    "model": "AI",
     "defaultModel": "Default",
-    "estimate": "About {{used}} tokens of {{budget}}",
-    "estimating": "Estimating",
-    "noEstimate": "No estimate",
     "stop": "Stop",
     "stopping": "Stopping",
     "ask": "Ask",
@@ -132,10 +126,11 @@
     "meetingRunning": "A meeting is running. Answers here take turns, one at a time, so live answers stay fast.",
     "waitingForOther": "Another answer is still being written. Yours can go once it ends.",
     "noAskBeforeTool": "{{provider}} can't ask before it runs a tool yet. {{tools}}; it still reads folders and answers from your meetings.",
-    "passagesOnly": "{{provider}} can't open folders, use tools or ask for more. It answers from the passages found in your meetings and documents, searched with your question's words and related words.",
-    "askMore": "{{provider}} starts from a selection of your meetings and files and can ask for more while it answers: it can search, read whole transcripts and open files. It can't open folders or use tools (MCP servers).",
+    "passagesOnly": "{{provider}} can't open folders or use tools: it answers from the parts of your meetings and documents that match the question.",
+    "askMore": "{{provider}} reads part of your meetings and files to answer, and can look up more by itself. It can't open folders or use tools.",
     "smallWindow": "This model's window is small ({{window}} tokens), so answers see less of your material.",
-    "depthHint": "{{depth}}: {{text}}"
+    "depthHint": "{{depth}}: {{text}}",
+    "almostFull": "Chat nearly full"
   },
   "approval": {
     "needsAnswer": "Needs your answer",
@@ -169,8 +164,8 @@
   "switcher": {
     "newChat": "New chat",
     "chatName": "chat name",
-    "chats": "Chats",
-    "chatsWithCount": "Chats ({{total}})",
+    "chats": "Previous chats",
+    "chatsWithCount": "Previous chats ({{total}})",
     "search": "Search chats",
     "rename": "Rename {{title}}",
     "delete": "Delete {{title}}",
@@ -191,10 +186,10 @@
     "copyFailed": "Couldn't copy. Select the text and copy it instead.",
     "copy": "Copy",
     "copied": "Copied",
-    "askAgain": "Ask again with another model",
-    "askAnother": "Ask another model",
+    "askAgain": "Ask another AI again",
+    "askAnother": "Ask another AI",
     "saveToLibrary": "Save to library",
-    "addToInstructions": "Add to instructions"
+    "addToInstructions": "Use as a rule for the next answers"
   },
   "save": {
     "removedHidden_one": "Removed {{count}} hidden character. Read it again, then save.",
@@ -253,7 +248,9 @@
       "deleted": "Something this answer used was deleted, so it was stopped.",
       "moved": "Something this answer used was moved out of this workspace, so it was stopped.",
       "gone": "Something this answer used is no longer available here, so it was stopped."
-    }
+    },
+    "details": "Details",
+    "detailsHelp": "Technical details of this answer: {{meta}}"
   },
   "steps": {
     "title_one": "{{count}} step",

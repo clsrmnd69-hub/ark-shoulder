@@ -64,6 +64,12 @@ import { useAudioConfigSync } from "../hooks/useAudioConfigSync";
 import { expectHelpOnEveryControl } from "../test/helpCoverage";
 import { expectNoAxeViolations } from "../test/axe";
 
+import { setShowAdvanced } from "./AdvancedSection";
+
+// The controls these tests reach are in the Advanced sections: open them all.
+beforeEach(() => setShowAdvanced(true));
+afterEach(() => setShowAdvanced(false));
+
 const emit = (name: string, payload: unknown) =>
   act(() => {
     for (const h of bridge.handlers[name] ?? []) h({ payload });
@@ -143,7 +149,7 @@ describe("Levels box: Devices and Apps", () => {
     }
     // the One app picker offers the same list
     const user = userEvent.setup();
-    await user.click(screen.getByRole("radio", { name: /One app/ }));
+    await user.click(screen.getByRole("radio", { name: /Only one app/ }));
     await user.click(await screen.findByRole("combobox", { name: "App" }));
     const list = await screen.findByRole("listbox");
     for (const name of ["Google Chrome", "Microsoft Edge", "Firefox", "Brave", "Opera", "Arc"]) {
@@ -178,7 +184,7 @@ describe("Levels box: Devices and Apps", () => {
     const { box } = await open();
     await user.click(within(box).getByRole("button", { name: "You: Array Mic" }));
     expect(useConfigStore.getState().meetingAudioConfig?.you).toMatchObject({ device_id: "Array Mic", is_input_device: true });
-    expect(screen.getByRole("combobox", { name: "You source" })).toHaveTextContent("Array Mic");
+    expect(screen.getByRole("combobox", { name: "Microphone: You" })).toHaveTextContent("Array Mic");
     expect(pressed(box)).toContain("You: Array Mic");
     expect(pressed(box)).not.toContain("You: USB Mic");
 
@@ -192,13 +198,13 @@ describe("Levels box: Devices and Apps", () => {
     const { box } = await open();
     await user.click(within(box).getByRole("button", { name: "Them: USB Mic" }));
     expect(useConfigStore.getState().meetingAudioConfig?.them).toMatchObject({ device_id: "USB Mic", is_input_device: true });
-    expect(screen.getByRole("radio", { name: /Mic/ })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: /A microphone/ })).toHaveAttribute("aria-checked", "true");
     expect(screen.getByRole("combobox", { name: "Microphone" })).toHaveTextContent("USB Mic");
 
     await user.click(within(box).getByRole("button", { name: "Them: Headset" }));
     expect(useConfigStore.getState().meetingAudioConfig?.them).toMatchObject({ device_id: "Headset", is_input_device: false });
     expect(useConfigStore.getState().themAudioSource).toEqual({ mode: "all" });
-    expect(screen.getByRole("radio", { name: /PC sound/ })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: /All the computer's sound/ })).toHaveAttribute("aria-checked", "true");
     expect(screen.getByRole("combobox", { name: "Speakers or headphones" })).toHaveTextContent("Headset");
   });
 
@@ -208,7 +214,7 @@ describe("Levels box: Devices and Apps", () => {
     await user.click(within(box).getByRole("button", { name: "Them: Google Chrome" }));
     expect(useConfigStore.getState().themAudioSource).toEqual({ mode: "app", exe: "chrome.exe", name: "Google Chrome" });
     expect(useConfigStore.getState().meetingAudioConfig?.them.is_input_device).toBe(false);
-    expect(screen.getByRole("radio", { name: /One app/ })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: /Only one app/ })).toHaveAttribute("aria-checked", "true");
     expect(await screen.findByRole("combobox", { name: "App" })).toHaveTextContent("Google Chrome");
     expect(within(box).getByRole("button", { name: "Them: Google Chrome" })).toHaveAttribute("aria-pressed", "true");
   });
@@ -216,11 +222,11 @@ describe("Levels box: Devices and Apps", () => {
   it("changing the cards above moves the highlight (the other direction)", async () => {
     const user = userEvent.setup();
     const { box } = await open();
-    await user.click(screen.getByRole("radio", { name: /One app/ }));
+    await user.click(screen.getByRole("radio", { name: /Only one app/ }));
     await user.click(await screen.findByRole("combobox", { name: "App" }));
     await user.click(within(await screen.findByRole("listbox")).getByRole("option", { name: /Firefox/ }));
     expect(pressed(box)).toContain("Them: Firefox");
-    await user.click(screen.getByRole("radio", { name: /Mic/ }));
+    await user.click(screen.getByRole("radio", { name: /A microphone/ }));
     await waitFor(() => expect(pressed(box).some((n) => n?.startsWith("Them: Firefox"))).toBe(false));
     expect(pressed(box)).toContain("Them: Array Mic");
   });
@@ -355,9 +361,9 @@ describe("the live meters", () => {
       meetingAudioConfig: audio(you("USB Mic"), them("Speakers")),
     });
     const { box } = await open();
-    expect(percent("them")).toBe("0%");
+    expect(percent("them")).toBe("no sound");
     emit("device_levels", [{ device_id: "Headset", level: 0.5 }]);
-    expect(percent("them")).toBe("0%"); // another output's sound is not Them's
+    expect(percent("them")).toBe("no sound"); // another output's sound is not Them's
     emit("app_levels", [{ exe: "chrome.exe", level: 0.1 }]);
     expect(percent("them")).toBe("50%"); // sqrt(0.1 * 2.5)
     emit("app_levels", [{ exe: "chrome.exe", level: 0.4 }]);

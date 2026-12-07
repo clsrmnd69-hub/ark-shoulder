@@ -4,7 +4,7 @@
   "terms_other": "{{count}} 个词条",
   "usedNow": {
     "heading": "当前使用情况",
-    "help": "会议的每一方在你所选的引擎下，如何使用这份列表。请在“STT 提供商”下更改引擎。",
+    "help": "会议的每一方在你所选的引擎下，如何使用这份列表。请在“转录”下更改引擎。",
     "sides": {
       "you": "你",
       "them": "对方",
@@ -16,7 +16,7 @@
   },
   "used": {
     "deepgram_other": "{{engine}}：{{count}} 个关键词（前 {{max}} 个）。",
-    "deepgramNoList": "{{engine}} 没有关键词。请在“STT 提供商”中选择 Nova-3 或 Flux。",
+    "deepgramNoList": "{{engine}} 没有关键词。请在“转录”中选择 Nova-3 或 Flux。",
     "whisper": "{{engine}}：作为提示词发送，{{total}} 个词条中的 {{n}} 个（约 {{tokens}} 个 Token）。",
     "noList": "{{engine}} 无法使用词表。",
     "notTranscribed": "线下会议中不会转录。"
@@ -27,7 +27,7 @@
     "deepgramName": "Deepgram（Nova-3 和 Flux）",
     "deepgramDetail": "使用前 {{max}} 个。",
     "deepgramDetailCount": "使用前 {{max}} 个：你的 {{total}} 个中的 {{n}} 个。",
-    "deepgramNoList": "你的 Deepgram 模型没有关键词。请在“STT 提供商”中选择 Nova-3 或 Flux。",
+    "deepgramNoList": "你的 Deepgram 模型没有关键词。请在“转录”中选择 Nova-3 或 Flux。",
     "groqName": "Groq Whisper 和兼容 OpenAI 的 Whisper",
     "groqDetail": "作为提示词发送，约 {{tokens}} 个 Token。你的额外提示词文本在前，然后是列表。",
     "groqDetailCount": "作为提示词发送，约 {{tokens}} 个 Token：{{total}} 个中的 {{n}} 个。你的额外提示词文本在前，然后是列表。",
@@ -78,7 +78,9 @@
     "exportHelp": "把此列表保存为带有“词条”列的 CSV 文件。Excel 可以正确打开它。",
     "removeAll": "全部移除",
     "removeAllHelp": "在你确认后清空此列表。你之后可以再次导入 CSV。",
-    "chooseFile": "选择要导入的 CSV 文件"
+    "chooseFile": "选择要导入的 CSV 文件",
+    "filesLabel": "文件中的列表",
+    "filesHelp": "从文件一次性添加很多词语，或保存列表的副本。"
   },
   "preview": {
     "label": "导入预览",
@@ -138,5 +140,8 @@
     "whisperLocal": "此电脑上的 Whisper",
     "zipformerLocal": "此电脑上的 Zipformer",
     "nemotronLocal": "此电脑上的 Nemotron"
+  },
+  "advanced": {
+    "description": "单个项目的列表、从文件载入或保存列表，以及各服务如何使用它。"
   }
 }

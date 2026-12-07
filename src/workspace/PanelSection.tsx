@@ -6,6 +6,14 @@ import { useT } from "../i18n";
 
 const KEY = "nexq.rightPanel.closed";
 
+/** One line under each block's name that says what the block is for (the four look alike otherwise). */
+const SUBTITLE_KEY: Record<string, string> = {
+  library: "panel.subtitle.library",
+  instructions: "panel.subtitle.instructions",
+  "talking-points": "panel.subtitle.talkingPoints",
+  memory: "panel.subtitle.memory",
+};
+
 function readClosed(): string[] {
   try {
     const v = JSON.parse(window.localStorage.getItem(KEY) ?? "[]");
@@ -92,6 +100,7 @@ export function PanelSection({
         {info && <HelpTip label={infoLabel ?? title}>{info}</HelpTip>}
         <div className="ml-auto flex shrink-0 items-center gap-1">{action}</div>
       </div>
+      {SUBTITLE_KEY[id] && <p className="ui-meta -mt-0.5 text-muted-foreground">{t(SUBTITLE_KEY[id])}</p>}
       <div id={bodyId} hidden={!open} className={cn("pt-1", bodyClassName)}>
         {children}
       </div>

@@ -12,8 +12,8 @@
     "summarize": "Resume \"{{title}}\" en cinco líneas.",
     "lastAsked": "¿Qué fue lo último que me pidió {{name}}?",
     "cameUp": "¿Qué surgió en \"{{title}}\" que no he retomado?",
-    "workspaceFallback": "Espacio de trabajo",
-    "tryAsking": "Prueba a preguntar"
+    "tryAsking": "Prueba a preguntar",
+    "heading": "Haz una pregunta sobre tus reuniones y documentos"
   },
   "announcer": {
     "answering": "Respondiendo",
@@ -41,15 +41,12 @@
     },
     "text": {
       "lean": {
-        "withLimit": "Rápida y barata. Mira hasta {{n}} tokens de tu material.",
         "noLimit": "Rápida y barata. Mira una pequeña parte de tu material."
       },
       "balanced": {
-        "withLimit": "Para la mayoría de las preguntas. Hasta {{n}} tokens, y se detiene cuando ya no hay nada más relevante.",
         "noLimit": "Para la mayoría de las preguntas. Se detiene cuando ya no hay nada más relevante."
       },
       "deep": {
-        "withLimit": "Busca a fondo, hasta {{n}} tokens. Es más lenta y cuesta más.",
         "noLimit": "Busca a fondo. Es más lenta y cuesta más."
       }
     }
@@ -128,9 +125,6 @@
     "effortColon": "Esfuerzo:",
     "model": "Modelo",
     "defaultModel": "Predeterminado",
-    "estimate": "Unos {{used}} tokens de {{budget}}",
-    "estimating": "Estimando",
-    "noEstimate": "Sin estimación",
     "stop": "Detener",
     "stopping": "Deteniendo",
     "ask": "Preguntar",
@@ -144,7 +138,8 @@
     "passagesOnly": "{{provider}} no puede abrir carpetas, usar herramientas ni pedir más. Responde con los pasajes encontrados en tus reuniones y documentos, buscados con las palabras de tu pregunta y otras relacionadas.",
     "askMore": "{{provider}} empieza con una selección de tus reuniones y archivos y puede pedir más mientras responde: puede buscar, leer transcripciones completas y abrir archivos. No puede abrir carpetas ni usar herramientas (servidores MCP).",
     "smallWindow": "La ventana de este modelo es pequeña ({{window}} tokens), así que las respuestas ven menos de tu material.",
-    "depthHint": "{{depth}}: {{text}}"
+    "depthHint": "{{depth}}: {{text}}",
+    "almostFull": "Chat casi lleno"
   },
   "approval": {
     "needsAnswer": "Necesita tu respuesta",
@@ -268,7 +263,9 @@
       "deleted": "Se eliminó algo que usaba esta respuesta, así que se detuvo.",
       "moved": "Se movió fuera de este espacio de trabajo algo que usaba esta respuesta, así que se detuvo.",
       "gone": "Algo que usaba esta respuesta ya no está disponible aquí, así que se detuvo."
-    }
+    },
+    "details": "Detalles",
+    "detailsHelp": "Detalles técnicos de esta respuesta: {{meta}}"
   },
   "steps": {
     "title_one": "{{count}} paso",

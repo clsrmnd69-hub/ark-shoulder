@@ -32,7 +32,7 @@
       "placeholder": "Aggiungi istruzioni personali per le risposte dell'AI…"
     },
     "upload": {
-      "choose": "Scegli i file",
+      "choose": "Aggiungi documenti",
       "adding": "Aggiunta dei file",
       "hint": "PDF, Word, Excel, PowerPoint, OpenDocument, testo, Markdown, CSV, pagine web e RTF. Puoi anche trascinarli su questa finestra.",
       "aboutAdding": "aggiunta dei file",
@@ -229,13 +229,13 @@
       "saveAllReviewed": "Salva tutte le controllate",
       "saveAllReviewedCount": "Salva tutte le controllate ({{count}})",
       "loadFailed": "Non sono riuscito a caricare la memoria: {{error}}",
-      "empty": "Ancora niente da ricordare.",
+      "empty": "Qui l'IA terrà le cose importanti su di te e sul tuo lavoro.",
       "listLabel": "Voci della memoria",
       "listNoun": "voci della memoria",
-      "suggestAfterMeetings": "Proponi dopo le riunioni",
+      "suggestAfterMeetings": "Dopo ogni riunione, suggeriscimi cosa ricordare",
       "aboutSuggesting": "proposte dopo le riunioni",
       "suggestingInfo": "Dopo una riunione qui, la sua trascrizione va a {{model}} in massimo 4 richieste (di una riunione molto lunga si tengono l'inizio e la fine). Propone fino a 8 voci. Non si tiene niente finché non lo salvi.",
-      "model": "Modello",
+      "model": "Scegli l'IA",
       "modelFor": "Modello per le proposte: {{model}}",
       "changeFailed": "Non sono riuscito a cambiarlo: {{error}}",
       "forgetFailed": "Non sono riuscito a dimenticarlo: {{error}}",
@@ -253,10 +253,10 @@
       "saveFailed": "Non sono riuscito a salvare il modello. Riprova."
     },
     "suggestFromMeeting": {
-      "button": "Proponi da questa riunione",
+      "button": "Suggerisci cosa ricordare da questa riunione",
       "reading": "Sto leggendo la riunione",
       "fileFirst": "Prima metti questa riunione in uno spazio di lavoro.",
-      "model": "Modello",
+      "model": "Scegli l'IA",
       "modelFor": "Modello per le proposte: {{model}}",
       "waiting_one": "{{count}} proposta in attesa nella memoria di questo spazio di lavoro",
       "waiting_other": "{{count}} proposte in attesa nella memoria di questo spazio di lavoro",

@@ -2,13 +2,15 @@ import { useEffect, useState } from "react";
 import { listAudioDevices } from "../../lib/ipc";
 import type { AudioDeviceList } from "../../lib/types";
 import { useT } from "../../i18n";
+import { Button, Tooltip } from "../../ui";
 import {
   Mic,
-  Server,
+  Cpu,
   CheckCircle,
-  XCircle,
+  AlertCircle,
+  MinusCircle,
   Loader2,
-  Sparkles,
+  RotateCcw,
 } from "lucide-react";
 
 interface DetectionResult {
@@ -33,6 +35,8 @@ type DetectionPhase =
 export function WelcomeStep({ onDetectionComplete }: WelcomeStepProps) {
   const t = useT("wizard");
   const [phase, setPhase] = useState<DetectionPhase>("starting");
+  /** Counts "Try again": each one runs the checks once more. */
+  const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<DetectionResult>({
     audioDevices: null,
     ollamaRunning: false,
@@ -129,10 +133,11 @@ export function WelcomeStep({ onDetectionComplete }: WelcomeStepProps) {
     return () => {
       cancelled = true;
     };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [attempt]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const inputCount = result.audioDevices?.inputs.length ?? 0;
   const outputCount = result.audioDevices?.outputs.length ?? 0;
+  const localFound = result.ollamaRunning || result.lmStudioRunning;
 
   const phaseIndex = (
     { starting: 0, audio: 1, ollama: 2, lmstudio: 3, complete: 4 } as Record<
@@ -140,103 +145,68 @@ export function WelcomeStep({ onDetectionComplete }: WelcomeStepProps) {
       number
     >
   )[phase];
+  const audioDone = phaseIndex > 1;
+  const noMic = audioDone && inputCount === 0;
 
   return (
     <div className="flex flex-col items-center text-center">
-      {/* Welcome header */}
+      {/* Welcome header: the logo alone, no box */}
       <div className="mb-10">
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">
-          <Sparkles className="h-8 w-8 text-primary" />
-        </div>
+        <img src="/ark-shoulder-logo.png" alt="" aria-hidden="true" className="ark-logo-breath mx-auto mb-5 h-14 w-14" />
         <h2 className="text-2xl font-semibold text-foreground">
           {t("welcome.title")}
         </h2>
-        <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+        <p className="mt-3 text-base text-muted-foreground leading-relaxed">
           {t("welcome.intro")}
         </p>
       </div>
 
-      {/* Detection progress */}
+      {/* What we check: the audio, and whether an assistant already runs on this PC */}
       <div className="w-full max-w-md space-y-3">
-        {/* Audio detection */}
         <DetectionRow
-          icon={<Mic className="h-4 w-4" />}
-          label={t("welcome.audioDevices")}
-          status={
-            phaseIndex < 1
-              ? "pending"
-              : phaseIndex === 1
-                ? "detecting"
-                : "done"
-          }
+          icon={<Mic className="h-5 w-5" aria-hidden="true" />}
+          label={t("welcome.audioRow")}
+          status={phaseIndex < 1 ? "pending" : phaseIndex === 1 ? "detecting" : "done"}
           detail={
-            phaseIndex > 1
-              ? t("welcome.audioSummary", {
-                  microphones: t("welcome.microphones", { count: inputCount }),
-                  speakers: t("welcome.speakers", { count: outputCount }),
-                })
+            audioDone
+              ? noMic
+                ? t("welcome.noMic")
+                : t("welcome.audioSummary", {
+                    microphones: t("welcome.microphones", { count: inputCount }),
+                    speakers: t("welcome.speakers", { count: outputCount }),
+                  })
               : undefined
           }
-          found={phaseIndex > 1 && (inputCount > 0 || outputCount > 0)}
+          found={audioDone && !noMic}
+          warn={noMic}
+          action={
+            noMic && phase === "complete" ? (
+              <Tooltip content={t("welcome.retryHelp")}>
+                <Button variant="quiet" size="sm" onClick={() => setAttempt((n) => n + 1)}>
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t("welcome.retry")}
+                </Button>
+              </Tooltip>
+            ) : null
+          }
         />
 
-        {/* Ollama detection */}
+        {/* One row for the assistant on this PC, whatever program runs it (the names are in Settings). */}
         <DetectionRow
-          icon={<Server className="h-4 w-4" />}
-          label={t("welcome.ollama")}
-          status={
-            phaseIndex < 2
-              ? "pending"
-              : phaseIndex === 2
-                ? "detecting"
-                : "done"
-          }
-          detail={
-            phaseIndex > 2
-              ? result.ollamaRunning
-                ? t("welcome.running", { count: result.ollamaModels.length })
-                : t("welcome.notDetected")
-              : undefined
-          }
-          found={phaseIndex > 2 && result.ollamaRunning}
-        />
-
-        {/* LM Studio detection */}
-        <DetectionRow
-          icon={<Server className="h-4 w-4" />}
-          label={t("welcome.lmStudio")}
-          status={
-            phaseIndex < 3
-              ? "pending"
-              : phaseIndex === 3
-                ? "detecting"
-                : "done"
-          }
-          detail={
-            phaseIndex > 3
-              ? result.lmStudioRunning
-                ? t("welcome.running", { count: result.lmStudioModels.length })
-                : t("welcome.notDetected")
-              : undefined
-          }
-          found={phaseIndex > 3 && result.lmStudioRunning}
+          icon={<Cpu className="h-5 w-5" aria-hidden="true" />}
+          label={t("welcome.localAi")}
+          status={phaseIndex < 2 ? "pending" : phaseIndex <= 3 ? "detecting" : "done"}
+          detail={phaseIndex > 3 ? (localFound ? t("welcome.localReady") : t("welcome.localMissing")) : undefined}
+          found={phaseIndex > 3 && localFound}
         />
       </div>
 
       {/* Summary */}
       {phase === "complete" && (
         <div className="mt-8 w-full max-w-md animate-in fade-in slide-in-from-bottom-2 duration-300">
-          <div className="rounded-xl border border-border/40 bg-secondary/20 px-5 py-4">
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {result.ollamaRunning || result.lmStudioRunning ? (
-                <span className="text-success">
-                  {t("welcome.localFound")}
-                </span>
-              ) : (
-                <span>
-                  {t("welcome.noLocal")}
-                </span>
-              )}
+          <div className="rounded-xl border border-border bg-secondary/20 px-5 py-4">
+            <p className="text-sm text-foreground leading-relaxed">
+              {localFound ? t("welcome.localFound") : t("welcome.noLocal")}
             </p>
           </div>
         </div>
@@ -251,44 +221,52 @@ function DetectionRow({
   status,
   detail,
   found,
+  warn,
+  action,
 }: {
   icon: React.ReactNode;
   label: string;
   status: "pending" | "detecting" | "done";
   detail?: string;
   found?: boolean;
+  /** Something to fix (no microphone): the detail is a warning. */
+  warn?: boolean;
+  action?: React.ReactNode;
 }) {
   return (
     <div
       className={`flex items-center gap-4 rounded-xl border px-5 py-4 transition-all duration-300 ${
         status === "detecting"
-          ? "border-primary/40 bg-primary/5 shadow-sm shadow-primary/5"
+          ? "border-primary/40 bg-primary/5"
           : status === "done"
-            ? "border-border/40 bg-secondary/20"
-            : "border-border/20 bg-secondary/5 opacity-50"
+            ? "border-border bg-secondary/20"
+            : "border-border bg-secondary/5 opacity-60"
       }`}
     >
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary/50 text-muted-foreground">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center text-muted-foreground">
         {icon}
       </div>
-      <div className="flex-1 text-left">
-        <p className="text-sm font-medium text-foreground">{label}</p>
+      <div className="min-w-0 flex-1 text-left">
+        <p className="text-sm font-semibold text-foreground">{label}</p>
         {detail && (
-          <p className="text-xs text-muted-foreground">{detail}</p>
+          <p className={`text-sm ${warn ? "text-warning" : "text-muted-foreground"}`}>{detail}</p>
         )}
+        {action && <div className="mt-2">{action}</div>}
       </div>
       <div className="shrink-0">
         {status === "pending" && (
-          <div className="h-4 w-4 rounded-full border-2 border-border/30" />
+          <div className="h-4 w-4 rounded-full border-2 border-border" />
         )}
         {status === "detecting" && (
-          <Loader2 className="h-4 w-4 animate-spin text-primary" />
+          <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden="true" />
         )}
         {status === "done" &&
           (found ? (
-            <CheckCircle className="h-4 w-4 text-success" />
+            <CheckCircle className="h-5 w-5 text-success" aria-hidden="true" />
+          ) : warn ? (
+            <AlertCircle className="h-5 w-5 text-warning" aria-hidden="true" />
           ) : (
-            <XCircle className="h-4 w-4 text-muted-foreground/50" />
+            <MinusCircle className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
           ))}
       </div>
     </div>

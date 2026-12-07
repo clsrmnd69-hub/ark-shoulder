@@ -12,15 +12,9 @@ import { SettingsSection } from "./SettingsSection";
 import { ShortcutButton } from "./ShortcutButton";
 import type { StealthSupport } from "../lib/types";
 
-/**
- * Settings → General: stealth mode ("Hide from screen share"), its shortcut,
- * the Assist shortcut that works without switching to NexQ, and the shortcut
- * that captures the screen into Ask.
- */
-export function StealthSettings() {
+/** The keys that go with "Hide from screen share", Assist and capture: on the Shortcut keys page. */
+export function StealthShortcutRows() {
   const t = useT("settings");
-  const stealthMode = useConfigStore((s) => s.stealthMode);
-  const setStealthMode = useConfigStore((s) => s.setStealthMode);
   const shortcut = useConfigStore((s) => s.stealthShortcut);
   const setShortcut = useConfigStore((s) => s.setStealthShortcut);
   const assistShortcut = useConfigStore((s) => s.assistShortcut);
@@ -49,6 +43,50 @@ export function StealthSettings() {
     [actionKeys, shortcut, assistShortcut, stealthName, assistName],
   );
 
+  return (
+    <>
+      <SettingRow
+        label={t("stealth.shortcut.label")}
+        description={t("stealth.shortcut.description")}
+        help={{ body: t("stealth.shortcut.help"), defaultValue: formatShortcut(DEFAULT_STEALTH_SHORTCUT) }}
+      >
+        <ShortcutButton value={shortcut} defaultValue={DEFAULT_STEALTH_SHORTCUT} onChange={setShortcut} others={stealthTaken} />
+      </SettingRow>
+
+      <SettingRow
+        label={t("stealth.assist.label")}
+        description={t("stealth.assist.description")}
+        help={{ body: t("stealth.assist.help"), defaultValue: formatShortcut(DEFAULT_ASSIST_SHORTCUT) }}
+      >
+        <ShortcutButton value={assistShortcut} defaultValue={DEFAULT_ASSIST_SHORTCUT} onChange={setAssistShortcut} others={assistTaken} />
+      </SettingRow>
+
+      {captureSupported && (
+        <SettingRow
+          label={t("stealth.capture.label")}
+          description={
+            <>
+              {t("stealth.capture.description")}
+              {!canReadImages && <span className="mt-0.5 block text-primary">{t("stealth.capture.noImages")}</span>}
+            </>
+          }
+          help={{ body: t("stealth.capture.help"), defaultValue: formatShortcut(DEFAULT_CAPTURE_SHORTCUT) }}
+        >
+          <ShortcutButton value={captureShortcut} defaultValue={DEFAULT_CAPTURE_SHORTCUT} onChange={setCaptureShortcut} others={captureTaken} />
+        </SettingRow>
+      )}
+    </>
+  );
+}
+
+/**
+ * Settings → General: stealth mode ("Invisible when you share your screen"). Its shortcut, the Assist
+ * shortcut and the capture shortcut are on the Shortcut keys page (StealthShortcutRows).
+ */
+export function StealthSettings() {
+  const t = useT("settings");
+  const stealthMode = useConfigStore((s) => s.stealthMode);
+  const setStealthMode = useConfigStore((s) => s.setStealthMode);
   const [support, setSupport] = useState<StealthSupport | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -81,38 +119,7 @@ export function StealthSettings() {
         <Switch checked={stealthMode} onChange={() => void toggle()} disabled={busy || unsupported} aria-label={t("stealth.hide.label")} />
       </SettingRow>
 
-      <SettingRow
-        label={t("stealth.shortcut.label")}
-        description={t("stealth.shortcut.description")}
-        help={{ body: t("stealth.shortcut.help"), defaultValue: formatShortcut(DEFAULT_STEALTH_SHORTCUT) }}
-      >
-        <ShortcutButton value={shortcut} defaultValue={DEFAULT_STEALTH_SHORTCUT} onChange={setShortcut} others={stealthTaken} />
-      </SettingRow>
-
-      <SettingRow
-        label={t("stealth.assist.label")}
-        description={t("stealth.assist.description")}
-        help={{ body: t("stealth.assist.help"), defaultValue: formatShortcut(DEFAULT_ASSIST_SHORTCUT) }}
-      >
-        <ShortcutButton value={assistShortcut} defaultValue={DEFAULT_ASSIST_SHORTCUT} onChange={setAssistShortcut} others={assistTaken} />
-      </SettingRow>
-
-      {captureSupported && (
-        <SettingRow
-          label={t("stealth.capture.label")}
-          description={
-            <>
-              {t("stealth.capture.description")}
-              {!canReadImages && <span className="mt-0.5 block text-warning">{t("stealth.capture.noImages")}</span>}
-            </>
-          }
-          help={{ body: t("stealth.capture.help"), defaultValue: formatShortcut(DEFAULT_CAPTURE_SHORTCUT) }}
-        >
-          <ShortcutButton value={captureShortcut} defaultValue={DEFAULT_CAPTURE_SHORTCUT} onChange={setCaptureShortcut} others={captureTaken} />
-        </SettingRow>
-      )}
-
-      {supportNote && !unsupported && <p className="ui-meta text-muted-foreground/70">{supportNote}</p>}
+      {supportNote && !unsupported && <p className="ui-body text-muted-foreground">{supportNote}</p>}
     </SettingsSection>
   );
 }

@@ -73,9 +73,16 @@ describe("overlay header help", () => {
     expectHelpOnEveryControl(header(container));
   });
 
+  it("every item of More has hover help", () => {
+    renderOverlay();
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    expectHelpOnEveryControl(screen.getByRole("menu", { name: "More" }));
+  });
+
   it("the layout menu's actions have hover help", () => {
     renderOverlay();
-    fireEvent.click(screen.getByRole("button", { name: "Layout" }));
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Panel layout/ }));
     const menu = screen.getByRole("dialog", { name: "Layout" });
     expectHelpOnEveryControl(menu, {
       allow: [

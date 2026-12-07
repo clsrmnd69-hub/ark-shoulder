@@ -1,19 +1,17 @@
 {
   "section": "Contexto",
-  "nothingYet": "todavía nada",
   "strip": {
     "label": "{{heading}}: {{numbers}}. Mostrar detalles.",
-    "tokens": "{{used}} / {{budget}}",
-    "help": "Cuánto del presupuesto de tokens usaría la próxima respuesta. Haz clic para ver los detalles en la sección Contexto de la biblioteca.",
-    "helpEstimate": "Una estimación de cuánto del presupuesto de tokens usaría la próxima respuesta. La cifra real puede ser mayor. Haz clic para ver los detalles en la sección Contexto de la biblioteca."
+    "scope": "Buscar en: {{scope}}",
+    "details": "Qué recibe la IA",
+    "almostFull": "Chat casi lleno: mejor empieza uno nuevo",
+    "plainHelp": "Muestra en el panel derecho qué recibe la IA con la próxima pregunta. IA en uso: {{model}}."
   },
   "heading": {
     "estimate": "Lo que verá la próxima respuesta",
     "answer": "Lo que vio la última respuesta",
     "live": "Lo que está viendo esta respuesta"
   },
-  "numbers": "{{used}} de {{budget}}",
-  "numbersEstimate": "Unos {{used}} de {{budget}} (estimación)",
   "estimating": "Estimando",
   "noEstimate": "Sin estimación",
   "strategy": {
@@ -111,5 +109,12 @@
     "useAll": "Devuelve a este chat todas las reuniones que dejaste fuera.",
     "estimate": "Una estimación de lo que contiene el espacio de trabajo, hasta que hagas tu primera pregunta. No incluye el tamaño de los resúmenes, los extractos ni las transcripciones de las reuniones, ni la pregunta misma, así que la cifra real puede ser mayor.",
     "estimatePreview": "Una vista previa de lo que la próxima respuesta tiene al empezar, hecha con lo que contiene este chat y lo que has escrito hasta ahora. La cifra real puede variar: depende de tu pregunta final, y se suma lo que el modelo consulte mientras responde."
+  },
+  "plain": {
+    "title": "Con cada pregunta la IA recibe:",
+    "full": "todo el material de este espacio: instrucciones, reuniones y documentos.",
+    "ladder": "tus instrucciones, los resúmenes de las reuniones más recientes y los fragmentos de reuniones y documentos que sirven para la pregunta.",
+    "ladder_agent": "tus instrucciones y la lista de reuniones; luego abre por sí sola lo que necesita.",
+    "details": "Detalles técnicos"
   }
 }
