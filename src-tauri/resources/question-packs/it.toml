@@ -1,0 +1,101 @@
+# Question detection word lists for Italian. See docs/contributing-question-detection.md.
+# Every entry is lowercase with a straight apostrophe (the typographic one is made straight before matching).
+# Most Italian questions come with a question mark from the speech engine; these lists catch the ones that
+# come without it, as they are said in business meetings and calls.
+
+code = "it"
+name = "Italian"
+status = "preview"
+
+# Words or opening phrases that start a question without a question mark.
+# "perché" is left out on purpose: it also means "because" and opens many answers.
+starters = [
+  # Question words (STT writes them with their accent)
+  "cosa", "che cosa", "come", "come mai", "dove", "da dove", "chi", "a chi", "con chi", "di chi", "per chi",
+  "quale", "quali", "qual", "qual è", "qual'è", "quanto", "quanta", "quanti", "quante",
+  "per quale motivo", "per quale ragione", "in che modo", "in che senso", "in che cosa", "a che punto",
+  "a che ora", "che tipo", "che tipo di", "di cosa", "di che cosa", "a cosa", "in cosa", "per cosa",
+  "che ne pensa", "che ne pensi", "che ne pensate", "che ne dice", "che ne dici", "che ne dite",
+  "da quando", "fino a quando", "entro quando", "ogni quanto",
+  "quando pensa", "quando pensate", "quando possiamo", "quando potete", "quando può", "quando sarà",
+  "quando arriva", "quando partite", "quando iniziate", "quando ci vediamo",
+  # Verb first
+  "può", "potrebbe", "potrebbero", "potete", "puoi", "potresti", "sa", "sai", "sapete", "saprebbe",
+  "conosce", "conosci", "conoscete", "avete mai", "avete già", "ha mai", "ha già", "hai mai", "hai già",
+  "ha esperienza", "avete esperienza", "è possibile", "sarebbe possibile", "è vero che", "è corretto",
+  "vi risulta", "le risulta", "ti risulta", "mi conferma", "ci conferma", "mi conferma che",
+  "mi può", "mi potrebbe", "ci può", "ci potrebbe", "mi sa", "ci sa", "lei può", "voi potete",
+  "lei cosa", "voi cosa", "lei come", "voi come", "secondo lei", "secondo te", "secondo voi",
+  "esiste", "esistono", "c'è la possibilità", "c'è modo",
+  # Requests
+  "mi spieghi", "mi spiega", "ci spieghi", "ci spiega", "spieghi", "mi dica", "ci dica", "mi dice",
+  "ci dice", "mi racconti", "ci racconti", "mi parli", "ci parli", "descriva", "illustri", "mi illustri",
+  "ci illustri", "mi faccia", "ci faccia", "mi fa", "ci fa", "vorrei sapere", "volevo sapere",
+  "volevo chiederle", "volevo chiedere", "vorrei chiederle", "vorrei capire", "mi chiedevo",
+]
+
+# Questions and requests that sit anywhere in the sentence ("Allora, mi può dire...").
+patterns = [
+  "mi può dire", "ci può dire", "può dirmi", "può dirci", "potrebbe dirmi", "potrebbe dirci",
+  "mi sa dire", "ci sa dire", "sa dirmi", "sa dirci", "mi saprebbe dire", "ci saprebbe dire",
+  "può spiegare", "può spiegarmi", "può spiegarci", "potrebbe spiegare", "potrebbe spiegarmi",
+  "potrebbe spiegarci", "potete spiegare", "potete spiegarci", "mi spieghi", "mi spiega come",
+  "ci spiega come", "mi parli di", "ci parli di", "mi racconti", "ci racconti",
+  "cosa ne pensa", "cosa ne pensi", "cosa ne pensate", "che ne pensa", "che ne pensi", "che ne pensate",
+  "come mai", "per quale motivo", "come pensa di", "come pensate di",
+  "qual è la sua", "qual è il vostro", "qual è la vostra", "qual è il suo", "qual è il costo",
+  "quanto costa", "quanto costerebbe", "quanto verrebbe", "quanto tempo ci vuole", "quanto ci vuole",
+  "quanto tempo serve", "faccia un esempio", "mi fa un esempio", "ci fa un esempio", "mi faccia un esempio",
+  "vorrei sapere", "volevo sapere", "volevo chiederle", "vorrei chiederle", "volevo chiederti",
+  "mi chiedevo se", "ci chiedevamo se", "le chiedo se", "vi chiedo se", "mi conferma se", "ci conferma se",
+  "è possibile avere", "sarebbe possibile", "avete la possibilità", "c'è la possibilità di",
+  "mi può mandare", "ci può mandare", "mi può inviare", "ci può inviare", "mi può dare", "ci può dare",
+  "lei cosa ne pensa", "secondo lei", "secondo voi",
+]
+
+# Phrases where a question word does not ask ("come dicevo", "quanto al prezzo"); a line that has one is not
+# read by its starter.
+not_questions = [
+  "come ho detto", "come dicevo", "come detto", "come le dicevo", "come vi dicevo", "come anticipato",
+  "come sapete", "come sa", "come sai", "come vede", "come vedete", "come vedi", "come previsto",
+  "come d'accordo", "come sempre", "come concordato", "come al solito", "come vuole", "come preferisce",
+  "come vuoi", "come preferisci", "come volete", "come preferite", "come dire",
+  "quanto a", "quanto al", "quanto alla", "quanto ai", "quanto alle", "quanto allo", "quanto detto",
+  "quanto prima", "quanto possibile", "quanto meno", "quanto basta",
+  "chi vuole", "chi lo desidera", "chi ha già", "chi non c'era",
+  "dove possibile", "dove serve", "qualunque cosa", "qualsiasi cosa", "comunque sia",
+  "cosa fatta", "cosa buona", "sa com'è", "sai com'è", "può darsi", "può essere", "può capitare",
+  "potrebbe essere", "potrebbe darsi", "secondo lei è giusto così", "come no",
+]
+
+# A tag on its own ("Vero?", "Mi sente?") asks nothing the AI could answer.
+tags = [
+  "vero", "giusto", "no", "sì", "si", "ok", "okay", "certo", "d'accordo", "capito", "chiaro", "davvero",
+  "sul serio", "eh", "ah", "mh", "scusi", "scusa", "pronto", "come", "cosa", "prego", "esatto",
+  "non è vero", "dico bene", "mi sente", "mi senti", "mi sentite", "ci sente", "ci sei", "ci siete",
+  "si sente", "mi vede", "mi vedete", "va bene", "tutto chiaro", "tutto bene", "chiaro no",
+]
+
+# Words that can come before a tag or a question ("Allora, vero?", "E come...").
+lead_ins = [
+  "e", "ma", "allora", "quindi", "dunque", "ok", "okay", "sì", "no", "senta", "senti", "scusi", "scusa",
+  "ecco", "beh", "eh", "ah", "bene", "però", "comunque", "perfetto", "ottimo",
+]
+
+# The most frequent words of the language, one word each. Used only to keep entries of other packs out of the
+# Auto set when this language reads them as ordinary words. Words that another pack uses as a question word
+# ("qui" in French) are left out, so this pack never takes anything away from the other languages.
+common_words = [
+  "il", "lo", "la", "gli", "le", "un", "uno", "una", "e", "o", "ma", "che", "di", "del", "della", "dei",
+  "delle", "da", "dal", "dalla", "in", "nel", "nella", "con", "su", "sul", "sulla", "per", "tra", "fra",
+  "non", "sì", "anche", "molto", "più", "meno", "già", "ancora", "sempre", "mai", "bene", "male", "qua",
+  "là", "ora", "adesso", "oggi", "ieri", "domani", "tutto", "tutti", "tutta", "tutte", "niente", "nulla",
+  "qualcosa", "qualcuno", "nessuno", "altro", "altra", "altri", "altre", "questo", "questa", "questi",
+  "queste", "quello", "quella", "quelli", "io", "tu", "lui", "lei", "noi", "voi", "loro", "mi", "ti", "ci",
+  "vi", "si", "ne", "mio", "mia", "tuo", "tua", "suo", "sua", "nostro", "nostra", "vostro", "è", "sono",
+  "era", "erano", "essere", "stato", "stata", "ho", "hai", "ha", "abbiamo", "avete", "hanno", "avere",
+  "fare", "fatto", "faccio", "fa", "va", "vado", "andare", "detto", "dire", "dico", "vedere", "visto",
+  "volta", "due", "tre", "cosa", "cose", "anno", "anni", "giorno", "giorni", "tempo", "vita", "gente",
+  "casa", "lavoro", "parte", "modo", "caso", "grazie", "certo", "allora", "quindi", "però", "perché",
+  "poi", "dopo", "prima", "così", "solo", "proprio", "magari", "insomma", "cioè", "ecco",
+]

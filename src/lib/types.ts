@@ -1462,6 +1462,8 @@ export interface AllActionConfigs {
   customInstructions: string;
   instructionPresets: InstructionPresets;
   actions: Record<string, ActionConfig>;
+  /** Which set of defaults these settings were last brought up to (absent = before 2). */
+  defaultsVersion?: number;
 }
 
 // == STT CONNECTION STATUS ==

@@ -21,14 +21,32 @@ async function getStore(): Promise<Store> {
 }
 
 /** Saved settings with any setting or built-in action added since they were saved. */
-function withDefaults(saved: AllActionConfigs): AllActionConfigs {
+// 2: answers to detected questions start by themselves (the suggestion mode
+// is the point of the app), and the built-in prompts follow the new texts.
+export const DEFAULTS_VERSION = 2;
+
+export function withDefaults(saved: AllActionConfigs): AllActionConfigs {
   const defaults = createDefaultConfigs();
-  return {
+  const merged: AllActionConfigs = {
     ...defaults,
     ...saved,
     actions: { ...defaults.actions, ...saved.actions },
     globalDefaults: { ...defaults.globalDefaults, ...saved.globalDefaults },
   };
+  // A built-in prompt the user never edited always reads the current text.
+  for (const [name, action] of Object.entries(merged.actions)) {
+    const current = DEFAULT_PROMPTS[name];
+    if (action?.isDefaultPrompt && current && action.systemPrompt !== current) {
+      merged.actions[name] = { ...action, systemPrompt: current };
+    }
+  }
+  // Settings saved before version 2 had answering off only because it was the old
+  // default: turn it on once. A later choice of the user (saved with 2) is kept.
+  if ((saved.defaultsVersion ?? 1) < 2) {
+    merged.globalDefaults = { ...merged.globalDefaults, autoTrigger: true };
+  }
+  merged.defaultsVersion = DEFAULTS_VERSION;
+  return merged;
 }
 
 /** The same settings give the same text, whatever order their keys come back in. */
@@ -49,10 +67,13 @@ const OWN_SAVES_KEPT = 20;
 // Default prompt templates (mirror of Rust prompt_templates.rs)
 const DEFAULT_PROMPTS: Record<string, string> = {
   Assist:
-    "You are an AI meeting assistant. A question has been detected in the meeting. " +
-    "Based on the transcript, uploaded documents, and available context, provide a clear, " +
-    "accurate, and actionable response. Focus on directly addressing the detected question. " +
-    "Be concise but thorough.",
+    "You help the user answer a question they have just been asked in a live meeting. " +
+    "They will read your answer while the other person waits, so speed and clarity matter most. " +
+    "Start with the answer itself in one or two short sentences, written in first person so the user can say it aloud as it is. " +
+    "Then, only if it helps, add up to three short bullet points with the key facts (figures, dates, names, conditions) taken from the uploaded documents or from the conversation. " +
+    "The uploaded documents are the main source. " +
+    "Never invent figures, prices, dates or commitments: if the documents and the conversation do not contain the answer, say so in the first line and suggest a safe reply, such as offering to check and confirm shortly. " +
+    "No preamble, no headings, do not repeat the question.",
   WhatToSay:
     "You are a real-time response coach. Based on the recent conversation, suggest exactly " +
     "what the user should say next. Write in first person as if the user would speak it directly. " +
@@ -87,7 +108,7 @@ function createDefaultConfigs(): AllActionConfigs {
       transcriptWindowSeconds: 300,
       temperature: 0.3,
       questionDetection: true,
-      autoTrigger: false,
+      autoTrigger: true,
     },
     customInstructions: "",
     instructionPresets: { tone: null, format: null, length: null, opinion: null },
@@ -147,6 +168,7 @@ function createDefaultConfigs(): AllActionConfigs {
         isBuiltIn: true,
       },
     },
+    defaultsVersion: DEFAULTS_VERSION,
   };
 }
 
@@ -209,6 +231,10 @@ export const useAIActionsStore = create<AIActionsState>((set, get) => ({
         // Merge saved configs with defaults to handle new built-in actions and settings
         const merged = withDefaults(saved);
         set({ configs: merged, isLoaded: true });
+        // Brought up to new defaults: keep them, so the step is done once.
+        if (saved.defaultsVersion !== DEFAULTS_VERSION) {
+          get().saveConfigs().catch(() => {});
+        }
         // Sync to backend (action configs + composed instructions)
         updateActionConfigs(merged).catch((e) =>
           console.warn("[aiActionsStore] Failed to sync configs to backend:", e)

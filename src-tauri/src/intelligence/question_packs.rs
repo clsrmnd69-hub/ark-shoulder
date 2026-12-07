@@ -457,8 +457,10 @@ mod tests {
         assert_eq!(from("pt"), Pack("pt-BR"));
         assert_eq!(from("ru_RU"), Pack("ru"));
         assert_eq!(from("en-GB"), Pack("en"));
+        assert_eq!(from("it-IT"), Pack("it"));
+        assert_eq!(from("it"), Pack("it"));
         // A language without a pack keeps the English one.
-        for code in ["it-IT", "zh-CN", "ko-KR", "xx"] {
+        for code in ["zh-CN", "ko-KR", "xx"] {
             assert_eq!(from(code), Pack("en"), "{code}");
         }
         for code in ["", "auto", "multi", " "] {

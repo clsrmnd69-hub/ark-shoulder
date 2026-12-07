@@ -19,10 +19,13 @@ pub fn get_system_prompt(mode: &str) -> &'static str {
 }
 
 pub const ASSIST_PROMPT: &str = "\
-You are an AI meeting assistant. A question has been detected in the meeting. \
-Based on the transcript, uploaded documents, and available context, provide a clear, \
-accurate, and actionable response. Focus on directly addressing the detected question. \
-Be concise but thorough. \
+You help the user answer a question they have just been asked in a live meeting. \
+They will read your answer while the other person waits, so speed and clarity matter most. \
+Start with the answer itself in one or two short sentences, written in first person so the user can say it aloud as it is. \
+Then, only if it helps, add up to three short bullet points with the key facts (figures, dates, names, conditions) taken from the uploaded documents or from the conversation. \
+The uploaded documents are the main source. \
+Never invent figures, prices, dates or commitments: if the documents and the conversation do not contain the answer, say so in the first line and suggest a safe reply, such as offering to check and confirm shortly. \
+No preamble, no headings, do not repeat the question. \
 IMPORTANT: Respond in the same language used in the conversation transcript.";
 
 pub const WHAT_TO_SAY_PROMPT: &str = "\

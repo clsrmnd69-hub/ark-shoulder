@@ -13,11 +13,41 @@ vi.mock("../lib/ipc", async (importOriginal) => ({
 import { useAIActionsStore } from "./aiActionsStore";
 
 describe("a new install", () => {
-  it("detects questions, and leaves answering them to you", () => {
+  it("detects questions and starts the answer by itself", () => {
     expect(useAIActionsStore.getState().configs.globalDefaults).toMatchObject({
       questionDetection: true,
-      autoTrigger: false,
+      autoTrigger: true,
     });
+    expect(useAIActionsStore.getState().configs.defaultsVersion).toBe(2);
+  });
+});
+
+describe("settings saved by an older version", () => {
+  it("turn the automatic answer on once, and take the new built-in prompt", async () => {
+    disk.saved = {
+      actions: { Assist: { id: "Assist", isDefaultPrompt: true, systemPrompt: "You are an AI meeting assistant." } },
+      globalDefaults: { autoTrigger: false },
+    };
+    await useAIActionsStore.getState().loadConfigs();
+    const c = useAIActionsStore.getState().configs;
+    expect(c.globalDefaults.autoTrigger).toBe(true);
+    expect(c.actions.Assist.systemPrompt).toMatch(/^You help the user answer a question/);
+    expect(c.defaultsVersion).toBe(2);
+  });
+
+  it("keep a prompt the user wrote", async () => {
+    disk.saved = {
+      actions: { Assist: { id: "Assist", isDefaultPrompt: false, systemPrompt: "Mine." } },
+      globalDefaults: {},
+    };
+    await useAIActionsStore.getState().loadConfigs();
+    expect(useAIActionsStore.getState().configs.actions.Assist.systemPrompt).toBe("Mine.");
+  });
+
+  it("keep the automatic answer off once the user chose it with the new version", async () => {
+    disk.saved = { actions: {}, globalDefaults: { autoTrigger: false }, defaultsVersion: 2 };
+    await useAIActionsStore.getState().loadConfigs();
+    expect(useAIActionsStore.getState().configs.globalDefaults.autoTrigger).toBe(false);
   });
 });
 
@@ -38,7 +68,6 @@ describe("loadConfigs with saved settings", () => {
   it("keeps what was saved", async () => {
     await useAIActionsStore.getState().loadConfigs();
     expect(useAIActionsStore.getState().configs.globalDefaults).toMatchObject({
-      autoTrigger: false,
       ragTopK: 9,
       temperature: 0.7,
       transcriptWindowSeconds: 120,

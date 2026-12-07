@@ -717,6 +717,31 @@ mod tests {
     }
 
     #[test]
+    fn italian_meeting_questions_are_found_without_a_question_mark() {
+        let italian = QuestionLanguage::from_code("it-IT");
+        assert_eq!(italian, QuestionLanguage::Pack("it"));
+        for (text, confidence) in [
+            ("Dove si trova la vostra sede", 0.6),
+            ("Mi può dire quando scade l'offerta", 0.85),
+            ("Allora, cosa ne pensa di questa soluzione", 0.85),
+            ("Ci sono costi nascosti?", 0.95),
+            ("Vorrei sapere quali sono i tempi", 0.85),
+        ] {
+            assert_eq!(detect(text, italian), Some(confidence), "{text}");
+        }
+        for text in [
+            "Come ho detto prima, il prezzo resta invariato.",
+            "Quanto al pagamento, possiamo fare due rate.",
+            "Perché abbiamo deciso di cambiare fornitore.",
+            "Mi sente?",
+            "Vero?",
+            "Scusi, come?",
+        ] {
+            assert_eq!(detect(text, italian), None, "{text}");
+        }
+    }
+
+    #[test]
     fn english_stays_english_under_auto_and_for_other_languages() {
         for language in [Auto, English] {
             for (text, confidence) in [
@@ -731,7 +756,7 @@ mod tests {
             }
         }
         // A language without lists keeps the English ones, as before.
-        assert_eq!(QuestionLanguage::from_code("it-IT"), English);
+        assert_eq!(QuestionLanguage::from_code("ko-KR"), English);
         assert_eq!(QuestionLanguage::from_code("zh-CN"), English);
         assert_eq!(detect("What did you do", QuestionLanguage::from_code("ko-KR")), Some(0.6));
         // Chinese and Japanese are recognized by script under every language.

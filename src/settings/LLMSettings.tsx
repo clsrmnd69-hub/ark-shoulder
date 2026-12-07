@@ -18,6 +18,7 @@ import { OpenRouterModelCatalog } from "./openrouter/OpenRouterModelCatalog";
 import { cliTierLabel, isCliAgent } from "../lib/cliAgents";
 import { ThinkingSettings } from "./ThinkingSettings";
 import { ChatGptPlanCard } from "./ChatGptPlanCard";
+import { pickChatGptModel } from "../lib/chatgptModel";
 import { siwcStatus } from "../lib/siwc";
 import { ProviderCard, type StatusTone } from "./ProviderCard";
 import { SettingsSection } from "./SettingsSection";
@@ -569,7 +570,17 @@ export function LLMSettings() {
         <ChatGptPlanCard
           onConnected={() => {
             setKeyStatusMap((m) => ({ ...m, chatgpt_plan: true }));
-            void activateLLMProvider("chatgpt_plan", { model: selectedModel, providerConfig: buildProviderConfig() }).catch(() => {});
+            // Never activate the plan without a model: keep the chosen one, else the best of the account.
+            void (async () => {
+              let model = selectedModel;
+              if (!model) {
+                const list = await listModels(JSON.stringify({ provider_type: "chatgpt_plan" }));
+                setModels(list);
+                model = pickChatGptModel(list) ?? "";
+                if (model) setSelectedModel(model);
+              }
+              await activateLLMProvider("chatgpt_plan", { model, providerConfig: buildProviderConfig() });
+            })().catch(() => {});
           }}
           onSignedOut={() => setKeyStatusMap((m) => ({ ...m, chatgpt_plan: false }))}
           onUseApiKey={() => handleProviderChange("openai")}

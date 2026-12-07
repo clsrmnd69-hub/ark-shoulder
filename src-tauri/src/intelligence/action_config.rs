@@ -47,7 +47,7 @@ impl Default for GlobalDefaults {
             rag_top_k: 5,
             temperature: 0.3,
             question_detection: true,
-            auto_trigger: false,
+            auto_trigger: true,
         }
     }
 }
@@ -263,12 +263,13 @@ impl Default for AllActionConfigs {
 mod tests {
     use super::*;
 
-    /// A new install finds questions, and answering them stays your choice.
+    /// A new install finds questions and starts the answer by itself: the
+    /// suggestion is the point of the app. It can be turned off in Settings.
     #[test]
-    fn new_installs_detect_questions_without_answering_them() {
+    fn new_installs_detect_and_answer_questions() {
         let defaults = GlobalDefaults::default();
         assert!(defaults.question_detection);
-        assert!(!defaults.auto_trigger);
+        assert!(defaults.auto_trigger);
     }
 
     /// Configs saved before the setting existed: Auto-Answer off used to hide

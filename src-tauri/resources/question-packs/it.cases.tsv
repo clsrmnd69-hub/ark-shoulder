@@ -1,0 +1,97 @@
+# Cases for the Italian question detection pack. One line per case: q or n, a tab, then the sentence.
+# q: a question the detector should find. n: a sentence it should leave alone (statements, tags, "come dicevo").
+# A case may hold several sentences; it counts as a question when any sentence is found. Lines starting with # are ignored.
+# Most are said the way they come out of a business meeting or a call, often without a question mark.
+q	Quanto costa il servizio completo
+q	Qual è il costo annuale per dieci utenti?
+q	Come funziona il rinnovo del contratto
+q	Cosa succede se il pagamento arriva in ritardo
+q	Che cosa comprende l'assistenza
+q	Dove si trova la vostra sede operativa
+q	Chi segue la pratica dopo la firma
+q	Quali documenti vi servono per partire
+q	Quanti giorni servono per l'attivazione
+q	Quanto tempo ci vuole per avere il preventivo
+q	Come mai il prezzo è cambiato rispetto all'anno scorso
+q	Per quale motivo non è incluso il trasporto
+q	In che modo garantite la sicurezza dei dati
+q	A che punto siete con la consegna
+q	Che tipo di garanzia offrite
+q	Che ne pensa della proposta che le abbiamo mandato
+q	Allora, cosa ne pensa di questa soluzione
+q	Può spiegarmi meglio come si calcola la quota
+q	Mi può dire quando scade l'offerta
+q	Potrebbe mandarci il listino aggiornato
+q	Sa dirmi se il prezzo comprende l'IVA
+q	Avete già lavorato con aziende del nostro settore
+q	Ha mai gestito un progetto di queste dimensioni
+q	È possibile pagare in tre rate
+q	Mi conferma che la consegna è entro fine mese
+q	Le risulta che la fattura sia stata pagata
+q	Secondo lei conviene partire subito o aspettare gennaio
+q	Mi spieghi la differenza tra i due pacchetti
+q	Ci faccia un esempio concreto
+q	Vorrei sapere quali sono i tempi di risposta dell'assistenza
+q	Senta, volevo chiederle una cosa sulle penali
+q	Mi chiedevo se fosse possibile avere uno sconto
+q	E come pensate di gestire i picchi di lavoro
+q	Da quando è attivo questo servizio
+q	Entro quando dobbiamo darvi una risposta
+q	Lei cosa farebbe al posto nostro
+q	Esiste una versione di prova gratuita
+q	Perché avete scelto questo fornitore?
+q	Quindi il contratto si rinnova da solo?
+q	Ci sono costi nascosti?
+q	E per la formazione del personale?
+q	Ma la fattura arriva a fine mese?
+q	Come vede la situazione del mercato quest'anno	known-miss
+q	Qual è la vostra esperienza con i bandi regionali
+q	Quante persone lavorano nel vostro ufficio tecnico
+q	Mi può mandare il contratto via mail?
+q	Potete spiegarci come avviene il collaudo
+q	Ogni quanto fate la manutenzione
+q	Ha esperienza con la normativa sulla privacy
+q	Mi racconti come avete risolto il problema dell'anno scorso
+q	Allora, mi sa dire quanto costerebbe la versione completa
+q	Senta, ci sono novità sulla pratica	known-miss
+q	Il sopralluogo lo fate voi o dobbiamo organizzarlo noi	known-miss
+n	Come ho detto prima, il prezzo resta invariato.
+n	Come le dicevo, la consegna è prevista per marzo.
+n	Quanto al pagamento, possiamo fare due rate.
+n	Quanto prima vi mandiamo il preventivo.
+n	Chi vuole può collegarsi anche da telefono.
+n	Perché abbiamo deciso di cambiare fornitore.
+n	Perfetto, ci aggiorniamo la settimana prossima.
+n	Va bene, grazie mille.
+n	Vero?
+n	Mi sente?
+n	Ci siete?
+n	Scusi, come?
+n	Ok, d'accordo.
+n	Dunque, oggi parliamo del rinnovo.
+n	Il contratto scade a dicembre.
+n	Vi mandiamo tutto entro venerdì.
+n	La sede operativa è a Napoli.
+n	Abbiamo già inviato la fattura.
+n	Le confermo che la consegna è entro fine mese.
+n	Il preventivo comprende anche l'installazione.
+n	Ci sentiamo domani mattina.
+n	Come d'accordo, partiamo lunedì.
+n	Come sapete, il mercato è difficile quest'anno.
+n	Come previsto, i costi sono aumentati.
+n	Come vuole, per noi va bene uguale.
+n	Quando avremo i numeri vi richiamiamo.
+n	Quando arrivano i documenti li controlliamo subito.
+n	Dove possibile cerchiamo di ridurre i tempi.
+n	Qualsiasi cosa, mi chiami pure.
+n	Può darsi che arrivi un ritardo di qualche giorno.
+n	Potrebbe essere un problema del fornitore.
+n	Sì, esatto.
+n	Grazie a lei, buona giornata.
+n	Faccio io la presentazione delle slide.
+n	Le spiego subito come funziona il nostro servizio.
+n	Noi lavoriamo con aziende di tutta la Campania.
+n	Avevamo già parlato di questo punto la volta scorsa.
+n	Il pagamento è a trenta giorni data fattura.
+n	Mi scusi, ho perso la connessione un attimo.
+n	Condivido lo schermo.

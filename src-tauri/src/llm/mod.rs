@@ -277,7 +277,7 @@ pub fn create_provider(config: &ProviderConfig) -> Result<Box<dyn LLMProvider>, 
         }
         // The tokens live in the Windows Credential Manager; the client reads
         // (and refreshes) them itself for every request.
-        ProviderType::ChatgptPlan => Box::new(openai_siwc::SiwcClient::new()),
+        ProviderType::ChatgptPlan => Box::new(openai_siwc::SiwcClient::new().with_options(options)),
         ProviderType::Custom => {
             let base_url = config
                 .base_url

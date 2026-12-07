@@ -432,6 +432,24 @@ describe("QuestionDetector", () => {
     }
   });
 
+  it("finds Italian meeting questions, also without a question mark", () => {
+    for (const q of [
+      "Quanto costa il servizio completo", "Mi può dire quando scade l'offerta", "Allora, cosa ne pensa di questa soluzione",
+      "Senta, può mandarci il listino aggiornato", "Ci sono costi nascosti?", "Vorrei sapere i tempi dell'assistenza",
+      "Come funziona il rinnovo", "Qual è il costo annuale", "È possibile pagare in tre rate",
+    ]) {
+      expect(looksLikeQuestion(q), q).toBe(true);
+    }
+    for (const s of [
+      "Come ho detto prima, il prezzo resta invariato.", "Quanto al pagamento, possiamo fare due rate.",
+      "Perfetto, ci aggiorniamo la settimana prossima.", "Le confermo che la consegna è entro fine mese.",
+      "Mi sente?", "Vero?", "Scusi, come?", "Ok, d'accordo?", "Ci siete?", "Come in",
+    ]) {
+      expect(looksLikeQuestion(s), s).toBe(false);
+    }
+    expect(lastSentence("Quanto costa la versione completa? Vero?")).toBe("Quanto costa la versione completa?");
+  });
+
   it("looks past a trailing tag for the question before it", () => {
     expect(lastSentence("Is that what you were thinking about? Right?")).toBe("Is that what you were thinking about?");
     expect(lastSentence("Can something change? Okay? Yeah, right?")).toBe("Can something change?");

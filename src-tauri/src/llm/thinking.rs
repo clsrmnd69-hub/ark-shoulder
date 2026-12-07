@@ -182,7 +182,7 @@ pub fn ollama_think(model: &str, setting: ThinkingSetting) -> Option<Value> {
 /// `reasoning_effort` meaning "no thinking" for `model`: OpenAI's gpt-5.x take
 /// "none", the first gpt-5 line "minimal", o-series and gpt-oss can't be turned
 /// off ("low"); everything else (Groq's qwen3, Ollama-compatible servers) "none".
-fn off_effort(model: &str) -> &'static str {
+pub(crate) fn off_effort(model: &str) -> &'static str {
     let m = model.to_ascii_lowercase();
     let o_series = ["o1", "o3", "o4"].iter().any(|p| m.starts_with(p));
     if m.contains("gpt-oss") || o_series {

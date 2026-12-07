@@ -533,6 +533,7 @@ async fn access_token(force: bool) -> Result<String, UserError> {
 /// The model provider that spends the user's ChatGPT plan.
 pub struct SiwcClient {
     client: reqwest::Client,
+    thinking: crate::llm::thinking::ThinkingSetting,
 }
 
 impl Default for SiwcClient {
@@ -541,10 +542,68 @@ impl Default for SiwcClient {
     }
 }
 
+/// Set once the preview has refused `reasoning`: from then on it is left out.
+static REASONING_REFUSED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 impl SiwcClient {
     pub fn new() -> Self {
-        Self { client: crate::net::client() }
+        Self { client: crate::net::client(), thinking: crate::llm::thinking::ThinkingSetting::Auto }
     }
+
+    pub fn with_options(mut self, options: crate::llm::thinking::RequestOptions) -> Self {
+        self.thinking = options.thinking;
+        self
+    }
+}
+
+/// The `reasoning.effort` to send. In a live meeting the answer is waited
+/// for, so Auto means the fastest setting the model has; Low / High are the
+/// user's explicit choice.
+fn reasoning_effort(model: &str, setting: crate::llm::thinking::ThinkingSetting) -> &'static str {
+    use crate::llm::thinking::ThinkingSetting::*;
+    match setting {
+        Low => "low",
+        High => "high",
+        Auto | Off => crate::llm::thinking::off_effort(model),
+    }
+}
+
+/// A 400 that names `reasoning`: the preview does not take the field.
+fn refuses_reasoning(status: u16, body: &str) -> bool {
+    status == 400 && body.to_ascii_lowercase().contains("reasoning")
+}
+
+/// The account's catalog. The documented shape is `slug` + `display_name` +
+/// `visibility` (only "list" entries are offered); the plain `/v1/models`
+/// shape (`id`) is read too. Top level `data` or `models`.
+fn parse_models(body: &Value) -> Vec<ModelInfo> {
+    let list = body
+        .get("data")
+        .or_else(|| body.get("models"))
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    list.iter()
+        .filter(|m| m.get("visibility").and_then(Value::as_str).map_or(true, |v| v == "list"))
+        .filter_map(|m| {
+            let id = m.get("slug").or_else(|| m.get("id")).and_then(Value::as_str)?.trim();
+            if id.is_empty() {
+                return None;
+            }
+            let name = m
+                .get("display_name")
+                .and_then(Value::as_str)
+                .map(str::trim)
+                .filter(|n| !n.is_empty())
+                .unwrap_or(id);
+            Some(ModelInfo {
+                id: id.to_string(),
+                name: name.to_string(),
+                provider: "chatgpt_plan".to_string(),
+                context_window: None,
+            })
+        })
+        .collect()
 }
 
 /// The Responses API body. The preview refuses `temperature`,
@@ -621,7 +680,7 @@ fn llm_error(e: UserError) -> LLMError {
 }
 
 impl SiwcClient {
-    async fn send(&self, body: &Value, params: &GenerationParams) -> Result<reqwest::Response, LLMError> {
+    async fn send(&self, body: &mut Value, params: &GenerationParams) -> Result<reqwest::Response, LLMError> {
         let mut forced = false;
         loop {
             let token = access_token(forced).await.map_err(llm_error)?;
@@ -631,7 +690,7 @@ impl SiwcClient {
                 .bearer_auth(token)
                 .header("Content-Type", "application/json")
                 .header("Accept", "text/event-stream")
-                .json(body)
+                .json(&*body)
                 .send();
             let resp = cancellable(params, request).await?.map_err(|e| {
                 if is_cancelled(params) {
@@ -648,6 +707,14 @@ impl SiwcClient {
             }
             if !resp.status().is_success() {
                 let text = resp.text().await.unwrap_or_default();
+                if body.get("reasoning").is_some() && refuses_reasoning(status, &text) {
+                    // Never lose the answer over a speed hint: drop it and ask again.
+                    REASONING_REFUSED.store(true, std::sync::atomic::Ordering::Relaxed);
+                    if let Some(map) = body.as_object_mut() {
+                        map.remove("reasoning");
+                    }
+                    continue;
+                }
                 return Err(llm_error(error_for_status(status, &text)));
             }
             return Ok(resp);
@@ -670,22 +737,7 @@ impl LLMProvider for SiwcClient {
             return Err(llm_error(error_for_status(status, &text)));
         }
         let body: Value = resp.json().await?;
-        let models = body
-            .get("data")
-            .and_then(Value::as_array)
-            .map(|list| {
-                list.iter()
-                    .filter_map(|m| m.get("id").and_then(Value::as_str))
-                    .map(|id| ModelInfo {
-                        id: id.to_string(),
-                        name: id.to_string(),
-                        provider: "chatgpt_plan".to_string(),
-                        context_window: None,
-                    })
-                    .collect()
-            })
-            .unwrap_or_default();
-        Ok(models)
+        Ok(parse_models(&body))
     }
 
     async fn test_connection(&self) -> Result<bool, LLMError> {
@@ -702,8 +754,12 @@ impl LLMProvider for SiwcClient {
         sink: Option<TokenSink>,
     ) -> Result<CompletionStats, LLMError> {
         let start = Instant::now();
-        let body = responses_body(&messages, model);
-        let response = match self.send(&body, &params).await {
+        let mut body = responses_body(&messages, model);
+        let effort = reasoning_effort(model, crate::llm::thinking::resolve(&params, self.thinking));
+        if !REASONING_REFUSED.load(std::sync::atomic::Ordering::Relaxed) {
+            body["reasoning"] = json!({ "effort": effort });
+        }
+        let response = match self.send(&mut body, &params).await {
             Ok(r) => r,
             Err(e) => {
                 if !matches!(e, LLMError::Cancelled) {
@@ -896,6 +952,34 @@ mod tests {
         assert!(check_id_token(&bad_iss, "app_1", "n1").is_err());
         let old = id_token(json!({"iss":"https://auth.openai.com","aud":["app_1"],"exp":1,"nonce":"n1"}));
         assert!(check_id_token(&old, "app_1", "n1").is_err());
+    }
+
+    #[test]
+    fn live_answers_ask_for_the_fastest_effort() {
+        use crate::llm::thinking::ThinkingSetting::*;
+        assert_eq!(reasoning_effort("gpt-6.2-sol", Auto), "none");
+        assert_eq!(reasoning_effort("gpt-5.1", Off), "none");
+        assert_eq!(reasoning_effort("gpt-5", Auto), "minimal");
+        assert_eq!(reasoning_effort("gpt-5.1", High), "high");
+        assert!(refuses_reasoning(400, r#"{"error":{"param":"reasoning.effort"}}"#));
+        assert!(!refuses_reasoning(400, "bad input"));
+        assert!(!refuses_reasoning(429, "reasoning"));
+    }
+
+    #[test]
+    fn models_read_both_catalog_shapes() {
+        let documented = json!({ "models": [
+            { "slug": "gpt-6.2-sol", "display_name": "GPT-6.2 Sol", "visibility": "list" },
+            { "slug": "hidden-one", "display_name": "Hidden", "visibility": "hide" },
+            { "slug": "", "visibility": "list" }
+        ]});
+        let m = parse_models(&documented);
+        assert_eq!(m.len(), 1);
+        assert_eq!(m[0].id, "gpt-6.2-sol");
+        assert_eq!(m[0].name, "GPT-6.2 Sol");
+        let plain = json!({ "data": [{ "id": "gpt-5.1" }] });
+        let m = parse_models(&plain);
+        assert_eq!((m[0].id.as_str(), m[0].name.as_str()), ("gpt-5.1", "gpt-5.1"));
     }
 
     #[test]

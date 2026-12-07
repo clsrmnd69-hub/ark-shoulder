@@ -125,12 +125,12 @@ fn startup_file() -> Result<std::path::PathBuf, String> {
     if let Some(appimage) = std::env::var_os("APPIMAGE").map(std::path::PathBuf::from).filter(|p| p.is_absolute() && p.is_file()) {
         return Ok(appimage);
     }
-    std::env::current_exe().map_err(|e| format!("cannot find NexQ's own file: {e}"))
+    std::env::current_exe().map_err(|e| format!("cannot find ARK Shoulder's own file: {e}"))
 }
 
 #[cfg(not(target_os = "linux"))]
 fn startup_file() -> Result<std::path::PathBuf, String> {
-    std::env::current_exe().map_err(|e| format!("cannot find NexQ's own file: {e}"))
+    std::env::current_exe().map_err(|e| format!("cannot find ARK Shoulder's own file: {e}"))
 }
 
 /// The value name and exe of this run.

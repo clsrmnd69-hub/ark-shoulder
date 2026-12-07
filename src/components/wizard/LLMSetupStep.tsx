@@ -32,6 +32,7 @@ import { useT } from "../../i18n";
 import { useSecretStore } from "../../lib/secretStore";
 import { HelpTip, Tooltip } from "../../ui";
 import { ChatGptPlanCard } from "../../settings/ChatGptPlanCard";
+import { pickChatGptModel } from "../../lib/chatgptModel";
 import type { LLMProviderType, ModelInfo } from "../../lib/types";
 import {
   Server,
@@ -201,12 +202,22 @@ export function LLMSetupStep({
     setConnectionMessage("");
   }
 
-  // After "Accedi con ChatGPT": use the plan and list its models, so one pick finishes the step.
+  // After "Accedi con ChatGPT": use the plan with its best model right away, so the
+  // step is finished without a choice; the list stays there to change it.
   async function handleChatGptConnected() {
     await handleProviderSelect("chatgpt_plan");
     setModelsLoading(true);
     try {
-      setModels(await listModels(JSON.stringify({ provider_type: "chatgpt_plan" })));
+      const list = await listModels(JSON.stringify({ provider_type: "chatgpt_plan" }));
+      setModels(list);
+      const best = pickChatGptModel(list);
+      if (best) {
+        setSelectedModel(best);
+        await activateLLMProvider("chatgpt_plan", {
+          model: best,
+          providerConfig: JSON.stringify({ provider_type: "chatgpt_plan" }),
+        });
+      }
     } catch (err) {
       setConnectionStatus("error");
       setConnectionMessage(err instanceof Error ? err.message : String(err));
