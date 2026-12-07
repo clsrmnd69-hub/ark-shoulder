@@ -684,7 +684,7 @@ impl LLMProvider for SiwcClient {
         let mut lines = LineBuffer::new();
         let mut tokens: u64 = 0;
         let mut usage: Option<(u64, u64)> = None;
-        let mut handle = |data: &Value, tokens: &mut u64, usage: &mut Option<(u64, u64)>| -> Result<(), LLMError> {
+        let handle = |data: &Value, tokens: &mut u64, usage: &mut Option<(u64, u64)>| -> Result<(), LLMError> {
             match read_event(data) {
                 Event::Delta(text) if !text.is_empty() => {
                     *tokens += 1;
