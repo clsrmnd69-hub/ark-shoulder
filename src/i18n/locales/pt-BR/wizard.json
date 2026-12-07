@@ -41,9 +41,9 @@
       },
       "usedFor": {
         "both": "Transcreve você e os outros.",
-        "you": "Usado só para \"Você\". \"Outros\" está definido para um serviço online abaixo.",
-        "them": "Usado só para \"Outros\". \"Você\" está definido para um serviço online abaixo.",
-        "none": "Ainda não usado. Os dois lados estão definidos para um serviço online abaixo."
+        "you": "Transcreve só a sua voz. Os outros usam um serviço online.",
+        "them": "Transcreve só os outros. A sua voz usa um serviço online.",
+        "none": "Ainda não usado: as duas vozes usam um serviço online."
       },
       "use": "Usar nos dois lados",
       "useHelp": "Volta \"Você\" e \"Outros\" para este modelo no PC.",
@@ -78,8 +78,8 @@
       "themNoWebSpeech": "O Web Speech não é oferecido para \"Outros\": ele só escuta um microfone.",
       "keyOk": "Chave de API salva",
       "keyMissing": "Falta a chave de API",
-      "needsKey": "{{name}} precisa de uma chave de API. Adicione em Configurações > Provedores de STT. Ou use a opção Neste PC acima, que não precisa de nenhuma.",
-      "needsKeyMai": "{{name}} precisa de uma chave de API testada e da região do recurso do Speech. Defina as duas em Configurações > Provedores de STT. Ou use a opção Neste PC acima, que não precisa de nenhuma.",
+      "needsKey": "{{name}} precisa de uma chave de API. Adicione em Configurações > Transcrição. Ou use a opção Neste PC acima, que não precisa de nenhuma.",
+      "needsKeyMai": "{{name}} precisa de uma chave de API testada e da região do recurso do Speech. Defina as duas em Configurações > Transcrição. Ou use a opção Neste PC acima, que não precisa de nenhuma.",
       "free": "Grátis",
       "preview": "Versão prévia pública",
       "provider": {
@@ -126,7 +126,7 @@
     "startHelp": "Inicia agora sua primeira reunião com o áudio definido acima.",
     "startBlockedHelp": "Iniciar fica desativado até cada lado ter um mecanismo de fala que consiga rodar. A nota abaixo diz o que falta.",
     "launcher": "Ir para a tela principal",
-    "launcherHelp": "Termina a configuração e abre a janela principal. De lá você pode iniciar uma reunião.",
+    "launcherHelp": "Termina a configuração e abre a tela principal. De lá você inicia uma reunião quando quiser.",
     "resume": "Adicione documentos úteis (por exemplo seu currículo) para respostas sob medida",
     "resumeHelp": "Termina a configuração e abre as Configurações para você adicionar seu currículo ou outros documentos.",
     "blocked": {

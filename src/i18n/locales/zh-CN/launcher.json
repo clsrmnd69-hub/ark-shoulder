@@ -8,7 +8,7 @@
     "cancelRename": "取消重命名",
     "live": "实时",
     "kept": "已保留。{{text}}",
-    "summary": "摘要",
+    "summary": "摘要已就绪",
     "deleteQuestion": "删除？",
     "confirmDelete": "确认删除",
     "cancelDelete": "取消删除",
@@ -136,7 +136,7 @@
     "lead": "{{lead}}：",
     "joinIn": "在 {{app}} 中加入 {{title}}",
     "join": "加入 {{title}}",
-    "joinButton": "加入"
+    "joinButton": "打开链接"
   },
   "recent": {
     "empty": "还没有会议",
@@ -160,11 +160,10 @@
   "prompt": {
     "meeting": "会议",
     "detected": "检测到 {{app}} 会议",
-    "scenarioSuffix": "，{{name}}",
-    "dismiss": "忽略",
+    "dismiss": "暂不",
     "namePlaceholder": "为这场会议命名（{{app}}）",
     "nameLabel": "会议名称",
-    "start": "启动 ARK Shoulder",
+    "start": "开始收听",
     "meetingTypeIs": "会议类型：{{name}}",
     "workspaceIs": "工作区：{{name}}",
     "notice": "请告知所有人，会议正在被转录。",

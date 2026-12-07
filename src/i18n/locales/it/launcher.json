@@ -129,7 +129,7 @@
     "import": "Trasforma la registrazione in una riunione passata con trascrizione e riassunto. La trascrizione lavora in sottofondo, così puoi continuare a fare altro.",
     "promptStart": "Avvia una riunione di ARK Shoulder con il nome di questa chiamata, così ARK Shoulder inizia subito ad ascoltare e trascrivere.",
     "start": "Avvia la riunione con queste scelte: ARK Shoulder inizia ad ascoltare e trascrivere, e si apre la finestra della riunione.",
-    "stealth": "Tiene ARK Shoulder fuori dalla condivisione dello schermo e dalle registrazioni. Toglie anche le finestre dalla barra delle applicazioni, quindi usa questo pulsante o la scorciatoia per farle tornare.",
+    "stealth": "Tiene ARK Shoulder fuori dalla condivisione dello schermo e dalle registrazioni. Toglie anche le finestre dalla barra delle applicazioni, quindi usa questo pulsante o il tasto rapido per farle tornare.",
     "settings": "Apre le impostazioni dell'app: audio, trascrizione, modelli AI e altro."
   },
   "next": {
@@ -162,11 +162,10 @@
   "prompt": {
     "meeting": "Riunione",
     "detected": "Riunione su {{app}} rilevata",
-    "scenarioSuffix": ", {{name}}",
-    "dismiss": "Ignora",
+    "dismiss": "Non ora",
     "namePlaceholder": "Dai un nome a questa riunione ({{app}})",
     "nameLabel": "Nome della riunione",
-    "start": "Avvia ARK Shoulder",
+    "start": "Avvia l'ascolto",
     "meetingTypeIs": "Tipo di riunione: {{name}}",
     "workspaceIs": "Spazio di lavoro: {{name}}",
     "notice": "Avvisa tutti che la riunione viene trascritta.",
@@ -252,7 +251,7 @@
     },
     "four": {
       "title": "Chiedi un suggerimento",
-      "body": "Durante la riunione premi il tasto indicato qui sotto: l'IA ti propone cosa rispondere."
+      "body": "Durante la riunione premi il tasto indicato qui sotto: l'AI ti propone cosa rispondere."
     },
     "five": {
       "title": "Alla fine, rileggi e fai domande",

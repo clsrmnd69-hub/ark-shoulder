@@ -1,5 +1,6 @@
 import { backendTextNow } from "./backendMessage";
 import i18n from "../i18n";
+import { formatDate } from "../i18n/format";
 import type { CalendarFeedStatus, NextCalendarEvent } from "./types";
 
 const say = (key: string, values?: Record<string, string>): string => i18n.t(key, { ns: "calendar", ...values });
@@ -7,7 +8,8 @@ const say = (key: string, values?: Record<string, string>): string => i18n.t(key
 /** The most calendars that can be added (the backend refuses more). */
 export const MAX_CALENDARS = 5;
 
-const clock = (d: Date) => d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+// In the app's language, not the browser's (an Italian app reads 16:25, never 04:25 PM).
+const clock = (d: Date) => formatDate(d, { hour: "2-digit", minute: "2-digit" });
 
 function sameDay(a: Date, b: Date): boolean {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -30,7 +32,7 @@ export function whenLabel(start: Date, now: Date): string {
   const tomorrow = new Date(now);
   tomorrow.setDate(now.getDate() + 1);
   if (sameDay(start, tomorrow)) return say("next.tomorrowAt", { time: clock(start) });
-  return say("next.dayAt", { day: start.toLocaleDateString([], { weekday: "short" }), time: clock(start) });
+  return say("next.dayAt", { day: formatDate(start, { weekday: "short" }), time: clock(start) });
 }
 
 /** The label of the "Next" line: how the event is named and when. */

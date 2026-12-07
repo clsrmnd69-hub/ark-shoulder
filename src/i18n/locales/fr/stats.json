@@ -93,7 +93,7 @@
   },
   "year": {
     "title": "Temps en réunion par jour",
-    "hint": "Chaque carré est un jour ; plus il est foncé, plus il y a de temps en réunion.",
+    "hint": "Chaque carré est un jour : plus le rouge est vif, plus il y a de temps en réunion.",
     "help": "Chaque carré représente un jour des 12 derniers mois, nuancé selon le temps passé en réunion ce jour-là. Il ne change pas avec la période.",
     "cell": "{{day}} : {{meetings}}, {{time}}",
     "cellNone": "{{day}} : aucune réunion",
@@ -104,9 +104,9 @@
   },
   "when": {
     "title": "Quand vous vous réunissez",
-    "help": "Chaque carré est un jour de la semaine et l'heure à laquelle une réunion a commencé, dans votre fuseau horaire. Les débuts avant 7 h sont dans Tôt et ceux à partir de 21 h dans Tard.",
-    "early": "Tôt",
-    "late": "Tard",
+    "help": "Chaque carré est un jour de la semaine et l'heure à laquelle une réunion a commencé, dans votre fuseau horaire. Les réunions commencées avant 7 h sont dans la ligne Avant 7 h, celles à partir de 21 h dans la ligne À partir de 21 h.",
+    "early": "Avant 7 h",
+    "late": "À partir de 21 h",
     "hourLabel": "{{hour}} h",
     "spanEarly": "avant 7 h",
     "spanLate": "21 h ou plus tard",

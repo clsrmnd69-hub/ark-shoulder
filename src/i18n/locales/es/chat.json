@@ -35,19 +35,19 @@
   "removedItem": "Elemento quitado",
   "depth": {
     "label": {
-      "lean": "Ligera",
-      "balanced": "Equilibrada",
-      "deep": "Profunda"
+      "lean": "Rápida",
+      "balanced": "Normal",
+      "deep": "Detallada (más lenta)"
     },
     "text": {
       "lean": {
-        "noLimit": "Rápida y barata. Mira una pequeña parte de tu material."
+        "noLimit": "Una respuesta rápida y breve: mira poco de tu material."
       },
       "balanced": {
-        "noLimit": "Para la mayoría de las preguntas. Se detiene cuando ya no hay nada más relevante."
+        "noLimit": "Sirve para casi todas las preguntas."
       },
       "deep": {
-        "noLimit": "Busca a fondo. Es más lenta y cuesta más."
+        "noLimit": "Busca a fondo en todo tu material. Es más lenta y cuesta más."
       }
     }
   },
@@ -120,10 +120,10 @@
     "howMuch": "Cuánto mirar"
   },
   "composer": {
-    "depth": "Profundidad",
+    "depth": "Tipo de respuesta",
     "effort": "Esfuerzo",
     "effortColon": "Esfuerzo:",
-    "model": "Modelo",
+    "model": "IA",
     "defaultModel": "Predeterminado",
     "stop": "Detener",
     "stopping": "Deteniendo",
@@ -135,8 +135,8 @@
     "meetingRunning": "Hay una reunión en curso. Las respuestas de aquí van por turnos, una a la vez, para que las respuestas en vivo sigan siendo rápidas.",
     "waitingForOther": "Todavía se está escribiendo otra respuesta. La tuya se enviará cuando termine.",
     "noAskBeforeTool": "{{provider}} todavía no puede preguntar antes de ejecutar una herramienta. {{tools}}; aun así lee carpetas y responde con tus reuniones.",
-    "passagesOnly": "{{provider}} no puede abrir carpetas, usar herramientas ni pedir más. Responde con los pasajes encontrados en tus reuniones y documentos, buscados con las palabras de tu pregunta y otras relacionadas.",
-    "askMore": "{{provider}} empieza con una selección de tus reuniones y archivos y puede pedir más mientras responde: puede buscar, leer transcripciones completas y abrir archivos. No puede abrir carpetas ni usar herramientas (servidores MCP).",
+    "passagesOnly": "{{provider}} no puede abrir carpetas ni usar herramientas: responde con las partes de tus reuniones y documentos que coinciden con la pregunta.",
+    "askMore": "{{provider}} lee una parte de tus reuniones y archivos para responder, y puede buscar más por su cuenta. No puede abrir carpetas ni usar herramientas.",
     "smallWindow": "La ventana de este modelo es pequeña ({{window}} tokens), así que las respuestas ven menos de tu material.",
     "depthHint": "{{depth}}: {{text}}",
     "almostFull": "Chat casi lleno"
@@ -174,8 +174,8 @@
   "switcher": {
     "newChat": "Chat nuevo",
     "chatName": "nombre del chat",
-    "chats": "Chats",
-    "chatsWithCount": "Chats ({{total}})",
+    "chats": "Chats anteriores",
+    "chatsWithCount": "Chats anteriores ({{total}})",
     "search": "Buscar chats",
     "rename": "Cambiar el nombre de {{title}}",
     "delete": "Eliminar {{title}}",
@@ -196,10 +196,10 @@
     "copyFailed": "No se pudo copiar. Selecciona el texto y cópialo.",
     "copy": "Copiar",
     "copied": "Copiado",
-    "askAgain": "Preguntar de nuevo con otro modelo",
-    "askAnother": "Preguntar a otro modelo",
+    "askAgain": "Preguntar de nuevo a otra IA",
+    "askAnother": "Preguntar a otra IA",
     "saveToLibrary": "Guardar en la biblioteca",
-    "addToInstructions": "Agregar a las instrucciones"
+    "addToInstructions": "Usar como regla para las próximas respuestas"
   },
   "save": {
     "removedHidden_one": "Se quitó {{count}} carácter oculto. Léelo de nuevo y luego guarda.",

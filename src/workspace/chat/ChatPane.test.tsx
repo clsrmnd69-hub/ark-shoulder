@@ -983,7 +983,7 @@ describe("a tool that is turned off", () => {
     useMeetingStore.setState({ openSettings } as never);
     emit("workspace_chat_approval_refused", { chat_id: "c1", request_id: id, server: "m", tool: "send_mail", reason: "send_mail is turned off for this server. Turn it on in Settings > Personal Sources." });
     expect(await screen.findByText(/m: send_mail was not run: send_mail is turned off for this server/)).toBeInTheDocument();
-    await userEvent.setup().click(screen.getByRole("button", { name: "Open Personal Sources" }));
+    await userEvent.setup().click(screen.getByRole("button", { name: "Open Personal sources" }));
     expect(openSettings).toHaveBeenCalledWith("personal_sources");
   });
 
@@ -1001,7 +1001,7 @@ describe("a tool that is turned off", () => {
     emit("workspace_chat_end", { chat_id: "c1", request_id: id, cancelled: false, message: saved });
     expect(await screen.findByText("tool:refused")).toBeInTheDocument();
     expect(screen.getByText(/m: send_mail was not run: send_mail is turned off for this server/)).toBeInTheDocument();
-    await userEvent.setup().click(screen.getByRole("button", { name: "Open Personal Sources" }));
+    await userEvent.setup().click(screen.getByRole("button", { name: "Open Personal sources" }));
     expect(openSettings).toHaveBeenCalledWith("personal_sources");
   });
 });

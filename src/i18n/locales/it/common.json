@@ -94,8 +94,8 @@
     }
   },
   "statusBar": {
-    "aiOnline": "IA online: {{name}}",
-    "aiLocal": "IA sul PC",
+    "aiOnline": "AI online: {{name}}",
+    "aiLocal": "AI sul PC",
     "listenYou": "Ascolto te",
     "listenThem": "Ascolto gli altri",
     "listenRoom": "Ascolto la sala",
@@ -108,5 +108,21 @@
     "stateMuted": "Silenziato.",
     "stateAiReady": "Pronta a rispondere. Il pallino si accende in rosso mentre risponde.",
     "stateAnswering": "Sta rispondendo adesso."
+  },
+  "keys": {
+    "Ctrl": "Ctrl",
+    "Space": "Spazio",
+    "Shift": "Maiusc",
+    "Enter": "Invio",
+    "Delete": "Canc",
+    "Escape": "Esc",
+    "Up": "Freccia su",
+    "Down": "Freccia giù",
+    "Left": "Freccia sinistra",
+    "Right": "Freccia destra",
+    "ArrowUp": "Freccia su",
+    "ArrowDown": "Freccia giù",
+    "ArrowLeft": "Freccia sinistra",
+    "ArrowRight": "Freccia destra"
   }
 }

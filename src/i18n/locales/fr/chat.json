@@ -35,19 +35,19 @@
   "removedItem": "Élément retiré",
   "depth": {
     "label": {
-      "lean": "Léger",
-      "balanced": "Équilibré",
-      "deep": "Approfondi"
+      "lean": "Rapide",
+      "balanced": "Normale",
+      "deep": "Approfondie (plus lente)"
     },
     "text": {
       "lean": {
-        "noLimit": "Rapide et économique. Examine une petite partie de votre contenu."
+        "noLimit": "Une réponse rapide et courte : elle ne regarde qu'une petite partie de votre contenu."
       },
       "balanced": {
-        "noLimit": "Pour la plupart des questions. Il s'arrête quand plus rien n'est pertinent."
+        "noLimit": "Convient à presque toutes les questions."
       },
       "deep": {
-        "noLimit": "Cherche largement. Plus lent et plus coûteux."
+        "noLimit": "Cherche en profondeur dans tout votre contenu. Plus lente et plus coûteuse."
       }
     }
   },
@@ -120,10 +120,10 @@
     "howMuch": "Quantité à examiner"
   },
   "composer": {
-    "depth": "Profondeur",
+    "depth": "Type de réponse",
     "effort": "Effort",
     "effortColon": "Effort :",
-    "model": "Modèle",
+    "model": "IA",
     "defaultModel": "Par défaut",
     "stop": "Arrêter",
     "stopping": "Arrêt en cours",
@@ -135,8 +135,8 @@
     "meetingRunning": "Une réunion est en cours. Les réponses ici passent à tour de rôle, une à la fois, pour que les réponses en direct restent rapides.",
     "waitingForOther": "Une autre réponse est encore en cours de rédaction. La vôtre pourra partir quand elle sera terminée.",
     "noAskBeforeTool": "{{provider}} ne peut pas encore demander avant d'exécuter un outil. {{tools}} ; il lit toujours les dossiers et répond à partir de vos réunions.",
-    "passagesOnly": "{{provider}} ne peut pas ouvrir de dossiers, utiliser d'outils ni demander plus. Il répond à partir des passages trouvés dans vos réunions et documents, recherchés avec les mots de votre question et des mots proches.",
-    "askMore": "{{provider}} part d'une sélection de vos réunions et fichiers et peut demander plus pendant qu'il répond : il peut chercher, lire des transcriptions entières et ouvrir des fichiers. Il ne peut pas ouvrir de dossiers ni utiliser d'outils (serveurs MCP).",
+    "passagesOnly": "{{provider}} ne peut pas ouvrir de dossiers ni utiliser d'outils : il répond à partir des parties de vos réunions et documents qui correspondent à la question.",
+    "askMore": "{{provider}} lit une partie de vos réunions et fichiers pour répondre, et peut en chercher d'autres de lui-même. Il ne peut pas ouvrir de dossiers ni utiliser d'outils.",
     "smallWindow": "La fenêtre de ce modèle est petite ({{window}} jetons), donc les réponses voient moins de votre contenu.",
     "depthHint": "{{depth}} : {{text}}",
     "almostFull": "Discussion presque pleine"
@@ -174,8 +174,8 @@
   "switcher": {
     "newChat": "Nouveau chat",
     "chatName": "nom du chat",
-    "chats": "Chats",
-    "chatsWithCount": "Chats ({{total}})",
+    "chats": "Chats précédents",
+    "chatsWithCount": "Chats précédents ({{total}})",
     "search": "Rechercher dans les chats",
     "rename": "Renommer {{title}}",
     "delete": "Supprimer {{title}}",
@@ -196,10 +196,10 @@
     "copyFailed": "Impossible de copier. Sélectionnez le texte et copiez-le à la place.",
     "copy": "Copier",
     "copied": "Copié",
-    "askAgain": "Redemander avec un autre modèle",
-    "askAnother": "Demander à un autre modèle",
+    "askAgain": "Redemander à une autre IA",
+    "askAnother": "Demander à une autre IA",
     "saveToLibrary": "Enregistrer dans la bibliothèque",
-    "addToInstructions": "Ajouter aux instructions"
+    "addToInstructions": "Utiliser comme règle pour les prochaines réponses"
   },
   "save": {
     "removedHidden_one": "{{count}} caractère masqué retiré. Relisez, puis enregistrez.",

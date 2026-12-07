@@ -59,8 +59,8 @@ describe("SideLanguagePicker", () => {
         <SideLanguagePicker side="them" />
       </>,
     );
-    expect(chip(/You language: American English/)).toHaveTextContent("EN-US");
-    expect(chip(/Them language: French/)).toHaveTextContent("FR-FR");
+    expect(chip(/You language: American English/)).toHaveTextContent("American English");
+    expect(chip(/Them language: French/)).toHaveTextContent("French");
   });
 
   it("shows Auto for Auto-detect", () => {
@@ -153,7 +153,7 @@ describe("SideLanguagePicker", () => {
     emit("stt_connection_status", { provider: "deepgram", party: "You", status: "connected" });
     expect(chip(/Them language.*Restarting/)).toBeInTheDocument();
     emit("stt_connection_status", { provider: "deepgram", party: "Them", status: "connected" });
-    expect(chip(/Them language: Spanish$/)).toHaveTextContent("ES-ES");
+    expect(chip(/Them language: Spanish$/)).toHaveTextContent("Spanish");
   });
 
   it("stops saying Restarting when nothing reports back", () => {
@@ -206,7 +206,7 @@ describe("SideLanguagePicker", () => {
       fireEvent.click(screen.getByRole("radio", { name: "Italian" }));
       expect(chip(/Room language.*Restarting/)).toHaveTextContent("Restarting…");
       emit("stt_connection_status", { provider: "deepgram", party: "Room", status: "connected" });
-      expect(chip(/Room language: Italian$/)).toHaveTextContent("IT-IT");
+      expect(chip(/Room language: Italian$/)).toHaveTextContent("Italian");
     });
 
     it("words a Room warning with Room", () => {

@@ -49,8 +49,8 @@
     "segments_one": "{{count}} turn",
     "segments_other": "{{count}} turns",
     "inProgress": "In progress",
-    "keep": "Pin to top",
-    "kept": "Pinned to top",
+    "keep": "Keep forever",
+    "kept": "Kept forever",
     "keepFailed": "Couldn't keep this meeting. Try again.",
     "unpinFailed": "Couldn't unpin this meeting. Try again.",
     "stats": {
@@ -238,7 +238,7 @@
     "emptyBody": "AI will analyze the full transcript to find action items, assignments, and follow-ups",
     "extractTip": {
       "noTranscript": "No transcript",
-      "configureLlm": "Configure LLM",
+      "configureLlm": "Choose the AI",
       "waitForAi": "Wait for AI",
       "ready": "Extract action items"
     }

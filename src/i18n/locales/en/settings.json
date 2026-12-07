@@ -12,7 +12,7 @@
     "description": "They work when an ARK Shoulder window is in front. Press Change, then the new key. Esc cancels.",
     "reset": {
       "label": "Restore the original keys",
-      "aria": "Reset all hotkeys to defaults",
+      "aria": "Reset all shortcut keys to the original ones",
       "help": "Puts the six action keys back as they were. The other keys do not change."
     },
     "badKey": "That key can't be used. Try a letter, number, Space, F-key or arrow.",
@@ -21,16 +21,16 @@
     "resetDone": "Keys restored to the original ones",
     "pressFor": "Press a key for {{action}}. Escape cancels.",
     "pressKey": "Press a key…",
-    "changeFor": "Change hotkey for {{action}}, currently {{keys}}",
+    "changeFor": "Change the shortcut key for {{action}}, currently {{keys}}",
     "cancel": "Cancel",
     "footer": "Changes are saved automatically. Action keys don't fire while you type in a text box. A key marked \"any app\" is taken from all other apps while ARK Shoulder runs. Turn its switch off to give it back.",
     "names": {
-      "mode_assist": "Suggest an answer",
-      "mode_say": "What to Say",
-      "mode_shorten": "Shorten",
-      "mode_followup": "Follow-Up",
-      "mode_recap": "Recap",
-      "mode_ask": "Ask Question",
+      "mode_assist": "Suggestion",
+      "mode_say": "What to say",
+      "mode_shorten": "Shorten the answer",
+      "mode_followup": "Questions to ask",
+      "mode_recap": "Recap so far",
+      "mode_ask": "Type a question",
       "assistAnyApp": "Suggest an answer from any app",
       "capture": "Capture screen into Ask",
       "stealth": "Invisible when sharing",
@@ -719,7 +719,7 @@
       "stt": "Transcription",
       "translation": "Translation",
       "ai_actions": "Suggestions",
-      "personal_sources": "Personal Sources",
+      "personal_sources": "Personal sources",
       "live_notes": "Automatic notes",
       "other_apps": "Connect AI apps",
       "scenarios": "Meeting type",
@@ -782,20 +782,5 @@
   "documents": {
     "title": "Documents (advanced)",
     "description": "How your documents reach the AI: on your PC or online."
-  },
-  "keys": {
-    "Space": "Space",
-    "Shift": "Shift",
-    "Enter": "Enter",
-    "Delete": "Delete",
-    "Escape": "Esc",
-    "Up": "Up",
-    "Down": "Down",
-    "Left": "Left",
-    "Right": "Right",
-    "ArrowUp": "Up",
-    "ArrowDown": "Down",
-    "ArrowLeft": "Left",
-    "ArrowRight": "Right"
   }
 }

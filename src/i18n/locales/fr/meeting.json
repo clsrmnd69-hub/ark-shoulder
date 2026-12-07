@@ -50,8 +50,8 @@
     "segments_many": "{{count}} de segments",
     "segments_other": "{{count}} segments",
     "inProgress": "En cours",
-    "keep": "Conserver",
-    "kept": "Conservée",
+    "keep": "Conserver pour toujours",
+    "kept": "Conservée pour toujours",
     "keepFailed": "Impossible de conserver cette réunion. Réessayez.",
     "unpinFailed": "Impossible de désépingler cette réunion. Réessayez.",
     "stats": {

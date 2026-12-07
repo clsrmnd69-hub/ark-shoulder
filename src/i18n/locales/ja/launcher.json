@@ -8,7 +8,7 @@
     "cancelRename": "名前の変更をキャンセル",
     "live": "ライブ",
     "kept": "保持しました。{{text}}",
-    "summary": "要約",
+    "summary": "要約ができました",
     "deleteQuestion": "削除しますか？",
     "confirmDelete": "削除を確定",
     "cancelDelete": "削除をキャンセル",
@@ -136,7 +136,7 @@
     "lead": "{{lead}}:",
     "joinIn": "{{app}}で{{title}}に参加",
     "join": "{{title}}に参加",
-    "joinButton": "参加"
+    "joinButton": "リンクを開く"
   },
   "recent": {
     "empty": "まだ会議がありません",
@@ -160,11 +160,10 @@
   "prompt": {
     "meeting": "会議",
     "detected": "{{app}}の会議を検出しました",
-    "scenarioSuffix": "、{{name}}",
-    "dismiss": "閉じる",
+    "dismiss": "今はしない",
     "namePlaceholder": "この会議に名前を付ける（{{app}}）",
     "nameLabel": "会議名",
-    "start": "ARK Shoulderを開始",
+    "start": "聞き取りを開始",
     "meetingTypeIs": "会議の種類：{{name}}",
     "workspaceIs": "ワークスペース：{{name}}",
     "notice": "この会議が文字起こしされていることを、参加者全員に伝えてください。",

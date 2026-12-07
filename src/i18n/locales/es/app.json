@@ -191,7 +191,7 @@
   },
   "modelPicker": {
     "filterModels": "Filtrar modelos",
-    "noProvider": "Aún no hay ningún proveedor configurado. Agrega una clave o inicia sesión en Proveedores de LLM, en la configuración.",
+    "noProvider": "Aún no hay ningún proveedor configurado. Agrega una clave o inicia sesión en Inteligencia artificial, en Configuración.",
     "capabilityToolsOff": "{{capability}}. {{toolsOff}}",
     "loading": "Cargando modelos",
     "listFailed": "No se pudieron enumerar los modelos.",

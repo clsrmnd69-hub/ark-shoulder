@@ -123,7 +123,7 @@
     "depth": "Tipo di risposta",
     "effort": "Impegno",
     "effortColon": "Impegno:",
-    "model": "IA",
+    "model": "AI",
     "defaultModel": "Predefinito",
     "stop": "Ferma",
     "stopping": "Mi fermo",
@@ -196,8 +196,8 @@
     "copyFailed": "Non riesco a copiare. Seleziona il testo e copialo a mano.",
     "copy": "Copia",
     "copied": "Copiato",
-    "askAgain": "Chiedi di nuovo a un'altra IA",
-    "askAnother": "Chiedi a un'altra IA",
+    "askAgain": "Chiedi di nuovo a un'altra AI",
+    "askAnother": "Chiedi a un'altra AI",
     "saveToLibrary": "Salva nella libreria",
     "addToInstructions": "Usa come regola per le prossime risposte"
   },
@@ -224,7 +224,7 @@
     "undone": "Tolto di nuovo dalle istruzioni.",
     "title": "Aggiungere questo alle istruzioni?",
     "titleDone": "Aggiunto alle istruzioni",
-    "description": "Queste parole diventano istruzioni che l'IA segue in ogni domanda di questo spazio di lavoro. Modificale e tieni solo quello a cui vuoi che obbedisca.",
+    "description": "Queste parole diventano istruzioni che l'AI segue in ogni domanda di questo spazio di lavoro. Modificale e tieni solo quello a cui vuoi che obbedisca.",
     "undo": "Annulla",
     "done": "Fatto",
     "adding": "Aggiungo",
@@ -335,7 +335,7 @@
     "copy": "Copia la risposta come testo semplice, senza i riferimenti alle fonti.",
     "askAnother": "Fa di nuovo la stessa domanda con un modello che scegli tu. Questa risposta resta dov'è.",
     "saveToLibrary": "Salva questa risposta come documento dello spazio di lavoro, così le risposte future possono usarla. Puoi modificarla prima di salvarla.",
-    "addToInstructions": "Aggiunge questa risposta alle istruzioni che l'IA segue in ogni domanda di questo spazio di lavoro. Prima rivedi il testo, e puoi annullare."
+    "addToInstructions": "Aggiunge questa risposta alle istruzioni che l'AI segue in ogni domanda di questo spazio di lavoro. Prima rivedi il testo, e puoi annullare."
   },
   "store": {
     "startFailed": "Non riesco ad aprire una chat: {{error}}",

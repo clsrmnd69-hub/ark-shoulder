@@ -8,32 +8,32 @@
     "set": "Raccourci défini sur {{keys}}"
   },
   "hotkeys": {
-    "title": "Raccourcis clavier",
-    "description": "Ces touches lancent les actions IA pendant une réunion lorsqu'une fenêtre ARK Shoulder est active. Cliquez sur un raccourci, puis appuyez sur la nouvelle touche. Esc annule.",
+    "title": "Touches pour l'aide en réunion",
+    "description": "Elles fonctionnent quand une fenêtre de ARK Shoulder est au premier plan. Appuyez sur Modifier, puis sur la nouvelle touche. Esc annule.",
     "reset": {
-      "label": "Rétablir les valeurs par défaut",
+      "label": "Rétablir les touches d'origine",
       "aria": "Rétablir tous les raccourcis clavier par défaut",
-      "help": "Remet les six touches d'action sur leurs touches d'origine. Les raccourcis de la section Général ne changent pas."
+      "help": "Remet les six touches d'action comme à l'origine. Les autres touches ne changent pas."
     },
     "badKey": "Cette touche ne peut pas être utilisée. Essayez une lettre, un chiffre, Space, une touche F ou une flèche.",
     "alreadyUsed": "{{keys}} est déjà utilisé par « {{action}} »",
     "nowIs": "{{action}} : {{keys}}",
-    "resetDone": "Raccourcis clavier rétablis par défaut",
+    "resetDone": "Touches d'origine rétablies",
     "pressFor": "Appuyez sur une touche pour {{action}}. Esc annule.",
     "pressKey": "Appuyez sur une touche…",
     "changeFor": "Changer le raccourci clavier de {{action}}, actuellement {{keys}}",
     "cancel": "Annuler",
     "footer": "Les modifications sont enregistrées automatiquement. Les touches d'action ne se déclenchent pas pendant que vous saisissez du texte. Une touche marquée « toute application » est retirée aux autres applications tant que ARK Shoulder s'exécute. Désactivez-la pour la leur rendre.",
     "names": {
-      "mode_assist": "Aider",
-      "mode_say": "Dire",
-      "mode_shorten": "Raccourcir",
-      "mode_followup": "Suivi",
-      "mode_recap": "Récapitulatif",
-      "mode_ask": "Demander",
-      "assistAnyApp": "Aider depuis n'importe quelle application",
+      "mode_assist": "Suggestion",
+      "mode_say": "Quoi dire",
+      "mode_shorten": "Raccourcir la réponse",
+      "mode_followup": "Questions à poser",
+      "mode_recap": "Résumé jusqu'ici",
+      "mode_ask": "Écrire une question",
+      "assistAnyApp": "Suggérer une réponse depuis n'importe quelle application",
       "capture": "Capturer l'écran dans Demander",
-      "stealth": "Masquer lors du partage d'écran",
+      "stealth": "Invisible lors du partage",
       "settings": "Ouvrir les paramètres",
       "bookmark": "Ajouter un signet",
       "stats": "Statistiques des intervenants",
@@ -77,8 +77,8 @@
       }
     },
     "other": {
-      "title": "Autres raccourcis",
-      "description": "Ces touches sont définies ailleurs ou fixes. Elles sont listées à titre d'information.",
+      "title": "Autres touches",
+      "description": "Touches fixes, listées pour plus de commodité. Vous pouvez désactiver celles dont d'autres programmes ont besoin.",
       "fixedHelp": "Touche fixe, qui ne peut pas être modifiée ici.",
       "startEnd": "Démarrer / terminer la réunion (toute application)",
       "startEndHelp": "Démarre une réunion, ou termine celle en cours, depuis n'importe quelle application. Si vous la désactivez, les autres applications retrouvent {{keys}}.",
@@ -143,25 +143,25 @@
   },
   "stealth": {
     "names": {
-      "assist": "Aider",
+      "assist": "Suggérer une réponse",
       "capture": "Capturer l'écran dans Demander",
-      "stealth": "Masquer lors du partage d'écran"
+      "stealth": "Invisible lors du partage"
     },
     "toggleFailed": "Impossible de changer la visibilité dans le partage d'écran : {{error}}",
     "hide": {
-      "label": "Masquer lors du partage d'écran",
-      "description": "ARK Shoulder reste affiché sur votre écran, mais n'apparaît pas dans le partage d'écran, les enregistrements ni les captures d'écran (Zoom, Teams, Meet, OBS et autres). Utilisez-le uniquement là où c'est autorisé.",
+      "label": "Invisible quand vous partagez votre écran",
+      "description": "Les autres ne voient pas ARK Shoulder quand vous partagez votre écran ou enregistrez (Zoom, Teams, Meet). Vous, vous continuez à le voir. Utilisez-le uniquement là où c'est autorisé.",
       "help": "Masque les fenêtres de ARK Shoulder aux yeux des autres, alors que vous continuez à les voir. Fonctionne avec la plupart des outils de partage d'écran et d'enregistrement.",
       "unsupported": "Non disponible sur cet ordinateur."
     },
     "shortcut": {
-      "label": "Raccourci clavier",
-      "description": "Fonctionne depuis n'importe quelle application. Aussi dans le menu de la zone de notification et l'overlay de réunion.",
+      "label": "Invisible lors du partage : activer ou désactiver",
+      "description": "Active ou désactive « Invisible quand vous partagez votre écran », depuis n'importe quelle application.",
       "help": "La touche qui active et désactive Masquer lors du partage d'écran depuis n'importe quelle application. Choisissez-en une qu'aucun autre programme n'utilise."
     },
     "assist": {
-      "label": "Aider depuis n'importe quelle application",
-      "description": "Pendant une réunion, demande une réponse sans passer à ARK Shoulder. Space ne fonctionne que dans l'overlay.",
+      "label": "Suggérer une réponse, depuis n'importe quelle application",
+      "description": "Pendant une réunion, demande une réponse sans passer à ARK Shoulder.",
       "help": "Demande une réponse à l'IA pendant qu'une autre application est au premier plan, pour ne jamais changer de fenêtre en pleine conversation."
     },
     "capture": {
@@ -255,8 +255,8 @@
       "off": "Ne pas demander"
     },
     "enabled": {
-      "label": "Détecter les réunions",
-      "description": "Quand un appel démarre dans l'une de ces applications, une petite invite propose de démarrer ARK Shoulder, avec le nom de l'appel. ARK Shoulder vérifie seulement quelle application utilise votre microphone ; il n'écoute jamais avant que vous ne démarriez.",
+      "label": "Me prévenir quand un appel commence",
+      "description": "ARK Shoulder n'écoute pas tant que vous n'appuyez pas sur Démarrer.",
       "help": "Surveille quelles applications utilisent votre microphone et propose de démarrer une réunion quand une application d'appel le fait. Il n'enregistre ni n'écoute jamais avant que vous ne disiez de démarrer."
     },
     "apps": {
@@ -301,7 +301,7 @@
   "general": {
     "language": {
       "label": "Langue",
-      "description": "La langue des écrans propres à ARK Shoulder. L'anglais est la langue par défaut.",
+      "description": "La langue des menus et des écrans.",
       "help": "Change les textes des écrans de ARK Shoulder, tout de suite, sans redémarrage. Les langues marquées Préversion sont traduites automatiquement et pas encore relues ; le texte des licences et de la confidentialité reste en anglais.",
       "preview": "{{name}} (préversion)"
     },
@@ -311,7 +311,7 @@
       "help": "Sombre, clair, ou suivre Windows. Cela ne change que les couleurs.",
       "dark": "Sombre",
       "light": "Clair",
-      "system": "Système"
+      "system": "Comme Windows"
     },
     "behavior": {
       "title": "Comportement"
@@ -386,7 +386,7 @@
     "advancedDescription": "Réseau (proxy) et dossier des données."
   },
   "about": {
-    "tagline": "Assistant IA pour réunions et copilote d'entretien en temps réel",
+    "tagline": "Vous aide pendant les réunions, en temps réel",
     "chips": {
       "tauri": "Tauri 2",
       "stack": "React + Rust",
@@ -405,7 +405,7 @@
       "help": "Indique si cette copie de ARK Shoulder est la plus récente et vous laisse vérifier manuellement. Les mises à jour sont téléchargées depuis GitHub et vérifiées avec la signature de ARK Shoulder avant leur installation.",
       "justNow": "à l'instant",
       "lastChecked": "Dernière vérification : {{when}}",
-      "notChecked": "Pas encore vérifié",
+      "notChecked": "Appuyez sur Vérifier maintenant pour savoir s'il existe une nouvelle version.",
       "upToDate": "Vous êtes à jour",
       "checking": "Recherche de mises à jour…",
       "connecting": "Connexion à GitHub",
@@ -420,7 +420,7 @@
       "unknownError": "Erreur inconnue",
       "available": "v{{version}} disponible",
       "autoOff": "Les mises à jour automatiques sont désactivées",
-      "check": "Rechercher des mises à jour",
+      "check": "Vérifier maintenant",
       "checkHelp": "Demande à GitHub s'il existe une version plus récente. Rien n'est installé tant que vous ne le décidez pas, ou tant que vous ne quittez pas avec les mises à jour automatiques activées.",
       "whatsNew": "Nouveautés",
       "whatsNewHelp": "Affiche ce qui a changé dans la nouvelle version, avec le bouton pour l'installer.",
@@ -525,23 +525,23 @@
       }
     },
     "custom": {
-      "description": "Scénario personnalisé"
+      "description": "Type de réunion personnel"
     },
     "active": {
-      "label": "Scénario actif",
-      "description": "Détermine comment l'IA interprète le contexte de la réunion",
+      "label": "De quelle réunion s'agit-il ?",
+      "description": "L'IA vous aide différemment selon le type de réunion.",
       "help": "Le type de réunion que l'IA suppose. Il change les instructions qui guident les réponses en direct, les résumés et la détection des questions."
     },
     "clone": {
       "label": "Dupliquer",
-      "help": "Crée une copie modifiable du scénario actif, pour que vous puissiez changer ses prompts sans toucher à l'original."
+      "help": "Crée une copie du type de réunion choisi, que vous pouvez modifier sans toucher à l'original."
     },
     "create": {
-      "label": "Nouveau scénario",
-      "help": "Démarre un nouveau scénario de votre cru, avec des prompts de départ simples que vous pouvez modifier."
+      "label": "Nouveau type de réunion",
+      "help": "Crée un type de réunion bien à vous, avec des instructions de départ simples que vous pouvez modifier."
     },
     "delete": {
-      "aria": "Supprimer ce scénario personnalisé",
+      "aria": "Supprimer ce type de réunion personnel",
       "help": "Supprime ce scénario personnalisé. Les scénarios intégrés ne peuvent pas être supprimés.",
       "label": "Supprimer"
     },
@@ -550,8 +550,8 @@
       "help": "Remet chaque prompt de ce scénario sur le texte d'origine de ARK Shoulder."
     },
     "form": {
-      "cloneLabel": "Dupliquer le scénario sous le nom :",
-      "createLabel": "Nom du nouveau scénario :",
+      "cloneLabel": "Copier le type de réunion sous le nom :",
+      "createLabel": "Nom du nouveau type de réunion :",
       "cloneHelp": "Le nom de la copie. Vous pourrez la renommer plus tard en modifiant le scénario personnalisé.",
       "createHelp": "Le nom affiché dans la liste des scénarios et dans la fenêtre de démarrage.",
       "placeholder": "p. ex. Appel commercial, Réunion en tête-à-tête",
@@ -560,7 +560,7 @@
       "copyName": "{{name}} (copie)"
     },
     "prompts": {
-      "title": "Prompts",
+      "title": "Modifier les instructions de l'IA (pour les experts)",
       "resetHelp": "Remet ce prompt sur le texte d'origine de ARK Shoulder.",
       "resetAria": "Rétablir {{prompt}} par défaut",
       "editHelp": "Ouvre ce prompt pour le modifier. Les changements s'appliquent à la prochaine réponse.",
@@ -586,29 +586,29 @@
     }
   },
   "noise": {
-    "label": "Environnement sonore",
-    "description": "Concerne surtout les réunions en présentiel",
-    "help": "Règle la sensibilité de ARK Shoulder à la parole et la quantité de bruit de fond qu'il ignore. Choisissez la pièce où vous êtes ; laissez Par défaut en cas de doute.",
+    "label": "Où êtes-vous habituellement ?",
+    "description": "Compte surtout pour les réunions en présentiel.",
+    "help": "Règle la sensibilité de ARK Shoulder aux voix et la quantité de bruit de fond qu'il ignore. En cas de doute, laissez Pièce calme.",
     "none": {
-      "name": "Par défaut",
-      "description": "Aucun filtrage du bruit, valeurs par défaut du fournisseur"
+      "name": "Pièce calme",
+      "description": "Aucun filtre de bruit : convient à une pièce calme."
     },
     "presets": {
       "quiet_office": {
-        "name": "Bureau calme",
-        "description": "Peu de bruit, sensibilité élevée, capte les voix faibles"
+        "name": "Bureau",
+        "description": "Un peu de bruit. Entend aussi les personnes qui parlent doucement."
       },
       "classroom": {
-        "name": "Salle de classe",
-        "description": "Bruit modéré, tolérant à l'écho, gère les bruits de chaises et les bavardages"
+        "name": "Salle de classe ou de réunion",
+        "description": "Un peu de bruit et d'écho, des personnes qui bougent."
       },
       "conference_hall": {
-        "name": "Salle de conférence",
-        "description": "Beaucoup de bruit, filtrage agressif, grandes salles et réverbération"
+        "name": "Grande salle",
+        "description": "Beaucoup de bruit et d'écho : filtre davantage."
       },
       "cafe": {
-        "name": "Café / espace ouvert",
-        "description": "Bruit variable, sensibilité équilibrée, musique et conversations à proximité"
+        "name": "Lieu bruyant (café, open space)",
+        "description": "Musique et conversations à proximité."
       }
     },
     "title": "Bruit autour de vous"
@@ -616,11 +616,11 @@
   "liveNotes": {
     "notesTitle": "Notes en direct",
     "notesDescription": "Une page soignée de sujets, de décisions, de tâches et de questions, rédigée pendant que vous parlez.",
-    "briefTitle": "Briefing",
-    "briefDescription": "Une courte fiche de ce que l'espace de travail sait sur le sujet, tenue à jour pour les réponses en direct. Activez-la par espace de travail depuis le panneau Briefing.",
+    "briefTitle": "Aide-mémoire du projet",
+    "briefDescription": "Ce que vous savez déjà sur le sujet, toujours sous les yeux pendant la réunion, pour que les réponses en direct s'en servent aussi. Vous l'activez pour chaque espace de travail depuis le panneau Briefing de la fenêtre de réunion.",
     "enabled": {
       "label": "Prendre des notes en direct",
-      "description": "Envoie uniquement la transcription de l'appel au modèle que vous choisissez. Jamais vos documents, dossiers ni votre espace de travail.",
+      "description": "Pour rédiger les notes, l'IA lit uniquement la transcription, jamais vos documents.",
       "help": "Rédige des notes pendant la réunion. Seule la transcription de l'appel est envoyée à l'IA que vous choisissez, et rien d'autre venant de votre PC."
     },
     "scope": {
@@ -633,7 +633,7 @@
       "label": "Mises à jour",
       "automatic": "Automatique",
       "manual": "Manuel",
-      "description": "Mises à jour manuelles quand vous appuyez sur Mettre à jour maintenant ou sur N dans la fenêtre de réunion.",
+      "description": "Appuyez sur Mettre à jour maintenant ou sur la touche N.",
       "help": "Automatique garde les notes à jour pendant la réunion. Manuel ne les met à jour que sur votre demande, ce qui consomme moins d'IA.",
       "automaticDescription": "Elles se mettent à jour toutes seules pendant qu'on parle."
     },
@@ -649,7 +649,7 @@
       "help": "La langue dans laquelle les notes sont rédigées. Par défaut, elle suit la langue parlée pendant la réunion."
     },
     "languages": {
-      "meeting": "La langue de la réunion",
+      "meeting": "Comme la réunion",
       "en": "anglais",
       "es": "espagnol",
       "fr": "français",
@@ -672,12 +672,12 @@
       "help": "L'IA qui rédige le briefing. Automatique choisit un modèle pour vous ; un modèle dans le cloud envoie ce que l'espace de travail sait à ce fournisseur."
     },
     "cap": {
-      "label": "Limite par réunion",
+      "label": "Limite de dépense par réunion",
       "tokens": "{{amount}} jetons",
       "notesDescription": "À la limite, les notes se mettent en pause et demandent s'il faut continuer.",
-      "briefDescription": "À la limite, le briefing se met en pause et demande s'il faut continuer.",
-      "help": "La quantité maximale de texte d'IA qu'une réunion peut utiliser pour les notes. Cela rend le coût prévisible.",
-      "briefHelp": "La quantité maximale de texte d'IA qu'une réunion peut utiliser pour le briefing. Cela rend le coût prévisible.",
+      "briefDescription": "À la limite, l'aide-mémoire s'arrête et demande s'il faut continuer.",
+      "help": "La quantité maximale d'IA qu'une réunion peut utiliser pour les notes. Ainsi, la dépense reste prévisible.",
+      "briefHelp": "La quantité maximale d'IA qu'une réunion peut utiliser pour l'aide-mémoire du projet. Ainsi, la dépense reste prévisible.",
       "levels": {
         "veryLow": "Très bas",
         "low": "Bas",
@@ -782,20 +782,5 @@
   "documents": {
     "title": "Documents (avancé)",
     "description": "Comment vos documents parviennent à l'IA : sur votre PC ou en ligne."
-  },
-  "keys": {
-    "Space": "Espace",
-    "Shift": "Maj",
-    "Enter": "Entrée",
-    "Delete": "Suppr",
-    "Escape": "Échap",
-    "Up": "Flèche haut",
-    "Down": "Flèche bas",
-    "Left": "Flèche gauche",
-    "Right": "Flèche droite",
-    "ArrowUp": "Flèche haut",
-    "ArrowDown": "Flèche bas",
-    "ArrowLeft": "Flèche gauche",
-    "ArrowRight": "Flèche droite"
   }
 }

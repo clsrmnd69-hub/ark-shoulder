@@ -40,9 +40,9 @@ function makeRecentMeetings(): MeetingSummary[] {
       id: 'demo-past-001',
       title: 'Technical Interview — Google',
       start_time: todayBase.toISOString(),
-      end_time: new Date(todayBase.getTime() + 45 * 60000).toISOString(),
-      duration_seconds: 2700,
-      segment_count: 127,
+      end_time: new Date(todayBase.getTime() + 18 * 60000).toISOString(),
+      duration_seconds: 1080,
+      segment_count: 10,
       has_summary: true,
       audio_mode: 'online',
       ai_scenario: 'interview',
@@ -364,7 +364,7 @@ function populate(): void {
   useSpeakerStore.getState().renameSpeaker('them', 'Interviewer');
   // "You" — 42% talk time: 5 segments, ~180 words, ~1134000ms * 0.42
   // "Interviewer" — 58% talk time: 5 segments, ~130 words, ~1134000ms * 0.58
-  const totalTalkMs = 2700000; // 45min in ms
+  const totalTalkMs = 1080000; // the 18-minute meeting, in ms (its lines run from 0:30 to 17:00)
   // Update stats segment-by-segment (updateStats increments segment_count each call)
   for (let i = 0; i < 5; i++) {
     useSpeakerStore.getState().updateStats('you', 36, Math.round((totalTalkMs * 0.42) / 5));
@@ -380,7 +380,7 @@ function populate(): void {
 
 const MEETING_SUMMARY_CONTENT = `**Technical Interview — Google (Summary)**
 
-**Overview:** 45-minute technical interview covering system design fundamentals, distributed systems experience, and a URL shortener design exercise.
+**Overview:** 18-minute technical interview covering system design fundamentals, distributed systems experience, and a URL shortener design exercise.
 
 **Key Topics Discussed:**
 1. **Distributed Event Processing** — Candidate described a system handling 2M events/sec using consistent hashing with virtual nodes and a spillover mechanism for hot partitions.
@@ -428,7 +428,7 @@ function play(): () => void {
     // Initialize speakers
     useSpeakerStore.getState().initForOnline();
     useSpeakerStore.getState().renameSpeaker('them', 'Interviewer');
-    const totalTalkMs = 2700000;
+    const totalTalkMs = 1080000;
     for (let i = 0; i < 5; i++) {
       useSpeakerStore.getState().updateStats('you', 36, Math.round((totalTalkMs * 0.42) / 5));
     }

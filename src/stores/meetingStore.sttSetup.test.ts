@@ -60,7 +60,7 @@ describe("startMeetingFlow with a side that needs setup", () => {
 
     const toast = useToastStore.getState().toasts.find((t) => t.key === "stt-needs-setup");
     expect(toast?.message).toBe("You and Them: Download the model or choose a provider");
-    expect(toast?.action?.label).toBe("Open STT settings");
+    expect(toast?.action?.label).toBe("Open Transcription settings");
     toast?.action?.onClick();
     expect(useMeetingStore.getState()).toMatchObject({ settingsTab: "stt", currentView: "settings" });
   });

@@ -72,7 +72,7 @@ describe("settingsNav", () => {
 describe("Keyterms row on the Deepgram card", () => {
   it("says how many of the Vocabulary go out, and has no word box of its own", async () => {
     render(<KeytermsFromVocabularyRow />);
-    expect(await screen.findByText("Keyterms come from your Vocabulary: 37 sent (first 100).")).toBeInTheDocument();
+    expect(await screen.findByText("Keyterms come from your words to recognize: 37 sent (first 100).")).toBeInTheDocument();
     expect(screen.queryByRole("textbox")).toBeNull();
   });
 
@@ -96,7 +96,7 @@ describe("Keyterms row on the Deepgram card", () => {
   it("still shows the row when the count cannot be read", async () => {
     ipc.usage.mockRejectedValue(new Error("boom"));
     render(<KeytermsFromVocabularyRow />);
-    expect(await screen.findByText("Keyterms come from your Vocabulary (first 100).")).toBeInTheDocument();
+    expect(await screen.findByText("Keyterms come from your words to recognize (first 100).")).toBeInTheDocument();
   });
 });
 

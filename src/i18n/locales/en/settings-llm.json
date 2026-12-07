@@ -246,12 +246,12 @@
     "signedIn": "Connected",
     "notSignedIn": "Not connected",
     "signOut": "Sign out",
-    "privacy": "The sign-in stays only on this PC, in the Windows Credential Manager. You can disconnect it at any time.",
-    "quotaHint": "The usage is the same as your ChatGPT. If it runs out, you can add an OpenAI API key.",
-    "useApiKey": "Use an OpenAI API key",
+    "privacy": "The sign-in is kept safely on this computer only. You can disconnect it at any time.",
+    "quotaHint": "You can use it as much as your ChatGPT plan allows. If you reach the limit, you can carry on and pay as you go with an OpenAI access key.",
+    "useApiKey": "Use an OpenAI access key",
     "signedOut": "ChatGPT disconnected from this PC.",
     "connected": "ChatGPT connected.",
-    "help": "Uses your own ChatGPT plan: the browser opens OpenAI's sign-in page, then ARK Shoulder answers with your plan's models. If the plan's usage runs out, you can use an OpenAI API key instead."
+    "help": "Uses your own ChatGPT plan: the browser opens OpenAI's sign-in page, then ARK Shoulder answers with your plan's models. If the plan's limit runs out, you can use an OpenAI access key instead."
   },
   "others": {
     "title": "Other services (advanced)",

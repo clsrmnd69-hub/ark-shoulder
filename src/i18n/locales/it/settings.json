@@ -2,17 +2,17 @@
   "shortcut": {
     "reset": "Ripristina",
     "pressKeys": "Premi i tasti…",
-    "recordingLabel": "Premi la nuova scorciatoia, oppure Esc per annullare",
-    "changeLabel": "Cambia scorciatoia, ora è {{keys}}",
+    "recordingLabel": "Premi il nuovo tasto rapido, oppure Esc per annullare",
+    "changeLabel": "Cambia tasto rapido, ora è {{keys}}",
     "alreadyUsed": "{{keys}} è già usato da \"{{action}}\"",
-    "set": "Scorciatoia impostata: {{keys}}"
+    "set": "Tasto rapido impostato: {{keys}}"
   },
   "hotkeys": {
     "title": "Tasti per l'aiuto in riunione",
     "description": "Funzionano quando una finestra di ARK Shoulder è in primo piano. Premi Cambia, poi il tasto nuovo. Esc annulla.",
     "reset": {
       "label": "Ripristina i tasti originali",
-      "aria": "Ripristina tutte le scorciatoie predefinite",
+      "aria": "Ripristina tutti i tasti rapidi originali",
       "help": "Rimette i sei tasti delle azioni come in origine. Gli altri tasti non cambiano."
     },
     "badKey": "Questo tasto non si può usare. Prova una lettera, un numero, Spazio, un tasto F o una freccia.",
@@ -21,16 +21,16 @@
     "resetDone": "Tasti riportati come in origine",
     "pressFor": "Premi un tasto per {{action}}. Esc annulla.",
     "pressKey": "Premi un tasto…",
-    "changeFor": "Cambia scorciatoia per {{action}}, ora è {{keys}}",
+    "changeFor": "Cambia tasto rapido per {{action}}, ora è {{keys}}",
     "cancel": "Annulla",
     "footer": "Le modifiche si salvano da sole. I tasti delle azioni non funzionano mentre scrivi in una casella di testo. Un tasto segnato \"qualsiasi app\" viene tolto a tutte le altre app finché ARK Shoulder è aperto. Spegni il suo interruttore per restituirlo.",
     "names": {
-      "mode_assist": "Suggerisci una risposta",
+      "mode_assist": "Suggerimento",
       "mode_say": "Cosa dire",
-      "mode_shorten": "Accorcia",
-      "mode_followup": "Domanda successiva",
-      "mode_recap": "Punto della situazione",
-      "mode_ask": "Fai una domanda",
+      "mode_shorten": "Accorcia la risposta",
+      "mode_followup": "Domande da fare",
+      "mode_recap": "Riassunto fin qui",
+      "mode_ask": "Scrivi una domanda",
       "assistAnyApp": "Suggerisci una risposta da qualsiasi app",
       "capture": "Cattura lo schermo in Chiedi",
       "stealth": "Invisibile nella condivisione",
@@ -782,20 +782,5 @@
   "documents": {
     "title": "Documenti (avanzate)",
     "description": "Come i tuoi documenti arrivano all'AI: sul tuo PC oppure online."
-  },
-  "keys": {
-    "Space": "Spazio",
-    "Shift": "Maiusc",
-    "Enter": "Invio",
-    "Delete": "Canc",
-    "Escape": "Esc",
-    "Up": "Freccia su",
-    "Down": "Freccia giù",
-    "Left": "Freccia sinistra",
-    "Right": "Freccia destra",
-    "ArrowUp": "Freccia su",
-    "ArrowDown": "Freccia giù",
-    "ArrowLeft": "Freccia sinistra",
-    "ArrowRight": "Freccia destra"
   }
 }

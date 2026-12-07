@@ -111,7 +111,7 @@ describe("settings tabs: hover help on every control", () => {
     const user = userEvent.setup();
     const { container } = render(<HotkeySettings />);
     expectHelpOnEveryControl(container);
-    await user.click(screen.getByRole("button", { name: /Change hotkey for Recap/ }));
+    await user.click(screen.getByRole("button", { name: /Change the shortcut key for Recap so far/ }));
     expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
     expectHelpOnEveryControl(container);
     await expectNoAxeViolations(container);

@@ -208,7 +208,7 @@ describe("the words of a job row", () => {
     expect(jobStatusText(job({ phase: "Reading the file", phase_code: "job.phaseReadingFile", progress: 0.1 }))).toBe("Reading the file… 10%");
     expect(jobStatusText(job({ status: "queued", waiting: "Waiting", waiting_code: "job.waitingForMeeting" }))).toBe("Waiting for your meeting to end");
     const failed = job({ status: "failed", error: "English text", error_code: "import.serviceKeyRejected", error_params: { service: "Groq" } });
-    expect(jobStatusText(failed)).toBe("Groq did not accept the API key. Check it in Settings, STT Providers.");
+    expect(jobStatusText(failed)).toBe("Groq did not accept the API key. Check it in Settings, Transcription.");
   });
 });
 

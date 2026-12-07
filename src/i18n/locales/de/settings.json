@@ -8,32 +8,32 @@
     "set": "Tastenkombination auf {{keys}} festgelegt"
   },
   "hotkeys": {
-    "title": "Tastenkombinationen",
-    "description": "Diese Tasten führen während eines Meetings KI-Aktionen aus, solange ein ARK Shoulder-Fenster im Fokus ist. Klicken Sie auf eine Belegung und drücken Sie dann die neue Taste. Esc bricht ab.",
+    "title": "Tasten für die Hilfe im Meeting",
+    "description": "Sie funktionieren, wenn ein Fenster von ARK Shoulder im Vordergrund ist. Klicken Sie auf Ändern und drücken Sie dann die neue Taste. Esc bricht ab.",
     "reset": {
-      "label": "Auf Standard zurücksetzen",
+      "label": "Ursprüngliche Tasten wiederherstellen",
       "aria": "Alle Hotkeys auf Standard zurücksetzen",
-      "help": "Setzt alle sechs Aktionstasten auf ihre ursprünglichen Tasten zurück. Tastenkombinationen unter Allgemein werden nicht geändert."
+      "help": "Setzt die sechs Aktionstasten wieder so, wie sie ursprünglich waren. Die anderen Tasten ändern sich nicht."
     },
     "badKey": "Diese Taste kann nicht verwendet werden. Versuchen Sie einen Buchstaben, eine Ziffer, Space, eine F-Taste oder eine Pfeiltaste.",
     "alreadyUsed": "{{keys}} wird bereits von „{{action}}“ verwendet",
     "nowIs": "{{action}} ist jetzt {{keys}}",
-    "resetDone": "Hotkeys auf Standard zurückgesetzt",
+    "resetDone": "Ursprüngliche Tasten wiederhergestellt",
     "pressFor": "Drücken Sie eine Taste für {{action}}. Esc bricht ab.",
     "pressKey": "Taste drücken…",
     "changeFor": "Hotkey für {{action}} ändern, derzeit {{keys}}",
     "cancel": "Abbrechen",
     "footer": "Änderungen werden automatisch gespeichert. Aktionstasten reagieren nicht, während Sie in ein Textfeld tippen. Eine Taste mit „jede App“ wird allen anderen Apps weggenommen, solange ARK Shoulder läuft. Mit dem Ausschalten bekommen die anderen Apps sie zurück.",
     "names": {
-      "mode_assist": "Helfen",
-      "mode_say": "Sagen",
-      "mode_shorten": "Kürzen",
-      "mode_followup": "Nachfragen",
-      "mode_recap": "Rückblick",
-      "mode_ask": "Fragen",
-      "assistAnyApp": "Aus jeder App helfen",
+      "mode_assist": "Vorschlag",
+      "mode_say": "Was sagen",
+      "mode_shorten": "Antwort kürzen",
+      "mode_followup": "Mögliche Fragen",
+      "mode_recap": "Zusammenfassung bisher",
+      "mode_ask": "Frage schreiben",
+      "assistAnyApp": "Aus jeder App eine Antwort vorschlagen",
       "capture": "Bildschirm in Fragen aufnehmen",
-      "stealth": "Bei Bildschirmfreigabe ausblenden",
+      "stealth": "Unsichtbar beim Teilen",
       "settings": "Einstellungen öffnen",
       "bookmark": "Lesezeichen hinzufügen",
       "stats": "Sprecherstatistik",
@@ -77,8 +77,8 @@
       }
     },
     "other": {
-      "title": "Weitere Tastenkombinationen",
-      "description": "Diese Tasten werden anderswo festgelegt oder sind fest, daher sind sie zur Orientierung aufgelistet.",
+      "title": "Weitere Tasten",
+      "description": "Feste Tasten, hier zur Übersicht aufgeführt. Die Tasten, die andere Programme brauchen, können Sie ausschalten.",
       "fixedHelp": "Eine feste Taste, die hier nicht geändert werden kann.",
       "startEnd": "Meeting starten / beenden (jede App)",
       "startEndHelp": "Startet ein Meeting oder beendet das laufende, aus jeder App. Wenn Sie das ausschalten, bekommen andere Apps {{keys}} zurück.",
@@ -143,25 +143,25 @@
   },
   "stealth": {
     "names": {
-      "assist": "Helfen",
+      "assist": "Antwort vorschlagen",
       "capture": "Bildschirm in Fragen aufnehmen",
-      "stealth": "Bei Bildschirmfreigabe ausblenden"
+      "stealth": "Unsichtbar beim Teilen"
     },
     "toggleFailed": "Die Sichtbarkeit bei Bildschirmfreigabe konnte nicht geändert werden: {{error}}",
     "hide": {
-      "label": "Bei Bildschirmfreigabe ausblenden",
-      "description": "ARK Shoulder bleibt auf Ihrem Bildschirm, erscheint aber nicht in Bildschirmfreigaben, Aufzeichnungen oder Screenshots (Zoom, Teams, Meet, OBS und andere). Nutzen Sie es nur dort, wo das erlaubt ist.",
+      "label": "Unsichtbar, wenn Sie Ihren Bildschirm teilen",
+      "description": "Andere sehen ARK Shoulder nicht, wenn Sie Ihren Bildschirm teilen oder aufzeichnen (Zoom, Teams, Meet). Sie selbst sehen es weiterhin. Nutzen Sie das nur dort, wo es erlaubt ist.",
       "help": "Verbirgt die Fenster von ARK Shoulder vor den Blicken anderer, während Sie sie weiter sehen. Es funktioniert mit den meisten Tools für Bildschirmfreigabe und Aufzeichnung.",
       "unsupported": "Auf diesem Computer nicht verfügbar."
     },
     "shortcut": {
-      "label": "Tastenkombination",
-      "description": "Funktioniert aus jeder App. Auch im Infobereichsmenü und im Meeting-Overlay.",
+      "label": "Unsichtbar beim Teilen, ein oder aus",
+      "description": "Schaltet „Unsichtbar, wenn Sie Ihren Bildschirm teilen“ ein oder aus, aus jeder App.",
       "help": "Die Taste, die Bei Bildschirmfreigabe ausblenden aus jeder App ein- und ausschaltet. Wählen Sie eine, die kein anderes Programm verwendet."
     },
     "assist": {
-      "label": "Aus jeder App helfen",
-      "description": "Fordert während eines Meetings eine Antwort an, ohne zu ARK Shoulder zu wechseln. Space funktioniert nur im Overlay.",
+      "label": "Antwort vorschlagen, aus jeder App",
+      "description": "Fordert während eines Meetings eine Antwort an, ohne zu ARK Shoulder zu wechseln.",
       "help": "Bittet die KI um eine Antwort, während eine andere App im Vordergrund ist, sodass Sie mitten im Gespräch nie das Fenster wechseln."
     },
     "capture": {
@@ -255,8 +255,8 @@
       "off": "Nicht fragen"
     },
     "enabled": {
-      "label": "Meetings erkennen",
-      "description": "Wenn in einer dieser Apps ein Anruf beginnt, bietet eine kleine Meldung an, ARK Shoulder zu starten, benannt nach dem Anruf. ARK Shoulder prüft nur, welche App Ihr Mikrofon nutzt, und hört nie zu, bis Sie starten.",
+      "label": "Mir Bescheid geben, wenn ein Anruf beginnt",
+      "description": "ARK Shoulder hört erst zu, wenn Sie auf Starten drücken.",
       "help": "Beobachtet, welche Apps Ihr Mikrofon nutzen, und bietet an, ein Meeting zu starten, wenn eine Meeting-App es tut. Es nimmt nie auf und hört nie zu, bevor Sie starten."
     },
     "apps": {
@@ -301,7 +301,7 @@
   "general": {
     "language": {
       "label": "Sprache",
-      "description": "Die Sprache der Benutzeroberfläche von ARK Shoulder. Englisch ist der Standard.",
+      "description": "Die Sprache der Menüs und Fenster.",
       "help": "Ändert die Texte der Benutzeroberfläche von ARK Shoulder sofort und ohne Neustart. Sprachen mit der Kennzeichnung Vorschau sind maschinell übersetzt und noch nicht geprüft. Lizenz- und Datenschutztexte bleiben auf Englisch.",
       "preview": "{{name}} (Vorschau)"
     },
@@ -311,7 +311,7 @@
       "help": "Dunkel, hell oder wie Windows. Es ändert nur Farben.",
       "dark": "Dunkel",
       "light": "Hell",
-      "system": "System"
+      "system": "Wie Windows"
     },
     "behavior": {
       "title": "Verhalten"
@@ -386,7 +386,7 @@
     "advancedDescription": "Netzwerk (Proxy) und Datenordner."
   },
   "about": {
-    "tagline": "KI-Meeting-Assistent und Echtzeit-Copilot für Interviews",
+    "tagline": "Hilft Ihnen während Meetings, in Echtzeit",
     "chips": {
       "tauri": "Tauri 2",
       "stack": "React + Rust",
@@ -405,7 +405,7 @@
       "help": "Zeigt, ob diese Kopie von ARK Shoulder die neueste ist, und lässt Sie von Hand prüfen. Updates werden von GitHub heruntergeladen und vor der Installation anhand der Signatur von ARK Shoulder geprüft.",
       "justNow": "gerade eben",
       "lastChecked": "Zuletzt geprüft: {{when}}",
-      "notChecked": "Noch nicht geprüft",
+      "notChecked": "Drücken Sie auf Jetzt prüfen, um zu sehen, ob es eine neue Version gibt.",
       "upToDate": "Sie sind auf dem neuesten Stand",
       "checking": "Suche nach Updates…",
       "connecting": "Verbindung zu GitHub wird hergestellt",
@@ -420,7 +420,7 @@
       "unknownError": "Unbekannter Fehler",
       "available": "v{{version}} verfügbar",
       "autoOff": "Automatische Updates sind aus",
-      "check": "Nach Updates suchen",
+      "check": "Jetzt prüfen",
       "checkHelp": "Fragt GitHub, ob eine neuere Version existiert. Es wird nichts installiert, bevor Sie es veranlassen oder ARK Shoulder bei eingeschalteten automatischen Updates beenden.",
       "whatsNew": "Neuigkeiten",
       "whatsNewHelp": "Zeigt, was sich in der neuen Version geändert hat, mit der Schaltfläche zum Installieren.",
@@ -525,23 +525,23 @@
       }
     },
     "custom": {
-      "description": "Benutzerdefiniertes Szenario"
+      "description": "Eigene Meeting-Art"
     },
     "active": {
-      "label": "Aktives Szenario",
-      "description": "Bestimmt, wie die KI den Meeting-Kontext deutet",
+      "label": "Was für ein Meeting ist es?",
+      "description": "Die KI hilft Ihnen je nach Art des Meetings unterschiedlich.",
       "help": "Die Art von Meeting, von der die KI ausgeht. Sie ändert die Anweisungen hinter Live-Antworten, Zusammenfassungen und der Fragenerkennung."
     },
     "clone": {
       "label": "Duplizieren",
-      "help": "Erstellt eine bearbeitbare Kopie des aktiven Szenarios, damit Sie seine Prompts ändern können, ohne das Original anzutasten."
+      "help": "Erstellt eine Kopie der gewählten Meeting-Art, die Sie ändern können, ohne das Original anzutasten."
     },
     "create": {
-      "label": "Benutzerdefiniert erstellen",
-      "help": "Startet ein neues eigenes Szenario mit einfachen Start-Prompts, die Sie bearbeiten können."
+      "label": "Neue Meeting-Art",
+      "help": "Erstellt eine eigene Meeting-Art mit einfachen Anfangsanweisungen, die Sie ändern können."
     },
     "delete": {
-      "aria": "Dieses benutzerdefinierte Szenario löschen",
+      "aria": "Diese eigene Meeting-Art löschen",
       "help": "Löscht dieses benutzerdefinierte Szenario. Integrierte Szenarien können nicht gelöscht werden.",
       "label": "Löschen"
     },
@@ -550,8 +550,8 @@
       "help": "Setzt jeden Prompt dieses Szenarios auf den ursprünglichen Text von ARK Shoulder zurück."
     },
     "form": {
-      "cloneLabel": "Szenario duplizieren als:",
-      "createLabel": "Name des neuen Szenarios:",
+      "cloneLabel": "Meeting-Art kopieren als:",
+      "createLabel": "Name der neuen Meeting-Art:",
       "cloneHelp": "Der Name der Kopie. Sie können sie später durch Bearbeiten des benutzerdefinierten Szenarios umbenennen.",
       "createHelp": "Der Name, der in der Szenarioliste und im Startfenster angezeigt wird.",
       "placeholder": "z. B. Verkaufsgespräch, Einzelgespräch",
@@ -560,7 +560,7 @@
       "copyName": "{{name}} (Kopie)"
     },
     "prompts": {
-      "title": "Prompts",
+      "title": "Anweisungen der KI bearbeiten (für Fachleute)",
       "resetHelp": "Setzt diesen Prompt auf den ursprünglichen Text von ARK Shoulder zurück.",
       "resetAria": "{{prompt}} auf Standard zurücksetzen",
       "editHelp": "Öffnet diesen Prompt zum Bearbeiten. Änderungen gelten für die nächste Antwort.",
@@ -586,29 +586,29 @@
     }
   },
   "noise": {
-    "label": "Geräuschumgebung",
-    "description": "Betrifft vor allem Meetings vor Ort",
-    "help": "Stellt ein, wie empfindlich ARK Shoulder auf Sprache reagiert und wie viel Hintergrundgeräusch es ignoriert. Wählen Sie den Raum, in dem Sie sind. Lassen Sie es bei Standard, wenn Sie unsicher sind.",
+    "label": "Wo sind Sie meistens?",
+    "description": "Wichtig vor allem bei Meetings vor Ort.",
+    "help": "Stellt ein, wie empfindlich ARK Shoulder auf Stimmen reagiert und wie viel Hintergrundgeräusch es ignoriert. Wenn Sie unsicher sind, lassen Sie Ruhiger Raum eingestellt.",
     "none": {
-      "name": "Standard",
-      "description": "Keine Geräuschfilterung, Standardwerte des Anbieters"
+      "name": "Ruhiger Raum",
+      "description": "Kein Geräuschfilter: passend für einen ruhigen Raum."
     },
     "presets": {
       "quiet_office": {
-        "name": "Ruhiges Büro",
-        "description": "Geringer Geräuschpegel, hohe Empfindlichkeit, erfasst leise Sprache"
+        "name": "Büro",
+        "description": "Wenig Lärm. Hört auch Personen, die leise sprechen."
       },
       "classroom": {
-        "name": "Klassenzimmer",
-        "description": "Mäßiger Geräuschpegel, echotolerant, kommt mit Scharren und Gemurmel zurecht"
+        "name": "Klassenzimmer oder Besprechungsraum",
+        "description": "Etwas Lärm und Hall, Personen, die sich bewegen."
       },
       "conference_hall": {
-        "name": "Konferenzsaal",
-        "description": "Hoher Geräuschpegel, aggressive Filterung, große Räume und Hall"
+        "name": "Großer Saal",
+        "description": "Viel Lärm und Hall: filtert stärker."
       },
       "cafe": {
-        "name": "Café / Großraum",
-        "description": "Wechselnder Geräuschpegel, ausgewogene Empfindlichkeit, Musik und Gespräche in der Nähe"
+        "name": "Lauter Ort (Café, Großraumbüro)",
+        "description": "Musik und Gespräche in der Nähe."
       }
     },
     "title": "Geräusche um Sie herum"
@@ -616,11 +616,11 @@
   "liveNotes": {
     "notesTitle": "Live-Notizen",
     "notesDescription": "Eine übersichtliche Seite mit Themen, Entscheidungen, Aufgaben und Fragen, geschrieben, während Sie sprechen.",
-    "briefTitle": "Briefing",
-    "briefDescription": "Ein kurzer Überblick über das, was der Arbeitsbereich zum Thema weiß, für Live-Antworten aktuell gehalten. Schalten Sie das Briefing pro Arbeitsbereich im Briefing-Bereich ein.",
+    "briefTitle": "Merkzettel zum Projekt",
+    "briefDescription": "Was Sie über das Thema schon wissen, während des Meetings immer im Blick, damit auch die Live-Antworten es nutzen. Sie schalten ihn für jeden Arbeitsbereich im Bereich Briefing des Meeting-Fensters ein.",
     "enabled": {
       "label": "Live-Notizen machen",
-      "description": "Sendet nur das Transkript des Gesprächs an das von Ihnen gewählte Modell. Niemals Ihre Dokumente, Ordner oder Ihren Arbeitsbereich.",
+      "description": "Um die Notizen zu schreiben, liest die KI nur das Transkript, nie Ihre Dokumente.",
       "help": "Schreibt Notizen, während das Meeting läuft. Nur das Transkript des Gesprächs geht an die von Ihnen gewählte KI, sonst nichts von Ihrem PC."
     },
     "scope": {
@@ -633,7 +633,7 @@
       "label": "Aktualisierungen",
       "automatic": "Automatisch",
       "manual": "Manuell",
-      "description": "Manuell aktualisiert, wenn Sie Jetzt aktualisieren oder im Meeting-Fenster N drücken.",
+      "description": "Drücken Sie auf Jetzt aktualisieren oder die Taste N.",
       "help": "Automatisch hält die Notizen auf dem neuesten Stand, während das Meeting läuft. Manuell aktualisiert nur auf Ihre Anfrage und braucht weniger von der KI.",
       "automaticDescription": "Sie aktualisieren sich von selbst, während gesprochen wird."
     },
@@ -649,7 +649,7 @@
       "help": "Die Sprache, in der die Notizen geschrieben werden. Standardmäßig folgt sie der im Meeting gesprochenen Sprache."
     },
     "languages": {
-      "meeting": "Sprache des Meetings",
+      "meeting": "Wie das Meeting",
       "en": "Englisch",
       "es": "Spanisch",
       "fr": "Französisch",
@@ -672,12 +672,12 @@
       "help": "Welche KI das Briefing schreibt. Automatisch wählt ein Modell für Sie. Ein Cloud-Modell sendet, was der Arbeitsbereich weiß, an diesen Anbieter."
     },
     "cap": {
-      "label": "Limit pro Meeting",
+      "label": "Ausgabenlimit pro Meeting",
       "tokens": "{{amount}} Tokens",
       "notesDescription": "Ist das Limit erreicht, halten die Notizen an und fragen, ob sie weitermachen sollen.",
-      "briefDescription": "Ist das Limit erreicht, hält das Briefing an und fragt, ob es weitermachen soll.",
-      "help": "Die maximale Menge an KI-Text, die ein Meeting für Notizen verwenden darf. So bleiben die Kosten vorhersehbar.",
-      "briefHelp": "Die maximale Menge an KI-Text, die ein Meeting für das Briefing verwenden darf. So bleiben die Kosten vorhersehbar.",
+      "briefDescription": "Ist das Limit erreicht, hält der Merkzettel an und fragt, ob es weitergehen soll.",
+      "help": "Wie viel KI ein Meeting für die Notizen höchstens nutzen darf. So bleiben die Kosten vorhersehbar.",
+      "briefHelp": "Wie viel KI ein Meeting für den Merkzettel zum Projekt höchstens nutzen darf. So bleiben die Kosten vorhersehbar.",
       "levels": {
         "veryLow": "Sehr niedrig",
         "low": "Niedrig",
@@ -782,20 +782,5 @@
   "documents": {
     "title": "Dokumente (erweitert)",
     "description": "Wie Ihre Dokumente zur KI gelangen: auf Ihrem PC oder online."
-  },
-  "keys": {
-    "Space": "Leertaste",
-    "Shift": "Umschalt",
-    "Enter": "Eingabe",
-    "Delete": "Entf",
-    "Escape": "Esc",
-    "Up": "Pfeil nach oben",
-    "Down": "Pfeil nach unten",
-    "Left": "Pfeil nach links",
-    "Right": "Pfeil nach rechts",
-    "ArrowUp": "Pfeil nach oben",
-    "ArrowDown": "Pfeil nach unten",
-    "ArrowLeft": "Pfeil nach links",
-    "ArrowRight": "Pfeil nach rechts"
   }
 }

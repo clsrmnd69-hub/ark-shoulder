@@ -104,5 +104,21 @@
     "stateMuted": "Stummgeschaltet.",
     "stateAiReady": "Bereit zu antworten. Der Punkt leuchtet rot, während sie antwortet.",
     "stateAnswering": "Antwortet gerade."
+  },
+  "keys": {
+    "Ctrl": "Strg",
+    "Space": "Leertaste",
+    "Shift": "Umschalt",
+    "Enter": "Eingabe",
+    "Delete": "Entf",
+    "Escape": "Esc",
+    "Up": "Pfeil nach oben",
+    "Down": "Pfeil nach unten",
+    "Left": "Pfeil nach links",
+    "Right": "Pfeil nach rechts",
+    "ArrowUp": "Pfeil nach oben",
+    "ArrowDown": "Pfeil nach unten",
+    "ArrowLeft": "Pfeil nach links",
+    "ArrowRight": "Pfeil nach rechts"
   }
 }

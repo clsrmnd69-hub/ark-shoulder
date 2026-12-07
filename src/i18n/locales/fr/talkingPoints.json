@@ -124,7 +124,7 @@
     "infoLabel": "les points à aborder",
     "newNote": "Nouvelle note",
     "loadFailed": "Les points à aborder n'ont pas été chargés : {{error}}",
-    "none": "Aucune note pour l'instant.",
+    "none": "Aucun point à aborder pour l'instant. Cliquez sur Nouvelle note pour en écrire un.",
     "notes": "Notes",
     "noun": "notes",
     "kind": "Note",
@@ -291,7 +291,7 @@
   "voice": {
     "inPerson": "Dans une réunion en présentiel, seule la salle est transcrite, votre propre voix n'est donc pas séparée.",
     "muted": "Votre microphone est coupé. Réactivez-le pour suivre votre voix.",
-    "noEngine": "De votre côté, aucun moteur de reconnaissance vocale n'est choisi. Choisissez-en un dans Paramètres > Fournisseurs STT."
+    "noEngine": "De votre côté, aucun moteur de reconnaissance vocale n'est choisi. Choisissez-en un dans Paramètres > Transcription."
   },
   "doc": {
     "saidIt": "Dit : {{text}}",

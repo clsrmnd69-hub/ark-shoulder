@@ -202,7 +202,7 @@
     "loading": "Carico i modelli…",
     "provider": {
       "label": "Fornitore di riserva",
-      "help": "Un'altra AI che risponde al posto tuo quando {{name}} non può, così la riunione non resta senza aiuto. Va configurata a parte in Impostazioni > Fornitori LLM."
+      "help": "Un'altra AI che risponde al posto tuo quando {{name}} non può, così la riunione non resta senza aiuto. Va configurata a parte in Impostazioni > Intelligenza artificiale."
     },
     "model": {
       "label": "Modello di riserva",

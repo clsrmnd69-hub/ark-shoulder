@@ -1,9 +1,9 @@
 {
-  "intro": "人名、行话和公司术语。语音识别会优先采用它们，AI 也会按你的写法拼写。更改会应用到你的下一场会议。",
+  "intro": "人名、缩写和你工作中用的词语。ARK Shoulder 听到它们时能更好地识别，并按你的写法写出来。更改从下一场会议开始生效。",
   "loading": "正在加载",
   "terms_other": "{{count}} 个词条",
   "usedNow": {
-    "heading": "当前使用情况",
+    "heading": "列表目前的使用方式",
     "help": "会议的每一方在你所选的引擎下，如何使用这份列表。请在“转录”下更改引擎。",
     "sides": {
       "you": "你",
@@ -11,8 +11,8 @@
       "room": "现场",
       "ai": "AI"
     },
-    "aiDetail": "一份简短的拼写参考：{{total}} 个中的前 {{n}} 个，约 800 个字符。",
-    "aiDetailLoading": "一份简短的拼写参考，约 800 个字符。"
+    "aiDetail": "一份提醒，帮助正确书写人名和缩写：{{total}} 个中的前 {{n}} 个。",
+    "aiDetailLoading": "一份提醒，帮助正确书写人名和缩写。"
   },
   "used": {
     "deepgram_other": "{{engine}}：{{count}} 个关键词（前 {{max}} 个）。",
@@ -22,7 +22,7 @@
     "notTranscribed": "线下会议中不会转录。"
   },
   "providers": {
-    "heading": "所有提供商",
+    "heading": "每项服务的详情",
     "intro": "每个提供商从列表中取用什么（列表中靠前的词条优先使用）。",
     "deepgramName": "Deepgram（Nova-3 和 Flux）",
     "deepgramDetail": "使用前 {{max}} 个。",
@@ -50,17 +50,17 @@
     "windowsWhy": "Windows 引擎在这里不接受列表"
   },
   "scope": {
-    "label": "列表",
+    "label": "适用于：",
     "select": "词汇表列表",
-    "help": "工作区可以有自己的词条。它们排在适用于每场会议的词条之前，所以引擎会优先采用它们。",
+    "help": "你可以只为某一个项目（工作区）添加额外的词条。它们会排在适用于每场会议的词条之前使用。",
     "every": "每场会议",
     "everyDescription": "在所有地方使用，排在工作区自己的词条之后",
     "workspaceDescription": "在此工作区的会议中优先使用",
-    "hintGlobal": "这些词条用于每场会议。工作区可以添加自己的词条，它们排在前面。",
+    "hintGlobal": "这些词条适用于每场会议。你也可以只为某一个项目添加额外的词条。",
     "hintWorkspace": "此工作区中会议的词条。它们排在适用于每场会议的词条之前。"
   },
   "add": {
-    "label": "添加词条",
+    "label": "添加词语或名称",
     "help": "容易被听错的名称、产品或短语。按 Enter 添加，或粘贴多行以添加多个词条。",
     "placeholder": "一个名称、产品或短语",
     "button": "添加",
@@ -72,13 +72,13 @@
     "help": "此列表中的每个词条。点击词条上的叉号即可移除它。当引擎只取用一部分时，列表中靠前的词条优先使用。",
     "empty": "还没有词条。请添加容易被听错的名称和词语：人名、产品、缩写。",
     "remove": "移除 {{term}}",
-    "importCsv": "导入 CSV",
-    "importHelp": "读取每行一个词条的 CSV，并先显示预览。在你确认之前不会添加任何内容。",
-    "exportCsv": "导出 CSV",
-    "exportHelp": "把此列表保存为带有“词条”列的 CSV 文件。Excel 可以正确打开它。",
-    "removeAll": "全部移除",
-    "removeAllHelp": "在你确认后清空此列表。你之后可以再次导入 CSV。",
-    "chooseFile": "选择要导入的 CSV 文件",
+    "importCsv": "从文件载入列表",
+    "importHelp": "读取每行一个词条的文件（CSV，也可以来自 Excel），并先显示预览。在你确认之前不会添加任何内容。",
+    "exportCsv": "把列表保存到文件",
+    "exportHelp": "把此列表保存为 Excel 也能打开的文件。",
+    "removeAll": "全部删除",
+    "removeAllHelp": "在你确认后清空此列表。",
+    "chooseFile": "选择包含列表的文件",
     "filesLabel": "文件中的列表",
     "filesHelp": "从文件一次性添加很多词语，或保存列表的副本。"
   },
@@ -109,10 +109,10 @@
     "saveFailed": "无法保存你的词汇表：{{why}}"
   },
   "clear": {
-    "title": "移除所有词条？",
-    "bodyGlobal": "这会清空适用于每场会议的列表。你之后可以再次导入 CSV。",
-    "bodyWorkspace": "这会清空此工作区的列表。你之后可以再次导入 CSV。",
-    "confirm": "全部移除"
+    "title": "删除所有词条？",
+    "bodyGlobal": "这会清空适用于每场会议的列表。你之后可以再从文件载入。",
+    "bodyWorkspace": "这会清空此工作区的列表。你之后可以再从文件载入。",
+    "confirm": "全部删除"
   },
   "overflow": {
     "title": "你的部分 Deepgram 关键词放不下",

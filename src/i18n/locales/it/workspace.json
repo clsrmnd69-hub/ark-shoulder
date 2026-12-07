@@ -62,7 +62,7 @@
   "contextMeter": {
     "instructionsBar": "Istruzioni",
     "label": "Cosa vedrebbe l'AI",
-    "title": "Cosa riceve l'IA",
+    "title": "Cosa riceve l'AI",
     "error": "Non è stato possibile stimare il contesto: {{error}}",
     "noticePins": "Le cose fissate possono usare un quarto dello spazio disponibile. Alcune verrebbero accorciate o lasciate fuori.",
     "noticeMemory": "La memoria salvata è limitata a {{tokens}} token. Una parte verrebbe lasciata fuori.",
@@ -83,7 +83,7 @@
     "filterMeetings": "Filtra le riunioni: mostra tutte, con stella, con riassunto, online o di persona. In questo menu c'è anche Elimina tutte le riunioni.",
     "chip": "Mostra in quale spazio di lavoro si trova questa riunione. Aprilo per spostare la riunione o per far usare alle risposte anche altri spazi di lavoro.",
     "moveMeeting": "Sposta nello spazio di lavoro: mette questa riunione in un altro spazio di lavoro, così le risposte usano i file e le istruzioni di quello spazio.",
-    "startMeeting": "Avvia riunione: apre una riunione in questo spazio di lavoro con la modalità audio e lo scenario usati l'ultima volta. Scorciatoia: {{shortcut}}."
+    "startMeeting": "Avvia riunione: apre una riunione in questo spazio di lavoro con la modalità audio e il tipo di riunione usati l'ultima volta. Tasto rapido: {{shortcut}}."
   },
   "dbProblem": {
     "kind": {
@@ -188,10 +188,10 @@
     "noMatch": "Nessun risultato.",
     "all": "Tutti: {{noun}}",
     "subtitle": {
-      "library": "Documenti e appunti che l'IA può usare. Restano sul PC: all'IA va solo il pezzo che serve.",
-      "instructions": "Come deve rispondere l'IA.",
+      "library": "Documenti e appunti che l'AI può usare. Restano sul PC: all'AI va solo il pezzo che serve.",
+      "instructions": "Come deve rispondere l'AI.",
       "talkingPoints": "Cose da dire in riunione.",
-      "memory": "Cose che l'IA ricorda di te e del tuo lavoro."
+      "memory": "Cose che l'AI ricorda di te e del tuo lavoro."
     }
   },
   "kind": {
@@ -299,7 +299,7 @@
     "title": "Libreria",
     "info": "File, cartelle e strumenti che l'AI può usare nelle riunioni e nelle chat di questo spazio di lavoro. Se ne togli uno qui, lo togli solo da questo spazio: nella libreria resta.",
     "infoLabel": "la libreria",
-    "empty": "Aggiungi qui contratti o appunti: l'IA li userà per risponderti.",
+    "empty": "Aggiungi qui contratti o appunti: l'AI li userà per risponderti.",
     "yourFolders": "le tue cartelle",
     "removeConfirmTitle": "Togliere {{title}} dalla libreria?",
     "removeConfirmBody": "Esce da ogni spazio di lavoro che lo usa e il suo indice viene eliminato. Il file sul tuo disco non viene toccato."
@@ -487,8 +487,8 @@
     "alsoGeneralOff": "Spento finché questo spazio di lavoro è tenuto separato.",
     "keepSeparate": "Tieni separato",
     "keepSeparateHint": "Impedisce lo scambio in entrambe le direzioni e non mescola mai Generale.",
-    "makeDefaultIsDefault": "Le nuove riunioni avviate dalla scorciatoia, dall'area di notifica e dal riconoscimento delle chiamate partono qui. Rendi predefinito un altro spazio di lavoro per cambiarlo.",
-    "makeDefaultHint": "Le nuove riunioni avviate dalla scorciatoia, dall'area di notifica e dal riconoscimento delle chiamate partono qui.",
+    "makeDefaultIsDefault": "Le nuove riunioni avviate con il tasto rapido, dall'area di notifica e dal riconoscimento delle chiamate partono qui. Rendi predefinito un altro spazio di lavoro per cambiarlo.",
+    "makeDefaultHint": "Le nuove riunioni avviate con il tasto rapido, dall'area di notifica e dal riconoscimento delle chiamate partono qui.",
     "unavailable": "Gli spazi di lavoro non sono disponibili in questo momento, quindi le modifiche potrebbero non essere salvate."
   },
   "shell": {

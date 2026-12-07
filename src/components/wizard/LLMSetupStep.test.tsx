@@ -77,7 +77,7 @@ describe("LLMSetupStep (first-run wizard)", () => {
     ipc.listModels.mockResolvedValue([{ id: "gpt-4o", name: "GPT-4o", provider: "openai" }]);
     wizard();
     // The ChatGPT card's own link switches to the OpenAI API key.
-    fireEvent.click(await screen.findByRole("button", { name: "Use an OpenAI API key" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Use an OpenAI access key" }));
     expect(screen.getByRole("button", { name: /^OpenAI/ })).toHaveAttribute("aria-pressed", "true");
     fireEvent.change(screen.getByLabelText("API key"), { target: { value: "sk-test" } });
     fireEvent.click(screen.getByRole("button", { name: "Load models" }));

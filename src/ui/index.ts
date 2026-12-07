@@ -23,3 +23,4 @@ export { WORKSPACE_HUES, hueColor, hueName, isWorkspaceHue, type WorkspaceHue, t
 export { Portal, getPortalRoot, placeBox, anchorOf, type Anchor, type Placement } from "./portal";
 export { Popover, AnchoredBox, type PopoverProps } from "./Popover";
 export { useFocusTrap } from "./useFocusTrap";
+export { RangeInput, type RangeInputProps } from "./RangeInput";

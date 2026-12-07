@@ -4,6 +4,7 @@
 // and delegates waveform visualization to WaveformCanvas.
 
 import React, { memo, useRef, useEffect, useCallback } from "react";
+import { RangeInput } from "../ui/RangeInput";
 import { copyFile } from "@tauri-apps/plugin-fs";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { save } from "@tauri-apps/plugin-dialog";
@@ -387,8 +388,7 @@ function AudioPlayerImpl({
           {volume > 1 && <path d="M9 2a5 5 0 0 1 0 8" fill="none" stroke="currentColor" strokeWidth="1" />}
         </svg>
         <Tooltip content={t("audioPlayer.volumeValue", { percent: Math.round(volume * 100) })}>
-          <input
-            type="range"
+          <RangeInput
             min="0"
             max="200"
             value={Math.round(volume * 100)}

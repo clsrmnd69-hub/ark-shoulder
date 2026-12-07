@@ -135,15 +135,15 @@ describe("the overlay's scenario chip", () => {
     await launchOverlayOn("lecture");
     await launcherStartsMeeting("interview");
     // The meeting view is loaded on first use, which can take over a second on a busy CI machine.
-    expect(await screen.findByText("Interview", {}, { timeout: OVERLAY_VIEW_LOAD_MS })).toBeTruthy();
-    expect(screen.queryByText("Lecture")).toBeNull();
+    expect(await screen.findByText("Type: Interview", {}, { timeout: OVERLAY_VIEW_LOAD_MS })).toBeTruthy();
+    expect(screen.queryByText(/Lecture/)).toBeNull();
   });
 
   it("shows a custom scenario the launcher saved after launch", async () => {
     await launchOverlayOn("lecture");
     savedConfig.customScenarios = [{ id: "custom_1", name: "Board review", is_custom: true }];
     await launcherStartsMeeting("custom_1");
-    expect(await screen.findByText("Board review", {}, { timeout: OVERLAY_VIEW_LOAD_MS })).toBeTruthy();
+    expect(await screen.findByText("Type: Board review", {}, { timeout: OVERLAY_VIEW_LOAD_MS })).toBeTruthy();
   });
 });
 

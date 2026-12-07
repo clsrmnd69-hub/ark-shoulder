@@ -41,9 +41,9 @@
       },
       "usedFor": {
         "both": "Transcribe tanto tu voz como la de los demás.",
-        "you": "Se usa solo para \"Tú\". \"Otros\" está establecido en un servicio en línea más abajo.",
-        "them": "Se usa solo para \"Otros\". \"Tú\" está establecido en un servicio en línea más abajo.",
-        "none": "Todavía no se usa. Ambos lados están establecidos en un servicio en línea más abajo."
+        "you": "Transcribe solo tu voz. Los demás usan un servicio en línea.",
+        "them": "Transcribe solo a los demás. Tu voz usa un servicio en línea.",
+        "none": "Todavía no se usa: las dos voces usan un servicio en línea."
       },
       "use": "Usarlo para ambos lados",
       "useHelp": "Vuelve a poner \"Tú\" y \"Otros\" en este modelo del PC.",
@@ -78,8 +78,8 @@
       "themNoWebSpeech": "Web Speech no se ofrece para \"Otros\": solo escucha un micrófono.",
       "keyOk": "Clave de API guardada",
       "keyMissing": "Falta la clave de API",
-      "needsKey": "{{name}} necesita una clave de API. Agrégala en Configuración > Proveedores de STT. O usa la opción En este PC de arriba, que no necesita ninguna.",
-      "needsKeyMai": "{{name}} necesita una clave de API probada y la región del recurso de Speech. Establece ambas en Configuración > Proveedores de STT. O usa la opción En este PC de arriba, que no necesita ninguna.",
+      "needsKey": "{{name}} necesita una clave de API. Agrégala en Configuración > Transcripción. O usa la opción En este PC de arriba, que no necesita ninguna.",
+      "needsKeyMai": "{{name}} necesita una clave de API probada y la región del recurso de Speech. Establece ambas en Configuración > Transcripción. O usa la opción En este PC de arriba, que no necesita ninguna.",
       "free": "Gratis",
       "preview": "Versión preliminar pública",
       "provider": {
@@ -126,7 +126,7 @@
     "startHelp": "Inicia ahora tu primera reunión con el audio establecido arriba.",
     "startBlockedHelp": "Iniciar está desactivado hasta que cada lado tenga un motor de voz que pueda ejecutarse. La nota de abajo dice qué falta.",
     "launcher": "Ir a la pantalla principal",
-    "launcherHelp": "Termina la configuración y abre la ventana principal. Desde allí puedes iniciar una reunión.",
+    "launcherHelp": "Termina la configuración y abre la pantalla principal. Desde allí inicias una reunión cuando quieras.",
     "resume": "Añade documentos útiles (por ejemplo tu currículum) para respuestas a tu medida",
     "resumeHelp": "Termina la configuración y abre Configuración para que puedas agregar tu currículum u otros documentos.",
     "blocked": {

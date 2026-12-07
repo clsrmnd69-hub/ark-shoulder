@@ -187,7 +187,7 @@
   },
   "modelPicker": {
     "filterModels": "Filter models",
-    "noProvider": "No provider is set up yet. Add a key or sign in under LLM providers in settings.",
+    "noProvider": "No provider is set up yet. Add a key or sign in under Artificial intelligence in Settings.",
     "capabilityToolsOff": "{{capability}}. {{toolsOff}}",
     "loading": "Loading models",
     "listFailed": "Couldn't list models.",
@@ -299,7 +299,7 @@
   },
   "meeting": {
     "extraWorkspacesFailed": "Started without the extra workspaces: {{error}}",
-    "openSttSettings": "Open STT settings",
+    "openSttSettings": "Open Transcription settings",
     "captureFailed": "Audio capture failed: {{error}}",
     "drainFailed": "Azure MAI Streaming could not finish draining the transcript. The meeting is still open. Press End again.",
     "closeFailed": "The meeting could not be closed in the database. It is still open. Press End again."

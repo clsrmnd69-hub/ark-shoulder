@@ -124,7 +124,7 @@
     "infoLabel": "os pontos de discussão",
     "newNote": "Nova nota",
     "loadFailed": "Os pontos de discussão não foram carregados: {{error}}",
-    "none": "Nenhuma nota ainda.",
+    "none": "Ainda não há pontos de discussão. Clique em Nova nota para escrever um.",
     "notes": "Notas",
     "noun": "notas",
     "kind": "Nota",
@@ -291,7 +291,7 @@
   "voice": {
     "inPerson": "Em uma reunião presencial, só a sala é transcrita, então a sua própria voz não fica separada.",
     "muted": "Seu microfone está silenciado. Reative-o para acompanhar sua voz.",
-    "noEngine": "O seu lado não tem mecanismo de fala. Escolha um em Configurações > Provedores de STT."
+    "noEngine": "O seu lado não tem mecanismo de fala. Escolha um em Configurações > Transcrição."
   },
   "doc": {
     "saidIt": "Dito: {{text}}",

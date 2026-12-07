@@ -92,7 +92,7 @@ describe("AI Actions settings: help on every control", () => {
     const { container } = render(<AIActionsSettings />);
     fireEvent.click(screen.getByRole("button", { name: "Show settings for Mine" }));
     fireEvent.click(screen.getByRole("button", { name: "Override Defaults" }));
-    fireEvent.click(screen.getByRole("button", { name: "Show settings for Assist" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show settings for Suggestion" }));
     fireEvent.click(screen.getByRole("button", { name: "Add Custom Action" }));
     expect(screen.getByRole("combobox", { name: "Passages to use" })).toBeTruthy();
     expectHelpOnEveryControl(container, ALLOW);

@@ -8,7 +8,7 @@
     "cancelRename": "Отменить переименование",
     "live": "Идёт",
     "kept": "Оставлено. {{text}}",
-    "summary": "Сводка",
+    "summary": "Сводка готова",
     "deleteQuestion": "Удалить?",
     "confirmDelete": "Подтвердить удаление",
     "cancelDelete": "Отменить удаление",
@@ -136,7 +136,7 @@
     "lead": "{{lead}}: ",
     "joinIn": "Присоединиться: {{title}} в {{app}}",
     "join": "Присоединиться: {{title}}",
-    "joinButton": "Присоединиться"
+    "joinButton": "Открыть ссылку"
   },
   "recent": {
     "empty": "Встреч пока нет",
@@ -163,11 +163,10 @@
   "prompt": {
     "meeting": "Встреча",
     "detected": "Обнаружена встреча в {{app}}",
-    "scenarioSuffix": ", {{name}}",
-    "dismiss": "Отклонить",
+    "dismiss": "Не сейчас",
     "namePlaceholder": "Назовите встречу ({{app}})",
     "nameLabel": "Имя встречи",
-    "start": "Запустить ARK Shoulder",
+    "start": "Начать слушать",
     "meetingTypeIs": "Тип встречи: {{name}}",
     "workspaceIs": "Рабочая область: {{name}}",
     "notice": "Сообщите всем, что встреча расшифровывается.",

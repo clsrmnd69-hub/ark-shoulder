@@ -33,19 +33,19 @@
   "removedItem": "已移除的项目",
   "depth": {
     "label": {
-      "lean": "轻量",
-      "balanced": "均衡",
-      "deep": "深入"
+      "lean": "快速",
+      "balanced": "普通",
+      "deep": "深入（较慢）"
     },
     "text": {
       "lean": {
-        "noLimit": "快速且省钱。只查看少量资料。"
+        "noLimit": "快速、简短的回答：只查看少量资料。"
       },
       "balanced": {
-        "noLimit": "适合大多数问题。没有更多相关内容时就会停止。"
+        "noLimit": "适合几乎所有问题。"
       },
       "deep": {
-        "noLimit": "广泛搜索。较慢，花费也更多。"
+        "noLimit": "深入搜索你的全部资料。较慢，花费也更多。"
       }
     }
   },
@@ -102,10 +102,10 @@
     "howMuch": "查看多少内容"
   },
   "composer": {
-    "depth": "深度",
+    "depth": "回答类型",
     "effort": "思考强度",
     "effortColon": "思考强度：",
-    "model": "模型",
+    "model": "AI",
     "defaultModel": "默认",
     "stop": "停止",
     "stopping": "正在停止",
@@ -117,8 +117,8 @@
     "meetingRunning": "会议正在进行。这里的回答会依次进行，一次一个，以保证实时回答的速度。",
     "waitingForOther": "另一个回答仍在撰写中。它结束后才轮到你的回答。",
     "noAskBeforeTool": "{{provider}} 目前还不能在运行工具之前先询问你。{{tools}}；它仍会读取文件夹，并根据你的会议作答。",
-    "passagesOnly": "{{provider}} 不能打开文件夹、使用工具或索取更多资料。它根据在你的会议和文档中找到的段落作答，搜索时使用你问题中的词和相关词。",
-    "askMore": "{{provider}} 从你的一部分会议和文件开始，作答时可以索取更多：它可以搜索、读取完整的转录文本并打开文件。它不能打开文件夹或使用工具（MCP 服务器）。",
+    "passagesOnly": "{{provider}} 不能打开文件夹或使用工具：它根据你的会议和文档中与问题相符的部分作答。",
+    "askMore": "{{provider}} 读取你的一部分会议和文件来作答，还可以自己查找更多内容。它不能打开文件夹或使用工具。",
     "smallWindow": "此模型的窗口较小（{{window}} 个 Token），所以回答能看到的资料较少。",
     "depthHint": "{{depth}}：{{text}}",
     "almostFull": "聊天快满了"
@@ -154,8 +154,8 @@
   "switcher": {
     "newChat": "新建聊天",
     "chatName": "聊天名称",
-    "chats": "聊天",
-    "chatsWithCount": "聊天（{{total}}）",
+    "chats": "之前的聊天",
+    "chatsWithCount": "之前的聊天（{{total}}）",
     "search": "搜索聊天",
     "rename": "重命名 {{title}}",
     "delete": "删除 {{title}}",
@@ -176,10 +176,10 @@
     "copyFailed": "无法复制。请改为选中文本后再复制。",
     "copy": "复制",
     "copied": "已复制",
-    "askAgain": "换另一个模型再问一次",
-    "askAnother": "询问另一个模型",
+    "askAgain": "换另一个 AI 再问一次",
+    "askAnother": "询问另一个 AI",
     "saveToLibrary": "保存到资料库",
-    "addToInstructions": "添加到指令"
+    "addToInstructions": "用作之后回答的规则"
   },
   "save": {
     "removedHidden_other": "已移除 {{count}} 个隐藏字符。请重新阅读，然后保存。",

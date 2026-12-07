@@ -49,8 +49,8 @@
     "segments_one": "{{count}} Segment",
     "segments_other": "{{count}} Segmente",
     "inProgress": "In Bearbeitung",
-    "keep": "Behalten",
-    "kept": "Behalten",
+    "keep": "Für immer behalten",
+    "kept": "Wird für immer behalten",
     "keepFailed": "Dieses Meeting konnte nicht behalten werden. Versuchen Sie es erneut.",
     "unpinFailed": "Das Anheften dieses Meetings konnte nicht aufgehoben werden. Versuchen Sie es erneut.",
     "stats": {

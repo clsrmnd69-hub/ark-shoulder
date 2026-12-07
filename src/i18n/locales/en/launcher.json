@@ -161,11 +161,10 @@
   "prompt": {
     "meeting": "Meeting",
     "detected": "{{app}} meeting detected",
-    "scenarioSuffix": ", {{name}}",
-    "dismiss": "Dismiss",
+    "dismiss": "Not now",
     "namePlaceholder": "Name this meeting ({{app}})",
     "nameLabel": "Meeting name",
-    "start": "Start ARK Shoulder",
+    "start": "Start listening",
     "meetingTypeIs": "Meeting type: {{name}}",
     "workspaceIs": "Workspace: {{name}}",
     "notice": "Let everyone know the meeting is being transcribed.",

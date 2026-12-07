@@ -1,11 +1,12 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
+import { RangeInput } from "../ui/RangeInput";
 import { useAIActionsStore } from "../stores/aiActionsStore";
 import { useConfigStore } from "../stores/configStore";
 import type { ActionConfig, InstructionPresets } from "../lib/types";
 import { ChevronDown, ChevronRight, RotateCcw, Trash2, Plus } from "lucide-react";
 import { isCliAgent } from "../lib/cliAgents";
 import { useT } from "../i18n";
-import { actionDisplayName } from "../lib/actionNames";
+import { liveActionName } from "../overlay/liveActionNames";
 import { Button, IconButton, Select, SettingRow, Switch, Tooltip } from "../ui";
 import { SettingsSection } from "./SettingsSection";
 import { AdvancedSection } from "./AdvancedSection";
@@ -262,9 +263,8 @@ export function AIActionsSettings() {
             {({ controlId }) => (
               <div>
                 <div className="flex items-center gap-3">
-                  <input
+                  <RangeInput
                     id={controlId}
-                    type="range"
                     min={0}
                     max={1}
                     step={0.1}
@@ -294,9 +294,8 @@ export function AIActionsSettings() {
             {({ controlId }) => (
               <div>
                 <div className="flex items-center gap-3">
-                  <input
+                  <RangeInput
                     id={controlId}
-                    type="range"
                     min={1}
                     max={30}
                     step={1}
@@ -476,7 +475,8 @@ function ActionCard({
 }: ActionCardProps) {
   const t = useT("settings-ai");
   const unusedWithCli = t("behavior.cliUnused");
-  const actionName = actionDisplayName(action, t);
+  // The same name as the button in the meeting window, so the two read alike.
+  const actionName = liveActionName(action, t);
   const Chevron = isExpanded ? ChevronDown : ChevronRight;
   const OverrideChevron = isOverrideExpanded ? ChevronDown : ChevronRight;
 
@@ -612,9 +612,8 @@ function ActionCard({
                         aria-label={t("actions.override.window.switch")}
                       />
                       {action.transcriptWindowSeconds !== null && (
-                        <input
+                        <RangeInput
                           id={controlId}
-                          type="range"
                           min={0}
                           max={30}
                           step={1}
@@ -674,9 +673,8 @@ function ActionCard({
                       aria-label={t("actions.override.temperature.switch")}
                     />
                     {action.temperature !== null && (
-                      <input
+                      <RangeInput
                         id={controlId}
-                        type="range"
                         min={0}
                         max={1}
                         step={0.1}

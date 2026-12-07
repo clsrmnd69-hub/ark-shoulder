@@ -124,11 +124,11 @@
   },
   "overflow": {
     "title": "Some of your Deepgram keyterms did not fit",
-    "movedTitle_one": "{{count}} Deepgram keyterm moved into your Vocabulary",
-    "movedTitle_other": "{{count}} Deepgram keyterms moved into your Vocabulary",
+    "movedTitle_one": "{{count}} Deepgram keyterm moved into your words to recognize",
+    "movedTitle_other": "{{count}} Deepgram keyterms moved into your words to recognize",
     "movedBody": "They're now also used by the AI and by engines that take a word list.",
-    "body_one": "Deepgram keyterms now live in your Vocabulary, and a list holds {{max}} terms. {{count}} keyterm did not fit and was left out: {{terms}}",
-    "body_other": "Deepgram keyterms now live in your Vocabulary, and a list holds {{max}} terms. {{count}} keyterms did not fit and were left out: {{terms}}",
+    "body_one": "Deepgram keyterms now live in your words to recognize, and a list holds {{max}} terms. {{count}} keyterm did not fit and was left out: {{terms}}",
+    "body_other": "Deepgram keyterms now live in your words to recognize, and a list holds {{max}} terms. {{count}} keyterms did not fit and were left out: {{terms}}",
     "andMore": "and {{count}} more",
     "copy": "Copy them",
     "copyHelp": "Copies the terms that were left out, one per line, so you can add them to a workspace list.",
@@ -139,13 +139,13 @@
   },
   "keytermsRow": {
     "label": "Keyterms",
-    "help": "Deepgram favours these words and phrases. They come from your Vocabulary, so one list serves every engine and the AI.",
-    "from_one": "Keyterms come from your Vocabulary: {{count}} sent (first {{max}}).",
-    "from_other": "Keyterms come from your Vocabulary: {{count}} sent (first {{max}}).",
-    "fromLoading": "Keyterms come from your Vocabulary (first {{max}}).",
-    "noModel": "This Deepgram model takes no keyterms. Nova-3 and Flux do. They come from your Vocabulary.",
+    "help": "Deepgram favours these words and phrases. They come from your words to recognize, so one list serves every engine and the AI.",
+    "from_one": "Keyterms come from your words to recognize: {{count}} sent (first {{max}}).",
+    "from_other": "Keyterms come from your words to recognize: {{count}} sent (first {{max}}).",
+    "fromLoading": "Keyterms come from your words to recognize (first {{max}}).",
+    "noModel": "This Deepgram model takes no keyterms. Nova-3 and Flux do. They come from your words to recognize.",
     "edit": "Edit vocabulary",
-    "editHelp": "Opens Settings, Vocabulary, where the list lives."
+    "editHelp": "Opens Settings, Words to recognize, where the list lives."
   },
   "engine": {
     "whisperLocal": "Whisper on this PC",

@@ -40,7 +40,7 @@ afterEach(cleanup);
 describe("the Keep pin", () => {
   it("says what it does in the app's tooltip, reachable by keyboard, not a native title", async () => {
     render(<MeetingHeader meeting={meeting} stats={stats} onBack={() => {}} onTitleChanged={() => {}} />);
-    const keep = screen.getByRole("button", { name: "Keep" });
+    const keep = screen.getByRole("button", { name: "Keep forever" });
     expect(keep).not.toHaveAttribute("title");
     for (let i = 0; i < 12 && document.activeElement !== keep; i++) await userEvent.tab();
     expect(keep).toHaveFocus();
@@ -52,9 +52,9 @@ describe("the Keep pin", () => {
     setMeetingKeep.mockRejectedValue(new Error("db locked"));
     vi.spyOn(console, "error").mockImplementation(() => {});
     render(<MeetingHeader meeting={meeting} stats={stats} onBack={() => {}} onTitleChanged={() => {}} />);
-    fireEvent.click(screen.getByRole("button", { name: "Keep" }));
+    fireEvent.click(screen.getByRole("button", { name: "Keep forever" }));
     await waitFor(() => expect(useToastStore.getState().toasts).toHaveLength(1));
     expect(useToastStore.getState().toasts[0].message).toBe("Couldn't keep this meeting. Try again.");
-    expect(screen.getByRole("button", { name: "Keep" })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("button", { name: "Keep forever" })).toHaveAttribute("aria-pressed", "false");
   });
 });

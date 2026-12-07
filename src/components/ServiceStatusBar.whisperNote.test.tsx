@@ -39,7 +39,7 @@ describe("the speech-to-text quick switcher in the footer", () => {
 
   it("says whisper.cpp may lag, where the engine is chosen", async () => {
     render(<ServiceStatusBar compact />);
-    fireEvent.click(screen.getByRole("button", { name: /^Your STT/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Your transcription/ }));
     expect(await screen.findByText(whisperLiveNote())).toBeInTheDocument();
   });
 });

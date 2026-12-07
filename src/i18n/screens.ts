@@ -58,6 +58,7 @@ export const SCREENS = {
       "calendar",
       "connect",
       "vocabulary",
+      "overlay",
     ],
   },
   wizard: { entry: "components/wizard/FirstRunWizard.tsx", namespaces: ["wizard", "audio", "overlay", "settings-cli", "settings-llm"] },

@@ -52,7 +52,7 @@
   "contextMeter": {
     "instructionsBar": "指令",
     "label": "AI 会看到的内容",
-    "title": "上下文",
+    "title": "AI 收到的内容",
     "error": "无法估算上下文：{{error}}",
     "noticePins": "固定的项目最多可占用预算的四分之一。其中一些会被缩短或不发送。",
     "noticeMemory": "已保存的记忆限制为 {{tokens}} 个 Token。其中一部分不会发送。",
@@ -157,7 +157,7 @@
     "info": "AI 在此工作区中该如何工作：涉及哪些人、重点关注什么、如何回答。它在这里每次回答之前都会先读一遍。",
     "infoLabel": "指令",
     "edit": "编辑指令",
-    "none": "暂无。",
+    "none": "写下你希望怎样回答，例如：“简短回答，用通俗的中文”。",
     "description": "AI 在此工作区中该如何工作。",
     "tokens": "约 {{n}} 个 Token",
     "saving": "正在保存",
@@ -182,7 +182,7 @@
     "document": "文档",
     "note": "笔记",
     "folder": "文件夹",
-    "tool": "工具"
+    "tool": "连接"
   },
   "status": {
     "missingDetail": "缺失。{{detail}}",
@@ -194,8 +194,8 @@
     "indexingOf": "正在索引：{{done}}/{{total}}",
     "indexing": "正在索引",
     "updatedJustNow": "刚刚更新",
-    "indexedFiles_other": "已索引 · {{count}} 个文件",
-    "indexed": "已索引",
+    "indexedFiles_other": "就绪 · {{count}} 个文件",
+    "indexed": "就绪",
     "ready": "就绪",
     "folderRemoved": "一个已被移除的文件夹",
     "toolRemoved": "一个已被移除的工具",
@@ -273,7 +273,7 @@
     "title": "资料库",
     "info": "AI 在此工作区的会议和聊天中可以使用的文件、文件夹和工具。在这里移除某一项，只会把它从此工作区移除；资料库中仍会保留它。",
     "infoLabel": "资料库",
-    "empty": "这里还没有内容。",
+    "empty": "在这里添加合同或笔记：AI 会用它们来回答你。",
     "yourFolders": "你的文件夹",
     "removeConfirmTitle": "从资料库中移除 {{title}}？",
     "removeConfirmBody": "它会从所有使用它的工作区中移除，它的索引也会被删除。你磁盘上的文件不会被改动。"
@@ -335,7 +335,7 @@
     "search": "搜索会议",
     "clearSearch": "清除搜索",
     "searchInLabel": "搜索范围",
-    "here": "此处",
+    "here": "此工作区",
     "everywhere": "所有位置",
     "loading": "正在加载",
     "addRecordingLabel": "从录音添加会议",

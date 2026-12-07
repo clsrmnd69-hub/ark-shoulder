@@ -41,9 +41,9 @@
       },
       "usedFor": {
         "both": "Transcrit votre voix et celle des autres.",
-        "you": "Utilisé pour « Vous » uniquement. L'autre partie utilise un service en ligne ci-dessous.",
-        "them": "Utilisé pour « Autres » uniquement. Votre côté utilise un service en ligne ci-dessous.",
-        "none": "Pas encore utilisé. Les deux côtés utilisent un service en ligne ci-dessous."
+        "you": "Transcrit uniquement votre voix. Les autres utilisent un service en ligne.",
+        "them": "Transcrit uniquement les autres. Votre voix utilise un service en ligne.",
+        "none": "Pas encore utilisé : les deux voix utilisent un service en ligne."
       },
       "use": "L'utiliser pour les deux côtés",
       "useHelp": "Remet « Vous » et « Autres » sur ce modèle local.",
@@ -78,8 +78,8 @@
       "themNoWebSpeech": "Web Speech n'est pas proposé pour l'autre partie : il n'écoute qu'un microphone.",
       "keyOk": "Clé d'API enregistrée",
       "keyMissing": "Clé d'API manquante",
-      "needsKey": "{{name}} nécessite une clé d'API. Ajoutez-la dans Paramètres > Fournisseurs STT. Ou utilisez l'option sur ce PC ci-dessus, qui n'en demande aucune.",
-      "needsKeyMai": "{{name}} nécessite une clé d'API testée et une région de ressource Speech. Définissez les deux dans Paramètres > Fournisseurs STT. Ou utilisez l'option sur ce PC ci-dessus, qui n'en demande aucune.",
+      "needsKey": "{{name}} nécessite une clé d'API. Ajoutez-la dans Paramètres > Transcription. Ou utilisez l'option sur ce PC ci-dessus, qui n'en demande aucune.",
+      "needsKeyMai": "{{name}} nécessite une clé d'API testée et une région de ressource Speech. Définissez les deux dans Paramètres > Transcription. Ou utilisez l'option sur ce PC ci-dessus, qui n'en demande aucune.",
       "free": "Gratuit",
       "preview": "Préversion publique",
       "provider": {
@@ -113,7 +113,7 @@
     }
   },
   "ready": {
-    "title": "Tout est prêt.",
+    "title": "Tout est prêt !",
     "subtitle": "ARK Shoulder est prêt à devenir votre assistant IA de réunion.",
     "consent": "prévenez les autres que vous transcrivez, et vérifiez que c'est autorisé dans votre appel.",
     "audioHeading": "Comment le son est transcrit",
@@ -126,7 +126,7 @@
     "startHelp": "Démarre votre première réunion maintenant avec l'audio défini ci-dessus.",
     "startBlockedHelp": "Démarrer est désactivé tant que chaque côté n'a pas un moteur de reconnaissance vocale capable de fonctionner. La note ci-dessous indique ce qui manque.",
     "launcher": "Aller à l'écran principal",
-    "launcherHelp": "Termine la configuration et ouvre la fenêtre principale. Vous pouvez y démarrer une réunion.",
+    "launcherHelp": "Terminez la configuration et ouvrez l'écran principal. De là, vous démarrez une réunion quand vous voulez.",
     "resume": "Ajoutez des documents utiles (par exemple votre CV) pour des réponses sur mesure",
     "resumeHelp": "Termine la configuration et ouvre les paramètres pour que vous puissiez ajouter votre CV ou d'autres documents.",
     "blocked": {

@@ -100,7 +100,7 @@ describe("Deepgram card: one flat list", () => {
     expect(screen.getByRole("switch", { name: "Numerals" })).toBeInTheDocument();
     expect(screen.getByRole("switch", { name: "Profanity Filter" })).toBeInTheDocument();
     expect(screen.getByRole("switch", { name: "Dictation" })).toBeInTheDocument();
-    expect(await screen.findByText(/Keyterms come from your Vocabulary/)).toBeInTheDocument();
+    expect(await screen.findByText(/Keyterms come from your words to recognize/)).toBeInTheDocument();
   });
 
   it("drops Dictation (and the Nova-only rows) for a Flux model, and keeps the rest", async () => {

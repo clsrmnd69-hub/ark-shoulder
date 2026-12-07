@@ -1070,12 +1070,45 @@ fieldset:disabled { opacity: 0.65; }
 /* The chosen item of a group (Segmented, a toggle row, a pressed choice): a soft red wash, a lit red edge and white
    text, so the current choice is always visible; the other choices stay grey (muted text, no fill). */
 .ui-chosen {
-  background: hsl(355 85% 50% / 0.16);
+  background: hsl(355 85% 50% / 0.3);
   color: hsl(var(--foreground));
-  box-shadow: inset 0 0 0 1px hsl(355 90% 58% / 0.75);
+  box-shadow: inset 0 0 0 1.5px hsl(355 90% 58%), 0 0 10px -2px hsl(355 90% 55% / 0.45);
 }
 .dark .ui-chosen { color: #fff; }
-.ui-chosen:hover:not(:disabled) { background: hsl(355 85% 50% / 0.22); }
+.ui-chosen:hover:not(:disabled) { background: hsl(355 85% 50% / 0.38); }
+
+/* Every slider (ui/RangeInput): the part already travelled red, the part still to go dark grey, a white knob.
+   --range-pct is set from the value by RangeInput. */
+input[type="range"].ui-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, hsl(355 85% 52%) 0 var(--range-pct, 0%), hsl(0 0% 24%) var(--range-pct, 0%) 100%);
+  cursor: pointer;
+}
+input[type="range"].ui-range:disabled { cursor: not-allowed; opacity: 0.5; }
+input[type="range"].ui-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid hsl(355 85% 52%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+input[type="range"].ui-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid hsl(355 85% 52%);
+}
+input[type="range"].ui-range::-moz-range-track { background: transparent; }
+:root.light input[type="range"].ui-range {
+  background: linear-gradient(to right, hsl(355 78% 46%) 0 var(--range-pct, 0%), hsl(0 0% 78%) var(--range-pct, 0%) 100%);
+}
 
 /* The stats calendar: from a visible grey (no meetings) to a bright red (the busiest days), four steps easy to tell apart. */
 :root {

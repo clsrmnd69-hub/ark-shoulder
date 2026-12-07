@@ -62,15 +62,15 @@
     "delete": "Elimina",
     "reorder": "Riordina {{title}}. Premi la freccia su o giù, oppure trascina.",
     "actionsFor": "Azioni per {{title}}",
-    "aiContext": "Contesto per l'IA",
+    "aiContext": "Contesto per l'AI",
     "reorderName": "Riordina"
   },
   "pane": {
     "editing": "Stai modificando {{title}}",
     "titleField": "Titolo della nota",
     "untitledPlaceholder": "Nota senza titolo",
-    "useAsContext": "Usa come contesto per l'IA",
-    "contextInfoLabel": "uso di questa nota come contesto per l'IA",
+    "useAsContext": "Usa come contesto per l'AI",
+    "contextInfoLabel": "uso di questa nota come contesto per l'AI",
     "contextInfo": "Le risposte in diretta e la chat dello spazio di lavoro possono attingere a questa nota.",
     "moreMenu": "Altro per questa nota",
     "exportMarkdown": "Esporta come Markdown",
@@ -120,20 +120,20 @@
   },
   "section": {
     "title": "Punti da toccare",
-    "info": "Note che vuoi avere sotto gli occhi durante una chiamata, e a cui le risposte possono attingere quando accendi Usa come contesto per l'IA.",
+    "info": "Note che vuoi avere sotto gli occhi durante una chiamata, e a cui le risposte possono attingere quando accendi Usa come contesto per l'AI.",
     "infoLabel": "punti da toccare",
     "newNote": "Nuova nota",
     "loadFailed": "I punti da toccare non si sono caricati: {{error}}",
-    "none": "Ancora nessuna nota.",
+    "none": "Nessun punto da toccare. Premi Nuova nota per scriverne uno.",
     "notes": "Note",
     "noun": "note",
     "kind": "Nota",
     "open": "Apri",
-    "useAsContext": "Usa come contesto per l'IA",
+    "useAsContext": "Usa come contesto per l'AI",
     "duplicate": "Duplica",
     "delete": "Elimina",
     "actionsFor": "Azioni per {{title}}",
-    "aiContext": "Contesto per l'IA"
+    "aiContext": "Contesto per l'AI"
   },
   "toolbar": {
     "label": "Formattazione del testo",
@@ -291,7 +291,7 @@
   "voice": {
     "inPerson": "In una riunione di persona viene trascritta solo la sala, quindi la tua voce non è separata.",
     "muted": "Il tuo microfono è disattivato. Riattivalo per seguire la tua voce.",
-    "noEngine": "Il tuo lato non ha un motore di trascrizione. Scegline uno in Impostazioni > Fornitori di trascrizione."
+    "noEngine": "Il tuo lato non ha un motore di trascrizione. Scegline uno in Impostazioni > Trascrizione."
   },
   "doc": {
     "saidIt": "Detto: {{text}}",

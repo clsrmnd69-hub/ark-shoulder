@@ -19,7 +19,7 @@ async function mount() {
   return useConfigStore;
 }
 
-const row = (label: string) => screen.getByRole("button", { name: new RegExp(`Change hotkey for ${label},`) });
+const row = (label: string) => screen.getByRole("button", { name: new RegExp(`Change the shortcut key for ${label},`) });
 
 beforeEach(() => {
   saved.clear();
@@ -32,26 +32,26 @@ afterEach(() => {
 
 it("shows the keys the app really uses", async () => {
   await mount();
-  expect(row("Suggest an answer").textContent).toContain("Space");
-  expect(row("What to Say").textContent).toContain("1");
-  expect(row("Ask Question").textContent).toContain("5");
+  expect(row("Suggestion").textContent).toContain("Space");
+  expect(row("What to say").textContent).toContain("1");
+  expect(row("Type a question").textContent).toContain("5");
   expect(screen.queryByText("Ctrl+1")).toBeNull();
 });
 
 it("rebinding an action changes the saved setting the handler reads", async () => {
   const store = await mount();
-  fireEvent.click(row("What to Say"));
+  fireEvent.click(row("What to say"));
   await act(async () => {
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyQ" }));
   });
   expect(store.getState().hotkeys.mode_say).toBe("Q");
-  expect(row("What to Say").textContent).toContain("Q");
+  expect(row("What to say").textContent).toContain("Q");
   await vi.waitFor(() => expect(saved.get("hotkeys")).toMatchObject({ mode_say: "Q" }));
 });
 
 it("refuses a key another action already has, and keeps listening", async () => {
   const store = await mount();
-  fireEvent.click(row("What to Say"));
+  fireEvent.click(row("What to say"));
   await act(async () => {
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "Digit2" }));
   });
@@ -62,7 +62,7 @@ it("refuses a key another action already has, and keeps listening", async () => 
 
 it("Tab ends the recording, moves focus on and changes nothing", async () => {
   const store = await mount();
-  fireEvent.click(row("What to Say"));
+  fireEvent.click(row("What to say"));
   expect(screen.getByText("Press a key…")).toBeTruthy();
   const tab = new KeyboardEvent("keydown", { code: "Tab", cancelable: true });
   await act(async () => {
@@ -75,7 +75,7 @@ it("Tab ends the recording, moves focus on and changes nothing", async () => {
 
 it("refuses the editing keys such as Ctrl+C and keeps listening", async () => {
   const store = await mount();
-  fireEvent.click(row("What to Say"));
+  fireEvent.click(row("What to say"));
   await act(async () => {
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyC", ctrlKey: true }));
   });
@@ -87,16 +87,16 @@ it("announces the recording to screen readers", async () => {
   await mount();
   const status = screen.getByRole("status");
   expect(status.textContent).toBe("");
-  fireEvent.click(row("Recap"));
-  expect(status.textContent).toContain("Press a key for Recap");
+  fireEvent.click(row("Recap so far"));
+  expect(status.textContent).toContain("Press a key for Recap so far");
 });
 
 it("Reset to Defaults restores the real keys", async () => {
   const store = await mount();
   act(() => store.getState().setHotkeys({ ...store.getState().hotkeys, mode_say: "Q", mode_assist: "Ctrl+K" }));
-  expect(row("What to Say").textContent).toContain("Q");
+  expect(row("What to say").textContent).toContain("Q");
 
-  fireEvent.click(screen.getByRole("button", { name: "Reset all hotkeys to defaults" }));
+  fireEvent.click(screen.getByRole("button", { name: "Reset all shortcut keys to the original ones" }));
   expect(store.getState().hotkeys).toEqual({
     mode_assist: "Space", mode_say: "1", mode_shorten: "2", mode_followup: "3", mode_recap: "4", mode_ask: "5",
   });
@@ -111,7 +111,7 @@ it("lists the capture shortcut and treats its key as taken where capturing is su
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue(WINDOWS_UA);
   const store = await mount();
   expect(screen.getByText("Capture screen into Ask")).toBeTruthy();
-  fireEvent.click(row("What to Say"));
+  fireEvent.click(row("What to say"));
   await act(async () => {
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyS", ctrlKey: true, shiftKey: true }));
   });
@@ -123,7 +123,7 @@ it("on macOS neither lists the capture shortcut nor treats its key as taken", as
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue(MAC_UA);
   const store = await mount();
   expect(screen.queryByText("Capture screen into Ask")).toBeNull();
-  fireEvent.click(row("What to Say"));
+  fireEvent.click(row("What to say"));
   await act(async () => {
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyS", ctrlKey: true, shiftKey: true }));
   });
@@ -174,7 +174,7 @@ it("on Linux neither lists the capture shortcut nor treats its key as taken", as
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue(LINUX_UA);
   const store = await mount();
   expect(screen.queryByText("Capture screen into Ask")).toBeNull();
-  fireEvent.click(row("What to Say"));
+  fireEvent.click(row("What to say"));
   await act(async () => {
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyS", ctrlKey: true, shiftKey: true }));
   });

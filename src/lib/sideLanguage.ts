@@ -62,3 +62,15 @@ export function languageLabel(value: string): string {
 export function languageShortLabel(value: string): string {
   return value === AUTO_STT_LANGUAGE ? i18n.t("common:language.autoShort") : value.toUpperCase();
 }
+
+/**
+ * What the meeting window's language chip shows: the language's name in the UI language, starting with a
+ * capital ("Inglese americano" for "en-US" in Italian), "Auto" for Auto-detect. A code ("EN-US") is
+ * never shown; an unknown value is shown as it is.
+ */
+export function languageChipLabel(value: string): string {
+  if (value === AUTO_STT_LANGUAGE) return languageShortLabel(value);
+  const name = languageLabel(value);
+  if (!name || name === value) return value;
+  return name.charAt(0).toLocaleUpperCase() + name.slice(1);
+}

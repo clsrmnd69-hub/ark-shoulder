@@ -93,7 +93,7 @@
   },
   "year": {
     "title": "Tiempo de reunión por día",
-    "hint": "Cada cuadrado es un día; cuanto más oscuro, más tiempo en reuniones.",
+    "hint": "Cada cuadrado es un día: cuanto más intenso el rojo, más tiempo en reuniones.",
     "help": "Cada cuadrado es un día de los últimos 12 meses, sombreado según el tiempo pasado en reuniones ese día. No cambia con el periodo.",
     "cell": "{{day}}: {{meetings}}, {{time}}",
     "cellNone": "{{day}}: sin reuniones",
@@ -104,9 +104,9 @@
   },
   "when": {
     "title": "Cuándo te reúnes",
-    "help": "Cada cuadrado es un día de la semana y la hora en que empezó una reunión, en tu propia zona horaria. Los inicios antes de las 7:00 van a Temprano y los inicios desde las 21:00 van a Noche.",
-    "early": "Temprano",
-    "late": "Noche",
+    "help": "Cada cuadrado es un día de la semana y la hora en que empezó una reunión, en tu zona horaria. Las reuniones que empezaron antes de las 7:00 están en la fila Antes de las 7, y las de las 21:00 en adelante en la fila Desde las 21.",
+    "early": "Antes de las 7",
+    "late": "Desde las 21",
     "hourLabel": "{{hour}}:00",
     "spanEarly": "antes de las 7:00",
     "spanLate": "21:00 o más tarde",

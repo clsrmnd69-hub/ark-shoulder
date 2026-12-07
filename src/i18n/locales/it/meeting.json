@@ -17,23 +17,23 @@
     "privateAsk": {
       "cancel": "Annulla",
       "ai": {
-        "title": "Mandare questa riunione privata all'IA?",
-        "body": "Questa riunione è tenuta fuori dall'IA. Se continui, il suo testo viene mandato a {{service}} solo questa volta. La riunione resta privata.",
+        "title": "Mandare questa riunione privata all'AI?",
+        "body": "Questa riunione è tenuta fuori dall'AI. Se continui, il suo testo viene mandato a {{service}} solo questa volta. La riunione resta privata.",
         "confirm": "Manda solo questa volta"
       },
       "translate": {
         "title": "Tradurre questa riunione privata?",
-        "body": "Questa riunione è tenuta fuori dall'IA. Se continui, il suo testo viene mandato a {{service}} per essere tradotto. La riunione resta privata.",
+        "body": "Questa riunione è tenuta fuori dall'AI. Se continui, il suo testo viene mandato a {{service}} per essere tradotto. La riunione resta privata.",
         "confirm": "Traduci"
       },
       "speech": {
         "title": "Mandare questa registrazione privata a un servizio cloud?",
-        "body": "Questa riunione è tenuta fuori dall'IA. Se continui, la sua registrazione viene caricata su {{service}} per essere trasformata in testo. La riunione resta privata.",
+        "body": "Questa riunione è tenuta fuori dall'AI. Se continui, la sua registrazione viene caricata su {{service}} per essere trasformata in testo. La riunione resta privata.",
         "confirm": "Carica e trascrivi"
       },
       "export": {
-        "title": "Salvare questa riunione privata dove l'IA può leggerla?",
-        "body": "Questa riunione è tenuta fuori dall'IA, ma la stai salvando nella cartella della libreria \"{{service}}\", che le tue chat con l'IA leggono. Tutto quello che c'è nel file può essere mandato a un modello IA.",
+        "title": "Salvare questa riunione privata dove l'AI può leggerla?",
+        "body": "Questa riunione è tenuta fuori dall'AI, ma la stai salvando nella cartella della libreria \"{{service}}\", che le tue chat con l'AI leggono. Tutto quello che c'è nel file può essere mandato a un modello AI.",
         "confirm": "Salva qui"
       }
     }
@@ -50,23 +50,23 @@
     "segments_other": "{{count}} interventi",
     "segments_many": "{{count}} interventi",
     "inProgress": "In corso",
-    "keep": "Fissa in alto",
-    "kept": "Fissata in alto",
-    "keepFailed": "Non riesco a tenere questa riunione. Riprova.",
-    "unpinFailed": "Non riesco a sbloccare questa riunione. Riprova.",
+    "keep": "Conserva per sempre",
+    "kept": "Conservata per sempre",
+    "keepFailed": "Non riesco a conservare questa riunione. Riprova.",
+    "unpinFailed": "Non riesco a togliere la conservazione di questa riunione. Riprova.",
     "stats": {
       "duration": "Durata",
       "words": "Parole",
       "pace": "Ritmo",
       "you": "Tu",
       "them": "Altri",
-      "ai": "IA",
+      "ai": "AI",
       "latency": "Ritardo"
     },
-    "aiPrivate": "Tieni fuori dall'IA",
-    "aiPrivateHelp": "Non viene mai mandata all'IA da sola. Se avvii qualcosa che ha bisogno dell'IA, ARK Shoulder prima te lo chiede. Vale per le domande sulla riunione, il riassunto, le cose da fare, i suggerimenti di segnalibri e di memoria, l'aggiornamento delle note, la traduzione e la trascrizione della registrazione con un servizio cloud. Te lo chiede anche se la salvi in una cartella della libreria che le tue chat con l'IA leggono. Le chat dello spazio di lavoro, i riassunti automatici, i suggerimenti automatici di memoria e le altre app di IA non la usano mai. Puoi comunque cercarla su questo PC.",
-    "aiPrivateFailed": "Non riesco a cambiare Tieni fuori dall'IA: {{error}}",
-    "aiPrivateLiveTip": "Puoi tenere una riunione fuori dall'IA quando è finita."
+    "aiPrivate": "Tieni fuori dall'AI",
+    "aiPrivateHelp": "Non viene mai mandata all'AI da sola. Se avvii qualcosa che ha bisogno dell'AI, ARK Shoulder prima te lo chiede. Vale per le domande sulla riunione, il riassunto, le cose da fare, i suggerimenti di segnalibri e di memoria, l'aggiornamento delle note, la traduzione e la trascrizione della registrazione con un servizio cloud. Te lo chiede anche se la salvi in una cartella della libreria che le tue chat con l'AI leggono. Le chat dello spazio di lavoro, i riassunti automatici, i suggerimenti automatici di memoria e le altre app di AI non la usano mai. Puoi comunque cercarla su questo PC.",
+    "aiPrivateFailed": "Non riesco a cambiare Tieni fuori dall'AI: {{error}}",
+    "aiPrivateLiveTip": "Puoi tenere una riunione fuori dall'AI quando è finita."
   },
   "tabs": {
     "sections": "Sezioni della riunione",
@@ -74,12 +74,12 @@
     "summary": "Riassunto",
     "notes": "Note",
     "ask": "Chiedi",
-    "aiLog": "Richieste all'IA",
+    "aiLog": "Richieste all'AI",
     "speakers": "Persone",
     "actions": "Cose da fare",
     "bookmarks": "Segnalibri",
-    "aiActions": "Azioni IA",
-    "ai": "IA",
+    "aiActions": "Azioni AI",
+    "ai": "AI",
     "menu": {
       "writingSummary": "Sto scrivendo il riassunto",
       "regenerateSummary": "Rifai il riassunto",
@@ -89,9 +89,9 @@
       "findingBookmarks": "Cerco i segnalibri",
       "suggestBookmarks": "Suggerisci segnalibri",
       "help": {
-        "summary": "Scrive il riassunto di questa riunione con il tuo modello IA. Manda la trascrizione a quel modello.",
-        "actions": "Trova le cose da fare di questa riunione con il tuo modello IA. Manda la trascrizione a quel modello.",
-        "bookmarks": "Suggerisce segnalibri per i momenti importanti di questa riunione con il tuo modello IA. Manda la trascrizione a quel modello."
+        "summary": "Scrive il riassunto di questa riunione con il tuo modello AI. Manda la trascrizione a quel modello.",
+        "actions": "Trova le cose da fare di questa riunione con il tuo modello AI. Manda la trascrizione a quel modello.",
+        "bookmarks": "Suggerisce segnalibri per i momenti importanti di questa riunione con il tuo modello AI. Manda la trascrizione a quel modello."
       }
     }
   },
@@ -127,11 +127,11 @@
   "summary": {
     "generating": "Sto scrivendo il riassunto…",
     "cancel": "Annulla",
-    "aiGenerated": "Scritto dall'IA",
+    "aiGenerated": "Scritto dall'AI",
     "copy": "Copia",
     "export": "Esporta",
     "none": "Ancora nessun riassunto",
-    "noneHint": "ARK Shoulder scrive un riassunto dalla trascrizione con il tuo modello IA",
+    "noneHint": "ARK Shoulder scrive un riassunto dalla trascrizione con il tuo modello AI",
     "copied": "Copiato negli appunti",
     "copyFailed": "Non riesco a copiare negli appunti",
     "summarize": "Riassumi",
@@ -163,7 +163,7 @@
     "stopAnswer": "Ferma la risposta",
     "stop": "Ferma",
     "send": "Manda la domanda",
-    "waitForTask": "Aspetta che finisca il lavoro dell'IA in corso",
+    "waitForTask": "Aspetta che finisca il lavoro dell'AI in corso",
     "hint": "Invio per mandare · Shift+Invio per andare a capo",
     "emptyTitle": "Chiedi quello che vuoi su questa riunione",
     "emptyBody": "Domande e risposte vengono salvate con la riunione.",
@@ -184,7 +184,7 @@
     }
   },
   "aiLog": {
-    "none": "Nessuna richiesta all'IA",
+    "none": "Nessuna richiesta all'AI",
     "askThisMeeting": "Chiedi a questa riunione"
   },
   "bookmarks": {
@@ -196,7 +196,7 @@
     "count_one": "{{count}} segnalibro",
     "count_other": "{{count}} segnalibri",
     "count_many": "{{count}} segnalibri",
-    "aiSuggestions": "Suggerimenti dell'IA",
+    "aiSuggestions": "Suggerimenti dell'AI",
     "acceptAll": "Accetta tutti",
     "accept": "Accetta il suggerimento",
     "dismiss": "Scarta il suggerimento",
@@ -238,11 +238,11 @@
     "reextract": "Cerca di nuovo",
     "reextractTip": "Cerca di nuovo le cose da fare",
     "emptyTitle": "Trova le cose da fare",
-    "emptyBody": "L'IA legge tutta la trascrizione per trovare cose da fare, incarichi e cose da riprendere",
+    "emptyBody": "L'AI legge tutta la trascrizione per trovare cose da fare, incarichi e cose da riprendere",
     "extractTip": {
       "noTranscript": "Nessuna trascrizione",
-      "configureLlm": "Imposta il modello IA",
-      "waitForAi": "Aspetta l'IA",
+      "configureLlm": "Imposta il modello AI",
+      "waitForAi": "Aspetta l'AI",
       "ready": "Trova le cose da fare"
     }
   },
@@ -257,11 +257,11 @@
   },
   "help": {
     "export": "Salva questa riunione come file Markdown, di sottotitoli o JSON.",
-    "generateSummary": "Scrive un riassunto di questa riunione con il tuo modello IA.",
+    "generateSummary": "Scrive un riassunto di questa riunione con il tuo modello AI.",
     "aiActions": "Scrive un riassunto, trova le cose da fare o suggerisce segnalibri, tutto dalla trascrizione.",
-    "ask": "Manda la tua domanda su questa riunione al tuo modello IA. La risposta viene salvata con la riunione.",
+    "ask": "Manda la tua domanda su questa riunione al tuo modello AI. La risposta viene salvata con la riunione.",
     "stop": "Ferma la risposta. Quello che è stato scritto finora non viene salvato.",
-    "bookmarkSuggest": "Chiede al tuo modello IA di scegliere i momenti da segnare. Scegli tu quali tenere.",
+    "bookmarkSuggest": "Chiede al tuo modello AI di scegliere i momenti da segnare. Scegli tu quali tenere.",
     "bookmarkAccept": "Aggiunge questo momento ai tuoi segnalibri.",
     "bookmarkDismiss": "Toglie questo suggerimento. Non viene aggiunto niente.",
     "bookmarkDelete": "Toglie questo segnalibro. La riga della trascrizione resta.",

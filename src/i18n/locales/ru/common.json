@@ -112,5 +112,21 @@
     "stateMuted": "Звук выключен.",
     "stateAiReady": "Готов отвечать. Пока идёт ответ, точка горит красным.",
     "stateAnswering": "Сейчас отвечает."
+  },
+  "keys": {
+    "Ctrl": "Ctrl",
+    "Space": "Пробел",
+    "Shift": "Shift",
+    "Enter": "Enter",
+    "Delete": "Delete",
+    "Escape": "Esc",
+    "Up": "Стрелка вверх",
+    "Down": "Стрелка вниз",
+    "Left": "Стрелка влево",
+    "Right": "Стрелка вправо",
+    "ArrowUp": "Стрелка вверх",
+    "ArrowDown": "Стрелка вниз",
+    "ArrowLeft": "Стрелка влево",
+    "ArrowRight": "Стрелка вправо"
   }
 }

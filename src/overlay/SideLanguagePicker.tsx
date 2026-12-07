@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { anchorOf, placeBox } from "../ui/portal";
 import { AlertTriangle, Languages } from "lucide-react";
 import { sttLanguageOptions, SAME_AS_SHARED_LANGUAGE } from "../lib/sttLanguages";
-import { languageLabel, languageShortLabel } from "../lib/sideLanguage";
+import { languageChipLabel, languageLabel } from "../lib/sideLanguage";
 import { useSideLanguages, type LanguageSide } from "../hooks/useSideLanguages";
 import { useT } from "../i18n";
 import { TruncatedText } from "../ui/TruncatedText";
@@ -111,7 +111,7 @@ export function SideLanguagePicker({ side }: { side: LanguageSide }) {
     }
   };
 
-  const shown = languageShortLabel(info.effective);
+  const shown = languageChipLabel(info.effective);
   const full = languageLabel(info.effective);
   const warning = info.notice?.tone === "warning";
   const name = t("sideLanguage.name", { label: info.label });
@@ -149,9 +149,10 @@ export function SideLanguagePicker({ side }: { side: LanguageSide }) {
         ) : (
           <Languages className="h-3 w-3" aria-hidden="true" />
         )}
-        <span className={info.restarting ? "animate-pulse" : undefined}>
-          {info.restarting ? t("sideLanguage.restartingShort") : shown}
-        </span>
+        <TruncatedText
+          text={info.restarting ? t("sideLanguage.restartingShort") : shown}
+          className={`max-w-[9rem] ${info.restarting ? "animate-pulse" : ""}`}
+        />
       </button>
 
       {open &&

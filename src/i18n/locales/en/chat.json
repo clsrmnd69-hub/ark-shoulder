@@ -220,7 +220,7 @@
     "length": "{{length}} of {{cap}} characters. Plain text only: links, images and HTML are not kept."
   },
   "turn": {
-    "openPersonalSources": "Open Personal Sources",
+    "openPersonalSources": "Open Personal sources",
     "sources_one": "{{count}} source",
     "sources_other": "{{count}} sources",
     "whatItLookedAt": "What it looked at",

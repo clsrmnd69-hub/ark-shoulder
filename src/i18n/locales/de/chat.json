@@ -34,19 +34,19 @@
   "removedItem": "Entfernter Eintrag",
   "depth": {
     "label": {
-      "lean": "Schlank",
-      "balanced": "Ausgewogen",
-      "deep": "Gründlich"
+      "lean": "Schnell",
+      "balanced": "Normal",
+      "deep": "Gründlich (langsamer)"
     },
     "text": {
       "lean": {
-        "noLimit": "Schnell und günstig. Betrachtet eine kleine Menge Ihres Materials."
+        "noLimit": "Eine schnelle, kurze Antwort: Sie schaut sich nur wenig von Ihrem Material an."
       },
       "balanced": {
-        "noLimit": "Für die meisten Fragen. Es hört auf, wenn nichts Relevantes mehr kommt."
+        "noLimit": "Passt für fast jede Frage."
       },
       "deep": {
-        "noLimit": "Sucht umfassend. Langsamer und teurer."
+        "noLimit": "Durchsucht Ihr gesamtes Material gründlich. Langsamer und teurer."
       }
     }
   },
@@ -111,10 +111,10 @@
     "howMuch": "Wie viel betrachtet werden soll"
   },
   "composer": {
-    "depth": "Tiefe",
+    "depth": "Art der Antwort",
     "effort": "Aufwand",
     "effortColon": "Aufwand:",
-    "model": "Modell",
+    "model": "KI",
     "defaultModel": "Standard",
     "stop": "Beenden",
     "stopping": "Wird beendet",
@@ -126,8 +126,8 @@
     "meetingRunning": "Ein Meeting läuft. Antworten hier kommen nacheinander an die Reihe, damit Live-Antworten schnell bleiben.",
     "waitingForOther": "Eine andere Antwort wird noch geschrieben. Ihre kann starten, sobald sie fertig ist.",
     "noAskBeforeTool": "{{provider}} kann noch nicht nachfragen, bevor es ein Werkzeug ausführt. {{tools}}; es liest weiterhin Ordner und antwortet aus Ihren Meetings.",
-    "passagesOnly": "{{provider}} kann keine Ordner öffnen, keine Werkzeuge verwenden und nicht nach mehr fragen. Es antwortet aus den Textstellen, die in Ihren Meetings und Dokumenten gefunden wurden, gesucht mit den Wörtern Ihrer Frage und verwandten Wörtern.",
-    "askMore": "{{provider}} beginnt mit einer Auswahl Ihrer Meetings und Dateien und kann beim Antworten nach mehr fragen: Es kann suchen, ganze Transkripte lesen und Dateien öffnen. Ordner öffnen oder Werkzeuge (MCP-Server) verwenden kann es nicht.",
+    "passagesOnly": "{{provider}} kann keine Ordner öffnen und keine Werkzeuge verwenden: Es antwortet aus den Teilen Ihrer Meetings und Dokumente, die zur Frage passen.",
+    "askMore": "{{provider}} liest zum Antworten einen Teil Ihrer Meetings und Dateien und kann selbst weiter nachschauen. Ordner öffnen oder Werkzeuge verwenden kann es nicht.",
     "smallWindow": "Das Fenster dieses Modells ist klein ({{window}} Tokens), daher sehen Antworten weniger von Ihrem Material.",
     "depthHint": "{{depth}}: {{text}}",
     "almostFull": "Chat fast voll"
@@ -164,8 +164,8 @@
   "switcher": {
     "newChat": "Neuer Chat",
     "chatName": "Chatname",
-    "chats": "Chats",
-    "chatsWithCount": "Chats ({{total}})",
+    "chats": "Frühere Chats",
+    "chatsWithCount": "Frühere Chats ({{total}})",
     "search": "Chats durchsuchen",
     "rename": "{{title}} umbenennen",
     "delete": "{{title}} löschen",
@@ -186,10 +186,10 @@
     "copyFailed": "Kopieren nicht möglich. Markieren Sie den Text und kopieren Sie ihn stattdessen.",
     "copy": "Kopieren",
     "copied": "Kopiert",
-    "askAgain": "Mit anderem Modell erneut fragen",
-    "askAnother": "Anderes Modell fragen",
+    "askAgain": "Noch einmal eine andere KI fragen",
+    "askAnother": "Eine andere KI fragen",
     "saveToLibrary": "In Bibliothek speichern",
-    "addToInstructions": "Zu Anweisungen hinzufügen"
+    "addToInstructions": "Als Regel für die nächsten Antworten verwenden"
   },
   "save": {
     "removedHidden_one": "{{count}} verstecktes Zeichen entfernt. Lesen Sie es noch einmal und speichern Sie dann.",

@@ -188,10 +188,8 @@ export function MeetingPrompt({
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60 motion-reduce:hidden" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
                 </span>
-                <TruncatedText text={`${t("prompt.detected", { app: meeting.app_name })}${t("prompt.scenarioSuffix", { name: scenarioName })}`} className="min-w-0">
-                  {t("prompt.detected", { app: meeting.app_name })}
-                  <span className="text-muted-foreground/80">{t("prompt.scenarioSuffix", { name: scenarioName })}</span>
-                </TruncatedText>
+                {/* Only what happened: the meeting type is on the arrow beside Start (its tooltip and menu). */}
+                <TruncatedText text={t("prompt.detected", { app: meeting.app_name })} className="min-w-0" />
               </p>
               <input
                 value={title}
@@ -215,6 +213,7 @@ export function MeetingPrompt({
                   {t("prompt.start")}
                 </button>
               </Tooltip>
+              <Tooltip content={t("prompt.meetingTypeIs", { name: scenarioName })}>
               <button
                 ref={chevronRef}
                 type="button"
@@ -231,6 +230,7 @@ export function MeetingPrompt({
                   aria-hidden="true"
                 />
               </button>
+              </Tooltip>
             </div>
           </div>
 

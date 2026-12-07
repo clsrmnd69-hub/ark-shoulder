@@ -3,6 +3,7 @@
 // engine) and the Whisper.cpp dual-pass timings.
 
 import type { ReactNode } from "react";
+import { RangeInput } from "../ui/RangeInput";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useConfigStore } from "../stores/configStore";
 import { formatNumber, useT } from "../i18n";
@@ -74,25 +75,21 @@ export function SliderRow({
   highLabel?: string;
   onChange: (value: number) => void;
 }) {
-  const span = max - min;
-  const fill = span > 0 ? Math.min(100, Math.max(0, ((value - min) * 100) / span)) : 0;
   return (
     <SettingRow layout="stacked" label={label} description={description} help={help}>
       {({ controlId, describedBy }) => (
         <div>
           <div className="flex items-center gap-3">
-            <input
+            <RangeInput
               id={controlId}
               aria-describedby={describedBy}
               aria-valuetext={display}
-              type="range"
               min={min}
               max={max}
               step={step}
               value={value}
               onChange={(e) => onChange(parseFloat(e.target.value))}
               // The part already covered is bright red, the rest dark grey.
-              style={{ background: `linear-gradient(to right, hsl(var(--primary)) ${fill}%, hsl(var(--muted)) ${fill}%)` }}
               className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full accent-primary"
             />
             <span className="ui-body min-w-[4.5rem] text-right font-medium text-foreground tabular-nums">{display}</span>

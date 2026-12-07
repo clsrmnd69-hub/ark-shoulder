@@ -73,7 +73,7 @@
     "customMinutes": "Eigene Minutenzahl ({{min}} bis {{max}})",
     "min": "min",
     "agentNote": "Die Live-Sitzung von {{agent}} enthält bereits das ganze Meeting, jede Anfrage sendet nur neue Zeilen. Dies legt nur fest, worauf sich die Sitzung konzentrieren soll.",
-    "settingsNote": "Das Fenster jeder Aktion wird unter <s>Einstellungen → KI-Aktionen</s> festgelegt.",
+    "settingsNote": "Das Fenster jeder Aktion wird unter <s>Einstellungen → Vorschläge</s> festgelegt.",
     "keep": "Für nächste Aktionen beibehalten",
     "help": {
       "chip": "Legt fest, wie viel vom Meeting die nächsten Antworten betrachten. Standardmäßig nutzt jede Aktion ihr eigenes Fenster."
@@ -234,7 +234,7 @@
       "Assist": "Vorschlag",
       "WhatToSay": "Was sagen",
       "Shorten": "Antwort kürzen",
-      "FollowUp": "Fragen zum Stellen",
+      "FollowUp": "Mögliche Fragen",
       "Recap": "Zusammenfassung bisher",
       "AskQuestion": "Frage schreiben"
     }
@@ -445,10 +445,10 @@
     }
   },
   "statusBar": {
-    "llmTooltip": "LLM: {{provider}} / {{model}}",
-    "youTooltip": "STT („Ich“): {{engine}}",
-    "themTooltip": "STT („Andere“): {{engine}}",
-    "roomTooltip": "STT („Raum“): {{engine}}",
+    "llmTooltip": "KI: {{provider}} / {{model}}",
+    "youTooltip": "Ihre Transkription: {{engine}}",
+    "themTooltip": "Transkription der anderen: {{engine}}",
+    "roomTooltip": "Transkription des Raums: {{engine}}",
     "switchFailed": "Der KI-Anbieter konnte nicht gewechselt werden: {{error}}",
     "speakersDetected_one": "{{count}} Sprecher erkannt",
     "speakersDetected_other": "{{count}} Sprecher erkannt",

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { cn } from "../lib/utils";
+import { localizeKeys } from "../lib/shortcutLabel";
 
-/** A key cap. Same font as the text around it (no monospace labels). */
+/** A key cap. Same font as the text around it (no monospace labels). A key given as text reads in the interface language ("Spazio"). */
 export function Kbd({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <kbd
@@ -10,7 +11,7 @@ export function Kbd({ children, className }: { children: ReactNode; className?: 
         className,
       )}
     >
-      {children}
+      {typeof children === "string" ? localizeKeys(children) : children}
     </kbd>
   );
 }

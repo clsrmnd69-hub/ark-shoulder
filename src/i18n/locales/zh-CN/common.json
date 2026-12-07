@@ -100,5 +100,21 @@
     "stateMuted": "已静音。",
     "stateAiReady": "可以回答。回答时圆点会亮红色。",
     "stateAnswering": "正在回答。"
+  },
+  "keys": {
+    "Ctrl": "Ctrl",
+    "Space": "空格",
+    "Shift": "Shift",
+    "Enter": "回车",
+    "Delete": "Delete",
+    "Escape": "Esc",
+    "Up": "↑",
+    "Down": "↓",
+    "Left": "←",
+    "Right": "→",
+    "ArrowUp": "↑",
+    "ArrowDown": "↓",
+    "ArrowLeft": "←",
+    "ArrowRight": "→"
   }
 }

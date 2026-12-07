@@ -74,7 +74,7 @@
     "customMinutes": "Minutos personalizados ({{min}} a {{max}})",
     "min": "min",
     "agentNote": "La sesión en vivo de {{agent}} ya contiene toda la reunión; cada solicitud envía solo las líneas nuevas. Esto solo le indica dónde centrarse.",
-    "settingsNote": "La ventana de cada acción se establece en <s>Configuración → Acciones de IA</s>.",
+    "settingsNote": "La ventana de cada acción se establece en <s>Configuración → Sugerencias</s>.",
     "keep": "Mantener para las próximas acciones",
     "help": {
       "chip": "Elige cuánto de la reunión miran las próximas respuestas. De forma predeterminada, cada acción usa su propia ventana."
@@ -450,10 +450,10 @@
     }
   },
   "statusBar": {
-    "llmTooltip": "LLM: {{provider}} / {{model}}",
-    "youTooltip": "STT (Tú): {{engine}}",
-    "themTooltip": "STT (Otros): {{engine}}",
-    "roomTooltip": "STT (Sala): {{engine}}",
+    "llmTooltip": "IA: {{provider}} / {{model}}",
+    "youTooltip": "Tu transcripción: {{engine}}",
+    "themTooltip": "Transcripción de los demás: {{engine}}",
+    "roomTooltip": "Transcripción de la sala: {{engine}}",
     "switchFailed": "No se pudo cambiar el proveedor de IA: {{error}}",
     "speakersDetected_one": "{{count}} hablante detectado",
     "speakersDetected_many": "{{count}} de hablantes detectados",

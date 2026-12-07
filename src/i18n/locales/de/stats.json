@@ -88,7 +88,7 @@
   },
   "year": {
     "title": "Meeting-Zeit pro Tag",
-    "hint": "Jedes Quadrat ist ein Tag. Je dunkler, desto mehr Zeit in Meetings.",
+    "hint": "Jedes Quadrat ist ein Tag: Je kräftiger das Rot, desto mehr Zeit in Meetings.",
     "help": "Jedes Quadrat ist ein Tag der letzten 12 Monate, schattiert nach der Zeit, die an diesem Tag in Meetings verbracht wurde. Es ändert sich nicht mit dem Zeitraum.",
     "cell": "{{day}}: {{meetings}}, {{time}}",
     "cellNone": "{{day}}: keine Meetings",
@@ -99,9 +99,9 @@
   },
   "when": {
     "title": "Wann Sie sich treffen",
-    "help": "Jedes Quadrat ist ein Wochentag und die Stunde, in der ein Meeting begann, in Ihrer eigenen Zeitzone. Meetings, die vor 7:00 Uhr beginnen, zählen zu Früh, solche ab 21:00 Uhr zu Spät.",
-    "early": "Früh",
-    "late": "Spät",
+    "help": "Jedes Quadrat ist ein Wochentag und die Stunde, in der ein Meeting begann, in Ihrer Zeitzone. Meetings, die vor 7:00 Uhr begannen, stehen in der Zeile Vor 7 Uhr, die ab 21:00 Uhr in der Zeile Ab 21 Uhr.",
+    "early": "Vor 7 Uhr",
+    "late": "Ab 21 Uhr",
     "hourLabel": "{{hour}}:00",
     "spanEarly": "vor 7:00 Uhr",
     "spanLate": "ab 21:00 Uhr",

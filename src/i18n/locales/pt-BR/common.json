@@ -108,5 +108,21 @@
     "stateMuted": "Silenciado.",
     "stateAiReady": "Pronta para responder. O ponto acende em vermelho enquanto responde.",
     "stateAnswering": "Respondendo agora."
+  },
+  "keys": {
+    "Ctrl": "Ctrl",
+    "Space": "Espaço",
+    "Shift": "Shift",
+    "Enter": "Enter",
+    "Delete": "Delete",
+    "Escape": "Esc",
+    "Up": "Seta para cima",
+    "Down": "Seta para baixo",
+    "Left": "Seta para a esquerda",
+    "Right": "Seta para a direita",
+    "ArrowUp": "Seta para cima",
+    "ArrowDown": "Seta para baixo",
+    "ArrowLeft": "Seta para a esquerda",
+    "ArrowRight": "Seta para a direita"
   }
 }

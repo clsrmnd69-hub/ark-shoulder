@@ -1,6 +1,6 @@
 {
   "intro": "Lascia che l'AI cerchi nelle tue note e nei tuoi strumenti mentre ti risponde. In una riunione, i pulsanti Conoscenza e Strumenti decidono quali risposte possono usarli.",
-  "gating": "Le fonti personali funzionano con i fornitori in abbonamento (Claude, Antigravity, Codex). Scegline uno in Fornitori LLM per usarle.",
+  "gating": "Le fonti personali funzionano con i fornitori in abbonamento (Claude, Antigravity, Codex). Scegline uno nella scheda Intelligenza artificiale per usarle.",
   "modal": {
     "close": "Chiudi",
     "closeHint": "Chiudi (Esc)"

@@ -52,7 +52,7 @@
   "contextMeter": {
     "instructionsBar": "指示",
     "label": "AIが参照する内容",
-    "title": "コンテキスト",
+    "title": "AIに渡される内容",
     "error": "コンテキストを見積もれませんでした：{{error}}",
     "noticePins": "固定した項目は予算の4分の1まで使えます。一部は短くされるか、送られません。",
     "noticeMemory": "保存した記憶は{{tokens}}トークンまでです。一部は送られません。",
@@ -157,7 +157,7 @@
     "info": "このワークスペースで、AIがどう動くべきかです。人物が誰か、何に注力するか、どう回答するかを書きます。AIは、ここでの回答の前に必ずこれを読みます。",
     "infoLabel": "指示",
     "edit": "指示を編集",
-    "none": "まだありません。",
+    "none": "回答の書き方を書いてください。例：「簡潔に、わかりやすい日本語で答えて」",
     "description": "このワークスペースで、AIがどう動くべきかです。",
     "tokens": "約{{n}}トークン",
     "saving": "保存しています",
@@ -182,7 +182,7 @@
     "document": "ドキュメント",
     "note": "ノート",
     "folder": "フォルダー",
-    "tool": "ツール"
+    "tool": "接続"
   },
   "status": {
     "missingDetail": "見つかりません。{{detail}}",
@@ -194,8 +194,8 @@
     "indexingOf": "インデックス作成中：{{total}}件中{{done}}件",
     "indexing": "インデックス作成中",
     "updatedJustNow": "たった今更新",
-    "indexedFiles_other": "インデックス済み · {{count}}ファイル",
-    "indexed": "インデックス済み",
+    "indexedFiles_other": "準備完了 · {{count}}ファイル",
+    "indexed": "準備完了",
     "ready": "準備完了",
     "folderRemoved": "外されたフォルダー",
     "toolRemoved": "外されたツール",
@@ -273,7 +273,7 @@
     "title": "ライブラリ",
     "info": "このワークスペースの会議とチャットで、AIが使えるファイル、フォルダー、ツールです。ここで外しても、このワークスペースからのみ外れ、ライブラリには残ります。",
     "infoLabel": "ライブラリ",
-    "empty": "まだ何もありません。",
+    "empty": "契約書やメモをここに追加してください。AIが回答に使います。",
     "yourFolders": "自分のフォルダー",
     "removeConfirmTitle": "{{title}}をライブラリから外しますか？",
     "removeConfirmBody": "使用しているすべてのワークスペースから外れ、インデックスも削除されます。ディスク上のファイルには影響しません。"
@@ -335,7 +335,7 @@
     "search": "会議を検索",
     "clearSearch": "検索をクリア",
     "searchInLabel": "検索範囲",
-    "here": "ここ",
+    "here": "このワークスペース",
     "everywhere": "すべての場所",
     "loading": "読み込み中",
     "addRecordingLabel": "録音から会議を追加",

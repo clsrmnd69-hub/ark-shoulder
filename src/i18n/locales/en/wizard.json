@@ -78,8 +78,8 @@
       "themNoWebSpeech": "Web Speech is not offered for Them: it only listens to a microphone.",
       "keyOk": "API key saved",
       "keyMissing": "API key missing",
-      "needsKey": "{{name}} needs an API key. Add it in Settings > STT Providers. Or use the on this PC option above, which needs none.",
-      "needsKeyMai": "{{name}} needs a tested API key and Speech Resource region. Set both in Settings > STT Providers. Or use the on this PC option above, which needs none.",
+      "needsKey": "{{name}} needs an API key. Add it in Settings > Transcription. Or use the on this PC option above, which needs none.",
+      "needsKeyMai": "{{name}} needs a tested API key and Speech Resource region. Set both in Settings > Transcription. Or use the on this PC option above, which needs none.",
       "free": "Free",
       "preview": "Public Preview",
       "provider": {

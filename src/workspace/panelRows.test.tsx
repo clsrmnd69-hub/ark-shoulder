@@ -143,10 +143,10 @@ describe("talking points on the shared section", () => {
     expect(await screen.findByTestId("editor")).toHaveTextContent("editor on b");
   });
 
-  it("says No notes yet in one line, with the help behind the i", async () => {
+  it("says there are no talking points yet in one line, with the help behind the i", async () => {
     mockBackend({ list_talking_points: [] });
     render(<TalkingPointsSection workspaceId="acme" />);
-    expect(await screen.findByText("No notes yet.")).toBeInTheDocument();
+    expect(await screen.findByText("No talking points yet. Press New note to write one.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "About talking points" })).toBeInTheDocument();
   });
 

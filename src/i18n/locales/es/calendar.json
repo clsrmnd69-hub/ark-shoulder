@@ -6,10 +6,10 @@
   "removeHelpLabel": "quitar un calendario",
   "removeHelp": "Olvida este calendario y borra su enlace {{storeFrom}}. Las reuniones que ya recibieron nombre de él lo conservan.",
   "link": {
-    "label": "Enlace del calendario",
-    "description": "La dirección ICS secreta de tu calendario.",
+    "label": "Dirección del calendario",
+    "description": "La encuentras en la configuración de tu calendario: mira los pasos de abajo.",
     "full": "Puedes agregar hasta {{max}} calendarios. Quita uno para agregar otro.",
-    "help": "La dirección secreta (un enlace ICS) de un calendario. ARK Shoulder la lee para poner nombre a tus reuniones y mostrar la siguiente. Quien tenga el enlace puede leer ese calendario, así que ARK Shoulder lo guarda {{store}} y no lo vuelve a mostrar, solo una forma abreviada y oculta.",
+    "help": "La dirección privada de un calendario (en Google se llama \"Dirección secreta en formato iCal\"). Quien la tenga puede leer el calendario, así que ARK Shoulder la guarda {{store}} y después solo la muestra en forma breve y oculta.",
     "default": "Ningún calendario",
     "placeholder": "Pega aquí la dirección del calendario"
   },
@@ -20,13 +20,13 @@
     "description": "ARK Shoulder también lee cada enlace por su cuenta cada 15 minutos.",
     "button": "Actualizar ahora",
     "updating": "Actualizando…",
-    "help": "Vuelve a leer ahora todos los enlaces de calendario, por ejemplo después de agregar un evento. Usa la configuración de red y no envía nada sobre ti."
+    "help": "Vuelve a leer tus calendarios ahora mismo, por ejemplo después de agregar un evento."
   },
   "where": {
-    "summary": "¿Dónde encuentro el enlace?",
+    "summary": "¿Dónde encuentro la dirección?",
     "googleName": "Google Calendar",
     "outlookName": "Outlook",
-    "secret": "Quien tenga el enlace puede leer ese calendario, así que no lo compartas. Si se filtra, restablécelo en la configuración del calendario y pega aquí el nuevo.",
+    "secret": "Quien tenga la dirección puede leer tu calendario: no se la des a nadie. Si llega a otras manos, crea una dirección nueva en la configuración del calendario y pégala aquí.",
     "googleSteps": {
       "1": "Abre Google Calendar en el navegador, en un ordenador.",
       "2": "Arriba a la derecha, abre Configuración (la rueda dentada).",

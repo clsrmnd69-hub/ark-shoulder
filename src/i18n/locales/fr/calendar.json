@@ -6,10 +6,10 @@
   "removeHelpLabel": "le retrait d'un calendrier",
   "removeHelp": "Oublie ce calendrier et supprime son lien {{storeFrom}}. Les réunions déjà nommées d'après lui gardent leur nom.",
   "link": {
-    "label": "Lien du calendrier",
-    "description": "L'adresse ICS secrète de votre calendrier.",
+    "label": "Adresse du calendrier",
+    "description": "Vous la trouvez dans les paramètres de votre calendrier : voyez les étapes ci-dessous.",
     "full": "Vous pouvez ajouter jusqu'à {{max}} calendriers. Retirez-en un pour en ajouter un autre.",
-    "help": "L'adresse secrète (un lien ICS) d'un calendrier. ARK Shoulder la lit pour nommer vos réunions et afficher la prochaine. Toute personne qui a le lien peut lire ce calendrier : ARK Shoulder le conserve donc {{store}} et ne l'affiche plus jamais, seulement une courte forme masquée.",
+    "help": "L'adresse privée d'un calendrier (dans Google, elle s'appelle « Adresse secrète au format iCal »). Toute personne qui l'a peut lire le calendrier : ARK Shoulder la conserve donc {{store}} et n'en affiche ensuite qu'une forme courte et masquée.",
     "default": "Aucun calendrier",
     "placeholder": "Collez ici l'adresse du calendrier"
   },
@@ -20,13 +20,13 @@
     "description": "ARK Shoulder lit aussi chaque lien de lui-même toutes les 15 minutes.",
     "button": "Actualiser",
     "updating": "Mise à jour…",
-    "help": "Relit tous les liens de calendrier tout de suite, par exemple après l'ajout d'un événement. Cela utilise vos paramètres réseau et n'envoie rien à votre sujet."
+    "help": "Relit vos calendriers tout de suite, par exemple après l'ajout d'un événement."
   },
   "where": {
-    "summary": "Où trouver le lien ?",
+    "summary": "Où trouver l'adresse ?",
     "googleName": "Google Calendar",
     "outlookName": "Outlook",
-    "secret": "Toute personne qui a le lien peut lire ce calendrier : gardez-le pour vous. S'il fuite, réinitialisez-le dans les paramètres du calendrier et collez le nouveau ici.",
+    "secret": "Toute personne qui a l'adresse peut lire votre calendrier : ne la donnez pas à d'autres. Si elle circule, créez une nouvelle adresse dans les paramètres du calendrier et collez-la ici.",
     "googleSteps": {
       "1": "Ouvrez Google Calendar dans le navigateur, sur un ordinateur.",
       "2": "En haut à droite, ouvrez Paramètres (la roue dentée).",

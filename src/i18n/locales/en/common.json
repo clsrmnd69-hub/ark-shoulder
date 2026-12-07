@@ -104,5 +104,21 @@
     "stateMuted": "Muted.",
     "stateAiReady": "Ready to answer. The dot lights up red while it answers.",
     "stateAnswering": "Answering now."
+  },
+  "keys": {
+    "Ctrl": "Ctrl",
+    "Space": "Space",
+    "Shift": "Shift",
+    "Enter": "Enter",
+    "Delete": "Delete",
+    "Escape": "Esc",
+    "Up": "Up",
+    "Down": "Down",
+    "Left": "Left",
+    "Right": "Right",
+    "ArrowUp": "Up",
+    "ArrowDown": "Down",
+    "ArrowLeft": "Left",
+    "ArrowRight": "Right"
   }
 }

@@ -72,7 +72,7 @@
     "customMinutes": "自定义分钟数（{{min}} 到 {{max}}）",
     "min": "分钟",
     "agentNote": "{{agent}} 的实时会话已经掌握整场会议，每次请求只发送新的行。这里只是告诉它该聚焦在哪里。",
-    "settingsNote": "每个操作的范围在 <s>设置 → AI 操作</s> 中设定。",
+    "settingsNote": "每个操作的范围在 <s>设置 → 建议</s> 中设定。",
     "keep": "保留给后续操作",
     "help": {
       "chip": "选择接下来的回答查看会议的多少内容。默认情况下，每个操作使用自己的范围。"
@@ -440,10 +440,10 @@
     }
   },
   "statusBar": {
-    "llmTooltip": "LLM：{{provider}} / {{model}}",
-    "youTooltip": "你的 STT：{{engine}}",
-    "themTooltip": "对方的 STT：{{engine}}",
-    "roomTooltip": "现场的 STT：{{engine}}",
+    "llmTooltip": "AI：{{provider}} / {{model}}",
+    "youTooltip": "你的转录：{{engine}}",
+    "themTooltip": "对方的转录：{{engine}}",
+    "roomTooltip": "现场的转录：{{engine}}",
     "switchFailed": "无法切换 AI 提供商：{{error}}",
     "speakersDetected_other": "检测到 {{count}} 位说话人",
     "updateAria": "查看 v{{version}} 的新增内容并安装",

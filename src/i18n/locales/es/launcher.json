@@ -8,7 +8,7 @@
     "cancelRename": "Cancelar cambio de nombre",
     "live": "En vivo",
     "kept": "Conservado. {{text}}",
-    "summary": "Resumen",
+    "summary": "Resumen listo",
     "deleteQuestion": "¿Eliminar?",
     "confirmDelete": "Confirmar eliminación",
     "cancelDelete": "Cancelar eliminación",
@@ -136,7 +136,7 @@
     "lead": "{{lead}}: ",
     "joinIn": "Unirse a {{title}} en {{app}}",
     "join": "Unirse a {{title}}",
-    "joinButton": "Unirse"
+    "joinButton": "Abrir el enlace"
   },
   "recent": {
     "empty": "Todavía no hay reuniones",
@@ -162,11 +162,10 @@
   "prompt": {
     "meeting": "Reunión",
     "detected": "Reunión de {{app}} detectada",
-    "scenarioSuffix": ", {{name}}",
-    "dismiss": "Descartar",
+    "dismiss": "Ahora no",
     "namePlaceholder": "Pon nombre a esta reunión ({{app}})",
     "nameLabel": "Nombre de la reunión",
-    "start": "Iniciar ARK Shoulder",
+    "start": "Empezar a escuchar",
     "meetingTypeIs": "Tipo de reunión: {{name}}",
     "workspaceIs": "Espacio de trabajo: {{name}}",
     "notice": "Avisa a todas las personas de que la reunión se está transcribiendo.",

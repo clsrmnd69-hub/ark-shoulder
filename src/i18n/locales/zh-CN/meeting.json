@@ -48,8 +48,8 @@
     "cancelEditing": "取消编辑",
     "segments_other": "{{count}} 段",
     "inProgress": "进行中",
-    "keep": "保留",
-    "kept": "已保留",
+    "keep": "永久保留",
+    "kept": "已永久保留",
     "keepFailed": "无法保留这场会议。请重试。",
     "unpinFailed": "无法取消固定这场会议。请重试。",
     "stats": {

@@ -93,7 +93,7 @@
   },
   "year": {
     "title": "Tempo de reunião por dia",
-    "hint": "Cada quadrado é um dia; quanto mais escuro, mais tempo em reuniões.",
+    "hint": "Cada quadrado é um dia: quanto mais forte o vermelho, mais tempo em reuniões.",
     "help": "Cada quadrado é um dia dos últimos 12 meses, sombreado pelo tempo gasto em reuniões naquele dia. Não muda com o período.",
     "cell": "{{day}}: {{meetings}}, {{time}}",
     "cellNone": "{{day}}: nenhuma reunião",
@@ -104,9 +104,9 @@
   },
   "when": {
     "title": "Quando você se reúne",
-    "help": "Cada quadrado é um dia da semana e a hora em que uma reunião começou, no seu fuso horário. Inícios antes das 7h ficam em Cedo e inícios a partir das 21h ficam em Tarde.",
-    "early": "Cedo",
-    "late": "Tarde",
+    "help": "Cada quadrado é um dia da semana e a hora em que uma reunião começou, no seu fuso horário. As reuniões que começaram antes das 7h ficam na linha Antes das 7, e as que começaram a partir das 21h na linha A partir das 21h.",
+    "early": "Antes das 7",
+    "late": "A partir das 21h",
     "hourLabel": "{{hour}}h",
     "spanEarly": "antes das 7h",
     "spanLate": "21h ou mais tarde",

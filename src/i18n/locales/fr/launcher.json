@@ -8,7 +8,7 @@
     "cancelRename": "Annuler le renommage",
     "live": "En direct",
     "kept": "Conservée. {{text}}",
-    "summary": "Résumé",
+    "summary": "Résumé prêt",
     "deleteQuestion": "Supprimer ?",
     "confirmDelete": "Confirmer la suppression",
     "cancelDelete": "Annuler la suppression",
@@ -136,7 +136,7 @@
     "lead": "{{lead}} : ",
     "joinIn": "Rejoindre {{title}} dans {{app}}",
     "join": "Rejoindre {{title}}",
-    "joinButton": "Rejoindre"
+    "joinButton": "Ouvrir le lien"
   },
   "recent": {
     "empty": "Aucune réunion pour l'instant",
@@ -162,11 +162,10 @@
   "prompt": {
     "meeting": "Réunion",
     "detected": "Réunion {{app}} détectée",
-    "scenarioSuffix": ", {{name}}",
-    "dismiss": "Ignorer",
+    "dismiss": "Pas maintenant",
     "namePlaceholder": "Nommer cette réunion ({{app}})",
     "nameLabel": "Nom de la réunion",
-    "start": "Démarrer ARK Shoulder",
+    "start": "Commencer l'écoute",
     "meetingTypeIs": "Type de réunion : {{name}}",
     "workspaceIs": "Espace de travail : {{name}}",
     "notice": "Informez tout le monde que la réunion est transcrite.",

@@ -2,6 +2,7 @@
 // the everyday choice; how many words get marked is a choice of three, and the exact threshold is in Advanced.
 
 import { useConfigStore } from "../stores/configStore";
+import { RangeInput } from "../ui/RangeInput";
 import { useT } from "../i18n";
 import { SettingRow, Switch } from "../ui";
 import { SettingsSection } from "./SettingsSection";
@@ -64,9 +65,8 @@ export function ConfidenceSettings({ forceOpen = false }: { forceOpen?: boolean 
             {({ controlId }) => (
               <div>
                 <div className="flex items-center gap-3">
-                  <input
+                  <RangeInput
                     id={controlId}
-                    type="range"
                     min={0}
                     max={1}
                     step={0.05}

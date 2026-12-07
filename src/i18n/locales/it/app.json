@@ -114,7 +114,7 @@
   "selectionToolbar": {
     "translate": "Traduci",
     "copy": "Copia",
-    "translateHelp": "Traduce il testo selezionato con il servizio di traduzione scelto nelle Impostazioni. Se il testo viene da una riunione tenuta fuori dall'IA e il servizio è online, ARK Shoulder prima te lo chiede."
+    "translateHelp": "Traduce il testo selezionato con il servizio di traduzione scelto nelle Impostazioni. Se il testo viene da una riunione tenuta fuori dall'AI e il servizio è online, ARK Shoulder prima te lo chiede."
   },
   "updateToast": {
     "ready": "ARK Shoulder v{{version}} è pronto",
@@ -167,7 +167,7 @@
     "provider": "Fornitore",
     "capability": {
       "tools": "Legge da solo le tue riunioni e cartelle",
-      "ask": "L'IA può cercare da sola nei tuoi documenti",
+      "ask": "L'AI può cercare da sola nei tuoi documenti",
       "passages": "Usa i passaggi trovati con la ricerca"
     },
     "toolsOff": "Con questa versione gli strumenti che cambiano le cose sono spenti",
@@ -191,7 +191,7 @@
   },
   "modelPicker": {
     "filterModels": "Filtra i modelli",
-    "noProvider": "Non c'è ancora nessun fornitore impostato. Aggiungi una chiave o fai l'accesso in Fornitori IA nelle Impostazioni.",
+    "noProvider": "Non c'è ancora nessun fornitore impostato. Aggiungi una chiave o fai l'accesso nelle Impostazioni, scheda Intelligenza artificiale.",
     "capabilityToolsOff": "{{capability}}. {{toolsOff}}",
     "loading": "Carico i modelli",
     "listFailed": "Non riesco a elencare i modelli.",
@@ -223,7 +223,7 @@
     "found_one": "Trovata {{count}} cosa da fare",
     "found_other": "Trovate {{count}} cose da fare",
     "found_many": "Trovate {{count}} cose da fare",
-    "parseFailed": "Non riesco a leggere le cose da fare dalla risposta dell'IA. Riprova."
+    "parseFailed": "Non riesco a leggere le cose da fare dalla risposta dell'AI. Riprova."
   },
   "bookmarks": {
     "notEnoughContent": "Questa riunione non ha abbastanza contenuto per suggerire segnalibri. Puoi aggiungerli a mano dalla scheda Trascrizione.",
@@ -270,11 +270,11 @@
   "export": {
     "done": "Esportazione riuscita",
     "failed": "Esportazione non riuscita: controlla lo spazio sul disco",
-    "privateSkipped": "Questa riunione è tenuta fuori dall'IA, e le tue chat con l'IA leggono questa cartella. Scegli un'altra cartella per l'esportazione."
+    "privateSkipped": "Questa riunione è tenuta fuori dall'AI, e le tue chat con l'AI leggono questa cartella. Scegli un'altra cartella per l'esportazione."
   },
   "selection": {
     "stillTranscribing": "Quelle righe sono ancora in trascrizione. Riprova tra un momento.",
-    "generateFailed": "Non riesco ad avere una risposta dall'IA",
+    "generateFailed": "Non riesco ad avere una risposta dall'AI",
     "notOnScreen": "Quelle righe non sono sullo schermo. Apri la trascrizione per vederle.",
     "tooManyLines": "Puoi scegliere al massimo {{max}} righe della trascrizione alla volta. Togline qualcuna per aggiungerne altre.",
     "tooMuchText": "È più testo di quanto ne possa portare una richiesta. Scegli meno righe.",
@@ -325,7 +325,7 @@
   },
   "config": {
     "cliNotApplied": "Impostazioni di {{agent}} non applicate: {{error}}",
-    "aiSettingNotApplied": "Non riesco ad applicare l'impostazione dell'IA: {{error}}",
+    "aiSettingNotApplied": "Non riesco ad applicare l'impostazione dell'AI: {{error}}",
     "exportFolderUnusable": "Quella cartella non si può usare per le esportazioni"
   },
   "liveBriefStore": {
@@ -374,18 +374,18 @@
     "wholeFirstAction": "Tutta la riunione (primo {{action}})"
   },
   "postMeetingNotice": {
-    "customServer": "il tuo server IA personalizzato",
-    "yourProvider": "il tuo fornitore IA",
+    "customServer": "il tuo server AI personalizzato",
+    "yourProvider": "il tuo fornitore AI",
     "both": {
-      "after": "Riassunto automatico e titoli dall'IA ora partono dopo ogni riunione con {{provider}}.",
-      "live": "Riassunto automatico e titoli dall'IA ora partono durante e dopo ogni riunione con {{provider}}."
+      "after": "Riassunto automatico e titoli dall'AI ora partono dopo ogni riunione con {{provider}}.",
+      "live": "Riassunto automatico e titoli dall'AI ora partono durante e dopo ogni riunione con {{provider}}."
     },
     "summary": {
       "after": "Il riassunto automatico ora parte dopo ogni riunione con {{provider}}."
     },
     "titles": {
-      "after": "I titoli dall'IA ora partono dopo ogni riunione con {{provider}}.",
-      "live": "I titoli dall'IA ora partono durante e dopo ogni riunione con {{provider}}."
+      "after": "I titoli dall'AI ora partono dopo ogni riunione con {{provider}}.",
+      "live": "I titoli dall'AI ora partono durante e dopo ogni riunione con {{provider}}."
     },
     "settings": "Impostazioni"
   },

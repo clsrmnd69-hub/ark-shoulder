@@ -72,7 +72,7 @@
     "customMinutes": "カスタム（{{min}}～{{max}}分）",
     "min": "分",
     "agentNote": "{{agent}}のライブセッションは会議全体をすでに保持しており、リクエストごとに新しい行だけが送信されます。この設定は、重視する範囲を伝えるだけです。",
-    "settingsNote": "各アクションの範囲は、<s>設定 → AIアクション</s>で設定します。",
+    "settingsNote": "各アクションの範囲は、<s>設定 → 提案</s>で設定します。",
     "keep": "次のアクションでも維持",
     "help": {
       "chip": "次の回答が、会議のどこまでを参照するかを選びます。既定では、アクションごとに固有の範囲が使われます。"
@@ -440,10 +440,10 @@
     }
   },
   "statusBar": {
-    "llmTooltip": "LLM: {{provider}} / {{model}}",
-    "youTooltip": "STT（自分）：{{engine}}",
-    "themTooltip": "STT（相手）：{{engine}}",
-    "roomTooltip": "STT（会場）：{{engine}}",
+    "llmTooltip": "AI: {{provider}} / {{model}}",
+    "youTooltip": "自分の文字起こし：{{engine}}",
+    "themTooltip": "相手の文字起こし：{{engine}}",
+    "roomTooltip": "会場の文字起こし：{{engine}}",
     "switchFailed": "AIプロバイダーを切り替えられませんでした：{{error}}",
     "speakersDetected_other": "話者を{{count}}人検出しました",
     "updateAria": "v{{version}}の新機能を確認してインストール",

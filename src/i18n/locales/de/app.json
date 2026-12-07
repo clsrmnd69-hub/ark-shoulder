@@ -187,7 +187,7 @@
   },
   "modelPicker": {
     "filterModels": "Modelle filtern",
-    "noProvider": "Es ist noch kein Anbieter eingerichtet. Fügen Sie in den Einstellungen unter LLM-Anbieter einen Schlüssel hinzu oder melden Sie sich an.",
+    "noProvider": "Es ist noch kein Anbieter eingerichtet. Fügen Sie in den Einstellungen unter Künstliche Intelligenz einen Schlüssel hinzu oder melden Sie sich an.",
     "capabilityToolsOff": "{{capability}}. {{toolsOff}}",
     "loading": "Modelle werden geladen",
     "listFailed": "Die Modelle konnten nicht aufgelistet werden.",

@@ -1,11 +1,11 @@
 {
-  "intro": "Nombres, jerga y términos de la empresa. El reconocimiento de voz los favorece y la IA los escribe como tú. Los cambios se aplican en tu próxima reunión.",
+  "intro": "Nombres, siglas y palabras de tu trabajo. ARK Shoulder los reconoce mejor cuando los oye y los escribe como tú. Los cambios se aplican desde la próxima reunión.",
   "loading": "Cargando",
-  "terms_one": "{{count}} término",
-  "terms_many": "{{count}} de términos",
-  "terms_other": "{{count}} términos",
+  "terms_one": "{{count}} palabra",
+  "terms_many": "{{count}} de palabras",
+  "terms_other": "{{count}} palabras",
   "usedNow": {
-    "heading": "En uso ahora",
+    "heading": "Cómo se usa ahora la lista",
     "help": "Qué hace cada lado de una reunión con esta lista, con los motores que elegiste. Cambia un motor en Transcripción.",
     "sides": {
       "you": "Tú",
@@ -13,8 +13,8 @@
       "room": "Sala",
       "ai": "IA"
     },
-    "aiDetail": "Una breve referencia de ortografía: los primeros {{n}} de {{total}}, unos 800 caracteres.",
-    "aiDetailLoading": "Una breve referencia de ortografía, unos 800 caracteres."
+    "aiDetail": "Un recordatorio para escribir bien nombres y siglas: las primeras {{n}} de {{total}}.",
+    "aiDetailLoading": "Un recordatorio para escribir bien nombres y siglas."
   },
   "used": {
     "deepgram_one": "{{engine}}: {{count}} término clave (los primeros {{max}}).",
@@ -26,7 +26,7 @@
     "notTranscribed": "No se transcribe en una reunión presencial."
   },
   "providers": {
-    "heading": "Todos los proveedores",
+    "heading": "Detalles de cada servicio",
     "intro": "Qué toma de la lista cada proveedor (los términos que están primero en la lista se usan primero).",
     "deepgramName": "Deepgram (Nova-3 y Flux)",
     "deepgramDetail": "Usa los primeros {{max}}.",
@@ -54,35 +54,35 @@
     "windowsWhy": "el motor de Windows no admite aquí una lista"
   },
   "scope": {
-    "label": "Lista",
+    "label": "Se aplica a:",
     "select": "Lista de vocabulario",
-    "help": "Un espacio de trabajo puede tener términos propios. Van antes que los de todas las reuniones, así que los motores los favorecen primero.",
+    "help": "Puedes tener palabras extra solo para un proyecto (un espacio de trabajo). Se usan antes que las palabras de todas las reuniones.",
     "every": "Todas las reuniones",
     "everyDescription": "Se usa en todas partes, después de los términos propios de un espacio de trabajo",
     "workspaceDescription": "Se usa primero en las reuniones de este espacio de trabajo",
-    "hintGlobal": "Estos términos se usan en todas las reuniones. Un espacio de trabajo puede agregar términos propios; esos van primero.",
+    "hintGlobal": "Estas palabras se aplican a todas las reuniones. Puedes tener palabras extra solo para un proyecto.",
     "hintWorkspace": "Términos para las reuniones de este espacio de trabajo. Van antes que los de todas las reuniones."
   },
   "add": {
-    "label": "Agregar un término",
+    "label": "Agregar una palabra o un nombre",
     "help": "Un nombre, producto o frase que se oye mal. Pulsa Enter para agregarlo o pega varias líneas para agregar varios términos.",
     "placeholder": "Un nombre, producto o frase",
     "button": "Agregar",
     "buttonHelp": "Agrega a esta lista lo que escribiste. Las repeticiones se omiten, con o sin mayúsculas.",
-    "hint": "Pulsa Enter para agregar. Pega varias líneas para agregar varios términos. Hasta {{max}} caracteres cada uno."
+    "hint": "Pulsa Enter para agregar. Pega varias líneas para agregar varias palabras. Como máximo {{max}} caracteres cada una."
   },
   "list": {
-    "label": "Términos",
+    "label": "Palabras",
     "help": "Todos los términos de esta lista. Selecciona la cruz de un término para quitarlo. Los términos que están primero en la lista se usan primero cuando un motor admite solo algunos.",
-    "empty": "Todavía no hay términos. Agrega los nombres y palabras que se oyen mal: personas, productos, acrónimos.",
+    "empty": "Todavía no hay palabras. Agrega los nombres y palabras que se entienden mal: personas, productos, siglas.",
     "remove": "Quitar {{term}}",
-    "importCsv": "Importar CSV",
-    "importHelp": "Lee un CSV con un término por línea y muestra primero una vista previa. No se agrega nada hasta que confirmes.",
-    "exportCsv": "Exportar CSV",
-    "exportHelp": "Guarda esta lista como archivo CSV con una columna de términos. Excel lo abre correctamente.",
-    "removeAll": "Quitar todo",
-    "removeAllHelp": "Vacía esta lista, después de que confirmes. Puedes volver a importar un CSV más tarde.",
-    "chooseFile": "Elige un archivo CSV para importar",
+    "importCsv": "Cargar una lista desde un archivo",
+    "importHelp": "Lee un archivo con una palabra por línea (CSV, también de Excel) y primero muestra una vista previa. No se agrega nada hasta que confirmes.",
+    "exportCsv": "Guardar la lista en un archivo",
+    "exportHelp": "Guarda esta lista en un archivo que también se abre con Excel.",
+    "removeAll": "Borrar todo",
+    "removeAllHelp": "Vacía esta lista, después de que confirmes.",
+    "chooseFile": "Elige el archivo con la lista",
     "filesLabel": "Lista en un archivo",
     "filesHelp": "Para añadir muchas palabras a la vez desde un archivo o guardar una copia de la lista."
   },
@@ -125,10 +125,10 @@
     "saveFailed": "No se pudo guardar tu vocabulario: {{why}}"
   },
   "clear": {
-    "title": "¿Quitar todos los términos?",
-    "bodyGlobal": "Esto vacía la lista de todas las reuniones. Puedes volver a importar un CSV más tarde.",
-    "bodyWorkspace": "Esto vacía la lista de este espacio de trabajo. Puedes volver a importar un CSV más tarde.",
-    "confirm": "Quitar todo"
+    "title": "¿Borrar todas las palabras?",
+    "bodyGlobal": "Esto vacía la lista de todas las reuniones. Puedes volver a cargarla desde un archivo más tarde.",
+    "bodyWorkspace": "Esto vacía la lista de este espacio de trabajo. Puedes volver a cargarla desde un archivo más tarde.",
+    "confirm": "Borrar todo"
   },
   "overflow": {
     "title": "Algunos de tus términos clave de Deepgram no cupieron",

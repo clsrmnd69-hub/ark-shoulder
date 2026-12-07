@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { RangeInput } from "../ui/RangeInput";
 import { useConfigStore } from "../stores/configStore";
 import { useRagStore } from "../stores/ragStore";
 import { useRagEvents } from "../hooks/useRagEvents";
@@ -212,9 +213,8 @@ function RangeField({
   return (
     <div>
       <div className="ui-body mb-1 text-right tabular-nums text-muted-foreground">{readout}</div>
-      <input
+      <RangeInput
         id={id}
-        type="range"
         min={min}
         max={max}
         step={step}

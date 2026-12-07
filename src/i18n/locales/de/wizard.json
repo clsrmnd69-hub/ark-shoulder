@@ -41,9 +41,9 @@
       },
       "usedFor": {
         "both": "Transkribiert Sie und die anderen.",
-        "you": "Nur für „Ich“ verwendet. „Andere“ ist unten auf einen Onlinedienst gesetzt.",
-        "them": "Nur für „Andere“ verwendet. „Ich“ ist unten auf einen Onlinedienst gesetzt.",
-        "none": "Noch nicht verwendet. Beide Seiten sind unten auf einen Onlinedienst gesetzt."
+        "you": "Transkribiert nur Ihre Stimme. Die anderen nutzen einen Onlinedienst.",
+        "them": "Transkribiert nur die anderen. Ihre Stimme nutzt einen Onlinedienst.",
+        "none": "Noch nicht verwendet: Beide Stimmen nutzen einen Onlinedienst."
       },
       "use": "Für beide Seiten verwenden",
       "useHelp": "Stellt „Ich“ und „Andere“ wieder auf dieses Modell auf dem PC um.",
@@ -78,8 +78,8 @@
       "themNoWebSpeech": "Web Speech wird für „Andere“ nicht angeboten: Es hört nur auf ein Mikrofon.",
       "keyOk": "API-Schlüssel gespeichert",
       "keyMissing": "API-Schlüssel fehlt",
-      "needsKey": "{{name}} braucht einen API-Schlüssel. Fügen Sie ihn unter Einstellungen > STT-Anbieter hinzu. Oder nutzen Sie die Option Auf diesem PC oben, die keinen braucht.",
-      "needsKeyMai": "{{name}} braucht einen getesteten API-Schlüssel und die Region der Speech-Ressource. Legen Sie beides unter Einstellungen > STT-Anbieter fest. Oder nutzen Sie die Option Auf diesem PC oben, die keinen braucht.",
+      "needsKey": "{{name}} braucht einen API-Schlüssel. Fügen Sie ihn unter Einstellungen > Transkription hinzu. Oder nutzen Sie die Option Auf diesem PC oben, die keinen braucht.",
+      "needsKeyMai": "{{name}} braucht einen getesteten API-Schlüssel und die Region der Speech-Ressource. Legen Sie beides unter Einstellungen > Transkription fest. Oder nutzen Sie die Option Auf diesem PC oben, die keinen braucht.",
       "free": "Kostenlos",
       "preview": "Öffentliche Vorschau",
       "provider": {
@@ -126,7 +126,7 @@
     "startHelp": "Startet jetzt Ihr erstes Meeting mit dem oben eingestellten Audio.",
     "startBlockedHelp": "Start ist deaktiviert, bis jede Seite eine Spracherkennungs-Engine hat, die laufen kann. Der Hinweis unten sagt, was fehlt.",
     "launcher": "Zum Hauptbildschirm",
-    "launcherHelp": "Schließt die Einrichtung ab und öffnet das Hauptfenster. Von dort können Sie ein Meeting starten.",
+    "launcherHelp": "Schließen Sie die Einrichtung ab und öffnen Sie das Hauptfenster. Von dort starten Sie ein Meeting, wann immer Sie möchten.",
     "resume": "Nützliche Dokumente hinzufügen (zum Beispiel Ihren Lebenslauf) für passende Antworten",
     "resumeHelp": "Schließt die Einrichtung ab und öffnet die Einstellungen, damit Sie Ihren Lebenslauf oder andere Dokumente hinzufügen können.",
     "blocked": {

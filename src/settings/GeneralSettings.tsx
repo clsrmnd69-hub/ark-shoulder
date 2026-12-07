@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from "react";
+import { RangeInput } from "../ui/RangeInput";
 import { useConfigStore } from "../stores/configStore";
 import { FolderOpen, Sun, Moon, Monitor } from "lucide-react";
 import type { ThemeMode, AutoExportFormat } from "../lib/types";
@@ -216,9 +217,8 @@ export function GeneralSettings() {
           {({ controlId }) => (
             <div>
               <div className="flex items-center gap-3">
-                <input
+                <RangeInput
                   id={controlId}
-                  type="range"
                   min={0.1}
                   max={1}
                   step={0.01}

@@ -8,7 +8,7 @@
     "cancelRename": "Umbenennen abbrechen",
     "live": "Live",
     "kept": "Behalten. {{text}}",
-    "summary": "Zusammenfassung",
+    "summary": "Zusammenfassung fertig",
     "deleteQuestion": "Löschen?",
     "confirmDelete": "Löschen bestätigen",
     "cancelDelete": "Löschen abbrechen",
@@ -136,7 +136,7 @@
     "lead": "{{lead}}: ",
     "joinIn": "{{title}} in {{app}} beitreten",
     "join": "{{title}} beitreten",
-    "joinButton": "Teilnehmen"
+    "joinButton": "Link öffnen"
   },
   "recent": {
     "empty": "Noch keine Meetings",
@@ -161,11 +161,10 @@
   "prompt": {
     "meeting": "Meeting",
     "detected": "Meeting in {{app}} erkannt",
-    "scenarioSuffix": ", {{name}}",
-    "dismiss": "Ausblenden",
+    "dismiss": "Nicht jetzt",
     "namePlaceholder": "Meeting benennen ({{app}})",
     "nameLabel": "Meeting-Name",
-    "start": "ARK Shoulder starten",
+    "start": "Zuhören starten",
     "meetingTypeIs": "Meeting-Art: {{name}}",
     "workspaceIs": "Arbeitsbereich: {{name}}",
     "notice": "Sagen Sie allen, dass das Meeting transkribiert wird.",

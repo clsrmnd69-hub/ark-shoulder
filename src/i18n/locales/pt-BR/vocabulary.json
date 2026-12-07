@@ -1,11 +1,11 @@
 {
-  "intro": "Nomes, jargões e termos da empresa. O reconhecimento de fala dá preferência a eles, e a IA os escreve do jeito que você escreve. As alterações valem na sua próxima reunião.",
+  "intro": "Nomes, siglas e palavras do seu trabalho. O ARK Shoulder os reconhece melhor quando os ouve e os escreve do jeito que você escreve. As alterações valem a partir da próxima reunião.",
   "loading": "Carregando",
-  "terms_one": "{{count}} termo",
-  "terms_many": "{{count}} de termos",
-  "terms_other": "{{count}} termos",
+  "terms_one": "{{count}} palavra",
+  "terms_many": "{{count}} de palavras",
+  "terms_other": "{{count}} palavras",
   "usedNow": {
-    "heading": "Em uso agora",
+    "heading": "Como a lista é usada agora",
     "help": "Mostra o que cada lado de uma reunião faz com esta lista, com os mecanismos que você escolheu. Altere um mecanismo em Transcrição.",
     "sides": {
       "you": "Você",
@@ -13,8 +13,8 @@
       "room": "Sala",
       "ai": "IA"
     },
-    "aiDetail": "Uma referência curta de grafia: os primeiros {{n}} de {{total}}, cerca de 800 caracteres.",
-    "aiDetailLoading": "Uma referência curta de grafia, cerca de 800 caracteres."
+    "aiDetail": "Um lembrete para escrever certo nomes e siglas: as primeiras {{n}} de {{total}}.",
+    "aiDetailLoading": "Um lembrete para escrever certo nomes e siglas."
   },
   "used": {
     "deepgram_one": "{{engine}}: {{count}} termo-chave (os primeiros {{max}}).",
@@ -26,7 +26,7 @@
     "notTranscribed": "Não é transcrito em uma reunião presencial."
   },
   "providers": {
-    "heading": "Todos os provedores",
+    "heading": "Detalhes de cada serviço",
     "intro": "O que cada provedor aproveita da lista (os primeiros termos da lista são usados antes).",
     "deepgramName": "Deepgram (Nova-3 e Flux)",
     "deepgramDetail": "Usa os primeiros {{max}}.",
@@ -54,35 +54,35 @@
     "windowsWhy": "o mecanismo do Windows não aceita lista aqui"
   },
   "scope": {
-    "label": "Lista",
+    "label": "Vale para:",
     "select": "Lista de vocabulário",
-    "help": "Um espaço de trabalho pode ter termos próprios. Eles vêm antes dos de todas as reuniões, então os mecanismos os favorecem primeiro.",
+    "help": "Você pode ter palavras extras só para um projeto (um espaço de trabalho). Elas são usadas antes das palavras de todas as reuniões.",
     "every": "Todas as reuniões",
     "everyDescription": "Usada em todo lugar, depois dos termos próprios de um espaço de trabalho",
     "workspaceDescription": "Usada primeiro nas reuniões deste espaço de trabalho",
-    "hintGlobal": "Estes termos são usados em todas as reuniões. Um espaço de trabalho pode adicionar termos próprios; esses vêm primeiro.",
+    "hintGlobal": "Estas palavras valem para todas as reuniões. Você pode ter palavras extras só para um projeto.",
     "hintWorkspace": "Termos para as reuniões deste espaço de trabalho. Eles vêm antes dos de todas as reuniões."
   },
   "add": {
-    "label": "Adicionar um termo",
+    "label": "Adicionar uma palavra ou um nome",
     "help": "Um nome, produto ou frase que é ouvido errado. Pressione Enter para adicioná-lo ou cole várias linhas para adicionar vários termos.",
     "placeholder": "Um nome, produto ou frase",
     "button": "Adicionar",
     "buttonHelp": "Adiciona o que você digitou a esta lista. Repetições são ignoradas, com ou sem maiúsculas.",
-    "hint": "Pressione Enter para adicionar. Cole várias linhas para adicionar vários termos. Até {{max}} caracteres cada."
+    "hint": "Pressione Enter para adicionar. Cole várias linhas para adicionar várias palavras. No máximo {{max}} caracteres cada."
   },
   "list": {
-    "label": "Termos",
+    "label": "Palavras",
     "help": "Todos os termos desta lista. Selecione o X em um termo para removê-lo. Os primeiros termos da lista são usados antes quando um mecanismo aceita só alguns.",
-    "empty": "Nenhum termo ainda. Adicione os nomes e palavras que são ouvidos errado: pessoas, produtos, siglas.",
+    "empty": "Nenhuma palavra ainda. Adicione os nomes e palavras que são entendidos errado: pessoas, produtos, siglas.",
     "remove": "Remover {{term}}",
-    "importCsv": "Importar CSV",
-    "importHelp": "Lê um CSV com um termo por linha e mostra uma prévia primeiro. Nada é adicionado até você confirmar.",
-    "exportCsv": "Exportar CSV",
-    "exportHelp": "Salva esta lista como um arquivo CSV com uma coluna de termos. O Excel o abre corretamente.",
-    "removeAll": "Remover tudo",
-    "removeAllHelp": "Esvazia esta lista, depois que você confirmar. Você pode importar um CSV de novo depois.",
-    "chooseFile": "Escolha um arquivo CSV para importar",
+    "importCsv": "Carregar uma lista de um arquivo",
+    "importHelp": "Lê um arquivo com uma palavra por linha (CSV, também do Excel) e primeiro mostra uma prévia. Nada é adicionado até você confirmar.",
+    "exportCsv": "Salvar a lista em um arquivo",
+    "exportHelp": "Salva esta lista em um arquivo que também abre no Excel.",
+    "removeAll": "Apagar tudo",
+    "removeAllHelp": "Esvazia esta lista, depois que você confirmar.",
+    "chooseFile": "Escolha o arquivo com a lista",
     "filesLabel": "Lista em arquivo",
     "filesHelp": "Para adicionar muitas palavras de uma vez a partir de um arquivo, ou salvar uma cópia da lista."
   },
@@ -125,10 +125,10 @@
     "saveFailed": "Não foi possível salvar o seu vocabulário: {{why}}"
   },
   "clear": {
-    "title": "Remover todos os termos?",
-    "bodyGlobal": "Isto esvazia a lista de todas as reuniões. Você pode importar um CSV de novo depois.",
-    "bodyWorkspace": "Isto esvazia a lista deste espaço de trabalho. Você pode importar um CSV de novo depois.",
-    "confirm": "Remover tudo"
+    "title": "Apagar todas as palavras?",
+    "bodyGlobal": "Isto esvazia a lista de todas as reuniões. Você pode carregá-la de novo de um arquivo depois.",
+    "bodyWorkspace": "Isto esvazia a lista deste espaço de trabalho. Você pode carregá-la de novo de um arquivo depois.",
+    "confirm": "Apagar tudo"
   },
   "overflow": {
     "title": "Alguns dos seus termos-chave do Deepgram não couberam",

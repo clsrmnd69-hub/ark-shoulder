@@ -1,11 +1,11 @@
 {
-  "intro": "Noms, jargon et termes propres à votre entreprise. La reconnaissance vocale les privilégie et l'IA les orthographie comme vous. Les modifications s'appliquent à votre prochaine réunion.",
+  "intro": "Noms, sigles et mots de votre métier. ARK Shoulder les reconnaît mieux quand il les entend et les écrit comme vous. Les modifications s'appliquent à partir de la prochaine réunion.",
   "loading": "Chargement",
-  "terms_one": "{{count}} terme",
-  "terms_many": "{{count}} de termes",
-  "terms_other": "{{count}} termes",
+  "terms_one": "{{count}} mot",
+  "terms_many": "{{count}} de mots",
+  "terms_other": "{{count}} mots",
   "usedNow": {
-    "heading": "Utilisé actuellement",
+    "heading": "Comment la liste est utilisée maintenant",
     "help": "Ce que chaque côté d'une réunion fait de cette liste, avec les moteurs que vous avez choisis. Changez un moteur sous Transcription.",
     "sides": {
       "you": "Vous",
@@ -13,8 +13,8 @@
       "room": "Salle",
       "ai": "IA"
     },
-    "aiDetail": "Une courte référence d'orthographe : les {{n}} premiers sur {{total}}, environ 800 caractères.",
-    "aiDetailLoading": "Une courte référence d'orthographe, environ 800 caractères."
+    "aiDetail": "Un aide-mémoire pour bien écrire les noms et les sigles : les {{n}} premiers sur {{total}}.",
+    "aiDetailLoading": "Un aide-mémoire pour bien écrire les noms et les sigles."
   },
   "used": {
     "deepgram_one": "{{engine}} : {{count}} terme clé (les {{max}} premiers).",
@@ -26,7 +26,7 @@
     "notTranscribed": "Non transcrit dans une réunion en présentiel."
   },
   "providers": {
-    "heading": "Tous les fournisseurs",
+    "heading": "Détails pour chaque service",
     "intro": "Ce que chaque fournisseur prend dans la liste (les termes en tête de liste sont utilisés en premier).",
     "deepgramName": "Deepgram (Nova-3 et Flux)",
     "deepgramDetail": "Utilise les {{max}} premiers.",
@@ -54,35 +54,35 @@
     "windowsWhy": "le moteur Windows n'accepte pas de liste ici"
   },
   "scope": {
-    "label": "Liste",
+    "label": "S'applique à :",
     "select": "Liste de vocabulaire",
-    "help": "Un espace de travail peut avoir ses propres termes. Ils passent avant ceux de toutes les réunions, donc les moteurs les privilégient en premier.",
+    "help": "Vous pouvez avoir des mots en plus pour un seul projet (un espace de travail). Ils sont utilisés avant les mots de toutes les réunions.",
     "every": "Toutes les réunions",
     "everyDescription": "Utilisé partout, après les termes propres à un espace de travail",
     "workspaceDescription": "Utilisé en premier dans les réunions de cet espace de travail",
-    "hintGlobal": "Ces termes sont utilisés dans toutes les réunions. Un espace de travail peut ajouter ses propres termes ; ils passent en premier.",
+    "hintGlobal": "Ces mots s'appliquent à toutes les réunions. Vous pouvez avoir des mots en plus pour un seul projet.",
     "hintWorkspace": "Termes pour les réunions de cet espace de travail. Ils passent avant ceux de toutes les réunions."
   },
   "add": {
-    "label": "Ajouter un terme",
+    "label": "Ajouter un mot ou un nom",
     "help": "Un nom, un produit ou une expression qui est mal compris. Appuyez sur Enter pour l'ajouter, ou collez plusieurs lignes pour ajouter plusieurs termes.",
     "placeholder": "Un nom, un produit ou une expression",
     "button": "Ajouter",
     "buttonHelp": "Ajoute ce que vous avez saisi à cette liste. Les doublons sont ignorés, avec ou sans majuscules.",
-    "hint": "Appuyez sur Enter pour ajouter. Collez plusieurs lignes pour ajouter plusieurs termes. {{max}} caractères maximum chacun."
+    "hint": "Appuyez sur Enter pour ajouter. Collez plusieurs lignes pour ajouter plusieurs mots. {{max}} caractères maximum chacun."
   },
   "list": {
-    "label": "Termes",
+    "label": "Mots",
     "help": "Tous les termes de cette liste. Sélectionnez la croix d'un terme pour le retirer. Les termes en tête de liste sont utilisés en premier quand un moteur n'en accepte qu'une partie.",
-    "empty": "Aucun terme pour l'instant. Ajoutez les noms et les mots qui sont mal compris : personnes, produits, acronymes.",
+    "empty": "Aucun mot pour l'instant. Ajoutez les noms et les mots qui sont mal compris : personnes, produits, sigles.",
     "remove": "Retirer {{term}}",
-    "importCsv": "Importer un CSV",
-    "importHelp": "Lit un CSV avec un terme par ligne et affiche d'abord un aperçu. Rien n'est ajouté tant que vous ne confirmez pas.",
-    "exportCsv": "Exporter en CSV",
-    "exportHelp": "Enregistre cette liste dans un fichier CSV avec une colonne de termes. Excel l'ouvre correctement.",
-    "removeAll": "Tout retirer",
-    "removeAllHelp": "Vide cette liste, après votre confirmation. Vous pourrez réimporter un CSV plus tard.",
-    "chooseFile": "Choisir un fichier CSV à importer",
+    "importCsv": "Charger une liste depuis un fichier",
+    "importHelp": "Lit un fichier avec un mot par ligne (CSV, aussi depuis Excel) et affiche d'abord un aperçu. Rien n'est ajouté tant que vous ne confirmez pas.",
+    "exportCsv": "Enregistrer la liste dans un fichier",
+    "exportHelp": "Enregistre cette liste dans un fichier qui s'ouvre aussi avec Excel.",
+    "removeAll": "Tout supprimer",
+    "removeAllHelp": "Vide cette liste, après votre confirmation.",
+    "chooseFile": "Choisir le fichier qui contient la liste",
     "filesLabel": "Liste dans un fichier",
     "filesHelp": "Pour ajouter beaucoup de mots d'un coup depuis un fichier, ou enregistrer une copie de la liste."
   },
@@ -125,10 +125,10 @@
     "saveFailed": "Impossible d'enregistrer votre vocabulaire : {{why}}"
   },
   "clear": {
-    "title": "Retirer tous les termes ?",
-    "bodyGlobal": "Cela vide la liste de toutes les réunions. Vous pourrez réimporter un CSV plus tard.",
-    "bodyWorkspace": "Cela vide la liste de cet espace de travail. Vous pourrez réimporter un CSV plus tard.",
-    "confirm": "Tout retirer"
+    "title": "Supprimer tous les mots ?",
+    "bodyGlobal": "Cela vide la liste de toutes les réunions. Vous pourrez la recharger depuis un fichier plus tard.",
+    "bodyWorkspace": "Cela vide la liste de cet espace de travail. Vous pourrez la recharger depuis un fichier plus tard.",
+    "confirm": "Tout supprimer"
   },
   "overflow": {
     "title": "Certains de vos termes clés Deepgram n'ont pas tenu",

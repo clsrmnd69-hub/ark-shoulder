@@ -3,9 +3,9 @@
   "strip": {
     "label": "{{heading}}: {{numbers}}. Mostra i dettagli.",
     "scope": "Cerca in: {{scope}}",
-    "details": "Cosa riceve l'IA",
+    "details": "Cosa riceve l'AI",
     "almostFull": "Chat quasi piena: meglio iniziarne una nuova",
-    "plainHelp": "Mostra nel pannello a destra cosa riceve l'IA con la prossima domanda. IA in uso: {{model}}."
+    "plainHelp": "Mostra nel pannello a destra cosa riceve l'AI con la prossima domanda. AI in uso: {{model}}."
   },
   "heading": {
     "estimate": "Cosa vedrà la prossima risposta",
@@ -50,14 +50,14 @@
     "more_one": "Altri {{count}}.",
     "more_other": "Altri {{count}}.",
     "more_many": "Altri {{count}}.",
-    "keptOutOfAi": "Tenuta fuori dall'IA",
+    "keptOutOfAi": "Tenuta fuori dall'AI",
     "keptOutOfAiHelp": "Questa riunione è privata, quindi le chat dello spazio di lavoro non la usano mai. Puoi cambiarlo nella pagina della riunione.",
     "summariesTitle": "Riassunti delle riunioni mandati con questa domanda",
     "summariesTitle_agent": "Elenco delle riunioni mandato con questa domanda",
     "summariesLabel": "Riassunti delle riunioni mandati con questa domanda",
     "summariesLabel_agent": "Elenco delle riunioni mandato con questa domanda",
-    "summariesHelp": "Ogni riunione manda il suo riassunto, o un breve estratto della trascrizione (titolo, data, parole chiave e qualche riga) se non ha un riassunto. Le 10 riunioni più recenti lo mandano sempre; una riunione più vecchia lo manda quando la sua trascrizione contiene parole della tua domanda. Fissa una riunione per mandare tutta la trascrizione, lasciala fuori per saltarla in questa chat, oppure segnala come privata perché non venga mai mandata all'IA da sola.",
-    "summariesHelp_agent": "Ogni riunione è elencata con data, durata e una riga del riassunto. La trascrizione completa è un file che l'agente apre da solo quando serve alla tua domanda. Fissa una riunione per mandare subito tutta la trascrizione, lasciala fuori per saltarla in questa chat, oppure segnala come privata perché non venga mai mandata all'IA da sola.",
+    "summariesHelp": "Ogni riunione manda il suo riassunto, o un breve estratto della trascrizione (titolo, data, parole chiave e qualche riga) se non ha un riassunto. Le 10 riunioni più recenti lo mandano sempre; una riunione più vecchia lo manda quando la sua trascrizione contiene parole della tua domanda. Fissa una riunione per mandare tutta la trascrizione, lasciala fuori per saltarla in questa chat, oppure segnala come privata perché non venga mai mandata all'AI da sola.",
+    "summariesHelp_agent": "Ogni riunione è elencata con data, durata e una riga del riassunto. La trascrizione completa è un file che l'agente apre da solo quando serve alla tua domanda. Fissa una riunione per mandare subito tutta la trascrizione, lasciala fuori per saltarla in questa chat, oppure segnala come privata perché non venga mai mandata all'AI da sola.",
     "kind": {
       "summary": "riassunto",
       "extract": "estratto"
@@ -111,7 +111,7 @@
     "estimatePreview": "Un'anteprima di quello da cui parte la prossima risposta, basata su quello che contiene questa chat e su quello che hai scritto finora. Il conto vero può essere diverso: segue la tua domanda finale, e si aggiunge quello che il modello cerca mentre risponde."
   },
   "plain": {
-    "title": "A ogni domanda l'IA riceve:",
+    "title": "A ogni domanda l'AI riceve:",
     "full": "tutto il materiale di questo spazio: istruzioni, riunioni e documenti.",
     "ladder": "le tue istruzioni, i riassunti delle riunioni più recenti e i pezzi di riunioni e documenti che servono alla domanda.",
     "ladder_agent": "le tue istruzioni e l'elenco delle riunioni; poi apre da sola quello che le serve.",

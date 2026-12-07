@@ -8,32 +8,32 @@
     "set": "Atalho definido como {{keys}}"
   },
   "hotkeys": {
-    "title": "Atalhos de teclado",
-    "description": "Estas teclas executam as ações de IA durante uma reunião enquanto uma janela do ARK Shoulder está em foco. Clique em uma tecla e pressione a nova. Esc cancela.",
+    "title": "Teclas para a ajuda na reunião",
+    "description": "Funcionam quando uma janela do ARK Shoulder está na frente. Clique em Alterar e depois pressione a tecla nova. Esc cancela.",
     "reset": {
-      "label": "Redefinir para os padrões",
+      "label": "Voltar às teclas originais",
       "aria": "Redefinir todos os atalhos para os padrões",
-      "help": "Devolve as seis teclas de ação às teclas originais. Os atalhos em Geral não são alterados."
+      "help": "Deixa as seis teclas das ações como eram no início. As outras teclas não mudam."
     },
     "badKey": "Essa tecla não pode ser usada. Tente uma letra, um número, Space, uma tecla F ou uma seta.",
     "alreadyUsed": "{{keys}} já é usado por \"{{action}}\"",
     "nowIs": "{{action}} agora é {{keys}}",
-    "resetDone": "Atalhos redefinidos para os padrões",
+    "resetDone": "Teclas voltaram a ser as originais",
     "pressFor": "Pressione uma tecla para {{action}}. Esc cancela.",
     "pressKey": "Pressione uma tecla…",
     "changeFor": "Alterar o atalho de {{action}}, atualmente {{keys}}",
     "cancel": "Cancelar",
     "footer": "As alterações são salvas automaticamente. As teclas de ação não disparam enquanto você digita em uma caixa de texto. Uma tecla marcada como \"qualquer aplicativo\" é tirada dos outros aplicativos enquanto o ARK Shoulder está em execução. Desative-a para devolvê-la.",
     "names": {
-      "mode_assist": "Ajudar",
-      "mode_say": "Dizer",
-      "mode_shorten": "Encurtar",
-      "mode_followup": "Acompanhamento",
-      "mode_recap": "Recapitulação",
-      "mode_ask": "Perguntar",
-      "assistAnyApp": "Ajuda de qualquer aplicativo",
+      "mode_assist": "Sugestão",
+      "mode_say": "O que dizer",
+      "mode_shorten": "Encurtar a resposta",
+      "mode_followup": "Perguntas para fazer",
+      "mode_recap": "Resumo até agora",
+      "mode_ask": "Escrever uma pergunta",
+      "assistAnyApp": "Sugerir uma resposta de qualquer aplicativo",
       "capture": "Capturar a tela para Perguntar",
-      "stealth": "Ocultar no compartilhamento de tela",
+      "stealth": "Invisível ao compartilhar",
       "settings": "Abrir configurações",
       "bookmark": "Adicionar marcador",
       "stats": "Estatísticas de falantes",
@@ -77,8 +77,8 @@
       }
     },
     "other": {
-      "title": "Outros atalhos",
-      "description": "Estas teclas são definidas em outro lugar ou são fixas, então estão listadas só para consulta.",
+      "title": "Outras teclas",
+      "description": "Teclas fixas, listadas para facilitar. Você pode desligar as que outros programas usam.",
       "fixedHelp": "Uma tecla fixa que não pode ser alterada aqui.",
       "startEnd": "Iniciar / encerrar reunião (qualquer aplicativo)",
       "startEndHelp": "Inicia uma reunião, ou encerra a que está em andamento, de qualquer aplicativo. Se você desativar, {{keys}} volta para os outros aplicativos.",
@@ -143,25 +143,25 @@
   },
   "stealth": {
     "names": {
-      "assist": "Ajudar",
+      "assist": "Sugerir uma resposta",
       "capture": "Capturar a tela para Perguntar",
-      "stealth": "Ocultar no compartilhamento de tela"
+      "stealth": "Invisível ao compartilhar"
     },
     "toggleFailed": "Não foi possível alterar a visibilidade no compartilhamento de tela: {{error}}",
     "hide": {
-      "label": "Ocultar no compartilhamento de tela",
-      "description": "O ARK Shoulder continua na sua tela, mas não aparece no compartilhamento de tela, nas gravações nem nas capturas de tela (Zoom, Teams, Meet, OBS e outros). Use só onde for permitido.",
+      "label": "Invisível quando você compartilha a tela",
+      "description": "Os outros não veem o ARK Shoulder quando você compartilha a tela ou grava (Zoom, Teams, Meet). Você continua vendo. Use só onde for permitido.",
       "help": "Oculta as janelas do ARK Shoulder da vista das outras pessoas enquanto você continua vendo. Funciona na maioria das ferramentas de compartilhamento de tela e gravação.",
       "unsupported": "Não disponível neste computador."
     },
     "shortcut": {
-      "label": "Atalho",
-      "description": "Funciona em qualquer aplicativo. Também no menu da bandeja e na sobreposição da reunião.",
+      "label": "Invisível ao compartilhar, ligar ou desligar",
+      "description": "Liga ou desliga \"Invisível quando você compartilha a tela\", de qualquer aplicativo.",
       "help": "A tecla que ativa e desativa Ocultar no compartilhamento de tela de qualquer aplicativo. Escolha uma que nenhum outro programa use."
     },
     "assist": {
-      "label": "Ajuda de qualquer aplicativo",
-      "description": "Durante uma reunião, pede uma resposta sem mudar para o ARK Shoulder. Space só funciona na sobreposição.",
+      "label": "Sugerir uma resposta, de qualquer aplicativo",
+      "description": "Durante uma reunião, pede uma resposta sem precisar ir para o ARK Shoulder.",
       "help": "Pede uma resposta à IA enquanto outro aplicativo está na frente, para você nunca trocar de janela no meio da chamada."
     },
     "capture": {
@@ -255,8 +255,8 @@
       "off": "Não perguntar"
     },
     "enabled": {
-      "label": "Detectar reuniões",
-      "description": "Quando uma chamada começa em um destes aplicativos, um pequeno aviso oferece iniciar o ARK Shoulder, com o nome da chamada. O ARK Shoulder só verifica qual aplicativo está usando o seu microfone; ele nunca escuta até você iniciar.",
+      "label": "Avisar quando uma chamada começar",
+      "description": "O ARK Shoulder não escuta até você clicar em Começar a ouvir.",
       "help": "Observa quais aplicativos usam o seu microfone e oferece iniciar uma reunião quando um aplicativo de chamada o faz. Ele nunca grava nem escuta até você dizer iniciar."
     },
     "apps": {
@@ -301,7 +301,7 @@
   "general": {
     "language": {
       "label": "Idioma",
-      "description": "O idioma das telas do próprio ARK Shoulder. O inglês é o padrão.",
+      "description": "O idioma dos menus e das telas.",
       "help": "Altera as palavras nas telas do ARK Shoulder, na hora, sem reiniciar. Os idiomas marcados como Versão prévia são traduzidos por máquina e ainda não foram revisados; o texto de licença e privacidade continua em inglês.",
       "preview": "{{name}} (Versão prévia)"
     },
@@ -311,7 +311,7 @@
       "help": "Escuro, claro ou seguir o Windows. Só altera as cores.",
       "dark": "Escuro",
       "light": "Claro",
-      "system": "Sistema"
+      "system": "Igual ao Windows"
     },
     "behavior": {
       "title": "Comportamento"
@@ -386,7 +386,7 @@
     "advancedDescription": "Rede (proxy) e pasta de dados."
   },
   "about": {
-    "tagline": "Assistente de reunião com IA e copiloto de entrevistas em tempo real",
+    "tagline": "Ajuda você durante as reuniões, em tempo real",
     "chips": {
       "tauri": "Tauri 2",
       "stack": "React + Rust",
@@ -405,7 +405,7 @@
       "help": "Mostra se esta cópia do ARK Shoulder é a mais recente e permite verificar manualmente. As atualizações são baixadas do GitHub e conferidas com a assinatura do ARK Shoulder antes de serem instaladas.",
       "justNow": "agora mesmo",
       "lastChecked": "Última verificação {{when}}",
-      "notChecked": "Ainda não verificado",
+      "notChecked": "Clique em Verificar agora para saber se há uma versão nova.",
       "upToDate": "Tudo atualizado",
       "checking": "Verificando atualizações…",
       "connecting": "Conectando ao GitHub",
@@ -420,7 +420,7 @@
       "unknownError": "Erro desconhecido",
       "available": "v{{version}} disponível",
       "autoOff": "As atualizações automáticas estão desativadas",
-      "check": "Verificar atualizações",
+      "check": "Verificar agora",
       "checkHelp": "Pergunta ao GitHub se existe uma versão mais nova. Nada é instalado até você mandar, ou até você sair com as atualizações automáticas ativadas.",
       "whatsNew": "Novidades",
       "whatsNewHelp": "Mostra o que mudou na nova versão, com o botão para instalá-la.",
@@ -525,23 +525,23 @@
       }
     },
     "custom": {
-      "description": "Cenário personalizado"
+      "description": "Tipo de reunião próprio"
     },
     "active": {
-      "label": "Cenário ativo",
-      "description": "Molda como a IA interpreta o contexto da reunião",
+      "label": "Que tipo de reunião é?",
+      "description": "A IA ajuda você de um jeito diferente conforme o tipo de reunião.",
       "help": "O tipo de reunião que a IA presume. Altera as instruções por trás das respostas ao vivo, dos resumos e da detecção de perguntas."
     },
     "clone": {
       "label": "Duplicar",
-      "help": "Faz uma cópia editável do cenário ativo, para você alterar os prompts sem tocar no original."
+      "help": "Faz uma cópia do tipo de reunião escolhido, que você pode mudar sem mexer no original."
     },
     "create": {
-      "label": "Criar personalizado",
-      "help": "Começa um cenário novo seu, com prompts iniciais simples que você pode editar."
+      "label": "Novo tipo de reunião",
+      "help": "Cria um tipo de reunião só seu, com instruções iniciais simples que você pode mudar."
     },
     "delete": {
-      "aria": "Excluir este cenário personalizado",
+      "aria": "Excluir este tipo de reunião próprio",
       "help": "Exclui este cenário personalizado. Os cenários integrados não podem ser excluídos.",
       "label": "Excluir"
     },
@@ -550,8 +550,8 @@
       "help": "Devolve todos os prompts deste cenário ao texto original do ARK Shoulder."
     },
     "form": {
-      "cloneLabel": "Duplicar cenário como:",
-      "createLabel": "Nome do novo cenário:",
+      "cloneLabel": "Copiar o tipo de reunião como:",
+      "createLabel": "Nome do novo tipo de reunião:",
       "cloneHelp": "O nome da cópia. Você pode renomeá-lo depois editando o cenário personalizado.",
       "createHelp": "O nome mostrado na lista de cenários e na janela de início.",
       "placeholder": "ex.: Ligação de vendas, Reunião 1:1",
@@ -560,7 +560,7 @@
       "copyName": "{{name}} (cópia)"
     },
     "prompts": {
-      "title": "Prompts",
+      "title": "Alterar as instruções da IA (para especialistas)",
       "resetHelp": "Devolve este prompt ao texto original do ARK Shoulder.",
       "resetAria": "Redefinir {{prompt}} para o padrão",
       "editHelp": "Abre este prompt para edição. As alterações valem na próxima resposta.",
@@ -586,29 +586,29 @@
     }
   },
   "noise": {
-    "label": "Ambiente de ruído",
-    "description": "Afeta principalmente as reuniões presenciais",
-    "help": "Ajusta a sensibilidade do ARK Shoulder à fala e quanto ruído de fundo ele ignora. Escolha a sala em que você está; deixe em Padrão se estiver em dúvida.",
+    "label": "Onde você costuma estar?",
+    "description": "Conta principalmente nas reuniões presenciais.",
+    "help": "Ajusta o quanto o ARK Shoulder é sensível à voz e quanto ruído de fundo ele ignora. Se não tiver certeza, deixe Sala silenciosa.",
     "none": {
-      "name": "Padrão",
-      "description": "Sem filtragem de ruído, usa os padrões do provedor"
+      "name": "Sala silenciosa",
+      "description": "Sem filtro de ruído: bom para uma sala tranquila."
     },
     "presets": {
       "quiet_office": {
-        "name": "Escritório silencioso",
-        "description": "Pouco ruído, alta sensibilidade, capta fala baixa"
+        "name": "Escritório",
+        "description": "Pouco ruído. Também ouve quem fala baixo."
       },
       "classroom": {
-        "name": "Sala de aula",
-        "description": "Ruído moderado, tolerante a eco, lida com barulho de movimentação e conversas"
+        "name": "Sala de aula ou de reunião",
+        "description": "Um pouco de ruído e eco, pessoas se movimentando."
       },
       "conference_hall": {
-        "name": "Salão de conferências",
-        "description": "Muito ruído, filtragem agressiva, salas grandes e reverberação"
+        "name": "Salão grande",
+        "description": "Muito ruído e eco: filtra mais."
       },
       "cafe": {
-        "name": "Café / Espaço aberto",
-        "description": "Ruído variável, sensibilidade equilibrada, música e conversas por perto"
+        "name": "Lugar barulhento (café, escritório aberto)",
+        "description": "Música e conversas por perto."
       }
     },
     "title": "Ruído ao seu redor"
@@ -616,11 +616,11 @@
   "liveNotes": {
     "notesTitle": "Notas ao vivo",
     "notesDescription": "Uma página organizada de tópicos, decisões, tarefas e perguntas, escrita enquanto você fala.",
-    "briefTitle": "Briefing",
-    "briefDescription": "Uma folha curta do que o espaço de trabalho sabe sobre o assunto, mantida atualizada para as respostas ao vivo. Ative por espaço de trabalho no painel Briefing.",
+    "briefTitle": "Lembrete do projeto",
+    "briefDescription": "O que você já sabe sobre o assunto, sempre à vista durante a reunião, para que as respostas ao vivo também usem isso. Você ativa para cada espaço de trabalho no painel Briefing, na janela da reunião.",
     "enabled": {
       "label": "Fazer notas ao vivo",
-      "description": "Envia só a transcrição da chamada ao modelo que você escolher. Nunca seus documentos, pastas ou espaço de trabalho.",
+      "description": "Para escrever as anotações, a IA lê só a transcrição, nunca os seus documentos.",
       "help": "Escreve notas enquanto a reunião acontece. Só a transcrição da chamada vai para a IA que você escolher, e nada mais do seu PC."
     },
     "scope": {
@@ -633,7 +633,7 @@
       "label": "Atualizações",
       "automatic": "Automáticas",
       "manual": "Manuais",
-      "description": "Atualizações manuais quando você clica em Atualizar agora ou pressiona N na janela da reunião.",
+      "description": "Clique em Atualizar agora ou pressione a tecla N.",
       "help": "Automáticas mantêm as notas em dia durante a reunião. Manuais só atualizam quando você pede, o que usa menos a IA.",
       "automaticDescription": "Atualizam sozinhas enquanto se fala."
     },
@@ -649,7 +649,7 @@
       "help": "O idioma em que as notas são escritas. O padrão segue o idioma falado na reunião."
     },
     "languages": {
-      "meeting": "O idioma da reunião",
+      "meeting": "Igual ao da reunião",
       "en": "Inglês",
       "es": "Espanhol",
       "fr": "Francês",
@@ -672,12 +672,12 @@
       "help": "Qual IA escreve o briefing. Automático escolhe um modelo por você; um modelo na nuvem envia o que o espaço de trabalho sabe a esse provedor."
     },
     "cap": {
-      "label": "Limite por reunião",
+      "label": "Limite de gasto por reunião",
       "tokens": "{{amount}} tokens",
       "notesDescription": "No limite, as notas pausam e perguntam se devem continuar.",
-      "briefDescription": "No limite, o briefing pausa e pergunta se deve continuar.",
-      "help": "O máximo de texto de IA que uma reunião pode usar para notas. Mantém o custo previsível.",
-      "briefHelp": "O máximo de texto de IA que uma reunião pode usar para o briefing. Mantém o custo previsível.",
+      "briefDescription": "No limite, o lembrete para e pergunta se deve continuar.",
+      "help": "Quanta IA uma reunião pode usar no máximo para as anotações. Assim o gasto fica previsível.",
+      "briefHelp": "Quanta IA uma reunião pode usar no máximo para o lembrete do projeto. Assim o gasto fica previsível.",
       "levels": {
         "veryLow": "Muito baixo",
         "low": "Baixo",
@@ -782,20 +782,5 @@
   "documents": {
     "title": "Documentos (avançado)",
     "description": "Como seus documentos chegam à IA: no seu PC ou online."
-  },
-  "keys": {
-    "Space": "Espaço",
-    "Shift": "Shift",
-    "Enter": "Enter",
-    "Delete": "Delete",
-    "Escape": "Esc",
-    "Up": "Seta para cima",
-    "Down": "Seta para baixo",
-    "Left": "Seta para a esquerda",
-    "Right": "Seta para a direita",
-    "ArrowUp": "Seta para cima",
-    "ArrowDown": "Seta para baixo",
-    "ArrowLeft": "Seta para a esquerda",
-    "ArrowRight": "Seta para a direita"
   }
 }

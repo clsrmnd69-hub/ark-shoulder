@@ -1,6 +1,6 @@
 {
-  "needProvider": "Le immagini funzionano con Claude (abbonamento) o OpenCode. Scegline uno in Impostazioni > Fornitori LLM.",
-  "blind": "Questo modello non vede le immagini. Scegli un altro modello in Impostazioni > Fornitori LLM.",
+  "needProvider": "Le immagini funzionano con Claude (abbonamento) o OpenCode. Scegline uno in Impostazioni > Intelligenza artificiale.",
+  "blind": "Questo modello non vede le immagini. Scegli un altro modello in Impostazioni > Intelligenza artificiale.",
   "drops": "OpenCode non invia le immagini quando il suo modello legge solo testo.",
   "textOnlySuffix": " (solo testo)",
   "tooMany_one": "Puoi allegare al massimo {{count}} immagine",

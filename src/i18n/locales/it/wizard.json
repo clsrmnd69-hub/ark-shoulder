@@ -7,7 +7,7 @@
       "welcome": "Benvenuto",
       "audio": "Audio",
       "stt": "Trascrizione",
-      "llm": "L'IA",
+      "llm": "L'AI",
       "ready": "Pronto"
     },
     "back": "Indietro",
@@ -78,8 +78,8 @@
       "themNoWebSpeech": "Web Speech non è disponibile per Altri: ascolta solo un microfono.",
       "keyOk": "Chiave API salvata",
       "keyMissing": "Manca la chiave API",
-      "needsKey": "{{name}} ha bisogno di una chiave API. Aggiungila in Impostazioni > Fornitori di trascrizione. Oppure usa l'opzione su questo PC qui sopra, che non ne ha bisogno.",
-      "needsKeyMai": "{{name}} ha bisogno di una chiave API provata e della regione della risorsa Speech. Impostale tutte e due in Impostazioni > Fornitori di trascrizione. Oppure usa l'opzione su questo PC qui sopra, che non ne ha bisogno.",
+      "needsKey": "{{name}} ha bisogno di una chiave API. Aggiungila in Impostazioni > Trascrizione. Oppure usa l'opzione su questo PC qui sopra, che non ne ha bisogno.",
+      "needsKeyMai": "{{name}} ha bisogno di una chiave API provata e della regione della risorsa Speech. Impostale tutte e due in Impostazioni > Trascrizione. Oppure usa l'opzione su questo PC qui sopra, che non ne ha bisogno.",
       "free": "Gratis",
       "preview": "Anteprima pubblica",
       "provider": {
@@ -141,7 +141,7 @@
         "both": "Tu e Altri"
       }
     },
-    "shortcuts": "Scorciatoie da tastiera",
+    "shortcuts": "Tasti rapidi",
     "shortcutList": {
       "during": "Durante la riunione",
       "global": "Ovunque",
@@ -152,18 +152,18 @@
       "shorten": "Accorcia l'ultima risposta",
       "followUp": "Domande che potrei fare",
       "recap": "Riassunto fin qui",
-      "ask": "Scrivi una domanda all'IA",
+      "ask": "Scrivi una domanda all'AI",
       "settings": "Apri le Impostazioni",
       "switchView": "Passa dal pannello della riunione alla finestra principale"
     },
     "consentTitle": "Ricorda:",
-    "shortcutsMain": "Le due scorciatoie da ricordare",
-    "showAll": "Mostra tutte le scorciatoie ({{n}})",
+    "shortcutsMain": "I due tasti rapidi da ricordare",
+    "showAll": "Mostra tutti i tasti rapidi ({{n}})",
     "showFewer": "Mostra meno",
     "keys": {
       "space": "Spazio"
     },
-    "showAllHelp": "Mostra o nasconde tutte le scorciatoie da tastiera. Puoi cambiarle più tardi nelle Impostazioni."
+    "showAllHelp": "Mostra o nasconde tutti i tasti rapidi. Puoi cambiarli più tardi nelle Impostazioni, scheda Tasti rapidi."
   },
   "audio": {
     "title": "Impostazioni audio",
@@ -208,13 +208,13 @@
   },
   "llm": {
     "title": "Chi ti dà i suggerimenti",
-    "intro": "Scegli l'IA che ti suggerisce cosa dire e risponde alle tue domande durante la riunione.",
+    "intro": "Scegli l'AI che ti suggerisce cosa dire e risponde alle tue domande durante la riunione.",
     "localProviders": "Sul tuo PC (privata, gratis)",
     "cloudProviders": "Servizi online (a pagamento, con chiave API)",
     "recommended": "Consigliato",
     "help": {
-      "ollama": "Fa girare l'IA su questo PC con Ollama (modelli disponibili: {{n}}). Le tue domande e il testo della riunione non escono mai da questo PC.",
-      "lm_studio": "Fa girare l'IA su questo PC con LM Studio (modelli disponibili: {{n}}). Le tue domande e il testo della riunione non escono mai da questo PC.",
+      "ollama": "Fa girare l'AI su questo PC con Ollama (modelli disponibili: {{n}}). Le tue domande e il testo della riunione non escono mai da questo PC.",
+      "lm_studio": "Fa girare l'AI su questo PC con LM Studio (modelli disponibili: {{n}}). Le tue domande e il testo della riunione non escono mai da questo PC.",
       "agent": "Usa {{name}} già presente su questo PC, con l'account con cui hai fatto l'accesso lì. ARK Shoulder non vede mai il tuo accesso.",
       "anthropic": "Manda le tue domande e il testo della riunione ai server di Anthropic per avere una risposta. Serve una tua chiave API di Anthropic.",
       "openai": "Manda le tue domande e il testo della riunione ai server di OpenAI per avere una risposta. Serve una tua chiave API di OpenAI.",
@@ -230,11 +230,11 @@
     "testHelp": "Manda una piccola richiesta di prova al fornitore per controllare che la chiave funzioni. Non viene mandato niente delle riunioni.",
     "loadModels": "Carica i modelli",
     "loadModelsHelp": "Chiede al fornitore quali modelli può usare la tua chiave e li elenca qui sotto.",
-    "selectModel": "Versione dell'IA da usare",
-    "selectModelHelp": "Il modello che risponde alle tue domande. Se ne scegli uno, questo fornitore diventa la tua IA.",
+    "selectModel": "Versione dell'AI da usare",
+    "selectModelHelp": "Il modello che risponde alle tue domande. Se ne scegli uno, questo fornitore diventa la tua AI.",
     "chooseModel": "Scegli un modello…",
     "useAgent": "Usa {{name}}",
-    "useAgentHelp": "Fa di {{name}} la tua IA. Usa l'accesso che hai già fatto su questo PC.",
+    "useAgentHelp": "Fa di {{name}} la tua AI. Usa l'accesso che hai già fatto su questo PC.",
     "openTerminal": "Apri il terminale per accedere",
     "openTerminalHelp": "Apre un terminale dove fai l'accesso a {{name}}. ARK Shoulder non vede quello che scrivi lì.",
     "checkAgain": "Controlla di nuovo",
@@ -265,7 +265,7 @@
       "pickTiers": "Accesso fatto, ma non è pronto: scegli un modello per ogni livello. ARK Shoulder non lo sceglie mai al posto tuo.",
       "loadingModels": "Carico i modelli…",
       "noModels": "OpenCode non ha elencato nessun modello. {{hint}}",
-      "isYourProvider": "{{name}} è il tuo fornitore IA",
+      "isYourProvider": "{{name}} è il tuo fornitore AI",
       "switchFailed": "Non riesco a passare a {{name}}"
     },
     "apiKeyPlaceholder": "Inserisci la tua chiave API di {{provider}}",
@@ -276,7 +276,7 @@
     "compareLocal": "privata e gratis, un po' più lenta.",
     "compareChatGptName": "ChatGPT:",
     "compareChatGpt": "più veloce e precisa, usa il tuo abbonamento e passa da internet.",
-    "localName": "IA sul tuo PC",
+    "localName": "AI sul tuo PC",
     "localDesc": "Privata e gratis. Le tue domande non escono dal PC.",
     "localDescNamed": "Privata e gratis, tramite {{app}}.",
     "advanced": "Altri servizi e opzioni avanzate",
@@ -284,7 +284,7 @@
     "chosen": "Scelta",
     "chosenRecommended": "Scelta (consigliata)",
     "selectModelHint": "Scegline una per finire questo passo. Se non sai quale, va bene la prima dell'elenco.",
-    "advancedHelp": "Apre i servizi che chiedono una tua chiave API e la prova della connessione. Non ti servono se usi ChatGPT o l'IA sul tuo PC."
+    "advancedHelp": "Apre i servizi che chiedono una tua chiave API e la prova della connessione. Non ti servono se usi ChatGPT o l'AI sul tuo PC."
   },
   "welcome": {
     "title": "Benvenuto in ARK Shoulder",
@@ -297,9 +297,9 @@
     "speakers_many": "{{count}} altoparlanti",
     "audioSummary": "{{microphones}}, {{speakers}}",
     "localFound": "L'assistente funziona anche senza internet.",
-    "noLocal": "Nessuna IA trovata sul PC. Al passo 4 potrai collegare il tuo abbonamento ChatGPT.",
+    "noLocal": "Nessuna AI trovata sul PC. Al passo 4 potrai collegare il tuo abbonamento ChatGPT.",
     "audioRow": "Microfono e altoparlanti",
-    "localAi": "IA sul tuo PC",
+    "localAi": "AI sul tuo PC",
     "localReady": "Trovata: funziona anche senza internet",
     "localMissing": "Non trovata: va bene lo stesso, scegli al passo 4",
     "noMic": "Non trovo microfoni. Collega le cuffie e premi Riprova.",

@@ -73,7 +73,7 @@
     "customMinutes": "Custom minutes ({{min}} to {{max}})",
     "min": "min",
     "agentNote": "{{agent}}'s live session already holds the whole meeting; each request sends only new lines. This only tells it where to focus.",
-    "settingsNote": "Each action's window is set in <s>Settings → AI Actions</s>.",
+    "settingsNote": "Each action's window is set in <s>Settings → Suggestions</s>.",
     "keep": "Keep for next actions",
     "help": {
       "chip": "Chooses how much of the meeting the next answers look at. By default each action uses its own window."
@@ -445,10 +445,10 @@
     }
   },
   "statusBar": {
-    "llmTooltip": "LLM: {{provider}} / {{model}}",
-    "youTooltip": "Your STT: {{engine}}",
-    "themTooltip": "Their STT: {{engine}}",
-    "roomTooltip": "Room STT: {{engine}}",
+    "llmTooltip": "AI: {{provider}} / {{model}}",
+    "youTooltip": "Your transcription: {{engine}}",
+    "themTooltip": "Others' transcription: {{engine}}",
+    "roomTooltip": "Room transcription: {{engine}}",
     "switchFailed": "Couldn't switch the AI provider: {{error}}",
     "speakersDetected_one": "{{count}} speaker detected",
     "speakersDetected_other": "{{count}} speakers detected",

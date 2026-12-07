@@ -20,6 +20,7 @@ import { ContextScopePicker } from "./ContextScopePicker";
 import { SourcePills } from "../sources/SourcePills";
 import type { IntelligenceMode } from "../lib/types";
 import { modeHotkey } from "../lib/hotkeys";
+import { localizeKeys } from "../lib/shortcutLabel";
 import { askAboutSelection, SELECTION_MODES } from "../lib/transcriptSelection";
 import { useTranscriptStore } from "../stores/transcriptStore";
 import {
@@ -229,7 +230,7 @@ export function ModeButtons() {
             <button
               onClick={() => handleClick(mode)}
               disabled={locked && !isActive}
-              aria-label={shortcut ? `${name} (${shortcut})` : name}
+              aria-label={shortcut ? `${name} (${localizeKeys(shortcut)})` : name}
               aria-pressed={isActive || isAskActive}
               className={`flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium transition-all duration-150 cursor-pointer ${
                 isActive

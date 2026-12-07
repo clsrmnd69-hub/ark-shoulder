@@ -36,7 +36,7 @@
     "body": "Una parola o un nome che chiedi al motore di riconoscere, come un prodotto o il nome di un collega. Lo aiuta a scriverlo giusto."
   },
   "vocabulary": {
-    "term": "Vocabolario",
+    "term": "Parole da riconoscere",
     "body": "La tua lista di nomi e termini tecnici che il riconoscimento vocale continua a sbagliare. ARK Shoulder la manda a ogni motore che la sa usare, e all'AI."
   },
   "soundFromThisPc": {

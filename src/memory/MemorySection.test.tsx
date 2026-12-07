@@ -237,7 +237,7 @@ describe("MemorySection", () => {
     const b = mockBackend({ list_memory: [], update_workspace: detailOf(ACME), list_workspaces: [ws(), ACME] });
     useWorkspaceStore.setState({ details: { acme: detailOf(ACME) } });
     render(<MemorySection workspaceId="acme" />);
-    const sw = await screen.findByRole("switch", { name: /Suggest after meetings/ });
+    const sw = await screen.findByRole("switch", { name: /After each meeting, suggest what to remember/ });
     // The long help is one hover or Tab away, not a paragraph under the switch.
     expect(screen.queryByText(/in up to 4 calls/)).toBeNull();
     await userEvent.hover(screen.getByRole("button", { name: "About suggesting after meetings" }));
@@ -249,7 +249,7 @@ describe("MemorySection", () => {
   it("says it is empty, and says nothing was found, and says what failed with a way on", async () => {
     mockBackend({ list_memory: [] });
     render(<MemorySection workspaceId="acme" />);
-    expect(await screen.findByText(/Nothing remembered yet/)).toBeInTheDocument();
+    expect(await screen.findByText(/The AI will keep the important things about you and your work here/)).toBeInTheDocument();
     useMemoryStore.setState({ suggest: { acme: { status: "none", meetingId: "hp" } } });
     expect(await screen.findByText(/Nothing new to remember was found/)).toBeInTheDocument();
     useMemoryStore.setState({ suggest: { acme: { status: "failed", meetingId: "hp", error: "The model is not set up" } } });
@@ -354,7 +354,7 @@ describe("Suggest from this meeting", () => {
       list_memory: [],
     });
     render(<SuggestFromMeeting meetingId="hp" workspaceId="acme" />);
-    await userEvent.click(screen.getByRole("button", { name: "Suggest from this meeting" }));
+    await userEvent.click(screen.getByRole("button", { name: "Suggest what to remember from this meeting" }));
     await waitFor(() => expect(b.called("suggest_memory")[0]?.args).toMatchObject({ workspaceId: "acme", meetingId: "hp" }));
     await waitFor(() => expect(useMemoryStore.getState().suggest.acme).toMatchObject({ status: "done", count: 2 }));
   });
@@ -362,9 +362,9 @@ describe("Suggest from this meeting", () => {
   it("explains both buttons on hover", async () => {
     mockBackend({ suggest_memory: [], list_memory: [] });
     render(<SuggestFromMeeting meetingId="hp" workspaceId="acme" />);
-    await userEvent.hover(screen.getByRole("button", { name: "Suggest from this meeting" }));
+    await userEvent.hover(screen.getByRole("button", { name: "Suggest what to remember from this meeting" }));
     expect(await screen.findByRole("tooltip")).toHaveTextContent(/suggests facts to remember in this workspace.*ARK Shoulder asks first/);
-    await userEvent.unhover(screen.getByRole("button", { name: "Suggest from this meeting" }));
+    await userEvent.unhover(screen.getByRole("button", { name: "Suggest what to remember from this meeting" }));
     await userEvent.hover(screen.getByRole("button", { name: /Model for suggestions/ }));
     await waitFor(() => expect(screen.getByRole("tooltip")).toHaveTextContent(/Choose the AI model that reads meetings for memory suggestions/));
   });
@@ -372,7 +372,7 @@ describe("Suggest from this meeting", () => {
   it("for a meeting kept out of AI asks first, and sends the yes with the request", async () => {
     const b = mockBackend({ suggest_memory: [], list_memory: [] });
     render(<SuggestFromMeeting meetingId="hp" workspaceId="acme" aiPrivate />);
-    await userEvent.click(screen.getByRole("button", { name: "Suggest from this meeting" }));
+    await userEvent.click(screen.getByRole("button", { name: "Suggest what to remember from this meeting" }));
     const ask = await screen.findByRole("alertdialog");
     expect(ask).toHaveTextContent("Send this private meeting to AI?");
     expect(b.called("suggest_memory")).toHaveLength(0);
@@ -383,7 +383,7 @@ describe("Suggest from this meeting", () => {
   it("for a meeting kept out of AI sends nothing on a no", async () => {
     const b = mockBackend({ suggest_memory: [], list_memory: [] });
     render(<SuggestFromMeeting meetingId="hp" workspaceId="acme" aiPrivate />);
-    await userEvent.click(screen.getByRole("button", { name: "Suggest from this meeting" }));
+    await userEvent.click(screen.getByRole("button", { name: "Suggest what to remember from this meeting" }));
     await userEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Cancel" }));
     expect(b.called("suggest_memory")).toHaveLength(0);
   });
@@ -391,7 +391,7 @@ describe("Suggest from this meeting", () => {
   it("asks nothing for a meeting that is not private, and sends no yes", async () => {
     const b = mockBackend({ suggest_memory: [], list_memory: [] });
     render(<SuggestFromMeeting meetingId="hp" workspaceId="acme" />);
-    await userEvent.click(screen.getByRole("button", { name: "Suggest from this meeting" }));
+    await userEvent.click(screen.getByRole("button", { name: "Suggest what to remember from this meeting" }));
     await waitFor(() => expect(b.called("suggest_memory")).toHaveLength(1));
     expect(screen.queryByRole("alertdialog")).toBeNull();
     expect(b.called("suggest_memory")[0]?.args).not.toHaveProperty("confirmPrivate");
@@ -404,7 +404,7 @@ describe("Suggest from this meeting", () => {
       },
     });
     render(<SuggestFromMeeting meetingId="hp" workspaceId="acme" />);
-    await userEvent.click(screen.getByRole("button", { name: "Suggest from this meeting" }));
+    await userEvent.click(screen.getByRole("button", { name: "Suggest what to remember from this meeting" }));
     await waitFor(() => expect(useMemoryStore.getState().suggest.acme).toMatchObject({ status: "failed", error: "No model set" }));
   });
 });

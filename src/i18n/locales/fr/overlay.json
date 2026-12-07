@@ -74,7 +74,7 @@
     "customMinutes": "Minutes personnalisées ({{min}} à {{max}})",
     "min": "min",
     "agentNote": "La session en direct de {{agent}} contient déjà toute la réunion ; chaque requête envoie seulement les nouvelles lignes. Ceci indique seulement où se concentrer.",
-    "settingsNote": "La fenêtre de chaque action se règle dans <s>Paramètres → Actions IA</s>.",
+    "settingsNote": "La fenêtre de chaque action se règle dans <s>Paramètres → Suggestions</s>.",
     "keep": "Conserver pour les prochaines actions",
     "help": {
       "chip": "Choisit la part de la réunion que les prochaines réponses prennent en compte. Par défaut, chaque action utilise sa propre fenêtre."
@@ -450,10 +450,10 @@
     }
   },
   "statusBar": {
-    "llmTooltip": "LLM : {{provider}} / {{model}}",
-    "youTooltip": "STT, Vous : {{engine}}",
-    "themTooltip": "STT, Autres : {{engine}}",
-    "roomTooltip": "STT, Salle : {{engine}}",
+    "llmTooltip": "IA : {{provider}} / {{model}}",
+    "youTooltip": "Votre transcription : {{engine}}",
+    "themTooltip": "Transcription des autres : {{engine}}",
+    "roomTooltip": "Transcription de la salle : {{engine}}",
     "switchFailed": "Impossible de changer de fournisseur d'IA : {{error}}",
     "speakersDetected_one": "{{count}} intervenant détecté",
     "speakersDetected_many": "{{count}} d'intervenants détectés",

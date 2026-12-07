@@ -50,8 +50,8 @@
     "segments_many": "{{count}} de segmentos",
     "segments_other": "{{count}} segmentos",
     "inProgress": "En curso",
-    "keep": "Conservar",
-    "kept": "Conservada",
+    "keep": "Conservar para siempre",
+    "kept": "Conservada para siempre",
     "keepFailed": "No se pudo conservar esta reunión. Inténtalo de nuevo.",
     "unpinFailed": "No se pudo desanclar esta reunión. Inténtalo de nuevo.",
     "stats": {

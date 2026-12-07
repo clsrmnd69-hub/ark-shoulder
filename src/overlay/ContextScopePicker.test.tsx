@@ -137,7 +137,7 @@ describe("ContextScopePicker: what Action default means", () => {
     render(<ContextScopePicker />);
     openPicker();
     expect(screen.getByText("Each action's own transcript window")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Settings → AI Actions" }));
+    fireEvent.click(screen.getByRole("button", { name: "Settings → Suggestions" }));
     expect(useMeetingStore.getState()).toMatchObject({ settingsOpen: true, settingsTab: "ai_actions" });
     expect(screen.queryByRole("dialog", { name: "Transcript scope" })).not.toBeInTheDocument();
   });

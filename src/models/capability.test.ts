@@ -10,7 +10,7 @@ describe("what each kind of model can do in a chat", () => {
 
   it("explains each in plain words", () => {
     expect(CAPABILITY_TEXT.tools).toBe("Reads your meetings and folders itself");
-    expect(CAPABILITY_TEXT.ask).toBe("Can ask for more of your material");
+    expect(CAPABILITY_TEXT.ask).toBe("The AI can search your documents by itself");
     expect(CAPABILITY_TEXT.passages).toBe("Uses passages found by search");
   });
 });

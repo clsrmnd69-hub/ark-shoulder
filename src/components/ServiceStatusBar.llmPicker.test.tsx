@@ -22,7 +22,7 @@ import { useConfigStore } from "../stores/configStore";
 
 function open() {
   render(<ServiceStatusBar compact />);
-  fireEvent.click(screen.getByRole("button", { name: /^LLM:/ }));
+  fireEvent.click(screen.getByRole("button", { name: /^AI:/ }));
 }
 
 describe("the AI provider picker in the footer", () => {
@@ -67,8 +67,8 @@ describe("the AI provider picker in the footer", () => {
     open();
     await screen.findByRole("button", { name: /Ollama/ });
     const first = invoke.mock.calls.filter((c) => c[0] === "list_models").length;
-    fireEvent.click(screen.getByRole("button", { name: /^LLM:/ })); // close
-    fireEvent.click(screen.getByRole("button", { name: /^LLM:/ })); // open again
+    fireEvent.click(screen.getByRole("button", { name: /^AI:/ })); // close
+    fireEvent.click(screen.getByRole("button", { name: /^AI:/ })); // open again
     await waitFor(() => expect(invoke.mock.calls.filter((c) => c[0] === "list_models").length).toBeGreaterThan(first));
   });
 
@@ -81,7 +81,7 @@ describe("the AI provider picker in the footer", () => {
 
   it("the chip is a real button; opening moves focus into the picker, arrows move inside it, Escape closes it and returns to the chip", async () => {
     render(<ServiceStatusBar compact />);
-    const chip = screen.getByRole("button", { name: /^LLM:/ });
+    const chip = screen.getByRole("button", { name: /^AI:/ });
     expect(chip.tagName).toBe("BUTTON");
     expect(chip).toHaveAttribute("aria-haspopup", "dialog");
     expect(chip).toHaveAttribute("aria-expanded", "false");

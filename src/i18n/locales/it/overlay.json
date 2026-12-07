@@ -74,7 +74,7 @@
     "customMinutes": "Minuti a scelta (da {{min}} a {{max}})",
     "min": "min",
     "agentNote": "La sessione in diretta di {{agent}} ha già tutta la riunione: ogni richiesta manda solo le righe nuove. Questa scelta gli dice solo dove concentrarsi.",
-    "settingsNote": "La parte di ogni azione si sceglie in <s>Impostazioni → Azioni AI</s>.",
+    "settingsNote": "La parte di ogni azione si sceglie in <s>Impostazioni → Suggerimenti</s>.",
     "keep": "Tieni per le prossime azioni",
     "help": {
       "chip": "Sceglie quanta parte della riunione guardano le prossime risposte. Di base ogni azione usa la sua."
@@ -271,7 +271,7 @@
     "menu": {
       "stats": "Statistiche voci",
       "bookmarks": "Segnalibri salvati",
-      "callLog": "Richieste fatte all'IA",
+      "callLog": "Richieste fatte all'AI",
       "devLog": "Registro tecnico (per l'assistenza)",
       "transparency": "Trasparenza: {{percent}}% (cambia)",
       "layout": "Disposizione dei riquadri…",
@@ -297,7 +297,7 @@
       "muteThem": "Smette di trascrivere l'audio dell'altra parte. Premi di nuovo per riattivarlo.",
       "unmuteThem": "Riprende a trascrivere l'audio dell'altra parte.",
       "focus": "Passa fra tre viste: i due riquadri affiancati, solo il pannello AI, poi solo la trascrizione.",
-      "more": "Le altre funzioni, ognuna con il suo nome: disposizione dei riquadri, aspetto del testo, statistiche, segnalibri salvati, richieste all'IA, nascondi dalla condivisione, trasparenza, impostazioni.",
+      "more": "Le altre funzioni, ognuna con il suo nome: disposizione dei riquadri, aspetto del testo, statistiche, segnalibri salvati, richieste all'AI, nascondi dalla condivisione, trasparenza, impostazioni.",
       "stats": "Mostra quanto ha parlato ciascuno in questa riunione.",
       "bookmarks": "Mostra le righe che hai segnato. Premi B per segnare l'ultima riga.",
       "callLog": "Mostra ogni richiesta mandata all'AI, con tempi e dimensioni.",
@@ -450,7 +450,7 @@
     }
   },
   "statusBar": {
-    "llmTooltip": "LLM: {{provider}} / {{model}}",
+    "llmTooltip": "AI: {{provider}} / {{model}}",
     "youTooltip": "La tua trascrizione: {{engine}}",
     "themTooltip": "Trascrizione degli altri: {{engine}}",
     "roomTooltip": "Trascrizione della sala: {{engine}}",

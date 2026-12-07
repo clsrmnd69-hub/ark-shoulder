@@ -48,8 +48,8 @@
     "cancelEditing": "編集をキャンセル",
     "segments_other": "{{count}}個のセグメント",
     "inProgress": "進行中",
-    "keep": "保持",
-    "kept": "保持済み",
+    "keep": "ずっと保持",
+    "kept": "ずっと保持中",
     "keepFailed": "この会議を保持できませんでした。もう一度お試しください。",
     "unpinFailed": "この会議の固定を解除できませんでした。もう一度お試しください。",
     "stats": {

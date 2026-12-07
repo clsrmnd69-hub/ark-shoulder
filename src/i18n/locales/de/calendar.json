@@ -6,10 +6,10 @@
   "removeHelpLabel": "das Entfernen eines Kalenders",
   "removeHelp": "Vergisst diesen Kalender und löscht seinen Link {{storeFrom}}. Meetings, die bereits danach benannt wurden, behalten ihre Namen.",
   "link": {
-    "label": "Kalenderlink",
-    "description": "Die geheime ICS-Adresse Ihres Kalenders.",
+    "label": "Kalenderadresse",
+    "description": "Sie finden sie in den Einstellungen Ihres Kalenders: Siehe die Schritte unten.",
     "full": "Sie können bis zu {{max}} Kalender hinzufügen. Entfernen Sie einen, um einen weiteren hinzuzufügen.",
-    "help": "Die geheime Adresse (ein ICS-Link) eines Kalenders. ARK Shoulder liest sie, um Ihre Meetings zu benennen und das nächste anzuzeigen. Jeder, der den Link hat, kann diesen Kalender lesen. Deshalb speichert ARK Shoulder ihn {{store}} und zeigt ihn nie wieder an, nur eine kurze maskierte Form.",
+    "help": "Die private Adresse eines Kalenders (bei Google heißt sie „Privatadresse im iCal-Format“). Wer sie hat, kann den Kalender lesen. Deshalb speichert ARK Shoulder sie {{store}} und zeigt danach nur eine kurze, verdeckte Form an.",
     "default": "Kein Kalender",
     "placeholder": "Kalenderadresse hier einfügen"
   },
@@ -20,13 +20,13 @@
     "description": "ARK Shoulder liest außerdem alle 15 Minuten selbst jeden Link.",
     "button": "Jetzt aktualisieren",
     "updating": "Wird aktualisiert…",
-    "help": "Liest jeden Kalenderlink sofort noch einmal, zum Beispiel nachdem Sie einen Termin hinzugefügt haben. Dabei werden Ihre Netzwerkeinstellungen verwendet, und es werden keine Angaben zu Ihnen gesendet."
+    "help": "Liest Ihre Kalender sofort noch einmal, zum Beispiel nachdem Sie einen Termin hinzugefügt haben."
   },
   "where": {
-    "summary": "Wo finde ich den Link?",
+    "summary": "Wo finde ich die Adresse?",
     "googleName": "Google Calendar",
     "outlookName": "Outlook",
-    "secret": "Jeder, der den Link hat, kann diesen Kalender lesen. Behalten Sie ihn daher für sich. Falls er bekannt wird, setzen Sie ihn in den Einstellungen des Kalenders zurück und fügen Sie den neuen Link hier ein.",
+    "secret": "Wer die Adresse hat, kann Ihren Kalender lesen: Geben Sie sie nicht an andere weiter. Falls sie in fremde Hände gerät, erstellen Sie in den Einstellungen des Kalenders eine neue Adresse und fügen Sie sie hier ein.",
     "googleSteps": {
       "1": "Öffnen Sie Google Calendar im Browser auf einem Computer.",
       "2": "Öffnen Sie oben rechts die Einstellungen (das Zahnrad).",

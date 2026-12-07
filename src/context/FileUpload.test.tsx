@@ -80,7 +80,7 @@ describe("adding files to a workspace", () => {
     const b = mockBackend({ load_context_file: resource("p1"), list_workspaces: [ws(), ws({ id: "acme", name: "Acme" })] });
     picked.paths = ["/p1.pdf", "/skip.exe"];
     render(<FileUpload />);
-    await userEvent.click(screen.getByRole("button", { name: /Choose files/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Add documents/ }));
     await waitFor(() => expect(b.called("load_context_file")).toHaveLength(1));
     expect(b.called("load_context_file")[0].args).toMatchObject({ workspaceId: useWorkspaceStore.getState().openId });
     expect(await screen.findByRole("status")).toHaveTextContent(/isn't a file type ARK Shoulder can read/);

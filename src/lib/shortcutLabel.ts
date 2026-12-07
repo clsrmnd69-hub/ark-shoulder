@@ -29,17 +29,32 @@ const MAC_SYMBOLS: Record<string, string> = {
   Option: "⌥",
 };
 
+/** The keys that have a name of their own in some languages ("Spazio", "Maiusc", "Strg"); any other key is shown as it is. */
+const NAMED_KEYS = new Set(["Ctrl", "Space", "Shift", "Enter", "Delete", "Escape", "Up", "Down", "Left", "Right", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+
+/** One key's name in the interface language (common:keys, a core catalog every window has). */
+function keyName(key: string): string {
+  return NAMED_KEYS.has(key) ? i18n.t(`common:keys.${key}`, { defaultValue: key }) : key;
+}
+
+/** "Ctrl+Shift+Space" → "Ctrl+Maiusc+Spazio" (Italian). Splits on "+" but keeps a "+" key ("Ctrl++"). */
+export function localizeKeys(keys: string): string {
+  if (!keys) return keys;
+  return keys.split(/\+(?!$)/).map(keyName).join("+");
+}
+
 /**
- * A Tauri accelerator ("CmdOrCtrl+Shift+H") as the user reads it:
- * "Ctrl+Shift+H" on Windows and Linux, "⌘⇧H" on macOS. The logo key reads
- * "Win" on Windows and "Super" on Linux.
+ * A Tauri accelerator ("CmdOrCtrl+Shift+H") as the user reads it, in the interface language:
+ * "Ctrl+Shift+H" on Windows and Linux ("Ctrl+Maiusc+H" in Italian), "⌘⇧H" on macOS. The logo key
+ * reads "Win" on Windows and "Super" on Linux.
  */
 export function formatShortcut(accelerator: string, mac = isMacPlatform(), linux = isLinuxPlatform()): string {
   const parts = accelerator.split("+").filter(Boolean);
-  if (mac) return parts.map((p) => MAC_SYMBOLS[p] ?? p).join("");
+  if (mac) return parts.map((p) => MAC_SYMBOLS[p] ?? keyName(p)).join("");
   const logo = linux ? "Super" : "Win";
   return parts
-    .map((p) => (p === "CmdOrCtrl" || p === "CommandOrControl" ? "Ctrl" : p === "Super" || p === "Meta" ? logo : p))
+    .map((p) => (p === "CmdOrCtrl" || p === "CommandOrControl" || p === "Control" ? "Ctrl" : p === "Super" || p === "Meta" ? logo : p))
+    .map(keyName)
     .join("+");
 }
 

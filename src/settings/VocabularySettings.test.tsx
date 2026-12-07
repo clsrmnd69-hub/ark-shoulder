@@ -289,7 +289,7 @@ describe("VocabularySettings", () => {
     useConfigStore.setState({ vocabularyOverflow: [], vocabularyMoved: 37 });
     render(<VocabularySettings />);
     const notice = await screen.findByTestId("vocabulary-overflow");
-    expect(notice).toHaveTextContent("37 Deepgram keyterms moved into your Vocabulary");
+    expect(notice).toHaveTextContent("37 Deepgram keyterms moved into your words to recognize");
     expect(notice).toHaveTextContent("now also used by the AI and by engines that take a word list");
     expect(notice).not.toHaveTextContent("did not fit");
     await user.click(within(notice).getByRole("button", { name: "Got it" }));

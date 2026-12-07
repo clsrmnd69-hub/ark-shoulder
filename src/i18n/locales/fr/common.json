@@ -108,5 +108,21 @@
     "stateMuted": "Coupé.",
     "stateAiReady": "Prête à répondre. Le point s'allume en rouge pendant qu'elle répond.",
     "stateAnswering": "Répond en ce moment."
+  },
+  "keys": {
+    "Ctrl": "Ctrl",
+    "Space": "Espace",
+    "Shift": "Maj",
+    "Enter": "Entrée",
+    "Delete": "Suppr",
+    "Escape": "Échap",
+    "Up": "Flèche haut",
+    "Down": "Flèche bas",
+    "Left": "Flèche gauche",
+    "Right": "Flèche droite",
+    "ArrowUp": "Flèche haut",
+    "ArrowDown": "Flèche bas",
+    "ArrowLeft": "Flèche gauche",
+    "ArrowRight": "Flèche droite"
   }
 }

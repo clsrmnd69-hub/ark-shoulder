@@ -57,7 +57,7 @@
   "contextMeter": {
     "instructionsBar": "Anweisungen",
     "label": "Was die KI sehen würde",
-    "title": "Kontext",
+    "title": "Was die KI erhält",
     "error": "Der Kontext konnte nicht geschätzt werden: {{error}}",
     "noticePins": "Angeheftete Einträge dürfen ein Viertel des Budgets nutzen. Manche würden gekürzt oder weggelassen.",
     "noticeMemory": "Das gespeicherte Gedächtnis ist auf {{tokens}} Tokens begrenzt. Ein Teil würde weggelassen.",
@@ -165,7 +165,7 @@
     "info": "Wie die KI in diesem Arbeitsbereich arbeiten soll: wer die Beteiligten sind, worauf sie sich konzentrieren soll, wie sie antwortet. Die KI liest sie vor jeder Antwort hier.",
     "infoLabel": "die Anweisungen",
     "edit": "Anweisungen bearbeiten",
-    "none": "Noch keine.",
+    "none": "Schreiben Sie, wie Sie die Antworten möchten, zum Beispiel: „Antworte kurz, in einfachem Deutsch“.",
     "description": "Wie die KI in diesem Arbeitsbereich arbeiten soll.",
     "tokens": "Etwa {{n}} Tokens",
     "saving": "Wird gespeichert",
@@ -190,7 +190,7 @@
     "document": "Dokument",
     "note": "Notiz",
     "folder": "Ordner",
-    "tool": "Werkzeug"
+    "tool": "Verbindung"
   },
   "status": {
     "missingDetail": "Fehlt. {{detail}}",
@@ -202,9 +202,9 @@
     "indexingOf": "Wird indiziert: {{done}} von {{total}}",
     "indexing": "Wird indiziert",
     "updatedJustNow": "Gerade aktualisiert",
-    "indexedFiles_one": "Indiziert · {{count}} Datei",
-    "indexedFiles_other": "Indiziert · {{count}} Dateien",
-    "indexed": "Indiziert",
+    "indexedFiles_one": "Bereit · {{count}} Datei",
+    "indexedFiles_other": "Bereit · {{count}} Dateien",
+    "indexed": "Bereit",
     "ready": "Bereit",
     "folderRemoved": "Ein entfernter Ordner",
     "toolRemoved": "Ein entferntes Werkzeug",
@@ -286,7 +286,7 @@
     "title": "Bibliothek",
     "info": "Dateien, Ordner und Werkzeuge, die die KI in den Meetings und Chats dieses Arbeitsbereichs nutzen kann. Wenn Sie hier etwas entfernen, wird es nur aus diesem Arbeitsbereich entfernt, die Bibliothek behält es.",
     "infoLabel": "die Bibliothek",
-    "empty": "Hier ist noch nichts.",
+    "empty": "Fügen Sie hier Verträge oder Notizen hinzu: Die KI nutzt sie, um Ihnen zu antworten.",
     "yourFolders": "Ihre Ordner",
     "removeConfirmTitle": "{{title}} aus der Bibliothek entfernen?",
     "removeConfirmBody": "Es wird aus jedem Arbeitsbereich entfernt, der es nutzt, und sein Index wird gelöscht. Die Datei auf Ihrem Datenträger bleibt unberührt."
@@ -350,7 +350,7 @@
     "search": "Meetings durchsuchen",
     "clearSearch": "Suche löschen",
     "searchInLabel": "Suchen in",
-    "here": "Hier",
+    "here": "Dieser Arbeitsbereich",
     "everywhere": "Überall",
     "loading": "Wird geladen",
     "addRecordingLabel": "Ein Meeting aus einer Aufnahme hinzufügen",

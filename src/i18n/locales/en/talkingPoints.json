@@ -122,7 +122,7 @@
     "infoLabel": "talking points",
     "newNote": "New note",
     "loadFailed": "Talking points did not load: {{error}}",
-    "none": "No notes yet.",
+    "none": "No talking points yet. Press New note to write one.",
     "notes": "Notes",
     "noun": "notes",
     "kind": "Note",
@@ -288,7 +288,7 @@
   "voice": {
     "inPerson": "In an in-person meeting only the room is transcribed, so your own voice is not separate.",
     "muted": "Your microphone is muted. Unmute it to follow your voice.",
-    "noEngine": "Your side has no speech engine. Choose one in Settings > STT Providers."
+    "noEngine": "Your side has no speech engine. Choose one in Settings > Transcription."
   },
   "doc": {
     "saidIt": "Said it: {{text}}",

@@ -8,32 +8,32 @@
     "set": "快捷键已设为 {{keys}}"
   },
   "hotkeys": {
-    "title": "键盘快捷键",
-    "description": "当 ARK Shoulder 窗口处于焦点时，这些按键会在会议中运行 AI 操作。点击某个快捷键，然后按新的按键。按 Esc 取消。",
+    "title": "会议中获取帮助的按键",
+    "description": "当 ARK Shoulder 窗口在最前面时有效。点击“更改”，然后按新的按键。按 Esc 取消。",
     "reset": {
-      "label": "重置为默认值",
+      "label": "恢复原来的按键",
       "aria": "将所有快捷键重置为默认值",
-      "help": "把六个操作按键恢复为原来的按键。“常规”下的快捷键不会更改。"
+      "help": "把六个操作按键恢复成原来的样子。其他按键不会改变。"
     },
     "badKey": "不能使用该按键。请试试字母、数字、Space、F 键或方向键。",
     "alreadyUsed": "{{keys}} 已被“{{action}}”使用",
     "nowIs": "“{{action}}”现在是 {{keys}}",
-    "resetDone": "快捷键已重置为默认值",
+    "resetDone": "按键已恢复为原来的设置",
     "pressFor": "请为“{{action}}”按一个键。按 Esc 取消。",
     "pressKey": "请按键…",
     "changeFor": "更改“{{action}}”的快捷键，当前为 {{keys}}",
     "cancel": "取消",
     "footer": "更改会自动保存。在文本框中输入时，操作按键不会触发。标有“任意应用”的按键在 ARK Shoulder 运行期间会从其他应用中收走，关闭它的开关即可还给其他应用。",
     "names": {
-      "mode_assist": "协助",
-      "mode_say": "说什么",
-      "mode_shorten": "精简",
-      "mode_followup": "追问",
-      "mode_recap": "回顾",
-      "mode_ask": "提问",
-      "assistAnyApp": "在任意应用中协助",
+      "mode_assist": "建议",
+      "mode_say": "该说什么",
+      "mode_shorten": "缩短回答",
+      "mode_followup": "可以问的问题",
+      "mode_recap": "目前小结",
+      "mode_ask": "输入问题",
+      "assistAnyApp": "在任意应用中建议回答",
       "capture": "把屏幕截图放入提问框",
-      "stealth": "共享屏幕时隐藏",
+      "stealth": "共享时隐藏",
       "settings": "打开设置",
       "bookmark": "添加书签",
       "stats": "说话人统计",
@@ -77,8 +77,8 @@
       }
     },
     "other": {
-      "title": "其他快捷键",
-      "description": "这些按键在别处设置或是固定的，在此列出仅供参考。",
+      "title": "其他按键",
+      "description": "固定的按键，列出来方便查看。你可以关闭其他程序需要用到的按键。",
       "fixedHelp": "固定的按键，无法在这里更改。",
       "startEnd": "开始/结束会议（任意应用）",
       "startEndHelp": "在任意应用中开始会议，或结束正在进行的会议。关闭后，{{keys}} 会还给其他应用。",
@@ -143,25 +143,25 @@
   },
   "stealth": {
     "names": {
-      "assist": "协助",
+      "assist": "建议回答",
       "capture": "把屏幕截图放入提问框",
-      "stealth": "共享屏幕时隐藏"
+      "stealth": "共享时隐藏"
     },
     "toggleFailed": "无法更改屏幕共享可见性：{{error}}",
     "hide": {
       "label": "共享屏幕时隐藏",
-      "description": "ARK Shoulder 仍显示在你的屏幕上，但不会出现在屏幕共享、录制或截图中（Zoom、Teams、Meet、OBS 等）。请仅在允许的场合使用。",
+      "description": "当你共享屏幕或录制时（Zoom、Teams、Meet），其他人看不到 ARK Shoulder。你自己仍然能看到。请仅在允许的场合使用。",
       "help": "让别人看不到 ARK Shoulder 的窗口，而你仍能看到它们。它适用于大多数屏幕共享和录制工具。",
       "unsupported": "此电脑上不可用。"
     },
     "shortcut": {
-      "label": "快捷键",
-      "description": "在任意应用中都有效。托盘菜单和会议悬浮窗中也有。",
+      "label": "共享时隐藏：开启或关闭",
+      "description": "在任意应用中开启或关闭“共享屏幕时隐藏”。",
       "help": "在任意应用中开启或关闭“共享屏幕时隐藏”的按键。请选一个没有其他程序使用的按键。"
     },
     "assist": {
-      "label": "在任意应用中协助",
-      "description": "会议期间，不用切换到 ARK Shoulder 就能请求回答。空格键只在悬浮窗中有效。",
+      "label": "在任意应用中建议回答",
+      "description": "会议期间，不用切换到 ARK Shoulder 就能请求回答。",
       "help": "在另一个应用位于前台时请 AI 给出回答，这样你在通话中无需切换窗口。"
     },
     "capture": {
@@ -255,8 +255,8 @@
       "off": "不询问"
     },
     "enabled": {
-      "label": "检测会议",
-      "description": "当这些应用中开始通话时，会弹出一个小提示，询问是否启动 ARK Shoulder，并以该通话命名。ARK Shoulder 只检查哪个应用在使用你的麦克风；在你开始之前绝不会收听。",
+      "label": "通话开始时提醒我",
+      "description": "在你点击“开始收听”之前，ARK Shoulder 不会收听。",
       "help": "监视哪些应用在使用你的麦克风，并在通话类应用使用时提示你开始会议。在你说开始之前，它绝不会录音或收听。"
     },
     "apps": {
@@ -301,7 +301,7 @@
   "general": {
     "language": {
       "label": "语言",
-      "description": "ARK Shoulder 自己界面的语言。默认是英语。",
+      "description": "菜单和界面的语言。",
       "help": "立即更改 ARK Shoulder 界面中的文字，无需重启。标有“预览”的语言由机器翻译，尚未经过审阅；许可证和隐私文本仍保持英文。",
       "preview": "{{name}}（预览）"
     },
@@ -311,7 +311,7 @@
       "help": "深色、浅色，或跟随 Windows。它只更改颜色。",
       "dark": "深色",
       "light": "浅色",
-      "system": "系统"
+      "system": "与 Windows 相同"
     },
     "behavior": {
       "title": "行为"
@@ -386,7 +386,7 @@
     "advancedDescription": "网络（代理）和数据文件夹。"
   },
   "about": {
-    "tagline": "AI 会议助手与实时面试副驾驶",
+    "tagline": "在会议中实时帮助你",
     "chips": {
       "tauri": "Tauri 2",
       "stack": "React + Rust",
@@ -405,7 +405,7 @@
       "help": "显示此 ARK Shoulder 副本是否为最新版本，并让你手动检查。更新从 GitHub 下载，并在安装前用 ARK Shoulder 的签名验证。",
       "justNow": "刚刚",
       "lastChecked": "上次检查：{{when}}",
-      "notChecked": "尚未检查",
+      "notChecked": "点击“立即检查”，看看是否有新版本。",
       "upToDate": "你使用的已是最新版本",
       "checking": "正在检查更新…",
       "connecting": "正在连接 GitHub",
@@ -420,7 +420,7 @@
       "unknownError": "未知错误",
       "available": "v{{version}} 可用",
       "autoOff": "自动更新已关闭",
-      "check": "检查更新",
+      "check": "立即检查",
       "checkHelp": "向 GitHub 询问是否有更新的版本。在你同意之前，或在开启自动更新时退出之前，不会安装任何内容。",
       "whatsNew": "新增内容",
       "whatsNewHelp": "显示新版本中的更改，并附带安装它的按钮。",
@@ -525,23 +525,23 @@
       }
     },
     "custom": {
-      "description": "自定义场景"
+      "description": "你自己的会议类型"
     },
     "active": {
-      "label": "当前场景",
-      "description": "决定 AI 如何理解会议上下文",
+      "label": "这是什么类型的会议？",
+      "description": "AI 会根据会议类型，以不同的方式帮助你。",
       "help": "AI 假定的会议类型。它会改变实时回答、摘要和问题检测背后的指令。"
     },
     "clone": {
       "label": "创建副本",
-      "help": "为当前场景创建一份可编辑的副本，这样你可以更改它的提示词，而不动原件。"
+      "help": "为所选的会议类型创建一份副本，你可以修改它而不动原件。"
     },
     "create": {
-      "label": "新建自定义",
-      "help": "新建一个你自己的场景，附带可编辑的简单起始提示词。"
+      "label": "新建会议类型",
+      "help": "创建一个你自己的会议类型，附带可以修改的简单起始说明。"
     },
     "delete": {
-      "aria": "删除此自定义场景",
+      "aria": "删除这个你自己的会议类型",
       "help": "删除此自定义场景。内置场景无法删除。",
       "label": "删除"
     },
@@ -550,8 +550,8 @@
       "help": "把此场景的每个提示词恢复为 ARK Shoulder 的原始文本。"
     },
     "form": {
-      "cloneLabel": "把场景复制为：",
-      "createLabel": "新场景名称：",
+      "cloneLabel": "把会议类型复制为：",
+      "createLabel": "新会议类型的名称：",
       "cloneHelp": "副本的名称。你之后可以通过编辑自定义场景来重命名。",
       "createHelp": "显示在场景列表和启动窗口中的名称。",
       "placeholder": "例如：销售通话、一对一会议",
@@ -560,7 +560,7 @@
       "copyName": "{{name}}（副本）"
     },
     "prompts": {
-      "title": "提示词",
+      "title": "编辑 AI 的说明（适合专家）",
       "resetHelp": "把此提示词恢复为 ARK Shoulder 的原始文本。",
       "resetAria": "把{{prompt}}重置为默认值",
       "editHelp": "打开此提示词进行编辑。更改会应用到下一个回答。",
@@ -586,29 +586,29 @@
     }
   },
   "noise": {
-    "label": "噪声环境",
-    "description": "主要影响线下会议",
-    "help": "调整 ARK Shoulder 对语音的灵敏度，以及它忽略多少背景噪声。请选择你所在的房间类型；不确定时保持“默认”。",
+    "label": "你通常在什么地方？",
+    "description": "主要影响线下会议。",
+    "help": "调整 ARK Shoulder 对说话声的灵敏度，以及它忽略多少背景噪声。如果不确定，请保持“安静的房间”。",
     "none": {
-      "name": "默认",
-      "description": "不做噪声过滤，使用提供商的默认设置"
+      "name": "安静的房间",
+      "description": "不过滤噪声：适合安静的房间。"
     },
     "presets": {
       "quiet_office": {
-        "name": "安静的办公室",
-        "description": "噪声低，灵敏度高，能捕捉轻声说话"
+        "name": "办公室",
+        "description": "有少量噪声。也能听到小声说话的人。"
       },
       "classroom": {
-        "name": "教室",
-        "description": "噪声适中，能容忍回声，可应对挪动声和交谈声"
+        "name": "教室或会议室",
+        "description": "有一些噪声和回声，有人走动。"
       },
       "conference_hall": {
-        "name": "会议厅",
-        "description": "噪声高，强力过滤，适合大房间和混响"
+        "name": "大厅",
+        "description": "噪声和回声很多：过滤得更多。"
       },
       "cafe": {
-        "name": "咖啡馆 / 开放空间",
-        "description": "噪声多变，灵敏度均衡，附近有音乐和交谈声"
+        "name": "嘈杂的地方（咖啡馆、开放式办公区）",
+        "description": "附近有音乐和交谈声。"
       }
     },
     "title": "你周围的噪音"
@@ -616,11 +616,11 @@
   "liveNotes": {
     "notesTitle": "实时笔记",
     "notesDescription": "一页整洁的笔记，在你说话时写出主题、决定、任务和问题。",
-    "briefTitle": "简报",
-    "briefDescription": "一页简短资料，汇总工作区对该主题的已知内容，并为实时回答保持最新。请在“简报”面板中按工作区开启。",
+    "briefTitle": "项目提醒",
+    "briefDescription": "你对该主题已经知道的内容，在会议期间一直显示在眼前，这样实时回答也会用到它。请在会议窗口的“简报”面板中按工作区开启。",
     "enabled": {
       "label": "记录实时笔记",
-      "description": "只把通话的转录文本发送给你选择的模型，绝不会发送你的文档、文件夹或工作区。",
+      "description": "写笔记时，AI 只读取转录文本，绝不读取你的文档。",
       "help": "在会议进行时写笔记。只有通话的转录文本会发送给你选择的 AI，不会发送你电脑上的任何其他内容。"
     },
     "scope": {
@@ -633,7 +633,7 @@
       "label": "更新",
       "automatic": "自动",
       "manual": "手动",
-      "description": "手动更新：点击“立即更新”，或在会议窗口中按 N。",
+      "description": "点击“立即更新”或按 N 键。",
       "help": "“自动”会在会议进行时让笔记保持最新。“手动”只在你要求时更新，使用的 AI 用量更少。",
       "automaticDescription": "在说话时自动更新。"
     },
@@ -649,7 +649,7 @@
       "help": "笔记所用的书写语言。默认跟随会议中说的语言。"
     },
     "languages": {
-      "meeting": "会议所用的语言",
+      "meeting": "与会议相同",
       "en": "英语",
       "es": "西班牙语",
       "fr": "法语",
@@ -672,12 +672,12 @@
       "help": "用哪个 AI 写简报。“自动”会替你选择模型；云端模型会把工作区所了解的内容发送给该提供商。"
     },
     "cap": {
-      "label": "每场会议的上限",
+      "label": "每场会议的花费上限",
       "tokens": "{{amount}} 个 Token",
       "notesDescription": "达到上限时，笔记会暂停并询问是否继续。",
-      "briefDescription": "达到上限时，简报会暂停并询问是否继续。",
-      "help": "一场会议最多可为笔记使用多少 AI 文本。这让费用可以预测。",
-      "briefHelp": "一场会议最多可为简报使用多少 AI 文本。这让费用可以预测。",
+      "briefDescription": "达到上限时，提醒会停止并询问是否继续。",
+      "help": "一场会议最多可以为笔记使用多少 AI。这样花费就可以预料。",
+      "briefHelp": "一场会议最多可以为项目提醒使用多少 AI。这样花费就可以预料。",
       "levels": {
         "veryLow": "很低",
         "low": "低",
@@ -782,20 +782,5 @@
   "documents": {
     "title": "文档（高级）",
     "description": "你的文档如何交给 AI：在你的电脑上或在线。"
-  },
-  "keys": {
-    "Space": "空格",
-    "Shift": "Shift",
-    "Enter": "回车",
-    "Delete": "Delete",
-    "Escape": "Esc",
-    "Up": "↑",
-    "Down": "↓",
-    "Left": "←",
-    "Right": "→",
-    "ArrowUp": "↑",
-    "ArrowDown": "↓",
-    "ArrowLeft": "←",
-    "ArrowRight": "→"
   }
 }

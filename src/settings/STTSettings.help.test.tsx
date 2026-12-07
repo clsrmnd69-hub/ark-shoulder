@@ -123,7 +123,7 @@ describe("STT settings: help on every control (no allowlist)", () => {
     use("deepgram");
     const { container } = render(<STTSettings />);
     await settled();
-    await screen.findByText(/Keyterms come from your Vocabulary/);
+    await screen.findByText(/Keyterms come from your words to recognize/);
     expect(screen.getByText("Dictation")).toBeInTheDocument();
     expectHelpOnEveryControl(container, ADVANCED_HEADERS);
 
@@ -139,7 +139,7 @@ describe("STT settings: help on every control (no allowlist)", () => {
     await settled();
     expect(screen.queryByRole("button", { name: "Advanced Settings" })).toBeNull();
     expect(screen.getByText("Dictation")).toBeInTheDocument();
-    await screen.findByText(/Keyterms come from your Vocabulary/);
+    await screen.findByText(/Keyterms come from your words to recognize/);
     const edit = screen.getByRole("button", { name: "Edit vocabulary" });
     expect(edit).toHaveAttribute("data-has-tooltip");
     expectHelpOnEveryControl(container, ADVANCED_HEADERS);

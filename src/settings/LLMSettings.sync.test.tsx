@@ -69,7 +69,7 @@ const LOGGED_IN: ClaudeCliStatus = {
 
 /** The footer's LLM chip names the provider in use. */
 function footerShowsChatGpt(): boolean {
-  return /ChatGPT/.test(screen.getByRole("button", { name: /^LLM:/ }).getAttribute("aria-label") ?? "");
+  return /ChatGPT/.test(screen.getByRole("button", { name: /^AI:/ }).getAttribute("aria-label") ?? "");
 }
 
 function chatGptCard(): HTMLElement {
@@ -203,13 +203,13 @@ describe("Settings ↔ footer sync of the active LLM", () => {
     await act(async () => {
       await useConfigStore.getState().activateLLMProvider("openai");
     });
-    const chip = screen.getByRole("button", { name: /^LLM:/ });
+    const chip = screen.getByRole("button", { name: /^AI:/ });
     expect(chip).toHaveAttribute("aria-label", expect.stringContaining("OpenAI"));
     expect(chip).not.toHaveAttribute("aria-label", expect.stringContaining("Groq"));
 
     // While an answer streams, the chip names what actually serves it.
     act(() => useStreamStore.setState({ isStreaming: true, currentProvider: "ollama", currentModel: "llama3.2" }));
-    expect(screen.getByRole("button", { name: /^LLM:/ })).toHaveAttribute("aria-label", expect.stringContaining("Ollama"));
+    expect(screen.getByRole("button", { name: /^AI:/ })).toHaveAttribute("aria-label", expect.stringContaining("Ollama"));
     act(() => useStreamStore.setState({ isStreaming: false, currentProvider: "", currentModel: "" }));
   });
 

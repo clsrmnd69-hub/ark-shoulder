@@ -100,5 +100,21 @@
     "stateMuted": "ミュート中です。",
     "stateAiReady": "回答の準備ができています。回答中は点が赤く光ります。",
     "stateAnswering": "回答中です。"
+  },
+  "keys": {
+    "Ctrl": "Ctrl",
+    "Space": "Space",
+    "Shift": "Shift",
+    "Enter": "Enter",
+    "Delete": "Delete",
+    "Escape": "Esc",
+    "Up": "↑",
+    "Down": "↓",
+    "Left": "←",
+    "Right": "→",
+    "ArrowUp": "↑",
+    "ArrowDown": "↓",
+    "ArrowLeft": "←",
+    "ArrowRight": "→"
   }
 }

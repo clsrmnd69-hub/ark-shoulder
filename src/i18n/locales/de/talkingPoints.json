@@ -122,7 +122,7 @@
     "infoLabel": "die Gesprächspunkte",
     "newNote": "Neue Notiz",
     "loadFailed": "Die Gesprächspunkte konnten nicht geladen werden: {{error}}",
-    "none": "Noch keine Notizen.",
+    "none": "Noch keine Gesprächspunkte. Klicken Sie auf Neue Notiz, um einen zu schreiben.",
     "notes": "Notizen",
     "noun": "Notizen",
     "kind": "Notiz",
@@ -288,7 +288,7 @@
   "voice": {
     "inPerson": "In einem Meeting vor Ort wird nur der Raum transkribiert, daher ist Ihre eigene Stimme nicht getrennt.",
     "muted": "Ihr Mikrofon ist stummgeschaltet. Heben Sie die Stummschaltung auf, um Ihrer Stimme zu folgen.",
-    "noEngine": "Für Ihre Seite ist keine Spracherkennungs-Engine eingerichtet. Wählen Sie in den Einstellungen unter STT-Anbieter eine aus."
+    "noEngine": "Für Ihre Seite ist keine Spracherkennungs-Engine eingerichtet. Wählen Sie in den Einstellungen unter Transkription eine aus."
   },
   "doc": {
     "saidIt": "Gesagt: {{text}}",
