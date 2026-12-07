@@ -391,23 +391,6 @@
     "openFailed": "Не удалось открыть папку журнала ({{path}}): {{reason}}",
     "readFailed": "Не удалось прочитать журнал: {{reason}}"
   },
-  "mcp": {
-    "appRejected": "Изменение не принято приложением «{{app}}»: {{reason}}",
-    "appStartFailed": "Не удалось запустить «{{app}}»: {{reason}}",
-    "appStopped": "Приложение «{{app}}» остановилось: {{reason}}.",
-    "appTimedOut": "Приложение «{{app}}» не завершило работу за 30 секунд.",
-    "backupFailed": "Не удалось создать резервную копию ({{path}}): {{reason}}",
-    "createFolderFailed": "Не удалось создать папку ({{path}}): {{reason}}",
-    "exeNotFound": "Не удалось найти nexq.exe: {{reason}}",
-    "noChange": "Приложение «{{app}}» выполнило команду, но в его файле ({{path}}) изменение не видно.",
-    "notText": "Это не текст, который ARK Shoulder может прочитать: {{path}}",
-    "readFailed": "Не удалось прочитать файл ({{path}}): {{reason}}",
-    "saveAccessFailed": "Не удалось сохранить настройку: {{reason}}",
-    "storeUnknown": "Claude Desktop из Microsoft Store хранит свои настройки в закрытой папке, и ARK Shoulder не смог определить, какую именно он читает (пакет: {{package}}), поэтому оставил всё как есть. Скопируйте конфигурацию и добавьте её в Claude Desktop самостоятельно: Settings, Developer, Edit Config.",
-    "unknownApp": "ARK Shoulder не знает приложение «{{app}}».",
-    "unreadable": "Файл нельзя безопасно изменить ({{path}}): {{reason}}. ARK Shoulder оставил его как есть. Скопируйте конфигурацию и добавьте её сами.",
-    "writeFailed": "Не удалось записать файл ({{path}}): {{reason}}"
-  },
   "mcpCheck": {
     "badAnswer": "Ответ сервера не соответствует MCP: {{reason}}",
     "causeAnswered": "Сервер ответил: {{status}}.",

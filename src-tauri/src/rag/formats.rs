@@ -166,6 +166,45 @@ pub fn unescape(s: &str) -> String {
                 "quot" => Some('"'),
                 "apos" => Some('\''),
                 "nbsp" => Some(' '),
+                // the named ones Italian and office pages use most
+                "euro" => Some('\u{20AC}'),
+                "pound" => Some('\u{A3}'),
+                "copy" => Some('\u{A9}'),
+                "reg" => Some('\u{AE}'),
+                "trade" => Some('\u{2122}'),
+                "deg" => Some('\u{B0}'),
+                "laquo" => Some('\u{AB}'),
+                "raquo" => Some('\u{BB}'),
+                "lsquo" => Some('\u{2018}'),
+                "rsquo" => Some('\u{2019}'),
+                "ldquo" => Some('\u{201C}'),
+                "rdquo" => Some('\u{201D}'),
+                "ndash" => Some('\u{2013}'),
+                "mdash" => Some('\u{2014}'),
+                "hellip" => Some('\u{2026}'),
+                "middot" => Some('\u{B7}'),
+                "agrave" => Some('\u{E0}'),
+                "aacute" => Some('\u{E1}'),
+                "egrave" => Some('\u{E8}'),
+                "eacute" => Some('\u{E9}'),
+                "igrave" => Some('\u{EC}'),
+                "iacute" => Some('\u{ED}'),
+                "ograve" => Some('\u{F2}'),
+                "oacute" => Some('\u{F3}'),
+                "ugrave" => Some('\u{F9}'),
+                "uacute" => Some('\u{FA}'),
+                "Agrave" => Some('\u{C0}'),
+                "Egrave" => Some('\u{C8}'),
+                "Eacute" => Some('\u{C9}'),
+                "Igrave" => Some('\u{CC}'),
+                "Ograve" => Some('\u{D2}'),
+                "Ugrave" => Some('\u{D9}'),
+                "ccedil" => Some('\u{E7}'),
+                "ntilde" => Some('\u{F1}'),
+                "uuml" => Some('\u{FC}'),
+                "ouml" => Some('\u{F6}'),
+                "auml" => Some('\u{E4}'),
+                "szlig" => Some('\u{DF}'),
                 _ if name.starts_with("#x") || name.starts_with("#X") => {
                     u32::from_str_radix(&name[2..], 16).ok().and_then(char::from_u32)
                 }
@@ -410,11 +449,23 @@ fn html_text(html: &str) -> String {
         };
         let name = tag_name(tag.trim_start_matches('/')).to_ascii_lowercase();
         if BLOCKS.contains(&name.as_str()) {
-            out.push('\n');
+            // an end tag and the next start tag make one line break, not two
+            while out.ends_with(' ') {
+                out.pop();
+            }
+            if !out.ends_with('\n') {
+                out.push('\n');
+            }
         } else if name == "td" || name == "th" {
             out.push('\t');
         }
-        out.push_str(&unescape(&collapse_ws(text)));
+        let piece = unescape(&collapse_ws(text));
+        // the indentation between tags is not text: no line starts with a space
+        if out.is_empty() || out.ends_with('\n') {
+            out.push_str(piece.trim_start());
+        } else {
+            out.push_str(&piece);
+        }
     }
     out
 }
@@ -617,7 +668,9 @@ mod tests {
         let text = extract_bytes("html", html.as_bytes()).unwrap();
         assert!(text.contains("Offerta"), "{text}");
         assert!(!text.contains("alert") && !text.contains("nascosto") && !text.contains("p{}"), "{text}");
-        assert!(text.contains("IVA") && text.contains("uno\ndue"), "{text}");
+        assert!(text.contains("Prezzo \u{20AC} 10 & IVA") && text.contains("uno\ndue"), "{text}");
+        let indented = "<ul>\n  <li>uno</li>\n  <li>due</li>\n</ul>";
+        assert_eq!(extract_bytes("html", indented.as_bytes()).unwrap().trim(), "uno\ndue");
     }
 
     #[test]

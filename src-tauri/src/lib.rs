@@ -795,7 +795,7 @@ pub fn run() {
                 stealth_commands::float_over_full_screen(&overlay.as_ref().window());
             }
 
-            log::info!("NexQ initialized successfully (setup took {} ms)", setup_started.elapsed().as_millis());
+            log::info!("ARK Shoulder initialized successfully (setup took {} ms)", setup_started.elapsed().as_millis());
             Ok(())
         })
         .invoke_handler(startup_gate(tauri::generate_handler![
@@ -1171,7 +1171,7 @@ pub fn run() {
             // children still see stdin EOF and exit on their own.
             if let tauri::RunEvent::Exit = &event {
                 let meeting_active = app.state::<AppState>().meeting_active.load(std::sync::atomic::Ordering::SeqCst);
-                log::info!("NexQ is exiting (meeting active: {meeting_active})");
+                log::info!("ARK Shoulder is exiting (meeting active: {meeting_active})");
                 // Running notes and briefs are saved as interrupted (resumable).
                 if let Some(rt) = live_runtime::global() {
                     tauri::async_runtime::block_on(rt.shutdown(std::time::Duration::from_secs(2)));

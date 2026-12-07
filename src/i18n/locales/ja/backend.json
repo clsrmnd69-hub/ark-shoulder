@@ -391,23 +391,6 @@
     "openFailed": "ログフォルダー「{{path}}」を開けませんでした。{{reason}}",
     "readFailed": "ログを読み取れませんでした。{{reason}}"
   },
-  "mcp": {
-    "appRejected": "{{app}}が変更を受け付けませんでした。{{reason}}",
-    "appStartFailed": "{{app}}を起動できませんでした。{{reason}}",
-    "appStopped": "{{app}}が停止しました。理由：{{reason}}。",
-    "appTimedOut": "{{app}}が30秒以内に完了しませんでした。",
-    "backupFailed": "「{{path}}」をバックアップできませんでした。{{reason}}",
-    "createFolderFailed": "フォルダー「{{path}}」を作成できませんでした。{{reason}}",
-    "exeNotFound": "nexq.exeが見つかりませんでした。{{reason}}",
-    "noChange": "{{app}}はコマンドを実行しましたが、そのファイル「{{path}}」に変更が反映されていません。",
-    "notText": "「{{path}}」は、ARK Shoulderが読み取れるテキストではありません。",
-    "readFailed": "「{{path}}」を読み取れませんでした。{{reason}}",
-    "saveAccessFailed": "設定を保存できませんでした。{{reason}}",
-    "storeUnknown": "Microsoft Store版のClaude Desktopは、設定を専用のフォルダーに保存しています。ARK Shoulderは、どのフォルダーを読み込むか特定できなかったため（パッケージ：{{package}}）、そのままにしました。設定をコピーして、Claude Desktopの「Settings」→「Developer」→「Edit Config」から追加してください。",
-    "unknownApp": "ARK Shoulderはアプリ「{{app}}」を認識できません。",
-    "unreadable": "「{{path}}」を安全に変更できません（{{reason}}）。ARK Shoulderはそのままにしました。設定をコピーして、ご自身で追加してください。",
-    "writeFailed": "「{{path}}」を書き込めませんでした。{{reason}}"
-  },
   "mcpCheck": {
     "badAnswer": "サーバーの応答は、有効なMCPではありませんでした。{{reason}}",
     "causeAnswered": "サーバーの応答は{{status}}でした。",

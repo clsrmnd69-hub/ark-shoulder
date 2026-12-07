@@ -58,7 +58,7 @@ async fn open_tunnel(proxy: &ProxyTarget, host: &str, port: u16) -> io::Result<T
             match parse_connect_status(&head) {
                 Some(200..=299) => Ok(tcp),
                 Some(status) => Err(io::Error::other(connect_failure_message(status, &proxy.label()))),
-                None => Err(io::Error::other(format!("The proxy {} sent an answer NexQ can't read.", proxy.label()))),
+                None => Err(io::Error::other(format!("The proxy {} sent an answer ARK Shoulder can't read.", proxy.label()))),
             }
         }
         ProxyScheme::Https => Err(io::Error::other(

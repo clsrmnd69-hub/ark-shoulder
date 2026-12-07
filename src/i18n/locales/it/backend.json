@@ -391,23 +391,6 @@
     "openFailed": "Non riesco ad aprire la cartella del registro {{path}}: {{reason}}",
     "readFailed": "Non riesco a leggere il registro: {{reason}}"
   },
-  "mcp": {
-    "appRejected": "{{app}} non ha accettato la modifica: {{reason}}",
-    "appStartFailed": "Non riesco ad avviare {{app}}: {{reason}}",
-    "appStopped": "{{app}} si è fermato con {{reason}}.",
-    "appTimedOut": "{{app}} non ha finito entro 30 secondi.",
-    "backupFailed": "Non riesco a fare una copia di sicurezza di {{path}}: {{reason}}",
-    "createFolderFailed": "Non riesco a creare la cartella {{path}}: {{reason}}",
-    "exeNotFound": "Non trovo il programma di ARK Shoulder: {{reason}}",
-    "noChange": "{{app}} ha eseguito il comando, ma il suo file {{path}} non mostra la modifica.",
-    "notText": "{{path}} non è un testo che ARK Shoulder sa leggere.",
-    "readFailed": "Non riesco a leggere {{path}}: {{reason}}",
-    "saveAccessFailed": "Non riesco a salvare l'impostazione: {{reason}}",
-    "storeUnknown": "Claude Desktop installato dal Microsoft Store tiene le impostazioni in una cartella privata, e ARK Shoulder non ha capito quale legge (il pacchetto è {{package}}), quindi l'ha lasciato com'era. Copia la configurazione e aggiungila in Claude Desktop da Impostazioni, Sviluppatore, Modifica configurazione.",
-    "unknownApp": "ARK Shoulder non conosce l'app \"{{app}}\".",
-    "unreadable": "{{path}} non si può modificare in sicurezza: {{reason}}. ARK Shoulder l'ha lasciato com'era. Copia la configurazione e aggiungila tu.",
-    "writeFailed": "Non riesco a scrivere {{path}}: {{reason}}"
-  },
   "mcpCheck": {
     "badAnswer": "La risposta del server non era MCP valido: {{reason}}",
     "causeAnswered": "Il server ha risposto {{status}}.",

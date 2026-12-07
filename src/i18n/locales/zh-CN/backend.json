@@ -391,23 +391,6 @@
     "openFailed": "无法打开日志文件夹 {{path}}：{{reason}}",
     "readFailed": "无法读取日志：{{reason}}"
   },
-  "mcp": {
-    "appRejected": "{{app}} 没有接受这项更改：{{reason}}",
-    "appStartFailed": "无法启动 {{app}}：{{reason}}",
-    "appStopped": "{{app}} 已停止，原因：{{reason}}。",
-    "appTimedOut": "{{app}} 没有在 30 秒内完成。",
-    "backupFailed": "无法备份 {{path}}：{{reason}}",
-    "createFolderFailed": "无法创建文件夹 {{path}}：{{reason}}",
-    "exeNotFound": "找不到 nexq.exe：{{reason}}",
-    "noChange": "{{app}} 运行了该命令，但它的文件 {{path}} 中没有显示这项更改。",
-    "notText": "{{path}} 不是 ARK Shoulder 能读取的文本。",
-    "readFailed": "无法读取 {{path}}：{{reason}}",
-    "saveAccessFailed": "无法保存该设置：{{reason}}",
-    "storeUnknown": "来自 Microsoft Store 的 Claude Desktop 把设置保存在一个私有文件夹中，ARK Shoulder 找不到它读取的是哪一个（软件包是 {{package}}），因此保持原样未改动。请复制配置，然后在 Claude Desktop 的“Settings”中依次打开“Developer”和“Edit Config”并添加。",
-    "unknownApp": "ARK Shoulder 不认识应用“{{app}}”。",
-    "unreadable": "无法安全地更改 {{path}}：{{reason}}。ARK Shoulder 保持了它原样未改动。请复制配置，自行添加。",
-    "writeFailed": "无法写入 {{path}}：{{reason}}"
-  },
   "mcpCheck": {
     "badAnswer": "服务器的回复不是有效的 MCP：{{reason}}",
     "causeAnswered": "服务器返回了 {{status}}。",

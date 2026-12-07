@@ -148,7 +148,7 @@ fn write_opus<W: Write>(mut samples: impl Iterator<Item = Result<i16, String>>, 
         .write_packet(head.to_bytes(), serial, PacketWriteEndInfo::EndPage, 0)
         .map_err(|e| format!("Failed to write OpusHead: {}", e))?;
     pkt_writer
-        .write_packet(opus_tags("NexQ Encoder"), serial, PacketWriteEndInfo::EndPage, 0)
+        .write_packet(opus_tags("ARK Shoulder"), serial, PacketWriteEndInfo::EndPage, 0)
         .map_err(|e| format!("Failed to write OpusTags: {}", e))?;
 
     // ── Encode ───────────────────────────────────────────────────────────────

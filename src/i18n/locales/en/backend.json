@@ -391,23 +391,6 @@
     "openFailed": "Couldn't open the log folder {{path}}: {{reason}}",
     "readFailed": "Couldn't read the log: {{reason}}"
   },
-  "mcp": {
-    "appRejected": "{{app}} didn't take the change: {{reason}}",
-    "appStartFailed": "Couldn't start {{app}}: {{reason}}",
-    "appStopped": "{{app}} stopped with {{reason}}.",
-    "appTimedOut": "{{app}} didn't finish within 30 seconds.",
-    "backupFailed": "Couldn't back up {{path}}: {{reason}}",
-    "createFolderFailed": "Couldn't create the folder {{path}}: {{reason}}",
-    "exeNotFound": "Couldn't find nexq.exe: {{reason}}",
-    "noChange": "{{app}} ran the command, but its file {{path}} doesn't show the change.",
-    "notText": "{{path}} isn't text ARK Shoulder can read.",
-    "readFailed": "Couldn't read {{path}}: {{reason}}",
-    "saveAccessFailed": "Couldn't save the setting: {{reason}}",
-    "storeUnknown": "Claude Desktop from the Microsoft Store keeps its settings in a private folder, and ARK Shoulder couldn't find which one it reads (the package is {{package}}), so it left it as it is. Copy the config and add it in Claude Desktop under Settings, Developer, Edit Config.",
-    "unknownApp": "ARK Shoulder doesn't know the app \"{{app}}\".",
-    "unreadable": "{{path}} can't be changed safely: {{reason}}. ARK Shoulder left it as it is. Copy the config and add it yourself.",
-    "writeFailed": "Couldn't write {{path}}: {{reason}}"
-  },
   "mcpCheck": {
     "badAnswer": "The server's answer wasn't valid MCP: {{reason}}",
     "causeAnswered": "The server answered {{status}}.",

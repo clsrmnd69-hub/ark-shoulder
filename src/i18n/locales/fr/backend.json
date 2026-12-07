@@ -391,23 +391,6 @@
     "openFailed": "Impossible d'ouvrir le dossier des journaux {{path}} : {{reason}}",
     "readFailed": "Impossible de lire le journal : {{reason}}"
   },
-  "mcp": {
-    "appRejected": "{{app}} n'a pas pris en compte la modification : {{reason}}",
-    "appStartFailed": "Impossible de démarrer {{app}} : {{reason}}",
-    "appStopped": "{{app}} s'est arrêté : {{reason}}.",
-    "appTimedOut": "{{app}} n'a pas terminé en 30 secondes.",
-    "backupFailed": "Impossible de sauvegarder {{path}} : {{reason}}",
-    "createFolderFailed": "Impossible de créer le dossier {{path}} : {{reason}}",
-    "exeNotFound": "Impossible de trouver nexq.exe : {{reason}}",
-    "noChange": "{{app}} a exécuté la commande, mais son fichier {{path}} n'affiche pas la modification.",
-    "notText": "{{path}} n'est pas un texte que ARK Shoulder peut lire.",
-    "readFailed": "Impossible de lire {{path}} : {{reason}}",
-    "saveAccessFailed": "Impossible d'enregistrer le paramètre : {{reason}}",
-    "storeUnknown": "Claude Desktop du Microsoft Store conserve ses paramètres dans un dossier privé, et ARK Shoulder n'a pas pu trouver lequel il lit (le package est {{package}}). Il l'a donc laissé tel quel. Copiez la configuration et ajoutez-la dans Claude Desktop sous Paramètres, Développeur, Modifier la configuration.",
-    "unknownApp": "ARK Shoulder ne connaît pas l'application « {{app}} ».",
-    "unreadable": "{{path}} ne peut pas être modifié en toute sécurité : {{reason}}. ARK Shoulder l'a laissé tel quel. Copiez la configuration et ajoutez-la vous-même.",
-    "writeFailed": "Impossible d'écrire {{path}} : {{reason}}"
-  },
   "mcpCheck": {
     "badAnswer": "La réponse du serveur n'était pas du MCP valide : {{reason}}",
     "causeAnswered": "Le serveur a répondu {{status}}.",

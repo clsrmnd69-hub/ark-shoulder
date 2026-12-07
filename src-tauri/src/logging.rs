@@ -261,7 +261,7 @@ fn writer_loop(rx: Receiver<Msg>) {
                     let _ = s.file.flush();
                     sink = Some(s);
                 }
-                Err(e) => eprintln!("NexQ: can't open the log file in {}: {e}", dir.display()),
+                Err(e) => eprintln!("ARK Shoulder: can't open the log file in {}: {e}", dir.display()),
             },
             Some(Msg::Flush(ack)) => {
                 if let Some(s) = sink.as_mut() {
@@ -298,7 +298,7 @@ fn writer_loop(rx: Receiver<Msg>) {
 
 fn session_header() -> String {
     format!(
-        "\n===== NexQ v{} started {} | {} {} =====\n",
+        "\n===== ARK Shoulder v{} started {} | {} {} =====\n",
         env!("CARGO_PKG_VERSION"),
         chrono::Local::now().format("%Y-%m-%d %H:%M:%S %:z"),
         std::env::consts::OS,
@@ -513,7 +513,7 @@ mod tests {
         log::debug!("hidden unless verbose");
         frontend(Level::Error, "overlay", "Unhandled rejection: boom");
         let text = tail(50).unwrap();
-        assert!(text.contains(&format!("===== NexQ v{}", env!("CARGO_PKG_VERSION"))));
+        assert!(text.contains(&format!("===== ARK Shoulder v{}", env!("CARGO_PKG_VERSION"))));
         assert!(text.contains("before the folder is known"));
         assert!(text.contains("key [redacted]"));
         assert!(!text.contains("abcdefghijklmnop"));

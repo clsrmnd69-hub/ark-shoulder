@@ -366,7 +366,7 @@ pub fn set_progress(conn: &Connection, id: &str, progress: f64) -> rusqlite::Res
 /// ("Interrupted - Retry"). Returns how many. Queued jobs stay queued and run again.
 pub fn interrupt_running(conn: &Connection) -> rusqlite::Result<usize> {
     conn.execute(
-        "UPDATE jobs SET status = 'interrupted', updated_at = ?1, error = 'NexQ closed while this was running.' WHERE status = 'running'",
+        "UPDATE jobs SET status = 'interrupted', updated_at = ?1, error = 'ARK Shoulder closed while this was running.' WHERE status = 'running'",
         params![now()],
     )
 }

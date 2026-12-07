@@ -391,23 +391,6 @@
     "openFailed": "Não foi possível abrir a pasta de registros {{path}}: {{reason}}",
     "readFailed": "Não foi possível ler o registro: {{reason}}"
   },
-  "mcp": {
-    "appRejected": "{{app}} não aceitou a alteração: {{reason}}",
-    "appStartFailed": "Não foi possível iniciar {{app}}: {{reason}}",
-    "appStopped": "{{app}} parou com {{reason}}.",
-    "appTimedOut": "{{app}} não terminou em 30 segundos.",
-    "backupFailed": "Não foi possível fazer o backup de {{path}}: {{reason}}",
-    "createFolderFailed": "Não foi possível criar a pasta {{path}}: {{reason}}",
-    "exeNotFound": "Não foi possível encontrar o nexq.exe: {{reason}}",
-    "noChange": "{{app}} executou o comando, mas o arquivo dele, {{path}}, não mostra a alteração.",
-    "notText": "{{path}} não é um texto que o ARK Shoulder consiga ler.",
-    "readFailed": "Não foi possível ler {{path}}: {{reason}}",
-    "saveAccessFailed": "Não foi possível salvar a configuração: {{reason}}",
-    "storeUnknown": "O Claude Desktop da Microsoft Store guarda as configurações em uma pasta privada, e o ARK Shoulder não conseguiu descobrir qual delas ele lê (o pacote é {{package}}), então deixou tudo como está. Copie a configuração e adicione-a no Claude Desktop: abra \"Settings\", depois \"Developer\" e \"Edit Config\".",
-    "unknownApp": "O ARK Shoulder não conhece o aplicativo \"{{app}}\".",
-    "unreadable": "{{path}} não pode ser alterado com segurança: {{reason}}. O ARK Shoulder deixou tudo como está. Copie a configuração e adicione você mesmo.",
-    "writeFailed": "Não foi possível gravar {{path}}: {{reason}}"
-  },
   "mcpCheck": {
     "badAnswer": "A resposta do servidor não era MCP válido: {{reason}}",
     "causeAnswered": "O servidor respondeu {{status}}.",

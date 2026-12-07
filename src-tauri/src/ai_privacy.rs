@@ -43,7 +43,7 @@ pub fn state_refuses_unattended_summary(state: &crate::state::AppState, unattend
 }
 
 /// What a command says when something started on its own (not by the person) would send a private meeting out.
-pub const NEEDS_OK: &str = "This meeting is kept out of AI, so NexQ did not send it. NexQ sends it to an AI or cloud service only after you say yes in its own window.";
+pub const NEEDS_OK: &str = "This meeting is kept out of AI, so ARK Shoulder did not send it. ARK Shoulder sends it to an AI or cloud service only after you say yes in its own window.";
 
 /// An action the person starts that sends a private meeting to an AI or a cloud service (a question about
 /// the meeting, a translation or a transcript made again with a cloud provider). The window asks first and
