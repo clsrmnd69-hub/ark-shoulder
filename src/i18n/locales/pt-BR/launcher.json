@@ -260,10 +260,59 @@
     "keysTitle": "Teclas úteis",
     "keyStart": "Iniciar ou encerrar a reunião",
     "keyAssist": "Pedir uma sugestão (durante a reunião)",
-    "keyPanel": "Mostrar ou ocultar o painel sobre a reunião",
+    "keyPanel": "Alternar entre o painel da reunião e a janela principal",
     "keySettings": "Abrir as configurações",
     "keySpace": "Espaço",
     "more": "Todas as teclas e opções estão nas Configurações. Lembre-se: sempre avise os outros de que você está transcrevendo a reunião.",
-    "close": "Entendi"
+    "close": "Entendi",
+    "partsLabel": "Parte do guia",
+    "partStart": "Primeiros passos",
+    "partProblems": "Se algo der errado",
+    "problemsIntro": "Os problemas mais comuns e o que fazer. O botão abre a página certa.",
+    "problems": {
+      "othersMissing": {
+        "q": "Não vejo o que os outros dizem",
+        "a": "Em Configurações > Áudio, na voz dos outros, escolha os alto-falantes ou fones pelos quais você ouve a chamada. Se usa fones Bluetooth, escolha exatamente esses.",
+        "go": "Abrir Áudio"
+      },
+      "meMissing": {
+        "q": "Não vejo o que eu digo",
+        "a": "Em Configurações > Áudio escolha o microfone que você usa nas chamadas e fale: a barra de nível precisa se mexer.",
+        "go": "Abrir Áudio"
+      },
+      "aiSilent": {
+        "q": "A IA não responde",
+        "a": "Em Configurações > Inteligência artificial o quadro no alto diz o que falta: o acesso ao ChatGPT ou a chave de acesso. Depois toque em “Verificar se funciona”.",
+        "go": "Abrir Inteligência artificial"
+      },
+      "wrongWords": {
+        "q": "Nomes e termos técnicos saem errados",
+        "a": "Adicione-os em Configurações > Palavras a reconhecer: a transcrição e a IA vão escrevê-los certo.",
+        "go": "Abrir Palavras a reconhecer"
+      },
+      "screenShare": {
+        "q": "Quem vê minha tela vê o painel?",
+        "a": "Não, enquanto no alto aparecer “Oculto ao compartilhar”. Toque nesse botão para mudar."
+      },
+      "documents": {
+        "q": "Como faço a IA ler meus documentos?",
+        "a": "Na coluna da direita, em Biblioteca, toque em “Escolher arquivos”. Ela lê PDF, Word, Excel, PowerPoint, OpenDocument, texto, CSV, páginas web salvas e RTF. Os arquivos ficam neste PC."
+      },
+      "whereMeetings": {
+        "q": "Onde estão minhas reuniões?",
+        "a": "Na lista à esquerda de cada espaço de trabalho. Elas ficam neste PC; em Configurações > Geral você escolhe por quanto tempo guardá-las.",
+        "go": "Abrir Geral"
+      },
+      "setupAgain": {
+        "q": "Quero configurar de novo",
+        "a": "A configuração guiada recomeça do primeiro passo. Suas configurações atuais ficam até você mudá-las.",
+        "go": "Abrir a configuração guiada"
+      },
+      "report": {
+        "q": "Meu problema não está aqui",
+        "a": "Em Configurações > Sobre e ajuda toque em “Copiar as informações” e cole na sua mensagem para quem te ajuda. As chaves de acesso são removidas.",
+        "go": "Abrir Sobre e ajuda"
+      }
+    }
   }
 }

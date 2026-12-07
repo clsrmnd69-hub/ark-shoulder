@@ -13,11 +13,13 @@ scrive quello che viene detto e, quando serve, ti suggerisce cosa rispondere in 
 piccolo pannello che **gli altri non vedono** anche se condividi lo schermo.
 Nella chiamata non entra nessun "bot": tutto succede sul tuo computer.
 
+La guida completa, passo per passo, è in [docs/GUIDA.md](docs/GUIDA.md). Dentro il programma la trovi premendo **Aiuto**.
+
 ## Come si installa
 
 1. Scarica il file **`ARK Shoulder_…_x64-setup.exe`** che ti abbiamo mandato.
 2. Fai doppio clic sul file.
-3. **Se Windows mostra la schermata blu "PC protetto da Windows":**
+3. **Se Windows mostra la schermata blu «Windows ha protetto il PC»:**
    clicca su **Ulteriori informazioni**, poi sul pulsante **Esegui comunque**.
    Succede perché il programma è nuovo e non ha ancora la firma digitale: è normale.
 4. L'installazione finisce da sola. ARK Shoulder si apre e trovi l'icona nel menu Start.

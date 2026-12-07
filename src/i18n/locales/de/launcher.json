@@ -259,10 +259,59 @@
     "keysTitle": "Nützliche Tasten",
     "keyStart": "Besprechung starten oder beenden",
     "keyAssist": "Um einen Vorschlag bitten (während der Besprechung)",
-    "keyPanel": "Fenster über der Besprechung zeigen oder ausblenden",
+    "keyPanel": "Zwischen dem Besprechungsfenster und dem Hauptfenster wechseln",
     "keySettings": "Einstellungen öffnen",
     "keySpace": "Leertaste",
     "more": "Alle Tasten und Optionen finden Sie in den Einstellungen. Denken Sie daran: Sagen Sie den anderen immer, dass Sie die Besprechung transkribieren.",
-    "close": "Verstanden"
+    "close": "Verstanden",
+    "partsLabel": "Teil der Anleitung",
+    "partStart": "Erste Schritte",
+    "partProblems": "Wenn etwas nicht klappt",
+    "problemsIntro": "Die häufigsten Probleme und was zu tun ist. Die Schaltfläche öffnet die richtige Seite.",
+    "problems": {
+      "othersMissing": {
+        "q": "Ich sehe nicht, was die anderen sagen",
+        "a": "Wählen Sie unter Einstellungen > Audio bei der Stimme der anderen die Lautsprecher oder Kopfhörer, über die Sie den Anruf hören. Bei Bluetooth-Kopfhörern genau diese.",
+        "go": "Audio öffnen"
+      },
+      "meMissing": {
+        "q": "Ich sehe nicht, was ich sage",
+        "a": "Wählen Sie unter Einstellungen > Audio das Mikrofon, das Sie im Anruf benutzen, und sprechen Sie: Die Pegelanzeige muss sich bewegen.",
+        "go": "Audio öffnen"
+      },
+      "aiSilent": {
+        "q": "Die KI antwortet nicht",
+        "a": "Unter Einstellungen > Künstliche Intelligenz steht im Feld oben, was fehlt: die Anmeldung bei ChatGPT oder der Zugangsschlüssel. Drücken Sie dann „Prüfen, ob es funktioniert“.",
+        "go": "Künstliche Intelligenz öffnen"
+      },
+      "wrongWords": {
+        "q": "Namen und Fachwörter werden falsch geschrieben",
+        "a": "Fügen Sie sie unter Einstellungen > Zu erkennende Wörter hinzu: Transkription und KI schreiben sie dann richtig.",
+        "go": "Zu erkennende Wörter öffnen"
+      },
+      "screenShare": {
+        "q": "Sehen Zuschauer meines Bildschirms das Panel?",
+        "a": "Nein, solange oben „Beim Teilen verborgen“ steht. Drücken Sie diese Schaltfläche, um es zu ändern."
+      },
+      "documents": {
+        "q": "Wie lasse ich die KI meine Dokumente lesen?",
+        "a": "Drücken Sie in der rechten Spalte unter Bibliothek auf „Dateien auswählen“. Gelesen werden PDF, Word, Excel, PowerPoint, OpenDocument, Text, CSV, gespeicherte Webseiten und RTF. Die Dateien bleiben auf diesem PC."
+      },
+      "whereMeetings": {
+        "q": "Wo sind meine Meetings?",
+        "a": "In der Liste links in jedem Arbeitsbereich. Sie bleiben auf diesem PC; unter Einstellungen > Allgemein legen Sie fest, wie lange sie aufbewahrt werden.",
+        "go": "Allgemein öffnen"
+      },
+      "setupAgain": {
+        "q": "Ich möchte alles neu einrichten",
+        "a": "Die geführte Einrichtung beginnt wieder beim ersten Schritt. Ihre jetzigen Einstellungen bleiben, bis Sie sie ändern.",
+        "go": "Geführte Einrichtung öffnen"
+      },
+      "report": {
+        "q": "Mein Problem steht nicht hier",
+        "a": "Drücken Sie unter Einstellungen > Info und Hilfe auf „Angaben kopieren“ und fügen Sie sie in Ihre Nachricht an Ihre Hilfe ein. Zugangsschlüssel werden entfernt.",
+        "go": "Info und Hilfe öffnen"
+      }
+    }
   }
 }

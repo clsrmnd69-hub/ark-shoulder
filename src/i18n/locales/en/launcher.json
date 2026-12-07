@@ -259,10 +259,59 @@
     "keysTitle": "Useful keys",
     "keyStart": "Start or end the meeting",
     "keyAssist": "Ask for a suggestion (during the meeting)",
-    "keyPanel": "Show or hide the panel over the meeting",
+    "keyPanel": "Switch between the meeting panel and the main window",
     "keySettings": "Open the settings",
     "keySpace": "Space",
     "more": "Every key and option is in Settings. Remember: always tell the others that you are transcribing the meeting.",
-    "close": "Got it"
+    "close": "Got it",
+    "partsLabel": "Part of the guide",
+    "partStart": "First steps",
+    "partProblems": "If something is wrong",
+    "problemsIntro": "The most common problems and what to do. The button opens the right page.",
+    "problems": {
+      "othersMissing": {
+        "q": "I don't see what the others say",
+        "a": "In Settings > Audio, for the other people's voice, choose the speakers or headphones you hear the call from. If you use Bluetooth headphones, choose exactly those.",
+        "go": "Open Audio"
+      },
+      "meMissing": {
+        "q": "I don't see what I say",
+        "a": "In Settings > Audio choose the microphone you use in calls and speak: the level bar must move.",
+        "go": "Open Audio"
+      },
+      "aiSilent": {
+        "q": "The AI doesn't answer",
+        "a": "In Settings > Artificial intelligence the box at the top says what is missing: the ChatGPT sign-in or the access key. Then press “Check that it works”.",
+        "go": "Open Artificial intelligence"
+      },
+      "wrongWords": {
+        "q": "Names and technical words come out wrong",
+        "a": "Add them in Settings > Words to recognize: the transcription and the AI will write them correctly.",
+        "go": "Open Words to recognize"
+      },
+      "screenShare": {
+        "q": "Can people watching my screen see the panel?",
+        "a": "No, as long as the top bar shows “Hidden when sharing”. Press that button to change it."
+      },
+      "documents": {
+        "q": "How do I let the AI read my documents?",
+        "a": "In the right column, under Library, press “Add documents”. It reads PDF, Word, Excel, PowerPoint, OpenDocument, text, CSV, saved web pages and RTF. The files stay on this PC."
+      },
+      "whereMeetings": {
+        "q": "Where are my meetings?",
+        "a": "In the list on the left of each workspace. They stay on this PC; in Settings > General choose how long to keep them.",
+        "go": "Open General"
+      },
+      "setupAgain": {
+        "q": "I want to set it up again",
+        "a": "The guided setup starts again from the first step. Your current settings stay until you change them.",
+        "go": "Open the guided setup"
+      },
+      "report": {
+        "q": "My problem isn't listed here",
+        "a": "In Settings > About and help press “Copy the details” and paste them in your message to whoever helps you. Access keys are removed.",
+        "go": "Open About and help"
+      }
+    }
   }
 }

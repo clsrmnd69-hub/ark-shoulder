@@ -260,10 +260,59 @@
     "keysTitle": "Touches utiles",
     "keyStart": "Démarrer ou terminer la réunion",
     "keyAssist": "Demander une suggestion (pendant la réunion)",
-    "keyPanel": "Afficher ou masquer le panneau au-dessus de la réunion",
+    "keyPanel": "Basculer entre le panneau de la réunion et la fenêtre principale",
     "keySettings": "Ouvrir les paramètres",
     "keySpace": "Espace",
     "more": "Toutes les touches et options sont dans les Paramètres. N'oubliez pas : prévenez toujours les autres que vous transcrivez la réunion.",
-    "close": "J'ai compris"
+    "close": "J'ai compris",
+    "partsLabel": "Partie du guide",
+    "partStart": "Premiers pas",
+    "partProblems": "Si quelque chose ne va pas",
+    "problemsIntro": "Les problèmes les plus courants et quoi faire. Le bouton ouvre la bonne page.",
+    "problems": {
+      "othersMissing": {
+        "q": "Je ne vois pas ce que disent les autres",
+        "a": "Dans Paramètres > Audio, pour la voix des autres, choisissez les haut-parleurs ou le casque par lesquels vous entendez l'appel. Avec un casque Bluetooth, choisissez justement celui-là.",
+        "go": "Ouvrir Audio"
+      },
+      "meMissing": {
+        "q": "Je ne vois pas ce que je dis",
+        "a": "Dans Paramètres > Audio, choisissez le micro que vous utilisez en appel et parlez : la barre de niveau doit bouger.",
+        "go": "Ouvrir Audio"
+      },
+      "aiSilent": {
+        "q": "L'IA ne répond pas",
+        "a": "Dans Paramètres > Intelligence artificielle, l'encadré du haut indique ce qui manque : la connexion à ChatGPT ou la clé d'accès. Appuyez ensuite sur « Vérifier que ça marche ».",
+        "go": "Ouvrir Intelligence artificielle"
+      },
+      "wrongWords": {
+        "q": "Les noms et mots techniques sont mal écrits",
+        "a": "Ajoutez-les dans Paramètres > Mots à reconnaître : la transcription et l'IA les écriront correctement.",
+        "go": "Ouvrir Mots à reconnaître"
+      },
+      "screenShare": {
+        "q": "Ceux qui voient mon écran voient-ils le panneau ?",
+        "a": "Non, tant qu'en haut il est écrit « Masqué au partage ». Appuyez sur ce bouton pour changer."
+      },
+      "documents": {
+        "q": "Comment faire lire mes documents à l'IA ?",
+        "a": "Dans la colonne de droite, sous Bibliothèque, appuyez sur « Choisir des fichiers ». Elle lit PDF, Word, Excel, PowerPoint, OpenDocument, texte, CSV, pages web enregistrées et RTF. Les fichiers restent sur ce PC."
+      },
+      "whereMeetings": {
+        "q": "Où sont mes réunions ?",
+        "a": "Dans la liste à gauche de chaque espace de travail. Elles restent sur ce PC ; dans Paramètres > Général, choisissez combien de temps les garder.",
+        "go": "Ouvrir Général"
+      },
+      "setupAgain": {
+        "q": "Je veux tout reconfigurer",
+        "a": "La configuration guidée repart de la première étape. Vos réglages actuels restent tant que vous ne les changez pas.",
+        "go": "Ouvrir la configuration guidée"
+      },
+      "report": {
+        "q": "Mon problème n'est pas ici",
+        "a": "Dans Paramètres > À propos et aide, appuyez sur « Copier les informations » et collez-les dans votre message à la personne qui vous aide. Les clés d'accès sont retirées.",
+        "go": "Ouvrir À propos et aide"
+      }
+    }
   }
 }

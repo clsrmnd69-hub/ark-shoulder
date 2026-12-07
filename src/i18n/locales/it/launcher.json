@@ -260,10 +260,59 @@
     "keysTitle": "Tasti utili",
     "keyStart": "Avvia o termina la riunione",
     "keyAssist": "Chiedi un suggerimento (durante la riunione)",
-    "keyPanel": "Mostra o nascondi il pannello sopra la riunione",
+    "keyPanel": "Passa dal pannello della riunione alla finestra principale e viceversa",
     "keySettings": "Apri le impostazioni",
     "keySpace": "Spazio",
     "more": "Tutti i tasti e le opzioni sono nelle Impostazioni. Ricorda: avvisa sempre gli altri che stai trascrivendo la riunione.",
-    "close": "Ho capito"
+    "close": "Ho capito",
+    "partsLabel": "Parte della guida",
+    "partStart": "Primi passi",
+    "partProblems": "Se qualcosa non va",
+    "problemsIntro": "I problemi più comuni e cosa fare. Il pulsante apre la pagina giusta.",
+    "problems": {
+      "othersMissing": {
+        "q": "Non vedo le parole degli altri",
+        "a": "In Impostazioni > Audio, alla voce degli altri, scegli le casse o le cuffie da cui senti la chiamata. Se usi cuffie Bluetooth, scegli proprio quelle.",
+        "go": "Apri Audio"
+      },
+      "meMissing": {
+        "q": "Non vedo le mie parole",
+        "a": "In Impostazioni > Audio scegli il microfono che usi in chiamata e parla: la barra del livello deve muoversi.",
+        "go": "Apri Audio"
+      },
+      "aiSilent": {
+        "q": "L'AI non risponde",
+        "a": "In Impostazioni > Intelligenza artificiale il riquadro in alto dice cosa manca: l'accesso a ChatGPT o la chiave di accesso. Poi premi «Verifica che funzioni».",
+        "go": "Apri Intelligenza artificiale"
+      },
+      "wrongWords": {
+        "q": "Scrive male nomi e parole tecniche",
+        "a": "Aggiungili in Impostazioni > Parole da riconoscere: la trascrizione e l'AI li scriveranno giusti.",
+        "go": "Apri Parole da riconoscere"
+      },
+      "screenShare": {
+        "q": "Chi guarda il mio schermo vede il pannello?",
+        "a": "No, finché in alto c'è «Nascosto in condivisione». Premi quel pulsante per cambiare."
+      },
+      "documents": {
+        "q": "Come faccio leggere i miei documenti all'AI?",
+        "a": "Nella colonna a destra, alla voce Libreria, premi «Aggiungi documenti». Legge PDF, Word, Excel, PowerPoint, OpenDocument, testo, CSV, pagine web salvate e RTF. I file restano sul PC."
+      },
+      "whereMeetings": {
+        "q": "Dove sono le mie riunioni?",
+        "a": "Nell'elenco a sinistra di ogni spazio di lavoro. Restano su questo PC; in Impostazioni > Generale scegli per quanto tempo tenerle.",
+        "go": "Apri Generale"
+      },
+      "setupAgain": {
+        "q": "Voglio rifare la configurazione",
+        "a": "La configurazione guidata riparte dal primo passo. Le impostazioni attuali restano finché non le cambi.",
+        "go": "Apri la configurazione guidata"
+      },
+      "report": {
+        "q": "Ho un problema che non è qui",
+        "a": "In Impostazioni > Informazioni e aiuto premi «Copia le informazioni» e incollale nel messaggio a chi ti assiste. Le chiavi di accesso vengono tolte.",
+        "go": "Apri Informazioni e aiuto"
+      }
+    }
   }
 }
