@@ -320,10 +320,12 @@
     "pdfTooSlow": "读取这个 PDF 用时过长，ARK Shoulder 已停止。",
     "pdfUnreadable": "ARK Shoulder 无法读取这个 PDF：{{reason}}",
     "readFailed": "无法读取该文件：{{reason}}",
-    "unsupportedType": "ARK Shoulder 无法读取 .{{extension}} 文件。它能读取 .pdf、.txt、.md 和 .docx。",
+    "unsupportedType": "ARK Shoulder 无法读取 .{{extension}} 文件。它能读取 .pdf、.txt、.md 和 .docx, .xlsx, .pptx, .odt, .ods, .odp, .csv, .tsv, .html, .htm, .rtf。",
     "wordTooBig": "这个 Word 文件解压后的数据量太大，ARK Shoulder 无法读取。",
     "wordTooComplex": "这个 Word 文件太复杂，ARK Shoulder 无法读取。",
-    "wordUnreadable": "ARK Shoulder 无法读取这个 Word 文件：{{reason}}"
+    "wordUnreadable": "ARK Shoulder 无法读取这个 Word 文件：{{reason}}",
+    "fileUnreadable": "ARK Shoulder 无法读取此 {{kind}} 文件：{{reason}}",
+    "fileTooBig": "此 {{kind}} 文件数据过多，ARK Shoulder 无法读取。"
   },
   "live": {
     "answerUnreadableBrief": "无法把模型的回答用作简报。",

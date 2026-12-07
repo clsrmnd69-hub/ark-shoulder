@@ -514,7 +514,7 @@
     "librarySheet": "Библиотека: {{name}}",
     "meetingsSheet": "Встречи в {{name}}",
     "dropTitle": "Отпустите, чтобы добавить в {{name}}",
-    "dropHint": "Файлы PDF, текст, Markdown или Word",
+    "dropHint": "Файлы PDF, текст, Markdown или Word, Excel, PowerPoint, OpenDocument, CSV, HTML, RTF",
     "added_one": "Добавлен {{count}} файл в {{name}}",
     "added_few": "Добавлено {{count}} файла в {{name}}",
     "added_many": "Добавлено {{count}} файлов в {{name}}",

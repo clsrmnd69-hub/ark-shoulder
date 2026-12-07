@@ -320,10 +320,12 @@
     "pdfTooSlow": "La lettura di questo PDF richiedeva troppo tempo, quindi ARK Shoulder si è fermato.",
     "pdfUnreadable": "ARK Shoulder non è riuscito a leggere questo PDF: {{reason}}",
     "readFailed": "Non riesco a leggere il file: {{reason}}",
-    "unsupportedType": "ARK Shoulder non legge i file .{{extension}}. Legge .pdf, .txt, .md e .docx.",
+    "unsupportedType": "ARK Shoulder non legge i file .{{extension}}. Legge .pdf, .txt, .md, .docx, .xlsx, .pptx, .odt, .ods, .odp, .csv, .tsv, .html, .htm e .rtf.",
     "wordTooBig": "Questo file Word contiene troppi dati perché ARK Shoulder lo possa leggere.",
     "wordTooComplex": "Questo file Word è troppo complesso perché ARK Shoulder lo possa leggere.",
-    "wordUnreadable": "ARK Shoulder non è riuscito a leggere questo file Word: {{reason}}"
+    "wordUnreadable": "ARK Shoulder non è riuscito a leggere questo file Word: {{reason}}",
+    "fileUnreadable": "ARK Shoulder non è riuscito a leggere questo file {{kind}}: {{reason}}",
+    "fileTooBig": "Questo file {{kind}} contiene troppi dati perché ARK Shoulder lo possa leggere."
   },
   "live": {
     "answerUnreadableBrief": "Non ho potuto usare la risposta del modello come scheda.",

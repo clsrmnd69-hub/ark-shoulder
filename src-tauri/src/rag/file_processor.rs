@@ -13,6 +13,7 @@ pub fn extract_text(file_path: &str, file_type: &str) -> Result<String, UserErro
         "pdf" => crate::context::extract_text("pdf", file_path),
         "txt" | "md" | "note" => file_loader::load_text_file(file_path),
         "docx" => extract_docx_text(file_path),
+        ext if super::formats::is_extra(ext) => super::formats::extract_path(file_path, ext),
         other => Err(UserError::new("library.unsupportedType").with("extension", other)),
     }
 }

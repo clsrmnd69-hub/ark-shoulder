@@ -320,10 +320,12 @@
     "pdfTooSlow": "このPDFの読み取りに時間がかかりすぎたため、ARK Shoulderは処理を停止しました。",
     "pdfUnreadable": "ARK ShoulderはこのPDFを読み取れませんでした。{{reason}}",
     "readFailed": "ファイルを読み取れませんでした。{{reason}}",
-    "unsupportedType": "ARK Shoulderは.{{extension}}ファイルを読み取れません。読み取れるのは、.pdf、.txt、.md、.docxです。",
+    "unsupportedType": "ARK Shoulderは.{{extension}}ファイルを読み取れません。読み取れるのは、.pdf、.txt、.md、.docx, .xlsx, .pptx, .odt, .ods, .odp, .csv, .tsv, .html, .htm, .rtfです。",
     "wordTooBig": "このWordファイルは展開後のデータが大きすぎて、ARK Shoulderで読み取れません。",
     "wordTooComplex": "このWordファイルは複雑すぎて、ARK Shoulderで読み取れません。",
-    "wordUnreadable": "ARK ShoulderはこのWordファイルを読み取れませんでした。{{reason}}"
+    "wordUnreadable": "ARK ShoulderはこのWordファイルを読み取れませんでした。{{reason}}",
+    "fileUnreadable": "ARK Shoulderはこの{{kind}}ファイルを読み取れませんでした: {{reason}}",
+    "fileTooBig": "この{{kind}}ファイルはデータが多すぎるため、ARK Shoulderでは読み取れません。"
   },
   "live": {
     "answerUnreadableBrief": "モデルの回答をブリーフィングとして使えませんでした。",

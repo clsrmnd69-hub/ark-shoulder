@@ -457,7 +457,7 @@
     "librarySheet": "{{name}} 的资料库",
     "meetingsSheet": "{{name}} 中的会议",
     "dropTitle": "松开即可添加到 {{name}}",
-    "dropHint": "PDF、文本、Markdown 或 Word 文件",
+    "dropHint": "PDF、文本、Markdown 或 Word、Excel、PowerPoint、OpenDocument、CSV、HTML、RTF 文件",
     "added_other": "已把 {{count}} 个文件添加到 {{name}}",
     "rail": {
       "pinned": "已固定",

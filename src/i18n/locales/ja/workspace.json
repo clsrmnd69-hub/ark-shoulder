@@ -457,7 +457,7 @@
     "librarySheet": "{{name}}のライブラリ",
     "meetingsSheet": "{{name}}の会議",
     "dropTitle": "ドロップして{{name}}に追加",
-    "dropHint": "PDF、テキスト、Markdown、Wordのファイル",
+    "dropHint": "PDF、テキスト、Markdown、Word、Excel、PowerPoint、OpenDocument、CSV、HTML、RTFのファイル",
     "added_other": "{{name}}にファイル{{count}}件を追加しました",
     "rail": {
       "pinned": "固定済み",

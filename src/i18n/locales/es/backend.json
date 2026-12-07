@@ -320,10 +320,12 @@
     "pdfTooSlow": "Leer este PDF tardó demasiado, así que ARK Shoulder se detuvo.",
     "pdfUnreadable": "ARK Shoulder no pudo leer este PDF: {{reason}}",
     "readFailed": "No se pudo leer el archivo: {{reason}}",
-    "unsupportedType": "ARK Shoulder no puede leer archivos .{{extension}}. Lee .pdf, .txt, .md y .docx.",
+    "unsupportedType": "ARK Shoulder no puede leer archivos .{{extension}}. Lee .pdf, .txt, .md y .docx, .xlsx, .pptx, .odt, .ods, .odp, .csv, .tsv, .html, .htm, .rtf.",
     "wordTooBig": "Este archivo de Word se descomprime en demasiados datos para que ARK Shoulder lo lea.",
     "wordTooComplex": "Este archivo de Word es demasiado complejo para que ARK Shoulder lo lea.",
-    "wordUnreadable": "ARK Shoulder no pudo leer este archivo de Word: {{reason}}"
+    "wordUnreadable": "ARK Shoulder no pudo leer este archivo de Word: {{reason}}",
+    "fileUnreadable": "ARK Shoulder no pudo leer este archivo {{kind}}: {{reason}}",
+    "fileTooBig": "Este archivo {{kind}} contiene demasiados datos para que ARK Shoulder pueda leerlo."
   },
   "live": {
     "answerUnreadableBrief": "La respuesta del modelo no se pudo usar como briefing.",

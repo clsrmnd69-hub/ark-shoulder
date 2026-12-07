@@ -177,7 +177,17 @@ function getTypeConfig(fileType: string): { color: string } {
     case "md":
       return { color: "hsl(var(--info))" };
     case "docx":
+    case "odt":
+    case "rtf":
       return { color: "hsl(var(--primary))" };
+    case "xlsx":
+    case "ods":
+    case "csv":
+    case "tsv":
+      return { color: "hsl(var(--success))" };
+    case "pptx":
+    case "odp":
+      return { color: "hsl(var(--warning))" };
     case "txt":
     default:
       return { color: "hsl(var(--muted-foreground))" };

@@ -1019,7 +1019,9 @@ export interface ContextResource {
   status?: "ready" | "loading" | "missing";
 }
 
-export type ContextFileType = "pdf" | "txt" | "md" | "docx" | "note";
+export type ContextFileType =
+  | "pdf" | "txt" | "md" | "docx" | "note"
+  | "xlsx" | "pptx" | "odt" | "ods" | "odp" | "csv" | "tsv" | "html" | "htm" | "rtf";
 
 /** `get_workspace_note`: a note as the edit dialog shows it (mirrors `NoteText` in Rust). */
 export interface NoteText {

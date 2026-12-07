@@ -320,10 +320,12 @@
     "pdfTooSlow": "Чтение этого файла PDF заняло слишком много времени, поэтому ARK Shoulder его остановил.",
     "pdfUnreadable": "ARK Shoulder не смог прочитать этот файл PDF: {{reason}}",
     "readFailed": "Не удалось прочитать файл: {{reason}}",
-    "unsupportedType": "ARK Shoulder не читает файлы .{{extension}}. Поддерживаются .pdf, .txt, .md и .docx.",
+    "unsupportedType": "ARK Shoulder не читает файлы .{{extension}}. Поддерживаются .pdf, .txt, .md и .docx, .xlsx, .pptx, .odt, .ods, .odp, .csv, .tsv, .html, .htm, .rtf.",
     "wordTooBig": "После распаковки этот файл Word занимает слишком много места, и ARK Shoulder не может его прочитать.",
     "wordTooComplex": "Этот файл Word слишком сложный, и ARK Shoulder не может его прочитать.",
-    "wordUnreadable": "ARK Shoulder не смог прочитать этот файл Word: {{reason}}"
+    "wordUnreadable": "ARK Shoulder не смог прочитать этот файл Word: {{reason}}",
+    "fileUnreadable": "ARK Shoulder не смог прочитать этот файл {{kind}}: {{reason}}",
+    "fileTooBig": "В этом файле {{kind}} слишком много данных, ARK Shoulder не может его прочитать."
   },
   "live": {
     "answerUnreadableBrief": "Ответ модели не удалось использовать как бриф.",

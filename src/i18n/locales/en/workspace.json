@@ -476,7 +476,7 @@
     "librarySheet": "Library of {{name}}",
     "meetingsSheet": "Meetings in {{name}}",
     "dropTitle": "Drop to add to {{name}}",
-    "dropHint": "PDF, text, Markdown or Word files",
+    "dropHint": "PDF, Word, Excel, PowerPoint, OpenDocument, text, CSV, web page and RTF files",
     "added_one": "Added {{count}} file to {{name}}",
     "added_other": "Added {{count}} files to {{name}}",
     "rail": {

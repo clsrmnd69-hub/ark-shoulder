@@ -429,6 +429,10 @@ fn read_file(file: &CrawlFile, canon_root: &std::path::Path, max_bytes: u64) -> 
         .map_err(|_| "could not read this PDF".to_string())??,
         "docx" => catch_unwind(AssertUnwindSafe(|| crate::rag::file_processor::extract_docx_text_bytes(bytes)))
             .map_err(|_| "could not read this Word file".to_string())??,
+        ext if crate::rag::formats::is_extra(ext) => {
+            catch_unwind(AssertUnwindSafe(|| crate::rag::formats::extract_bytes(ext, bytes)))
+                .map_err(|_| format!("could not read this {} file", crate::rag::formats::kind_name(ext)))??
+        }
         other => return Err(format!("unsupported type .{other}")),
     };
     let text = crate::workspace_search::cjk::truncate_chars(&text, MAX_SOURCE_CHARS);

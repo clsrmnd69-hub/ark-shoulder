@@ -11,7 +11,8 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-pub const SUPPORTED_EXTENSIONS: &[&str] = &["md", "txt", "pdf", "docx"];
+pub const SUPPORTED_EXTENSIONS: &[&str] =
+    &["md", "txt", "pdf", "docx", "xlsx", "pptx", "odt", "ods", "odp", "csv", "tsv", "html", "htm", "rtf"];
 
 #[derive(Debug, Clone)]
 pub struct CrawlOptions {

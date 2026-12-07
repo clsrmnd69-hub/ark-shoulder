@@ -163,3 +163,16 @@ describe("borrowing and wording", () => {
     expect(generalCounts({ item_count: 7 })).toMatch(/7 files and tools/);
   });
 });
+
+describe("document kinds the library takes", () => {
+  it("takes Excel, PowerPoint, OpenDocument, CSV, web pages and RTF besides PDF, Word and text", async () => {
+    const { supportedPaths } = await import("./addMaterial");
+    const { ok, skipped } = supportedPaths([
+      "C:\\a\\Listino.XLSX", "/b/deck.pptx", "/c/n.odt", "/c/s.ods", "/c/p.odp", "/d/x.csv", "/d/x.tsv",
+      "/e/page.html", "/e/page.htm", "/f/old.rtf", "/g/a.pdf", "/g/b.docx", "/g/c.txt", "/g/d.md",
+      "/h/run.exe", "/h/noext", "/h/pic.png",
+    ]);
+    expect(ok).toHaveLength(14);
+    expect(skipped).toEqual(["/h/run.exe", "/h/noext", "/h/pic.png"]);
+  });
+});

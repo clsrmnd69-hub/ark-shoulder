@@ -83,7 +83,7 @@ describe("adding files to a workspace", () => {
     await userEvent.click(screen.getByRole("button", { name: /Choose files/ }));
     await waitFor(() => expect(b.called("load_context_file")).toHaveLength(1));
     expect(b.called("load_context_file")[0].args).toMatchObject({ workspaceId: useWorkspaceStore.getState().openId });
-    expect(await screen.findByRole("status")).toHaveTextContent(/isn't a PDF/);
+    expect(await screen.findByRole("status")).toHaveTextContent(/isn't a file type ARK Shoulder can read/);
   });
 });
 
@@ -116,7 +116,7 @@ describe("file import diagnostic messages", () => {
   });
   it("adds no hint for an error it does not know, or when nothing failed", () => {
     expect(describeAdd(0, 1, 0, "PDF file not found: x.pdf")).toBe("1 couldn't be read.");
-    expect(describeAdd(2, 0, 1, "The PDF parser stopped unexpectedly.")).toBe("1 isn't a PDF, text, Markdown or Word file.");
+    expect(describeAdd(2, 0, 1, "The PDF parser stopped unexpectedly.")).toBe("1 isn't a file type ARK Shoulder can read.");
     expect(describeAdd(1, 0, 0)).toBeNull();
   });
 });

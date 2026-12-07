@@ -495,7 +495,7 @@
     "librarySheet": "Biblioteca de {{name}}",
     "meetingsSheet": "Reuniões em {{name}}",
     "dropTitle": "Solte para adicionar a {{name}}",
-    "dropHint": "Arquivos PDF, de texto, Markdown ou Word",
+    "dropHint": "Arquivos PDF, de texto, Markdown ou Word, Excel, PowerPoint, OpenDocument, CSV, HTML, RTF",
     "added_one": "{{count}} arquivo adicionado a {{name}}",
     "added_many": "{{count}} de arquivos adicionados a {{name}}",
     "added_other": "{{count}} arquivos adicionados a {{name}}",

@@ -1,0 +1,138 @@
+name: Prova di avvio (Windows)
+
+# Installs the installer built by a "Rilascio" run on a clean Windows machine,
+# starts the app, checks it stays up with its window and writes no error, then
+# uninstalls it. Run it by hand with the id of the release run.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Id del run di Rilascio con l'installer"
+        required: true
+
+permissions: {}
+
+jobs:
+  smoke:
+    runs-on: windows-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Get the installer
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: windows-installer
+          path: installer
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Install silently
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem installer -Recurse -Filter *-setup.exe | Select-Object -First 1
+          if (-not $setup) { throw "installer not found" }
+          Write-Output "Installer: $($setup.Name) $([math]::Round($setup.Length/1MB,1)) MB"
+          $p = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          Write-Output "Installer exit code: $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw "installer failed" }
+          $dir = Join-Path $env:LOCALAPPDATA 'ARK Shoulder'
+          if (-not (Test-Path $dir)) { $dir = Join-Path $env:ProgramFiles 'ARK Shoulder' }
+          Get-ChildItem $dir -Recurse | Select-Object FullName, Length | Format-Table -AutoSize | Out-String -Width 300
+          $exe = Get-ChildItem $dir -Filter *.exe | Where-Object { $_.Name -notmatch 'uninstall' } | Select-Object -First 1
+          if (-not $exe) { throw "app exe not found" }
+          "APP_EXE=$($exe.FullName)" >> $env:GITHUB_ENV
+          "APP_DIR=$dir" >> $env:GITHUB_ENV
+
+      - name: Start and watch for 40 seconds
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force prova | Out-Null
+          $app = Start-Process $env:APP_EXE -PassThru
+          $ok = $true
+          foreach ($i in 1..8) {
+            Start-Sleep 5
+            $app.Refresh()
+            if ($app.HasExited) { Write-Output "EXITED after $($i*5)s with code $($app.ExitCode)"; $ok = $false; break }
+            Write-Output ("{0,3}s alive, memory {1} MB" -f ($i*5), [math]::Round($app.WorkingSet64/1MB))
+          }
+          # every visible top-level window of the app's processes
+          Add-Type @"
+          using System; using System.Text; using System.Runtime.InteropServices; using System.Collections.Generic;
+          public static class Win {
+            public delegate bool EnumProc(IntPtr h, IntPtr l);
+            [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);
+            [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+            [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+            [DllImport("user32.dll")] public static extern bool GetWindowDisplayAffinity(IntPtr h, out uint a);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; }
+            public static List<string> Of(HashSet<uint> pids) {
+              var list = new List<string>();
+              EnumWindows((h, l) => {
+                uint pid; GetWindowThreadProcessId(h, out pid);
+                if (pids.Contains(pid) && IsWindowVisible(h)) {
+                  var sb = new StringBuilder(256); GetWindowText(h, sb, 256);
+                  uint a; GetWindowDisplayAffinity(h, out a); RECT r; GetWindowRect(h, out r);
+                  list.Add(string.Format("'{0}' affinity=0x{1:X} rect={2},{3} {4}x{5}", sb, a, r.L, r.T, r.R - r.L, r.B - r.T));
+                }
+                return true; }, IntPtr.Zero);
+              return list;
+            }
+          }
+          "@
+          $pids = New-Object 'System.Collections.Generic.HashSet[uint32]'
+          Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith($env:APP_DIR) } | ForEach-Object { [void]$pids.Add([uint32]$_.Id) }
+          $windows = [Win]::Of($pids)
+          Write-Output "Processes of the app: $($pids.Count)"
+          Write-Output "Visible windows:"; $windows | ForEach-Object { Write-Output "  $_" }
+          if ($windows.Count -eq 0) { Write-Output "NO VISIBLE WINDOW"; $ok = $false }
+          # the WebView2 helper processes the app started
+          Get-Process msedgewebview2 -ErrorAction SilentlyContinue | Measure-Object | ForEach-Object { Write-Output "WebView2 processes: $($_.Count)" }
+          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("prova\schermo.png")
+          "SMOKE_OK=$ok" >> $env:GITHUB_ENV
+
+      - name: Read the app's log
+        if: always()
+        shell: pwsh
+        run: |
+          $logs = Get-ChildItem $env:LOCALAPPDATA, $env:APPDATA -Recurse -Filter *.log -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match 'arkshoulder|ARK Shoulder|nexq' }
+          foreach ($l in $logs) {
+            Copy-Item $l.FullName prova\ -ErrorAction SilentlyContinue
+            Write-Output "== $($l.FullName)"
+            Get-Content $l.FullName -Tail 80
+          }
+          $errors = $logs | ForEach-Object { Select-String -Path $_.FullName -Pattern '\bERROR\b|panicked' }
+          Write-Output "Error lines: $(@($errors).Count)"
+          $errors | Select-Object -First 30 | ForEach-Object { Write-Output "  $($_.Line)" }
+
+      - name: Close and uninstall
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Process | Where-Object { $_.Path -and $env:APP_DIR -and $_.Path.StartsWith($env:APP_DIR) } | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep 2
+          $un = Get-ChildItem $env:APP_DIR -Filter 'uninstall*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($un) { $p = Start-Process $un.FullName -ArgumentList '/S' -Wait -PassThru; Write-Output "Uninstall exit code: $($p.ExitCode)" }
+          Start-Sleep 3
+          Write-Output "Left behind in the install folder: $(@(Get-ChildItem $env:APP_DIR -Recurse -ErrorAction SilentlyContinue).Count) files"
+
+      - name: Keep the proof
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: prova-avvio
+          path: prova
+          retention-days: 14
+
+      - name: Verdict
+        shell: pwsh
+        run: |
+          if ($env:SMOKE_OK -ne 'True') { throw "the app did not stay up with a visible window" }
+          Write-Output "The app installed, started, kept a visible window for 40 seconds and uninstalled."
