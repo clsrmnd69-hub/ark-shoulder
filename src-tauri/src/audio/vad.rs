@@ -164,6 +164,17 @@ pub fn calculate_rms(samples: &[i16]) -> f32 {
     (sum_sq / samples.len() as f64).sqrt() as f32
 }
 
+/// Level meter position (0.0 - 1.0) for an RMS, on a decibel scale like the
+/// meters of Meet and Zoom: -60 dBFS and below is empty, -10 dBFS is full.
+/// A straight RMS scale showed a normal voice on a headset mic as a sliver.
+pub fn meter_level(rms: f32) -> f32 {
+    if rms <= 0.0 {
+        return 0.0;
+    }
+    let db = 20.0 * (rms / 32768.0).log10();
+    ((db + 60.0) / 50.0).clamp(0.0, 1.0)
+}
+
 /// Calculate peak amplitude of 16-bit PCM samples, normalized to 0.0 - 1.0.
 pub fn calculate_peak(samples: &[i16]) -> f32 {
     if samples.is_empty() {
@@ -227,5 +238,18 @@ mod tests {
         let result = vad.process_chunk(&[]);
         assert!(!result.is_speech);
         assert!(!result.speech_ended);
+    }
+
+    #[test]
+    fn the_meter_shows_a_quiet_headset_voice_and_stays_empty_on_silence() {
+        assert_eq!(meter_level(0.0), 0.0);
+        assert_eq!(meter_level(8.0), 0.0, "background of a headset mic");
+        // Armando's headset voice (RMS about 270) used to fill 9% of the bar.
+        let quiet_voice = meter_level(270.0);
+        assert!((0.3..0.45).contains(&quiet_voice), "{quiet_voice}");
+        let normal_voice = meter_level(3000.0);
+        assert!((0.7..0.85).contains(&normal_voice), "{normal_voice}");
+        assert_eq!(meter_level(32767.0), 1.0);
+        assert!(meter_level(100.0) < meter_level(1000.0));
     }
 }

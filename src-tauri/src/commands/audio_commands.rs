@@ -9,7 +9,7 @@ use crate::audio::capture_supervisor::{CaptureCounters, CaptureStatus, StatusSin
 use crate::audio::device_manager;
 use crate::audio::recording_mixer::{wall_clock_ms, CaptureTimes, MixSide, RecordingMixer};
 use crate::audio::session_monitor;
-use crate::audio::vad::{calculate_peak, calculate_rms, VoiceActivityDetector};
+use crate::audio::vad::{calculate_peak, calculate_rms, meter_level, VoiceActivityDetector};
 use crate::audio::side_swap::{self, Side, SideSwapMsg, SwapSignal, Tagged};
 use crate::audio::{AudioCaptureManager, AudioLevel, AudioSource};
 use crate::stt::provider::STTProvider;
@@ -497,7 +497,7 @@ pub async fn start_capture(
                 let peak = calculate_peak(&chunk.pcm_data);
                 let level = AudioLevel {
                     source: chunk.source.clone(),
-                    level: (rms / 3000.0).min(1.0),
+                    level: meter_level(rms),
                     peak,
                 };
                 let _ = app_handle.emit("audio_level", &level);
@@ -671,8 +671,9 @@ pub async fn start_audio_test(
             let rms = calculate_rms(&chunk.pcm_data);
             let peak = calculate_peak(&chunk.pcm_data);
 
-            // Mark audio as detected if we get any meaningful signal
-            if rms > 100.0 {
+            // Mark audio as detected if we get any meaningful signal (a quiet
+            // headset voice is about 250, its background under 10).
+            if rms > 40.0 {
                 detected_flag.store(true, Ordering::SeqCst);
             }
 
@@ -682,7 +683,7 @@ pub async fn start_audio_test(
                 } else {
                     AudioSource::System
                 },
-                level: (rms / 3000.0).min(1.0),
+                level: meter_level(rms),
                 peak,
             };
             let _ = app_clone.emit("audio_level", &level);
@@ -1882,7 +1883,7 @@ pub async fn start_capture_per_party(
                 let peak = calculate_peak(&chunk.pcm_data);
                 let level = AudioLevel {
                     source: chunk.source.clone(),
-                    level: (rms / 3000.0).min(1.0),
+                    level: meter_level(rms),
                     peak,
                 };
                 let _ = app_handle.emit("audio_level", &level);

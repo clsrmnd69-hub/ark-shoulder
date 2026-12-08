@@ -1,7 +1,8 @@
 // Sub-PRD 9: OpenAI Whisper REST API STT
 //
-// Accumulates audio chunks into ~5 second segments, then sends each segment
-// as a multipart form POST to {base_url}/audio/transcriptions (OpenAI by default,
+// Cuts the audio into pieces of speech (closed at the first pause, at most 8 s,
+// background-only audio never sent), raises quiet speech to a normal level,
+// then sends each piece as a multipart form POST to {base_url}/audio/transcriptions (OpenAI by default,
 // or any OpenAI-compatible server when a custom base URL is configured).
 // Parses the JSON response for transcription text and emits TranscriptResults.
 
@@ -16,11 +17,249 @@ use crate::audio::AudioChunk;
 use crate::stt::provider::{STTProvider, STTProviderType, TranscriptResult};
 use crate::user_error::UserError;
 
-/// Target segment duration in seconds before sending a batch to the API.
-const SEGMENT_DURATION_SECS: f32 = 5.0;
-
 /// Sample rate expected by the audio pipeline (16 kHz mono).
 const SAMPLE_RATE: u32 = 16000;
+
+/// Samples per millisecond at `SAMPLE_RATE`.
+const SAMPLES_PER_MS: usize = (SAMPLE_RATE as usize) / 1000;
+
+/// Speech is never quieter than this RMS (i16 scale, about -68 dBFS): below it
+/// a chunk is silence whatever the background is.
+const MIN_SPEECH_RMS: f64 = 12.0;
+
+/// A chunk is speech when it is this many times louder than the background.
+const SPEECH_OVER_NOISE: f64 = 3.0;
+
+/// Starting guess for the background level, before any audio is heard.
+const INITIAL_NOISE_FLOOR: f64 = 8.0;
+
+/// Audio kept from before the first word, so its start is not clipped.
+const PRE_ROLL_MS: usize = 300;
+
+/// A pause this long after speech closes the segment and sends it at once.
+const PAUSE_MS: usize = 700;
+
+/// Silence kept at the end of a sent segment (the rest of the pause is dropped).
+const TAIL_KEEP_MS: usize = 200;
+
+/// A segment with less speech than this is a click or a cough: never sent.
+const MIN_VOICED_MS: usize = 250;
+
+/// Longest segment: a long sentence is sent in pieces of this length.
+const MAX_SEGMENT_MS: usize = 8000;
+
+/// Quiet speech is raised to this RMS before sending (normal speech level).
+const TARGET_RMS: f64 = 3000.0;
+
+/// Largest boost given to quiet speech (x20 is +26 dB).
+const MAX_GAIN: f64 = 20.0;
+
+/// Highest peak allowed after the boost, so the voice is never clipped.
+const PEAK_CEILING: f64 = 30000.0;
+
+/// What the transcription model writes on noise or silence instead of speech
+/// (subtitle credits it learned from videos). Compared after `normalize_text`.
+const HALLUCINATION_PHRASES: &[&str] = &[
+    "sottotitoli creati dalla comunita amaraorg",
+    "sottotitoli a cura di qtss",
+    "sottotitoli e revisione a cura di qtss",
+    "grazie per la visione",
+    "grazie per lattenzione",
+    "grazie per lascolto",
+    "grazie a tutti per la visione",
+    "iscriviti al canale",
+    "thanks for watching",
+    "thank you for watching",
+    "thanks for listening",
+    "thank you for listening",
+    "subtitles by the amaraorg community",
+    "please subscribe",
+    "like and subscribe",
+];
+
+/// Pieces that mark a subtitle credit wherever they appear in the text.
+const HALLUCINATION_MARKERS: &[&str] = &["amaraorg", "qtss"];
+
+/// Lowercase letters, digits and single spaces only (accents removed), for comparisons.
+fn normalize_text(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for c in text.to_lowercase().chars() {
+        let c = match c {
+            'à' | 'á' | 'â' | 'ä' => 'a',
+            'è' | 'é' | 'ê' | 'ë' => 'e',
+            'ì' | 'í' | 'î' | 'ï' => 'i',
+            'ò' | 'ó' | 'ô' | 'ö' => 'o',
+            'ù' | 'ú' | 'û' | 'ü' => 'u',
+            other => other,
+        };
+        if c.is_alphanumeric() {
+            out.push(c);
+        } else if c.is_whitespace() && !out.is_empty() && !out.ends_with(' ') {
+            out.push(' ');
+        }
+    }
+    out.trim_end().to_string()
+}
+
+/// Text the model invented instead of hearing it: a subtitle credit, or the
+/// prompt (names and terms sent to help spelling) repeated back on its own.
+fn is_invented(text: &str, prompt: &str) -> bool {
+    let t = normalize_text(text);
+    if t.is_empty() {
+        return true;
+    }
+    if HALLUCINATION_PHRASES.contains(&t.as_str()) {
+        return true;
+    }
+    let joined: String = t.split(' ').collect();
+    if HALLUCINATION_MARKERS.iter().any(|m| joined.contains(m)) {
+        return true;
+    }
+    // The prompt read back: at least three of its words in a row and nothing
+    // else (one or two words can be a real answer, like a name).
+    let p = normalize_text(prompt);
+    !p.is_empty() && t.split(' ').count() >= 3 && p.contains(&t)
+}
+
+/// RMS of i16 samples.
+fn rms_of(samples: &[i16]) -> f64 {
+    if samples.is_empty() {
+        return 0.0;
+    }
+    let sum_sq: f64 = samples.iter().map(|&s| (s as f64) * (s as f64)).sum();
+    (sum_sq / samples.len() as f64).sqrt()
+}
+
+/// Raise quiet speech to a normal level (a quiet headset mic or a low call
+/// volume), never past `MAX_GAIN` and never clipping. Loud audio is left as is.
+fn normalize_level(samples: &mut [i16], speech_rms: f64) {
+    let peak = samples.iter().map(|s| s.unsigned_abs() as f64).fold(0.0, f64::max);
+    if speech_rms <= 0.0 || peak <= 0.0 {
+        return;
+    }
+    let gain = (TARGET_RMS / speech_rms).min(MAX_GAIN).min(PEAK_CEILING / peak);
+    if gain <= 1.05 {
+        return;
+    }
+    for s in samples.iter_mut() {
+        *s = ((*s as f64) * gain).round().clamp(i16::MIN as f64, i16::MAX as f64) as i16;
+    }
+}
+
+/// One piece of speech ready to send.
+#[derive(Debug)]
+struct Segment {
+    samples: Vec<i16>,
+    /// RMS of the speech chunks only (the pauses would pull it down).
+    speech_rms: f64,
+}
+
+/// Cuts the audio into pieces of speech: starts at the first word (with a bit
+/// of audio before it), closes at the first pause after it, and drops what is
+/// only background. "Speech" is measured against the background level, which
+/// follows the room: it drops at once on a quieter chunk and rises slowly.
+#[derive(Debug)]
+struct Segmenter {
+    noise_floor: f64,
+    in_speech: bool,
+    buffer: Vec<i16>,
+    pre_roll: std::collections::VecDeque<i16>,
+    voiced_samples: usize,
+    voiced_energy: f64,
+    trailing_silence: usize,
+}
+
+impl Segmenter {
+    fn new() -> Self {
+        Self {
+            noise_floor: INITIAL_NOISE_FLOOR,
+            in_speech: false,
+            buffer: Vec::new(),
+            pre_roll: std::collections::VecDeque::new(),
+            voiced_samples: 0,
+            voiced_energy: 0.0,
+            trailing_silence: 0,
+        }
+    }
+
+    fn is_speech(&self, rms: f64) -> bool {
+        rms >= MIN_SPEECH_RMS.max(self.noise_floor * SPEECH_OVER_NOISE)
+    }
+
+    fn track_noise(&mut self, rms: f64) {
+        let rate = if rms < self.noise_floor { 0.2 } else { 0.002 };
+        self.noise_floor += (rms - self.noise_floor) * rate;
+    }
+
+    /// Feed one chunk; returns a finished segment when a pause (or the
+    /// length limit) closes one.
+    fn push(&mut self, chunk: &[i16]) -> Option<Segment> {
+        if chunk.is_empty() {
+            return None;
+        }
+        let rms = rms_of(chunk);
+        let speech = self.is_speech(rms);
+        if !speech {
+            self.track_noise(rms);
+        }
+
+        if !self.in_speech {
+            if !speech {
+                self.pre_roll.extend(chunk.iter().copied());
+                let keep = PRE_ROLL_MS * SAMPLES_PER_MS;
+                let excess = self.pre_roll.len().saturating_sub(keep);
+                self.pre_roll.drain(..excess);
+                return None;
+            }
+            self.in_speech = true;
+            self.buffer.extend(self.pre_roll.drain(..));
+        }
+
+        self.buffer.extend_from_slice(chunk);
+        if speech {
+            self.voiced_samples += chunk.len();
+            self.voiced_energy += rms * rms * chunk.len() as f64;
+            self.trailing_silence = 0;
+        } else {
+            self.trailing_silence += chunk.len();
+        }
+
+        if self.trailing_silence >= PAUSE_MS * SAMPLES_PER_MS {
+            let drop = self.trailing_silence.saturating_sub(TAIL_KEEP_MS * SAMPLES_PER_MS);
+            let keep = self.buffer.len().saturating_sub(drop);
+            self.buffer.truncate(keep);
+            return self.close();
+        }
+        if self.buffer.len() >= MAX_SEGMENT_MS * SAMPLES_PER_MS {
+            // Long speech: send this piece and keep listening without a gap.
+            let segment = self.close();
+            self.in_speech = true;
+            return segment;
+        }
+        None
+    }
+
+    /// End the current segment (on a pause, at the length limit, or on stop).
+    /// Returns it only if it holds enough speech to be worth sending.
+    fn close(&mut self) -> Option<Segment> {
+        let samples = std::mem::take(&mut self.buffer);
+        let voiced = self.voiced_samples;
+        let energy = self.voiced_energy;
+        self.in_speech = false;
+        self.voiced_samples = 0;
+        self.voiced_energy = 0.0;
+        self.trailing_silence = 0;
+        self.pre_roll.clear();
+        if voiced < MIN_VOICED_MS * SAMPLES_PER_MS {
+            return None;
+        }
+        Some(Segment { samples, speech_rms: (energy / voiced as f64).sqrt() })
+    }
+
+    fn reset(&mut self) {
+        *self = Self::new();
+    }
+}
 
 /// Default OpenAI-style base URL (used when no custom endpoint is configured).
 pub const DEFAULT_BASE_URL: &str = "https://api.openai.com/v1";
@@ -29,20 +268,12 @@ pub const DEFAULT_BASE_URL: &str = "https://api.openai.com/v1";
 /// OpenAI's most accurate transcription model, which also follows the prompt.
 pub const DEFAULT_MODEL: &str = "gpt-4o-transcribe";
 
-/// Prompt sent with every Italian segment: the setting (a psychology session)
-/// and the words the model should spell right. Kept short, so the person's own
-/// vocabulary still fits in the prompt budget after it.
-pub const ITALIAN_PROMPT: &str = "Colloquio di psicologia in italiano. Termini: psicoterapia, ansia, depressione, \
-attaccamento, transfert, controtransfert, resilienza, autostima, trauma, DSM-5, anamnesi, setting.";
-
-/// The prompt's fixed opening for a meeting language: the Italian one for Italian, none otherwise.
-pub fn base_prompt(language: &str) -> &'static str {
-    let code = language.split('-').next().unwrap_or(language);
-    if code.eq_ignore_ascii_case("it") {
-        ITALIAN_PROMPT
-    } else {
-        ""
-    }
+/// The prompt's fixed opening for a meeting language: none, for every language.
+/// A fixed topic (it was "a psychology session" plus a list of terms for
+/// Italian) is what the model writes back when it hears only noise, so the
+/// prompt carries only the person's own vocabulary.
+pub fn base_prompt(_language: &str) -> &'static str {
+    ""
 }
 
 /// Credential-store key holding the optional custom base URL (non-secret).
@@ -238,7 +469,7 @@ struct WhisperResponse {
 
 /// OpenAI Whisper REST API STT provider.
 ///
-/// Accumulates PCM audio into ~5-second segments and POSTs them as WAV files
+/// Cuts PCM audio into pieces of speech (see `Segmenter`) and POSTs them as WAV files
 /// to an OpenAI-style /audio/transcriptions endpoint (OpenAI unless a custom
 /// base URL is set).
 pub struct WhisperApiSTT {
@@ -257,10 +488,8 @@ pub struct WhisperApiSTT {
     result_tx: Option<mpsc::Sender<TranscriptResult>>,
     stop_flag: Arc<AtomicBool>,
     start_time: Option<Instant>,
-    /// Accumulated PCM samples for the current segment.
-    audio_buffer: Vec<i16>,
-    /// Total samples needed before sending (~5 seconds at 16 kHz).
-    segment_sample_threshold: usize,
+    /// Cuts the incoming audio into pieces of speech (see `Segmenter`).
+    segmenter: Segmenter,
 }
 
 impl Default for WhisperApiSTT {
@@ -283,8 +512,7 @@ impl WhisperApiSTT {
             result_tx: None,
             stop_flag: Arc::new(AtomicBool::new(false)),
             start_time: None,
-            audio_buffer: Vec::new(),
-            segment_sample_threshold: (SAMPLE_RATE as f32 * SEGMENT_DURATION_SECS) as usize,
+            segmenter: Segmenter::new(),
         }
     }
 
@@ -463,7 +691,12 @@ impl WhisperApiSTT {
                             reporter.success();
                             if let Some(text) = whisper_resp.text {
                                 let text = text.trim().to_string();
-                                if !text.is_empty() {
+                                if !text.is_empty() && is_invented(&text, &target.prompt) {
+                                    log::info!(
+                                        "WhisperApiSTT: dropped text the model invented ({} chars)",
+                                        text.chars().count()
+                                    );
+                                } else if !text.is_empty() {
                                     let result = TranscriptResult {
                                         text,
                                         is_final: true,
@@ -542,7 +775,7 @@ impl STTProvider for WhisperApiSTT {
         self.is_streaming = true;
         self.stop_flag.store(false, Ordering::SeqCst);
         self.start_time = Some(Instant::now());
-        self.audio_buffer.clear();
+        self.segmenter.reset();
 
         log::info!("WhisperApiSTT: Stream started");
         Ok(())
@@ -556,26 +789,12 @@ impl STTProvider for WhisperApiSTT {
             return Ok(());
         }
 
-        // Skip only absolute digital silence (all-zero samples).
-        // System audio via WASAPI loopback can be very quiet, so use a
-        // minimal threshold. The Whisper API handles silence gracefully.
-        if !chunk.pcm_data.is_empty() {
-            let rms: f64 = chunk
-                .pcm_data
-                .iter()
-                .map(|&s| (s as f64) * (s as f64))
-                .sum::<f64>()
-                / chunk.pcm_data.len() as f64;
-            if rms < 0.25 {
-                return Ok(());
-            }
-        }
-
-        self.audio_buffer.extend_from_slice(&chunk.pcm_data);
-
-        // When we have ~5 seconds of audio, send it as a batch
-        if self.audio_buffer.len() >= self.segment_sample_threshold {
-            let segment = std::mem::take(&mut self.audio_buffer);
+        // Only speech goes to the API, sent at the first pause after it: noise
+        // and silence sent as audio come back as invented sentences, and
+        // fixed 5-second batches made every line late.
+        if let Some(Segment { mut samples, speech_rms }) = self.segmenter.push(&chunk.pcm_data) {
+            normalize_level(&mut samples, speech_rms);
+            let segment = samples;
             let timestamp_ms = self
                 .start_time
                 .map(|t| t.elapsed().as_millis() as u64)
@@ -619,9 +838,10 @@ impl STTProvider for WhisperApiSTT {
 
         self.stop_flag.store(true, Ordering::SeqCst);
 
-        // Flush any remaining audio buffer
-        if !self.audio_buffer.is_empty() {
-            let segment = std::mem::take(&mut self.audio_buffer);
+        // Send the speech still being collected (nothing if it is only background).
+        if let Some(Segment { mut samples, speech_rms }) = self.segmenter.close() {
+            normalize_level(&mut samples, speech_rms);
+            let segment = samples;
             let timestamp_ms = self
                 .start_time
                 .map(|t| t.elapsed().as_millis() as u64)
@@ -765,17 +985,114 @@ mod tests {
     }
 
     #[test]
-    fn italian_meetings_send_the_psychology_prompt_first() {
+    fn no_fixed_topic_is_sent_only_the_persons_vocabulary() {
         let mut p = WhisperApiSTT::new();
-        p.language = "it".into();
-        assert_eq!(p.target().prompt, ITALIAN_PROMPT);
-        p.set_vocabulary(vec!["Rossi".into()]);
-        assert_eq!(p.target().prompt, format!("{ITALIAN_PROMPT} Rossi"));
-        p.language = "it-IT".into();
-        assert!(p.target().prompt.starts_with("Colloquio di psicologia"));
-        p.language = "en".into();
-        assert_eq!(p.target().prompt, "Rossi");
-        assert!(crate::vocabulary::estimate_whisper_tokens(ITALIAN_PROMPT) < 80);
+        for lang in ["it", "it-IT", "en"] {
+            p.language = lang.into();
+            p.set_vocabulary(Vec::new());
+            assert_eq!(p.target().prompt, "", "{lang}: no vocabulary, no prompt");
+            p.set_vocabulary(vec!["Rossi".into()]);
+            assert_eq!(p.target().prompt, "Rossi", "{lang}");
+        }
+    }
+
+    /// `ms` milliseconds of 10 ms chunks at a steady level (a square wave of that RMS).
+    fn chunks(level: i16, ms: usize) -> Vec<Vec<i16>> {
+        (0..ms / 10)
+            .map(|_| (0..160).map(|i| if i % 2 == 0 { level } else { -level }).collect())
+            .collect()
+    }
+
+    fn run(seg: &mut Segmenter, parts: &[(i16, usize)]) -> Vec<Segment> {
+        let mut out = Vec::new();
+        for &(level, ms) in parts {
+            for c in chunks(level, ms) {
+                if let Some(s) = seg.push(&c) {
+                    out.push(s);
+                }
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn background_alone_is_never_sent() {
+        let mut seg = Segmenter::new();
+        // A minute of a quiet room and line noise: no segment, nothing at stop.
+        assert!(run(&mut seg, &[(0, 20_000), (5, 20_000), (9, 20_000)]).is_empty());
+        assert!(seg.close().is_none());
+        // A click shorter than the minimum speech is not sent either.
+        let mut seg = Segmenter::new();
+        assert!(run(&mut seg, &[(0, 2000), (3000, 100), (0, 2000)]).is_empty());
+    }
+
+    #[test]
+    fn a_sentence_is_sent_at_the_first_pause_with_its_start() {
+        let mut seg = Segmenter::new();
+        let got = run(&mut seg, &[(0, 2000), (2000, 1500), (0, 690)]);
+        assert!(got.is_empty(), "not before the pause is long enough");
+        let got = run(&mut seg, &[(0, 20)]);
+        assert_eq!(got.len(), 1, "sent at the pause, not after 5 s of audio");
+        let ms = got[0].samples.len() / SAMPLES_PER_MS;
+        // 300 ms before the first word + 1500 ms of speech + 200 ms of tail.
+        assert!((1990..=2010).contains(&ms), "{ms} ms");
+        assert!((got[0].speech_rms - 2000.0).abs() < 1.0);
+    }
+
+    #[test]
+    fn a_quiet_headset_voice_counts_as_speech() {
+        // Armando's headset: background about 3, his voice about 250.
+        let mut seg = Segmenter::new();
+        let got = run(&mut seg, &[(3, 5000), (250, 1200), (3, 800)]);
+        assert_eq!(got.len(), 1);
+    }
+
+    #[test]
+    fn a_long_monologue_is_sent_in_pieces_without_losing_audio() {
+        let mut seg = Segmenter::new();
+        let got = run(&mut seg, &[(0, 1000), (1500, 20_000)]);
+        assert_eq!(got.len(), 2, "two full pieces of 8 s while still talking");
+        assert!(got.iter().all(|s| s.samples.len() == MAX_SEGMENT_MS * SAMPLES_PER_MS));
+        let rest = seg.close().expect("the last 4.3 s is sent at stop");
+        let total: usize = got.iter().map(|s| s.samples.len()).sum::<usize>() + rest.samples.len();
+        assert_eq!(total, (300 + 20_000) * SAMPLES_PER_MS);
+    }
+
+    #[test]
+    fn quiet_speech_is_raised_and_loud_speech_left_alone() {
+        let mut quiet: Vec<i16> = (0..1600).map(|i| if i % 2 == 0 { 250 } else { -250 }).collect();
+        normalize_level(&mut quiet, 250.0);
+        assert_eq!(quiet[0], 3000, "x12 to a normal level");
+
+        let mut whisper: Vec<i16> = (0..1600).map(|i| if i % 2 == 0 { 20 } else { -20 }).collect();
+        normalize_level(&mut whisper, 20.0);
+        assert_eq!(whisper[0], 400, "never more than x20");
+
+        let mut peaky = vec![100i16; 1600];
+        peaky[10] = 10_000;
+        normalize_level(&mut peaky, 100.0);
+        assert_eq!(peaky[10], 30_000, "never past the ceiling: no clipping");
+
+        let mut loud: Vec<i16> = (0..1600).map(|i| if i % 2 == 0 { 5000 } else { -5000 }).collect();
+        normalize_level(&mut loud, 5000.0);
+        assert_eq!(loud[0], 5000);
+    }
+
+    #[test]
+    fn invented_text_is_recognized_and_real_speech_kept() {
+        assert!(is_invented("Sottotitoli creati dalla comunità Amara.org", ""));
+        assert!(is_invented("Sottotitoli e revisione a cura di QTSS.", ""));
+        assert!(is_invented("Grazie per la visione!", ""));
+        assert!(is_invented("Thanks for watching.", ""));
+        assert!(is_invented("  ...  ", ""));
+        // The vocabulary read back on its own.
+        let prompt = "Mario Rossi, Net Economy, Progress Consulting";
+        assert!(is_invented("Mario Rossi, Net Economy.", prompt));
+        // Real speech, even with the vocabulary in it, stays.
+        assert!(!is_invented("Net Economy", prompt), "two words can be a real answer");
+        assert!(!is_invented("Domani chiamo Mario Rossi per il contratto.", prompt));
+        assert!(!is_invented("Grazie, ci sentiamo domani.", ""));
+        assert!(!is_invented("ok", ""));
     }
 
     #[test]
