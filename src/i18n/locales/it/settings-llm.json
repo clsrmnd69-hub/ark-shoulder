@@ -260,7 +260,9 @@
     "useApiKey": "Usa una chiave di accesso di OpenAI",
     "signedOut": "ChatGPT scollegato da questo PC.",
     "connected": "ChatGPT collegato.",
-    "help": "Usa il tuo abbonamento ChatGPT: il browser apre la pagina di accesso di OpenAI, poi ARK Shoulder risponde con i modelli del tuo piano. Se la quota del piano finisce, puoi usare invece una chiave di accesso di OpenAI."
+    "help": "Usa il tuo abbonamento ChatGPT: il browser apre la pagina di accesso di OpenAI, poi ARK Shoulder risponde con i modelli del tuo piano. Se la quota del piano finisce, puoi usare invece una chiave di accesso di OpenAI.",
+    "retry": "Riprova",
+    "modelFailed": "L'accesso è riuscito, ma ChatGPT non è ancora pronto a scrivere le risposte. Controlla che internet funzioni e premi «Riprova»."
   },
   "others": {
     "title": "Altri servizi (avanzate)",

@@ -26,7 +26,8 @@ beforeEach(() => {
     [ws({ id: "general", name: "General" }), ws({ id: "bio", name: "Biology", is_default: false, default_scenario: "interview" })],
     "bio",
   );
-  useConfigStore.setState({ startOnLogin: false, rememberedMeetingSetup: null } as never);
+  // An AI is in use: Start is the plain Start (the dialog without an AI is tested in MeetingSetupModal.test.tsx).
+  useConfigStore.setState({ startOnLogin: false, rememberedMeetingSetup: null, llmProvider: "anthropic", llmModel: "claude-sonnet" } as never);
   useMeetingStore.setState({ activeMeeting: null, selectedMeetingId: null, startMeetingFlow: start, recentMeetings: [] });
 });
 afterEach(() => cleanup());

@@ -19,7 +19,9 @@
     "downloadNext": "Descargar y continuar",
     "downloadNextHelp": "Empieza a descargar el programa de transcripción y pasa al siguiente paso. La descarga sigue sola.",
     "later": "Lo hago después",
-    "laterHelp": "Sigue sin conectar ChatGPT. Hasta que lo conectes no recibes respuestas: puedes hacerlo después en la pantalla principal, en el paso 1."
+    "laterHelp": "Sigue sin conectar ChatGPT. Hasta que lo conectes no recibes respuestas: puedes hacerlo después en la pantalla principal, en el paso 1.",
+    "checking": "Comprobando…",
+    "checkingHelp": "Estoy comprobando si el componente de transcripción ya está en este PC. Tarda unos segundos."
   },
   "stt": {
     "title": "Reconocimiento de voz",
@@ -297,7 +299,11 @@
     "selectModelHint": "Elige una para terminar este paso. Si no sabes cuál, sirve la primera de la lista.",
     "advancedHelp": "Abre las opciones para quien no usa ChatGPT. Si usas ChatGPT, déjalas cerradas: no las necesitas.",
     "doneTitle": "ChatGPT está conectado.",
-    "doneBody": "No tienes que elegir nada más: pulsa Siguiente."
+    "doneBody": "No tienes que elegir nada más: pulsa Siguiente.",
+    "planFailedTitle": "ChatGPT aún no está listo.",
+    "planFailedBody": "El acceso ha funcionado, pero el último paso no ha salido bien: por ahora no recibirías las respuestas. Comprueba que internet funciona y pulsa «Reintentar».",
+    "planRetry": "Reintentar",
+    "planPreparing": "Acceso correcto. Preparando ChatGPT…"
   },
   "welcome": {
     "title": "Te damos la bienvenida a ARK Shoulder",

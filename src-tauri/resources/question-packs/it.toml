@@ -343,7 +343,8 @@ not_questions = [
   "dove andremo a finire", "dove andiamo a finire", "dove vuole", "dove capita", "è possibile che mi",
   "è possibile che io", "è possibile che abbia", "è possibile che sia colpa", "quali che siano",
   "quale che sia", "bisogna dire", "bisogna che", "conviene che", "ha senso quello", "ha senso quindi",
-  "ha senso sì", "pensa che io", "pensa che bello", "pensa che ieri",
+  "ha senso sì", "pensa che io", "pensa che bello", "pensa che ieri", "quale onore", "quale piacere",
+  "quale gioia", "dove c'è amore",
 ]
 
 # A tag on its own ("Vero?", "Mi sente?", "Si vede lo schermo?", "Può ripetere?") asks nothing the AI could
@@ -367,6 +368,21 @@ tags = [
   "la mia domanda è questa", "mi tolga una curiosità", "mi tolga un dubbio", "mi toglie una curiosità",
   "le chiedo una cosa", "le chiedo un'altra cosa", "le volevo chiedere una cosa", "volevo chiederle una cosa",
   "vorrei chiederle una cosa", "senta una cosa", "allora",
+  # The call itself and its turns: nothing to suggest an answer for
+  "che ore sono", "che ora è", "che ore sono adesso", "ha finito", "hai finito", "avete finito", "ho finito",
+  "abbiamo finito", "posso condividere lo schermo", "posso condividere", "condivido lo schermo",
+  "le condivido lo schermo", "vi condivido lo schermo", "vede il mio schermo", "vedete lo schermo",
+  "vedete il mio schermo", "la sento", "la sento bene", "vi sento", "la vedo", "mi sente lei", "mi sentite tutti",
+  "mi vedete tutti", "ci siete tutti", "siamo tutti", "ci siamo tutti", "manca qualcuno", "aspettiamo qualcuno",
+  "qualcuno ha domande", "ci sono domande", "ci sono altre domande", "avete domande", "ha domande",
+  "altre domande", "domande", "chi vuole intervenire", "chi vuole cominciare", "chi comincia", "chi inizia",
+  "come si chiama", "come ti chiami", "con chi parlo", "sbaglio", "o sbaglio", "mi sbaglio", "è d'accordo",
+  "siete d'accordo", "sei d'accordo", "che dire", "come dire", "capisce cosa intendo", "capisce cosa voglio dire",
+  "capisce", "capite", "capisci", "mi capisce", "ha capito cosa intendo", "possiamo partire", "partiamo",
+  "posso iniziare", "posso andare avanti", "posso continuare", "continuo", "vado avanti", "proseguo",
+  "posso interromperla", "è ancora lì", "è ancora in linea", "mi ha sentito", "ha sentito",
+  "sta registrando", "stiamo registrando", "posso registrare", "facciamo una pausa", "ci fermiamo qui",
+  "abbiamo ancora tempo", "quanto tempo abbiamo", "quanto tempo ci resta", "a che ora finiamo",
 ]
 
 # Words that can come before a tag or a question ("Allora, vero?", "E come...").

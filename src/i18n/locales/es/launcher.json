@@ -204,7 +204,11 @@
     "recordAudioLabel": "Grabar audio",
     "remember": "Recordar esta configuración para la próxima vez",
     "plain": "ARK Shoulder empieza a escuchar tu voz y la de los demás, y escribe lo que se dice. Asegúrate de estar ya en la llamada y avisa a los demás de que estás transcribiendo.",
-    "moreOptions": "Otras opciones"
+    "moreOptions": "Otras opciones",
+    "aiMissingTitle": "ChatGPT no está conectado.",
+    "aiMissingBody": "Sin él la reunión empieza, pero no llegan las respuestas que decir. Conéctalo ahora: se hace una sola vez.",
+    "startWithoutAi": "Iniciar igualmente (sin respuestas)",
+    "useChatGpt": "Usar ChatGPT para las respuestas"
   },
   "stealth": {
     "name": "Ocultar al compartir pantalla",

@@ -559,6 +559,7 @@
     "newQuestionSoon": "A resposta começa sozinha em instantes.",
     "newQuestionPress": "Para a resposta, pressione “{{button}}” aqui embaixo.",
     "newQuestionAfter": "Para responder a esta, pressione “{{button}}”.",
+    "newQuestionQueued": "A resposta começa sozinha assim que esta terminar.",
     "previousAnswer": "Resposta à pergunta anterior",
     "noAnswer": "Não há resposta na tela para esta pergunta. Pressione “{{button}}” aqui embaixo.",
     "backToNow": "Voltar à resposta de agora",
@@ -573,6 +574,7 @@
     "error": {
       "title": "A resposta não chegou",
       "login": "O ChatGPT não está conectado ou o acesso expirou. Pressione “{{button}}” aqui embaixo: as Configurações se abrem, e lá você pressiona “Entrar com o ChatGPT”. Depois volte aqui e tente de novo.",
+      "noAi": "Nenhuma IA está conectada ainda, então nenhuma resposta pode chegar. Pressione “{{button}}” aqui embaixo: as Configurações se abrem, e lá você pressiona “Entrar com o ChatGPT”. Depois volte aqui e pressione “{{retry}}”.",
       "quota": "Por enquanto você usou todas as respostas incluídas no seu plano do ChatGPT. Aguarde um pouco e depois pressione “{{button}}” aqui embaixo.",
       "other": "{{reason}} Pressione “{{button}}” aqui embaixo."
     },

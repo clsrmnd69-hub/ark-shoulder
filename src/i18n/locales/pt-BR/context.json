@@ -48,7 +48,9 @@
       "nothingAdded": "Nada foi adicionado.",
       "withHint": "{{summary}} {{hint}}",
       "restartHint": "A biblioteca precisa ser reiniciada. Saia do ARK Shoulder pelo menu da bandeja e abra-o de novo.",
-      "pdfHint": "O leitor de PDF parou neste arquivo. Exporte um PDF novo ou use um arquivo de texto."
+      "pdfHint": "O leitor de PDF parou neste arquivo. Exporte um PDF novo ou use um arquivo de texto.",
+      "scanHint": "Este PDF é feito só de imagens (uma digitalização), então não há texto para ler. Use uma versão com texto de verdade, ou um arquivo do Word ou de texto.",
+      "dismiss": "Fechar este aviso"
     },
     "rag": {
       "approxTokensPerQuery": "~{{k}} mil tokens/consulta",

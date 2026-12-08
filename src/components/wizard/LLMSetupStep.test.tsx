@@ -44,7 +44,9 @@ const LOGGED_IN: ClaudeCliStatus = {
 // main way, already chosen, is "Sign in with ChatGPT": the model is picked by the app. Every other
 // provider (and the model list) is under "Other options", closed at first.
 describe("LLMSetupStep (first-run wizard)", () => {
-  const activate = vi.fn(async () => {});
+  const activate = vi.fn(async (provider: string, options?: { model?: string }) => {
+    useConfigStore.setState({ llmProvider: provider as never, llmModel: options?.model ?? "" });
+  });
   const wizard = () => render(<LLMSetupStep ollamaRunning={false} ollamaModels={[]} lmStudioRunning={false} lmStudioModels={[]} />);
 
   beforeEach(() => {
@@ -86,6 +88,51 @@ describe("LLMSetupStep (first-run wizard)", () => {
     expect(screen.queryByLabelText("AI version to use")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Other options" }));
     expect(((await screen.findByLabelText("AI version to use")) as HTMLSelectElement).value).toBe("gpt-5");
+  });
+
+  it("signed in but the model list fails: the step does not say done, it says what happened and offers Try again", async () => {
+    siwc.siwcSignIn.mockResolvedValue({ signed_in: true, account: "me@example.com" });
+    ipc.listModels.mockRejectedValue(new Error("403 Forbidden"));
+    const onReady = vi.fn();
+    render(<LLMSetupStep ollamaRunning={false} ollamaModels={[]} lmStudioRunning={false} lmStudioModels={[]} onReadyChange={onReady} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Sign in with ChatGPT" }));
+    // Out in the open (not under "Other options"), in plain words, with the button.
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("ChatGPT is not ready yet.");
+    expect(alert).not.toHaveTextContent("403");
+    expect(screen.queryByText("ChatGPT is connected.")).not.toBeInTheDocument();
+    expect(activate).not.toHaveBeenCalled();
+    expect(onReady).toHaveBeenLastCalledWith(false);
+    // Try again, this time the list arrives: now it is done.
+    ipc.listModels.mockResolvedValue([{ id: "gpt-5", name: "GPT-5", provider: "chatgpt_plan" }]);
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("ChatGPT is connected.")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(onReady).toHaveBeenLastCalledWith(true);
+  });
+
+  it("an empty model list is a failure too, never a silent done", async () => {
+    siwc.siwcSignIn.mockResolvedValue({ signed_in: true, account: "me@example.com" });
+    ipc.listModels.mockResolvedValue([]);
+    const onReady = vi.fn();
+    render(<LLMSetupStep ollamaRunning={false} ollamaModels={[]} lmStudioRunning={false} lmStudioModels={[]} onReadyChange={onReady} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Sign in with ChatGPT" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("ChatGPT is not ready yet.");
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+    expect(onReady).toHaveBeenLastCalledWith(false);
+  });
+
+  it("the step opens with the account connected but not in use: it finishes the job by itself", async () => {
+    siwc.siwcStatus.mockResolvedValue({ signed_in: true, account: "me@example.com" });
+    ipc.listModels.mockResolvedValue([{ id: "gpt-5", name: "GPT-5", provider: "chatgpt_plan" }]);
+    const onReady = vi.fn();
+    render(<LLMSetupStep ollamaRunning={false} ollamaModels={[]} lmStudioRunning={false} lmStudioModels={[]} onReadyChange={onReady} />);
+    await waitFor(() =>
+      expect(activate).toHaveBeenCalledWith("chatgpt_plan", { model: "gpt-5", providerConfig: JSON.stringify({ provider_type: "chatgpt_plan" }) }),
+    );
+    expect(activate).toHaveBeenCalledTimes(1);
+    expect(await screen.findByText("ChatGPT is connected.")).toBeInTheDocument();
+    expect(onReady).toHaveBeenLastCalledWith(true);
   });
 
   it("without a sign-in the step is not ready, and a local AI found on this PC is not chosen in its place", async () => {

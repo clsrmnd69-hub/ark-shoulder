@@ -377,6 +377,16 @@ describe("ModeButtons: one main button, by what the meeting needs", () => {
     openSettings.mockRestore();
   });
 
+  it("no AI connected at all: Connect ChatGPT is offered, not only Try again", () => {
+    act(() => useStreamStore.getState().setError("No AI model is chosen.", "ai.noActiveModel"));
+    const openSettings = vi.spyOn(useMeetingStore.getState(), "openSettings").mockImplementation(() => {});
+    render(<ModeButtons />);
+    fireEvent.click(button(/^Connect ChatGPT/));
+    expect(openSettings).toHaveBeenCalledWith("llm");
+    expect(button(/^Try again/)).toBeTruthy();
+    openSettings.mockRestore();
+  });
+
   it("any other failure: Try again is the one lit button", () => {
     act(() => useStreamStore.getState().setError("The quota ran out.", "siwc.quotaExceeded"));
     render(<ModeButtons />);

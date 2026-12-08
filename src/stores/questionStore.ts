@@ -27,6 +27,12 @@ export interface QueuedQuestion {
   segmentId?: string;
 }
 
+/** Whether `q` is the question waiting for the running answer to finish. */
+export function isQueued(q: TrackedQuestion, queued: QueuedQuestion | null): boolean {
+  if (!queued || q.assisted) return false;
+  return q.segmentId !== undefined ? q.segmentId === queued.segmentId : queued.segmentId === undefined && q.text === queued.question.text;
+}
+
 /** `tracked`, told who asked when a later sighting of the question knows it (a speaker settled after the first one). */
 function withKey(tracked: TrackedQuestion, seen: DetectedQuestion): TrackedQuestion {
   return seen.speakerKey && seen.speakerKey !== tracked.speakerKey ? { ...tracked, speakerKey: seen.speakerKey } : tracked;
@@ -51,6 +57,8 @@ interface QuestionState {
   addQuestion: (question: DetectedQuestion, segmentId?: string) => void;
   /** Records a final line's text. False when it was already checked as it is. */
   checkLine: (id: string, text: string) => boolean;
+  /** The line's text as `checkLine` recorded it last, if it did. */
+  checkedLine: (id: string) => string | undefined;
   setPanelSeen: () => void;
   holdBackUnanswered: () => void;
   markAssisted: (index: number) => void;
@@ -112,6 +120,8 @@ export const useQuestionStore = create<QuestionState>((set) => ({
     checkedText.set(id, text);
     return true;
   },
+
+  checkedLine: (id) => checkedText.get(id),
 
   setPanelSeen: () => set({ panelSeen: true }),
 

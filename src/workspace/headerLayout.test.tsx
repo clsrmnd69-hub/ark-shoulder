@@ -101,6 +101,10 @@ describe("the workspace header at the width of its own column", () => {
   it("is one line on a pane too short for the full header, so the chat keeps the room", () => {
     const { container } = mountAt(900, SHORT_PANE - 1);
     expect(container.querySelector('[data-header="compact"]')).not.toBeNull();
+    // The three steps do not go away with the header: on a small window (900 x 650, a pane about 630 x 550)
+    // they are still the way in, side by side, in a box that scrolls if it has to.
+    expect(screen.getByRole("region", { name: "The three steps" })).toBeInTheDocument();
+    expect(container.querySelector("[data-first-steps]")?.className).toMatch(/overflow-y-auto/);
     cleanup();
     vi.restoreAllMocks();
     const tall = mountAt(900, SHORT_PANE + 100);

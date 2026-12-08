@@ -9,7 +9,9 @@ import { workspaceDisplayName } from "../lib/displayNames";
 import { borrowBlocker } from "../workspace/meetingScope";
 import { pickScenario } from "../workspace/scenarioOrder";
 import { VoiceprintMark } from "../voiceprint";
-import { Combobox, Tooltip, useFocusTrap } from "../ui";
+import { Button, Combobox, Tooltip, useFocusTrap } from "../ui";
+import { useAiConnection, useChatGptPlanConnect } from "../lib/planConnect";
+import { ChatGptPlanCard } from "../settings/ChatGptPlanCard";
 import { useT } from "../i18n";
 import { KeyActionTip } from "./KeyActionTip";
 
@@ -43,6 +45,12 @@ interface MeetingSetupModalProps {
 
 export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: MeetingSetupModalProps) {
   const t = useT("launcher");
+  // The ChatGPT card and its button say their own words.
+  const tl = useT("settings-llm");
+  // No AI connected: a meeting would start and no answer would ever come. Said here, with the way to connect.
+  const ai = useAiConnection();
+  const plan = useChatGptPlanConnect(ai.refresh);
+  const aiMissing = ai.state === "missing";
   const workspaces = useWorkspaceStore((s) => s.workspaces);
   // Never start in an archived workspace: the default one is selected, and the dialog says so.
   const requested = workspaceById(workspaces, workspaceId);
@@ -95,6 +103,7 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
   // Reset state whenever the modal opens or remembered setup changes
   useEffect(() => {
     if (!open) return;
+    ai.refresh();
     const hasRemembered = rememberedSetup !== null;
     setAudioMode(rememberedSetup?.audioMode ?? "online");
     const all = useWorkspaceStore.getState().workspaces;
@@ -167,6 +176,29 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
   const inPersonColors = { ...MODE_COLORS.in_person, text: readableOn(MODE_COLORS.in_person.text, themeMode, 5.6) };
   const activeMode = audioMode === "online" ? onlineColors : inPersonColors;
   const startTip = <KeyActionTip name={t("setup.title")} effect={t("help.start")} />;
+  const startLabel = aiMissing ? t("setup.startWithoutAi") : t("setup.title");
+  // Without an AI the red button of the dialog is "Accedi con ChatGPT"; Start stays, quiet, and says what it gives up.
+  const startLook = aiMissing
+    ? "border border-[hsl(var(--control-edge))] bg-transparent text-foreground hover:bg-accent"
+    : "bg-primary text-white shadow-md shadow-primary/20 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-px";
+  const aiNotice = aiMissing && (
+    <div role="alert" data-testid="setup-ai-missing" className="space-y-3 rounded-xl border border-warning/40 px-4 py-3">
+      <p className="text-sm leading-relaxed text-foreground">
+        <span className="font-semibold">{t("setup.aiMissingTitle")}</span> {t("setup.aiMissingBody")}
+      </p>
+      {ai.signedIn ? (
+        // The account is connected but ChatGPT is not the AI in use (the last part of the sign-in failed): finish it here.
+        <>
+          {plan.failed && <p className="text-sm text-foreground">{tl("chatgpt.modelFailed")}</p>}
+          <Button variant="primary" size="lg" className="w-full" disabled={plan.connecting} aria-busy={plan.connecting} onClick={() => void plan.connect()}>
+            {plan.failed ? tl("chatgpt.retry") : t("setup.useChatGpt")}
+          </Button>
+        </>
+      ) : (
+        <ChatGptPlanCard plain onConnected={() => void plan.connect()} onStatus={(signedIn) => signedIn && ai.refresh()} />
+      )}
+    </div>
+  );
 
   return (
     <div
@@ -177,7 +209,7 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
       aria-modal="true"
       aria-label={t("setup.dialog")}
     >
-      <div className="flex max-h-[calc(100vh-2rem)] w-[420px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border/40 bg-popover shadow-2xl">
+      <div className={`flex max-h-[calc(100vh-2rem)] ${aiMissing ? "w-[480px]" : "w-[420px]"} max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border/40 bg-popover shadow-2xl`}>
 
         {/* ── HEADER ── */}
         <div className="flex shrink-0 items-center justify-between border-b border-border/20 px-5 py-4">
@@ -213,6 +245,7 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
         {/* ── COMPACT VIEW (remembered, not expanded) ── */}
         {!isExpanded ? (
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
+            {aiNotice}
             {/* Nothing remembered: what Start does, in one plain sentence. */}
             {rememberedSetup === null && (
               <p className="text-sm leading-relaxed text-foreground">{t("setup.plain")}</p>
@@ -284,10 +317,10 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
             <Tooltip content={startTip}>
               <button
                 onClick={handleStart}
-                className="group w-full flex items-center justify-center gap-2.5 rounded-xl bg-primary py-3.5 font-semibold text-white shadow-md shadow-primary/20 transition-all duration-150 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-px active:translate-y-px active:scale-[0.98] cursor-pointer"
+                className={`group w-full flex items-center justify-center gap-2.5 rounded-xl py-3.5 font-semibold transition-all duration-150 active:translate-y-px active:scale-[0.98] cursor-pointer ${startLook}`}
               >
-                <Play className="h-4 w-4 ml-0.5" fill="white" />
-                <span className="text-sm">{t("setup.title")}</span>
+                <Play className="h-4 w-4 ml-0.5" fill="currentColor" />
+                <span className="text-sm">{startLabel}</span>
               </button>
             </Tooltip>
 
@@ -303,6 +336,7 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
           /* ── FULL SELECTION VIEW ── */
           <>
             <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-4">
+            {aiNotice}
             {/* ── Workspace and what it also uses ── */}
             {selectable.length > 1 && (
               <div>
@@ -570,10 +604,10 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
               <Tooltip content={startTip}>
                 <button
                   onClick={handleStart}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary py-3 font-semibold text-white shadow-md shadow-primary/20 transition-all duration-150 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-px active:translate-y-px active:scale-[0.98] cursor-pointer"
+                  className={`w-full flex items-center justify-center gap-2 rounded-xl py-3 font-semibold transition-all duration-150 active:translate-y-px active:scale-[0.98] cursor-pointer ${startLook}`}
                 >
-                  <Play className="h-4 w-4 ml-0.5" fill="white" />
-                  <span className="text-sm">{t("setup.title")}</span>
+                  <Play className="h-4 w-4 ml-0.5" fill="currentColor" />
+                  <span className="text-sm">{startLabel}</span>
                 </button>
               </Tooltip>
             </div>

@@ -24,7 +24,7 @@ vi.mock("../lib/ipc", async (importOriginal) => ({
 }));
 
 import { ModeButtons } from "./ModeButtons";
-import { AUTO_TRIGGER_DELAY_MS, QuestionDetector, QuestionPanel, lastSentence, looksLikeQuestion } from "./QuestionDetector";
+import { AUTO_TRIGGER_DELAY_MS, QuestionDetector, QuestionPanel, lastSentence, looksLikeQuestion, newestQuestion } from "./QuestionDetector";
 import { packList } from "../lib/italianQuestions";
 import italianPack from "../../src-tauri/resources/question-packs/it.toml?raw";
 import italianCases from "../../src-tauri/resources/question-packs/it.cases.tsv?raw";
@@ -597,6 +597,61 @@ describe("QuestionDetector", () => {
 
     act(() => useTranscriptStore.setState({ segments: [seg("So here's the situation. What would you do?")] }));
     expect(screen.getByText(/What would you do\?/)).toBeTruthy();
+  });
+
+  it("finds a question with a few more words after it in the same line, and answers it", async () => {
+    expect(newestQuestion("Qual è la differenza tra ansia e paura? Grazie.")).toBe("Qual è la differenza tra ansia e paura?");
+    expect(newestQuestion("Cosa ne pensa della terapia breve? Glielo chiedo perché ho un paziente difficile."))
+      .toBe("Cosa ne pensa della terapia breve?");
+    expect(newestQuestion("Che cosa ne pensa del DSM-5? Io ho qualche dubbio.")).toBe("Che cosa ne pensa del DSM-5?");
+    expect(newestQuestion("lei come gestisce lo stress allora mi dica")).toBe("lei come gestisce lo stress allora mi dica");
+    // The newest question wins, and a statement stays a statement.
+    expect(newestQuestion("Cos'è il transfert? Ah, e come si cura l'insonnia? Grazie.")).toBe("Ah, e come si cura l'insonnia?");
+    expect(newestQuestion("Come dicevo, ho letto un libro su Jung. Grazie mille.")).toBeNull();
+    // A question far behind in a long line was not left for you to answer.
+    const talk = "Succede che il paziente smette di venire e non si sa più niente di lui per mesi e mesi e poi un giorno torna come se nulla fosse.";
+    expect(newestQuestion(`Che cosa succede? ${talk}`)).toBeNull();
+    // What was there at the last check is not found again when the line goes on.
+    expect(newestQuestion("Cos'è il transfert? Grazie.", "Cos'è il transfert?")).toBeNull();
+    expect(newestQuestion("Cos'è il transfert? E il controtransfert?", "Cos'è il transfert?")).toBe("E il controtransfert?");
+
+    vi.useFakeTimers();
+    setAutoTrigger(true);
+    useTranscriptStore.setState({ segments: [seg("Qual è la differenza tra ansia e paura? Grazie.")] });
+    render(<QuestionDetector />);
+    expect(screen.getByText(/Qual è la differenza tra ansia e paura\?/)).toBeTruthy();
+    await act(async () => { await vi.advanceTimersByTimeAsync(AUTO_TRIGGER_DELAY_MS + 50); });
+    expect(askedFor()).toEqual(["Qual è la differenza tra ansia e paura?"]);
+  });
+
+  it("a dismissed question does not come back when its line goes on", () => {
+    useTranscriptStore.setState({ segments: [seg("Cos'è il transfert?")] });
+    render(<QuestionDetector />);
+    act(() => useQuestionStore.getState().dismiss(0));
+    act(() => useTranscriptStore.setState({ segments: [seg("Cos'è il transfert? Grazie.")] }));
+    expect(useQuestionStore.getState().questions).toEqual([]);
+  });
+
+  it("questions about the call itself are not questions to answer, and leave the answer on screen alone", async () => {
+    for (const s of [
+      "Che ore sono?", "Scusi, che ore sono?", "Ha finito?", "Posso condividere lo schermo?", "Mi sente?", "Si vede?",
+      "La sento?", "Possiamo cominciare?", "Ci siete tutti?", "Qualcuno ha domande?", "Chi vuole intervenire?",
+      "Come si chiama?", "Sbaglio?", "È d'accordo?", "Che dire?", "Come dire?", "Capisce cosa intendo?",
+      "Quale onore averla qui.", "Dove c'è amore non c'è paura.",
+    ]) {
+      expect(looksLikeQuestion(s), s).toBe(false);
+    }
+    for (const q of ["Come si chiama questo disturbo?", "Che ore di sonno servono a un adulto?", "Ha finito gli studi in Italia?"]) {
+      expect(looksLikeQuestion(q), q).toBe(true);
+    }
+
+    vi.useFakeTimers();
+    setAutoTrigger(true);
+    useTranscriptStore.setState({ segments: [seg("Scusi, posso condividere lo schermo?")] });
+    render(<QuestionDetector />);
+    await act(async () => { await vi.advanceTimersByTimeAsync(AUTO_TRIGGER_DELAY_MS * 3); });
+    expect(useQuestionStore.getState().questions).toEqual([]);
+    expect(runUserAction).not.toHaveBeenCalled();
   });
 });
 

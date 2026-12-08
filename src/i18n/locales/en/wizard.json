@@ -19,7 +19,9 @@
     "downloadNext": "Download and continue",
     "downloadNextHelp": "Starts downloading the transcription program and goes to the next step. The download keeps going on its own.",
     "later": "I'll do it later",
-    "laterHelp": "Go on without connecting ChatGPT. Until you connect it you get no answers: you can do it later from the main screen, at step 1."
+    "laterHelp": "Go on without connecting ChatGPT. Until you connect it you get no answers: you can do it later from the main screen, at step 1.",
+    "checking": "Checking…",
+    "checkingHelp": "Checking whether the transcription component is already on this PC. It takes a few seconds."
   },
   "stt": {
     "title": "Speech to text",
@@ -297,7 +299,11 @@
     "selectModelHint": "Pick one to finish this step. If unsure, the first in the list is fine.",
     "advancedHelp": "Opens the choices for those who do not use ChatGPT. If you use ChatGPT leave them closed: you do not need them.",
     "doneTitle": "ChatGPT is connected.",
-    "doneBody": "There is nothing else to choose: press Next."
+    "doneBody": "There is nothing else to choose: press Next.",
+    "planFailedTitle": "ChatGPT is not ready yet.",
+    "planFailedBody": "The sign-in worked, but the last part did not go through: for now you would get no answers. Check that the internet works and press \"Try again\".",
+    "planRetry": "Try again",
+    "planPreparing": "Signed in. Getting ChatGPT ready…"
   },
   "welcome": {
     "title": "Welcome to ARK Shoulder",

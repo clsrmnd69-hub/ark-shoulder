@@ -34,7 +34,9 @@
       "nothingAdded": "没有添加任何内容。",
       "withHint": "{{summary}}{{hint}}",
       "restartHint": "资料库需要重新启动。请从托盘菜单退出 ARK Shoulder，然后重新打开。",
-      "pdfHint": "PDF 读取器在处理此文件时中断。请重新导出 PDF，或改用文本文件。"
+      "pdfHint": "PDF 读取器在处理此文件时中断。请重新导出 PDF，或改用文本文件。",
+      "scanHint": "这个 PDF 只有图片（扫描件），所以没有可读的文字。请使用带真实文字的版本，或者 Word 或文本文件。",
+      "dismiss": "关闭这条提示"
     },
     "rag": {
       "approxTokensPerQuery": "约 {{k}}k Token/次查询",

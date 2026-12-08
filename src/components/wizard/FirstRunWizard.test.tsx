@@ -48,7 +48,7 @@ vi.mock("../../lib/events", async (importOriginal) => ({
   },
 }));
 
-import { FirstRunWizard } from "./FirstRunWizard";
+import { FirstRunWizard, SPEECH_UNKNOWN_MS } from "./FirstRunWizard";
 import { useConfigStore } from "../../stores/configStore";
 import { useMeetingStore } from "../../stores/meetingStore";
 import { useSttSetupStore } from "../../stores/sttSetupStore";
@@ -185,6 +185,27 @@ describe("the first run, from empty app data", () => {
   }, 30000);
 
   // ARK Shoulder: online speech engines tolti: the speech step has no online engine to choose.
+
+  it("speech step, component state unknown: the main button is never a silent Next", async () => {
+    // The read of the local engines fails for good: the step cannot know whether the component is there.
+    const refresh = vi.fn(async () => null);
+    useSttSetupStore.setState({ engines: null, refresh });
+    render(<FirstRunWizard />);
+    await goTo(2);
+    await goTo(3, "I'll do it later");
+    await goTo(4, "Next");
+    // First it waits and asks again, saying so...
+    const checking = await screen.findByRole("button", { name: "Checking…" });
+    expect(checking).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
+    // ...then it takes the component as missing: the red button downloads it and goes on.
+    const download = await screen.findByRole("button", { name: "Download and continue" }, { timeout: SPEECH_UNKNOWN_MS + 3000 });
+    expect(download).toBeEnabled();
+    expect(refresh.mock.calls.length).toBeGreaterThan(1);
+    expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
+    fireEvent.click(download);
+    await waitFor(() => expect(net.download).toHaveBeenCalledWith("parakeet_tdt", LARGE));
+  }, 30000);
 
   it("every control of every step has help (what each button does) and passes axe", async () => {
     const { container } = render(<FirstRunWizard />);

@@ -645,3 +645,29 @@ n	grazie della pazienza
 n	a presto dottore
 n	me lo sono scritto
 n	che bello
+# A question with a few more words after it in the same line: it is still the question asked.
+q	Qual è la differenza tra ansia e paura? Grazie.
+q	Cosa ne pensa della terapia breve? Glielo chiedo perché ho un paziente difficile.
+q	Che cosa ne pensa del DSM-5? Io ho qualche dubbio.
+q	lei come gestisce lo stress allora mi dica
+q	Come si cura l'insonnia? Grazie mille dottore.
+# The call itself and its turns, with a question mark too: nothing to suggest an answer for.
+n	Che ore sono?
+n	Scusi, che ore sono?
+n	Ha finito?
+n	Posso condividere lo schermo?
+n	Mi sente?
+n	Si vede?
+n	La sento?
+n	Possiamo cominciare?
+n	Ci siete tutti?
+n	Qualcuno ha domande?
+n	Chi vuole intervenire?
+n	Come si chiama?
+n	Sbaglio?
+n	È d'accordo?
+n	Che dire?
+n	Come dire?
+n	Capisce cosa intendo?
+n	Quale onore averla qui.
+n	Dove c'è amore non c'è paura.

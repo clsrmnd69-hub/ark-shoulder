@@ -544,7 +544,8 @@
       "downloading": "Downloading the transcription: {{percent}}%. Start works when it is done.",
       "needsSpeech": "The transcription is missing: it has to be downloaded once.",
       "download": "Download now",
-      "downloadHelp": "Downloads, once, the component that writes down what is said (465 MB). After that it works offline."
+      "downloadHelp": "Downloads, once, the component that writes down what is said (465 MB). After that it works offline.",
+      "needsAi": "Connect ChatGPT first (step 1): without it, no answers come during the meeting."
     }
   }
 }

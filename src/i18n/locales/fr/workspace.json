@@ -565,7 +565,8 @@
       "downloading": "Téléchargement de la transcription : {{percent}}%. Démarrer fonctionne quand il est terminé.",
       "needsSpeech": "La transcription manque : il faut la télécharger une fois.",
       "download": "Télécharger maintenant",
-      "downloadHelp": "Télécharge une seule fois le composant qui écrit ce qui se dit (465 Mo). Ensuite il fonctionne sans internet."
+      "downloadHelp": "Télécharge une seule fois le composant qui écrit ce qui se dit (465 Mo). Ensuite il fonctionne sans internet.",
+      "needsAi": "Connectez d'abord ChatGPT (étape 1) : sans lui, aucune réponse n'arrive pendant la réunion."
     }
   }
 }

@@ -48,7 +48,9 @@
       "nothingAdded": "Rien n'a été ajouté.",
       "withHint": "{{summary}} {{hint}}",
       "restartHint": "La bibliothèque doit être redémarrée. Quittez ARK Shoulder depuis le menu de la zone de notification, puis rouvrez-le.",
-      "pdfHint": "Le lecteur de PDF s'est arrêté sur ce fichier. Exportez un nouveau PDF ou utilisez plutôt un fichier texte."
+      "pdfHint": "Le lecteur de PDF s'est arrêté sur ce fichier. Exportez un nouveau PDF ou utilisez plutôt un fichier texte.",
+      "scanHint": "Ce PDF est fait uniquement d'images (un scan), il n'y a donc pas de texte à lire. Utilisez une version avec du vrai texte, ou un fichier Word ou texte.",
+      "dismiss": "Fermer cet avis"
     },
     "rag": {
       "approxTokensPerQuery": "~{{k}}k jetons/requête",

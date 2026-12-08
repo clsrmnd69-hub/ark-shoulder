@@ -10,7 +10,7 @@ import {
 import { useMeetingStore } from "../stores/meetingStore";
 import { useTranscriptStore } from "../stores/transcriptStore";
 import { useAIActionsStore } from "../stores/aiActionsStore";
-import { useQuestionStore, type QueuedQuestion, type TrackedQuestion } from "../stores/questionStore";
+import { isQueued, useQuestionStore } from "../stores/questionStore";
 import { useStreamStore } from "../stores/streamStore";
 import { showToast } from "../stores/toastStore";
 import type { DetectedQuestion, TranscriptSegment, TranscriptUpdateEvent } from "../lib/types";
@@ -101,6 +101,30 @@ export function lastSentence(text: string): string {
   return (sentences[last] ?? "").trim();
 }
 
+/** How many words may follow a question in its line for it to still be the question asked. */
+const QUESTION_TAIL_WORDS = 20;
+
+/**
+ * The question a transcript line asks now: its newest sentence that reads as a
+ * question, also when a few words follow it in the same line ("Qual è la
+ * differenza tra ansia e paura? Grazie."). With `before` (the line as it was
+ * checked last) only the sentences said since then count, so a question that
+ * was found, answered or dismissed is not found again when the line goes on.
+ */
+export function newestQuestion(text: string, before?: string): string | null {
+  const split = (line: string) => (line.trim().match(/[^.?!。？！\n]+[.?!。？！]*/gu) ?? []).map((s) => s.trim());
+  const sentences = split(text);
+  const old = before === undefined ? [] : split(before);
+  let from = 0;
+  while (from < old.length && from < sentences.length && old[from] === sentences[from]) from++;
+  let tail = 0;
+  for (let i = sentences.length - 1; i >= from && tail <= QUESTION_TAIL_WORDS; i--) {
+    if (looksLikeQuestion(sentences[i])) return sentences[i];
+    tail += wordsOf(normalized(sentences[i])).length;
+  }
+  return null;
+}
+
 /**
  * Starts an automatic answer to `question` (a line's question), unless another
  * answer is running: that one isn't interrupted, and the question waits for it
@@ -130,12 +154,6 @@ function startAutoAnswer(question: DetectedQuestion, segmentId: string | undefin
   logAutoAnswer(early ? "early" : "answered", detail);
 }
 
-/** Whether `q` is the question waiting for the running answer to finish. */
-function isQueued(q: TrackedQuestion, queued: QueuedQuestion | null): boolean {
-  if (!queued || q.assisted) return false;
-  return q.segmentId !== undefined ? q.segmentId === queued.segmentId : queued.segmentId === undefined && q.text === queued.question.text;
-}
-
 /** The running answer finished (or failed): the question that waited for it is answered now. */
 function answerQueued() {
   const store = useQuestionStore.getState();
@@ -154,8 +172,7 @@ function answerQueued() {
 async function onTurnSignal(seg: TranscriptSegment, signalAt: number) {
   if (!seg.turn || !useAIActionsStore.getState().configs.globalDefaults.autoTrigger) return;
   const store = useQuestionStore.getState();
-  const sentence = lastSentence(seg.text);
-  const question = sentence && looksLikeQuestion(sentence) ? sentence : null;
+  const question = newestQuestion(seg.text);
   const current = store.autoAnswer;
   const step = decideTurnStep(seg.turn, seg.id, question, current);
   if (step.kind === "none") return;
@@ -251,12 +268,14 @@ export function QuestionDetector() {
 
   useEffect(() => {
     const store = useQuestionStore.getState();
-    const { checkLine, panelSeen, setPanelSeen, holdBackUnanswered } = store;
+    const { checkLine, checkedLine, panelSeen, setPanelSeen, holdBackUnanswered } = store;
     for (const seg of segments) {
-      if (!seg.is_final || !checkLine(seg.id, seg.text)) continue;
+      if (!seg.is_final) continue;
+      const before = checkedLine(seg.id);
+      if (!checkLine(seg.id, seg.text)) continue;
       if (!isOtherParty(seg.speaker)) continue;
-      const sentence = lastSentence(seg.text);
-      if (sentence && looksLikeQuestion(sentence)) {
+      const sentence = newestQuestion(seg.text, before);
+      if (sentence) {
         addQuestion({ text: sentence, confidence: 0.8, timestamp_ms: seg.timestamp_ms, source: seg.speaker, speakerKey: askerKeyOf(seg) }, seg.id);
         // The line grew into another question after Auto-Answer answered it:
         // that answer was for an incomplete question and gives way. (Lines

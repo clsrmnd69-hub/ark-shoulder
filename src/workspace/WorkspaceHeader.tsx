@@ -27,7 +27,7 @@ export const BAR_ICONS_BELOW = 940;
 /** Under this the bar has no room for Add recording beside Start (long translated crumbs would run under it); the full header still has it. */
 export const BAR_ADD_RECORDING_FROM = 560;
 /** From this width the bar's Add recording keeps a short word ("Recording") beside its icon. */
-export const BAR_SHORT_RECORDING_FROM = 620;
+export const BAR_SHORT_RECORDING_FROM = 700;
 
 /** "Online, team meeting": what Start will use, said under the button. */
 export function startHint(remembered: { audioMode: string; scenario: string } | null, workspace: WorkspaceSummary): string {

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useConfigStore } from "../../stores/configStore";
 import { useAgentStore } from "../../stores/agentStore";
 import { showToast } from "../../stores/toastStore";
@@ -124,7 +124,13 @@ export function LLMSetupStep({
   const [planSignedIn, setPlanSignedIn] = useState<boolean | null>(null);
   /** Another AI was made the one in use from "Other options" on this visit. */
   const [activatedOther, setActivatedOther] = useState(false);
-  const ready = planSignedIn === true || activatedOther;
+  // Signed in is not enough: ChatGPT has to be the AI in use, with a model. Otherwise the step is not done.
+  const planInUse = planSignedIn === true && llmProvider === "chatgpt_plan" && !!llmModel;
+  /** The sign-in worked but ChatGPT could not be made the AI in use: said on the card, with "Try again". */
+  const [planFailed, setPlanFailed] = useState(false);
+  const planBusy = useRef(false);
+  const planTried = useRef(false);
+  const ready = planInUse || activatedOther;
   useEffect(() => {
     onReadyChange?.(ready);
   }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -212,6 +218,10 @@ export function LLMSetupStep({
   // After "Accedi con ChatGPT": use the plan with its best model right away, so the
   // step is finished without a choice; the list stays there to change it.
   async function handleChatGptConnected() {
+    if (planBusy.current) return;
+    planBusy.current = true;
+    planTried.current = true;
+    setPlanFailed(false);
     await handleProviderSelect("chatgpt_plan");
     setModelsLoading(true);
     try {
@@ -224,14 +234,25 @@ export function LLMSetupStep({
           model: best,
           providerConfig: JSON.stringify({ provider_type: "chatgpt_plan" }),
         });
+      } else {
+        // Nothing to use in the account's list: ChatGPT is not the AI in use, so the step must not say "done".
+        setPlanFailed(true);
       }
     } catch (err) {
-      setConnectionStatus("error");
-      setConnectionMessage(err instanceof Error ? err.message : String(err));
+      console.warn("[LLMSetupStep] ChatGPT could not be made the AI in use:", err);
+      setPlanFailed(true);
     } finally {
+      planBusy.current = false;
       setModelsLoading(false);
     }
   }
+
+  // The step opens with the account already connected but not in use (a sign-in whose last part failed,
+  // or the app was closed in between): finish it once, without asking. Not after another AI was chosen here.
+  useEffect(() => {
+    if (planSignedIn !== true || planInUse || activatedOther || planTried.current) return;
+    void handleChatGptConnected();
+  }, [planSignedIn, planInUse, activatedOther]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function handleLoadModels() {
     setModelsLoading(true);
@@ -308,7 +329,7 @@ export function LLMSetupStep({
         <ChatGptPlanCard plain onConnected={() => void handleChatGptConnected()} onStatus={setPlanSignedIn} />
 
         {/* Connected: say that this step is done and what to press. */}
-        {planSignedIn && (
+        {planInUse && (
           <p role="status" className="flex items-start gap-2.5 rounded-xl border border-success/30 bg-success/5 px-5 py-3.5 text-sm leading-relaxed text-foreground">
             <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
             <span>
@@ -316,6 +337,28 @@ export function LLMSetupStep({
             </span>
           </p>
         )}
+
+        {/* Signed in, but ChatGPT is not the AI in use yet: say what is happening, or what went wrong and what to press. */}
+        {planSignedIn && !planInUse && !activatedOther && (planFailed ? (
+          <div role="alert" className="rounded-xl border border-warning/40 px-5 py-3.5 text-sm leading-relaxed text-foreground">
+            <p>
+              <span className="font-semibold">{t("llm.planFailedTitle")}</span> {t("llm.planFailedBody")}
+            </p>
+            <button
+              type="button"
+              onClick={() => void handleChatGptConnected()}
+              className="ui-focus mt-3 inline-flex items-center gap-1.5 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-sm outline-none transition-all hover:bg-primary/90"
+            >
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
+              {t("llm.planRetry")}
+            </button>
+          </div>
+        ) : modelsLoading ? (
+          <p role="status" className="flex items-center gap-2.5 rounded-xl border border-border px-5 py-3.5 text-sm text-muted-foreground">
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
+            {t("llm.planPreparing")}
+          </p>
+        ) : null)}
 
         {/* Other services (an API key, a paid account): closed at first, opened by a choice that needs them. */}
         <div className="rounded-xl border border-border">

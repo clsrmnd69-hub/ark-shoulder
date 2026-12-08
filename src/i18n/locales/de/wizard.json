@@ -19,7 +19,9 @@
     "downloadNext": "Herunterladen und weiter",
     "downloadNextHelp": "Startet den Download des Transkriptionsprogramms und geht zum nächsten Schritt. Der Download läuft von selbst weiter.",
     "later": "Später erledigen",
-    "laterHelp": "Weiter, ohne ChatGPT zu verbinden. Solange es nicht verbunden ist, erhalten Sie keine Antworten: Sie können das später im Hauptfenster bei Schritt 1 nachholen."
+    "laterHelp": "Weiter, ohne ChatGPT zu verbinden. Solange es nicht verbunden ist, erhalten Sie keine Antworten: Sie können das später im Hauptfenster bei Schritt 1 nachholen.",
+    "checking": "Wird geprüft…",
+    "checkingHelp": "Es wird geprüft, ob die Komponente für die Transkription schon auf diesem PC ist. Das dauert ein paar Sekunden."
   },
   "stt": {
     "title": "Spracherkennung",
@@ -297,7 +299,11 @@
     "selectModelHint": "Wählen Sie eine, um diesen Schritt abzuschließen. Im Zweifel passt die erste der Liste.",
     "advancedHelp": "Öffnet die Auswahl für alle, die ChatGPT nicht nutzen. Wenn Sie ChatGPT nutzen, lassen Sie sie geschlossen: Sie brauchen sie nicht.",
     "doneTitle": "ChatGPT ist verbunden.",
-    "doneBody": "Sie müssen nichts weiter auswählen: Drücken Sie Weiter."
+    "doneBody": "Sie müssen nichts weiter auswählen: Drücken Sie Weiter.",
+    "planFailedTitle": "ChatGPT ist noch nicht bereit.",
+    "planFailedBody": "Die Anmeldung hat geklappt, aber der letzte Teil ist nicht gelungen: Im Moment würden Sie keine Antworten erhalten. Prüfen Sie, ob das Internet funktioniert, und drücken Sie „Erneut versuchen“.",
+    "planRetry": "Erneut versuchen",
+    "planPreparing": "Anmeldung erfolgreich. ChatGPT wird vorbereitet…"
   },
   "welcome": {
     "title": "Willkommen bei ARK Shoulder",

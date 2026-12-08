@@ -28,6 +28,8 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
+  // An AI is in use: the dialog is the plain one (the other case has its own tests).
+  useConfigStore.setState({ llmProvider: "anthropic", llmModel: "claude-sonnet" });
   useScenarioStore.setState({ customScenarios: [boardReview] });
 });
 
@@ -35,6 +37,31 @@ afterEach(() => {
   cleanup();
   useConfigStore.setState({ rememberedMeetingSetup: null });
   useScenarioStore.setState({ customScenarios: [] });
+});
+
+describe("MeetingSetupModal with no AI connected", () => {
+  afterEach(() => useConfigStore.setState({ llmProvider: "chatgpt_plan", llmModel: "gpt-5" }));
+
+  it("says no answers will come, puts Sign in with ChatGPT first, and Start says what it gives up", async () => {
+    useConfigStore.setState({ llmProvider: "ollama", llmModel: "" });
+    const onStart = vi.fn();
+    render(<MeetingSetupModal open onStart={onStart} onCancel={() => {}} />);
+    const notice = await screen.findByRole("alert");
+    expect(notice).toHaveTextContent("ChatGPT is not connected.");
+    expect(notice).toHaveTextContent(/no answers to say will come/);
+    expect(await screen.findByRole("button", { name: "Sign in with ChatGPT" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Start Meeting" })).toBeNull();
+    // Going on is still possible, as a quiet button that names the cost.
+    fireEvent.click(screen.getByRole("button", { name: "Start anyway (no answers)" }));
+    expect(onStart).toHaveBeenCalledTimes(1);
+  });
+
+  it("with an AI in use there is no notice and Start is Start", async () => {
+    useConfigStore.setState({ llmProvider: "anthropic", llmModel: "claude-sonnet" });
+    render(<MeetingSetupModal open onStart={() => {}} onCancel={() => {}} />);
+    expect(await screen.findByRole("button", { name: "Start Meeting" })).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
 });
 
 describe("MeetingSetupModal scenarios", () => {

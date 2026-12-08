@@ -328,6 +328,20 @@ describe("AIResponsePanel: the question and its answer", () => {
     expect(screen.getByTestId("answer-heading")).toHaveTextContent("What is attachment theory?");
   });
 
+  it("a question that waits its turn says its answer starts by itself, with no button to press", () => {
+    render(<AIResponsePanel />);
+    hear("What is attachment theory?", "l1");
+    autoAnswer("r1", null);
+    hear("And how do you treat anxiety?", "l2");
+    act(() => {
+      const q = useQuestionStore.getState().questions[0];
+      useQuestionStore.getState().enqueue(q, q.segmentId);
+    });
+    const card = screen.getByTestId("new-question");
+    expect(card).toHaveTextContent("The answer starts by itself as soon as this one finishes.");
+    expect(card).not.toHaveTextContent("press");
+  });
+
   it("an answer that is about no question says what it is", () => {
     render(<AIResponsePanel />);
     answer("Recap", "So far: two topics.");
@@ -351,6 +365,17 @@ describe("AIResponsePanel: the question and its answer", () => {
     expect(alert).toHaveTextContent("The answer did not arrive");
     expect(alert).toHaveTextContent("Press “Connect ChatGPT” below");
     expect(alert).not.toHaveTextContent("Go to Settings.");
+  });
+
+  it("no AI connected at all: says what to do in plain words, not the backend's message", () => {
+    render(<AIResponsePanel />);
+    for (const code of ["ai.noActiveModel", "ai.noActiveProvider", "ai.noProviderSelected"]) {
+      act(() => s().setError("No AI model is chosen. Pick one in Settings, AI.", code));
+      const alert = screen.getByRole("alert");
+      expect(alert, code).toHaveTextContent("No AI is connected yet");
+      expect(alert, code).toHaveTextContent("Press “Connect ChatGPT” below");
+      expect(alert, code).not.toHaveTextContent("Pick one in Settings");
+    }
   });
 
   it("quota used up, or any other failure: the reason and Try again", () => {

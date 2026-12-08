@@ -72,6 +72,7 @@ export function MiddlePane({
   const range = condenseRange(measured);
 
   // A chat with messages scrolls the header down to a bar; a pane too short to spare the room starts as the bar.
+  // The three steps do not go with it: on a small window (900 x 650) they are still the way in.
   const short = height < SHORT_PANE;
   const collapsing = hasMessages || short;
   const { mode, pinned, toggle, closePinned } = useHeaderCollapse({
@@ -125,9 +126,13 @@ export function MiddlePane({
       />
 
       {/* The three steps (ChatGPT, documents, Start): the way in, until a chat takes the room. */}
-      {!collapsing && <FirstSteps workspace={workspace} width={width} starting={starting} onStart={onStart} />}
+      {!hasMessages && (
+        <div data-first-steps="" className={cn("shrink-0", short && "max-h-[62%] overflow-y-auto")}>
+          <FirstSteps workspace={workspace} width={width} starting={starting} onStart={onStart} />
+        </div>
+      )}
 
-      <div className={cn("min-h-0 flex-1 overflow-hidden", !collapsing && "border-t border-border")}>
+      <div className={cn("min-h-0 flex-1 overflow-hidden", !hasMessages && "border-t border-border")}>
         <ChatPane
           workspaceId={workspace.id}
           topInset={collapsing && hasMessages ? range : 0}

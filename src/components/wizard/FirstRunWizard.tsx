@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { useConfigStore } from "../../stores/configStore";
+import { useSttSetupStore } from "../../stores/sttSetupStore";
 import { useMeetingStore } from "../../stores/meetingStore";
 import { cn } from "../../lib/utils";
 import { WelcomeStep } from "./WelcomeStep";
@@ -19,6 +20,9 @@ const STEP_KEYS = ["welcome", "llm", "audio", "stt", "ready"] as const;
 const LLM_STEP = 1;
 /** The speech step, where "Go back to the speech step" on the last screen leads. */
 const STT_STEP = 3;
+/** How long the speech step waits to learn whether the component is on this PC before taking it as missing, and how often it asks again. */
+export const SPEECH_UNKNOWN_MS = 4000;
+const SPEECH_RECHECK_MS = 1500;
 
 interface DetectionData {
   ollamaRunning: boolean;
@@ -118,7 +122,25 @@ export function FirstRunWizard() {
 
   // On the speech step, while the model is not on this PC, the main action downloads it and moves on
   // (the download keeps going in the background; Start waits for it on the last step).
-  const downloadAndNext = currentStep === STT_STEP && localModel.needsDownload;
+  // Not read yet (or the read failed): "Next" would go on without the component and without a word. So the
+  // button waits ("Checking...") while the read is tried again, and after a few seconds it is taken as
+  // missing: the red button downloads it (a download of something already there ends at once).
+  const speechUnknown = currentStep === STT_STEP && localModel.downloaded === null && !localModel.busy && !localModel.ready;
+  const [speechWaited, setSpeechWaited] = useState(false);
+  useEffect(() => {
+    if (!speechUnknown) {
+      setSpeechWaited(false);
+      return;
+    }
+    const again = setInterval(() => void useSttSetupStore.getState().refresh(), SPEECH_RECHECK_MS);
+    const enough = setTimeout(() => setSpeechWaited(true), SPEECH_UNKNOWN_MS);
+    return () => {
+      clearInterval(again);
+      clearTimeout(enough);
+    };
+  }, [speechUnknown]);
+  const checkingSpeech = speechUnknown && !speechWaited;
+  const downloadAndNext = currentStep === STT_STEP && (localModel.needsDownload || (speechUnknown && speechWaited));
   const onNext = () => {
     if (downloadAndNext) localModel.start();
     handleNext();
@@ -129,7 +151,7 @@ export function FirstRunWizard() {
 
   // Can proceed from step 0 only after detection is complete
   const canNext =
-    currentStep === 0 ? detectionComplete : currentStep < STEP_COUNT - 1;
+    (currentStep === 0 ? detectionComplete : currentStep < STEP_COUNT - 1) && !checkingSpeech;
 
   return (
     <div className="flex h-full flex-col bg-background">
@@ -255,7 +277,7 @@ export function FirstRunWizard() {
 
           {/* Next button — not shown on last step (it has its own actions) */}
           {currentStep < STEP_COUNT - 1 && (
-            <Tooltip content={later ? t("chrome.laterHelp") : downloadAndNext ? t("chrome.downloadNextHelp") : t("chrome.nextHelp")}>
+            <Tooltip content={later ? t("chrome.laterHelp") : checkingSpeech ? t("chrome.checkingHelp") : downloadAndNext ? t("chrome.downloadNextHelp") : t("chrome.nextHelp")}>
               <button
                 type="button"
                 onClick={onNext}
@@ -269,7 +291,7 @@ export function FirstRunWizard() {
                 )}
               >
                 {downloadAndNext && <Download className="h-4 w-4" aria-hidden="true" />}
-                {later ? t("chrome.later") : downloadAndNext ? t("chrome.downloadNext") : t("chrome.next")}
+                {later ? t("chrome.later") : checkingSpeech ? t("chrome.checking") : downloadAndNext ? t("chrome.downloadNext") : t("chrome.next")}
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </Tooltip>

@@ -631,7 +631,8 @@ impl ContextManager {
     /// with the question are given instead: in the order of the text, each document in its own
     /// fence, with a note that the rest is left out. `recent` (the last words of the transcript)
     /// adds its words when the question has fewer than two of its own ("and in children?").
-    /// No word in common: the first pages, as before.
+    /// Passages with the same score are taken from across the text, not from its start. No word
+    /// in common: samples from across the text, with a note that says so, not the first pages.
     pub fn documents_context_for_question(&self, ctx: &ScopedContext, max_chars: usize, question: &str, recent: &str) -> Option<String> {
         let blocks = self.document_blocks(&ctx.scope);
         let total: usize = blocks.iter().map(|b| b.text.len()).sum();
@@ -644,7 +645,7 @@ impl ContextManager {
                 }
             }
         }
-        if total <= max_chars || stems.is_empty() {
+        if total <= max_chars {
             return self.documents_context_capped_for(ctx, max_chars);
         }
         // room is left for the fences and the note
@@ -653,13 +654,17 @@ impl ContextManager {
         let mut found: Vec<(usize, usize, usize, &str)> = Vec::new();
         for (doc, block) in blocks.iter().enumerate() {
             for (place, passage) in passages(block.text, PASSAGE_CHARS).into_iter().enumerate() {
-                let score = passage_score(passage, &stems);
-                if score > 0 {
-                    found.push((score, doc, place, passage));
-                }
+                found.push((passage_score(passage, &stems), doc, place, passage));
             }
         }
-        found.sort_by_key(|f| (std::cmp::Reverse(f.0), f.1, f.2));
+        // nothing in common with the question: every passage stays, as a sample
+        let matched = found.iter().any(|f| f.0 > 0);
+        if matched {
+            found.retain(|f| f.0 > 0);
+        }
+        // same score: the places are taken in halving steps (0, 16, 8, 24, 4...), so the
+        // passages come from across the text and the first pages do not fill the room alone
+        found.sort_by_key(|f| (std::cmp::Reverse(f.0), f.2.reverse_bits(), f.1));
         let mut used = 0usize;
         let mut kept: Vec<(usize, usize, &str)> = Vec::new();
         for (_, doc, place, passage) in found {
@@ -674,12 +679,13 @@ impl ContextManager {
             return self.documents_context_capped_for(ctx, max_chars);
         }
         kept.sort_by_key(|k| (k.0, k.1));
+        let note = if matched { PASSAGES_NOTE } else { SAMPLES_NOTE };
         let nonce = document_nonce(&ctx.scope);
         let mut out: Vec<String> = Vec::new();
         for (doc, block) in blocks.iter().enumerate() {
             let parts: Vec<&str> = kept.iter().filter(|k| k.0 == doc).map(|k| k.2.trim()).collect();
             if !parts.is_empty() {
-                let text = format!("{PASSAGES_NOTE}\n{}", parts.join("\n[…]\n"));
+                let text = format!("{note}\n{}", parts.join("\n[…]\n"));
                 out.push(crate::prompt_data::wrap_block(&nonce, block.label, &block.attrs, &text));
             }
         }
@@ -910,6 +916,7 @@ const PASSAGE_CHARS: usize = 1_200;
 /// Most document text (characters) given as passages about a question: a few pages, quick to read.
 const QUESTION_PASSAGES_CHARS: usize = 12_000;
 const PASSAGES_NOTE: &str = "[Only the passages that share words with the question; the rest of this text is left out]";
+const SAMPLES_NOTE: &str = "[No passage of this text shares words with the question: these are samples from across it, the rest is left out. Do not present them as what the text says about the question]";
 
 /// Words of a question that say nothing about its subject (Italian and English).
 const QUESTION_FILLER: &[&str] = &[
@@ -1158,11 +1165,15 @@ mod tests {
         // a short follow-up takes its subject from the last words said
         let follow = m.documents_context_for_question(&ctx, 8_000, "E nei bambini?", "parlavamo di Bowlby").unwrap();
         assert!(follow.contains("CANARY_BOWLBY"), "{follow}");
-        // no word in common, or a document that fits whole: as before
-        assert_eq!(
-            m.documents_context_for_question(&ctx, 8_000, "Quanto costa il servizio?", ""),
-            m.documents_context_capped_for(&ctx, 8_000)
-        );
+        assert!(!picked.contains(SAMPLES_NOTE));
+        // no word in common: samples from across the text, with the note that says so
+        let tail = "Seconda parte del testo, diversa.\n".repeat(400);
+        let halves = manager_with(&[("a", &format!("{filler}{tail}"))]);
+        let samples = halves.documents_context_for_question(&ctx, 8_000, "Quanto costa il servizio?", "").unwrap();
+        assert!(samples.contains(SAMPLES_NOTE) && !samples.contains(PASSAGES_NOTE), "{samples}");
+        assert!(samples.contains("Lorem ipsum") && samples.contains("Seconda parte"), "{samples}");
+        assert!(samples.chars().count() <= 8_000);
+        // a document that fits whole: as before
         let small = manager_with(&[("a", "short text about Bowlby")]);
         assert_eq!(small.documents_context_for_question(&ctx, 8_000, "Bowlby?", ""), small.documents_context_capped_for(&ctx, 8_000));
     }

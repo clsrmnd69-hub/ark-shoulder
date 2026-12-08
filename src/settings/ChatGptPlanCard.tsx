@@ -24,9 +24,11 @@ interface Props {
   onStatus?: (signedIn: boolean) => void;
   /** The plain form for the first run and the main screen: no heading, no word about quotas or access keys. */
   plain?: boolean;
+  /** Opened by a press on "Accedi con ChatGPT" elsewhere: the sign-in starts by itself, so the button is pressed once. */
+  autoStart?: boolean;
 }
 
-export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey, onStatus, plain = false }: Props) {
+export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey, onStatus, plain = false, autoStart = false }: Props) {
   const t = useT("settings-llm");
   const [status, setStatus] = useState<SiwcStatus | null>(null);
   const [waiting, setWaiting] = useState(false);
@@ -125,6 +127,13 @@ export function ChatGptPlanCard({ onConnected, onSignedOut, onUseApiKey, onStatu
 
   const connected = !!status?.signed_in;
   const signedIn = status ? !!status.signed_in : null;
+  // `autoStart`: once, as soon as the card knows the account is not connected.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!autoStart || autoStarted.current || signedIn !== false) return;
+    autoStarted.current = true;
+    void signIn();
+  }, [autoStart, signedIn]); // eslint-disable-line react-hooks/exhaustive-deps
   const onStatusRef = useRef(onStatus);
   onStatusRef.current = onStatus;
   useEffect(() => {

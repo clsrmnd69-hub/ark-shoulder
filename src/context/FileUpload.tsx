@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FilePlus2, Loader2 } from "lucide-react";
+import { FilePlus2, Loader2, X } from "lucide-react";
 import { open } from "@tauri-apps/plugin-dialog";
 import { addFilesToWorkspace, SUPPORTED_EXTENSIONS, supportedPaths } from "../workspace/addMaterial";
 import { cn } from "../lib/utils";
@@ -72,6 +72,7 @@ function failureHint(first?: string | FirstFailure): string | null {
   if (!first || typeof first === "string") return null;
   if (first.code === "app.busy") return i18n.t("context:context.upload.restartHint");
   if (first.code === "library.parserStopped" && first.kind === "PDF") return i18n.t("context:context.upload.pdfHint");
+  if (first.code === "library.pdfNoText") return i18n.t("context:context.upload.scanHint");
   return null;
 }
 
@@ -100,7 +101,8 @@ export function FileUpload({ workspaceId: given, className, compact = false }: {
   const openId = useWorkspaceStore((s) => s.openId);
   const workspaceId = given ?? openId;
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
+  // `problem`: something was not added. It stays until it is closed (or the next try); only good news goes away by itself.
+  const [message, setMessage] = useState<{ text: string; problem: boolean } | null>(null);
 
   const browse = useCallback(async () => {
     setMessage(null);
@@ -114,16 +116,17 @@ export function FileUpload({ workspaceId: given, className, compact = false }: {
       const { ok, skipped } = supportedPaths(paths);
       setBusy(true);
       const result = await addFilesToWorkspace(ok, workspaceId);
-      setMessage(describeAdd(result.added, result.failed.length, skipped.length, result.failed[0]));
+      const text = describeAdd(result.added, result.failed.length, skipped.length, result.failed[0]);
+      setMessage(text ? { text, problem: result.failed.length > 0 || skipped.length > 0 || result.added === 0 } : null);
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : String(e));
+      setMessage({ text: e instanceof Error ? e.message : String(e), problem: true });
     } finally {
       setBusy(false);
     }
   }, [workspaceId, t]);
 
   useEffect(() => {
-    if (!message) return;
+    if (!message || message.problem) return;
     const t = setTimeout(() => setMessage(null), 6000);
     return () => clearTimeout(t);
   }, [message]);
@@ -150,11 +153,25 @@ export function FileUpload({ workspaceId: given, className, compact = false }: {
         </button>
         {compact && <HelpTip label={t("context.upload.aboutAdding")}>{hint}</HelpTip>}
       </div>
-      {message && (
-        <p role="status" className="ui-meta mt-1.5 text-muted-foreground">
-          {message}
-        </p>
-      )}
+      {message &&
+        (message.problem ? (
+          <div role="alert" className="mt-1.5 flex items-start gap-1.5 rounded-lg border border-warning/40 px-2.5 py-2">
+            <p className="ui-meta min-w-0 flex-1 text-foreground">{message.text}</p>
+            <button
+              type="button"
+              onClick={() => setMessage(null)}
+              aria-label={t("context.upload.dismiss")}
+              title={t("context.upload.dismiss")}
+              className="ui-focus -mr-1 -mt-0.5 shrink-0 rounded-md p-1 text-muted-foreground outline-none hover:bg-accent hover:text-foreground"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <p role="status" className="ui-meta mt-1.5 text-muted-foreground">
+            {message.text}
+          </p>
+        ))}
     </div>
   );
 }

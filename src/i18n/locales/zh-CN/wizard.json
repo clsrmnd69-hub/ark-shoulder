@@ -19,7 +19,9 @@
     "downloadNext": "下载并继续",
     "downloadNextHelp": "开始下载转写程序并进入下一步。下载会在后台继续。",
     "later": "稍后再做",
-    "laterHelp": "不连接 ChatGPT 继续。连接之前不会有回答：之后可以在主界面的第 1 步连接。"
+    "laterHelp": "不连接 ChatGPT 继续。连接之前不会有回答：之后可以在主界面的第 1 步连接。",
+    "checking": "正在检查…",
+    "checkingHelp": "正在检查转写组件是否已经在这台电脑上。只需几秒钟。"
   },
   "stt": {
     "title": "语音转文字",
@@ -297,7 +299,11 @@
     "selectModelHint": "选一个即可完成这一步。拿不准就选列表第一个。",
     "advancedHelp": "打开不使用 ChatGPT 时的选项。如果你用 ChatGPT，保持关闭即可：用不到它们。",
     "doneTitle": "ChatGPT 已连接。",
-    "doneBody": "不需要再选择别的：按“下一步”。"
+    "doneBody": "不需要再选择别的：按“下一步”。",
+    "planFailedTitle": "ChatGPT 还没有准备好。",
+    "planFailedBody": "登录成功了，但最后一步没有完成：现在还收不到回答。请检查网络是否正常，然后按“重试”。",
+    "planRetry": "重试",
+    "planPreparing": "登录成功。正在准备 ChatGPT…"
   },
   "welcome": {
     "title": "欢迎使用 ARK Shoulder",

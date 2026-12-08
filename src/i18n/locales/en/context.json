@@ -41,7 +41,9 @@
       "nothingAdded": "Nothing was added.",
       "withHint": "{{summary}} {{hint}}",
       "restartHint": "The library needs a restart. Quit ARK Shoulder from the tray menu, then open it again.",
-      "pdfHint": "The PDF reader stopped on this file. Export a fresh PDF or use a text file instead."
+      "pdfHint": "The PDF reader stopped on this file. Export a fresh PDF or use a text file instead.",
+      "scanHint": "This PDF is made of pictures only (a scan), so there is no text to read. Use a version with real text, or a Word or text file.",
+      "dismiss": "Close this notice"
     },
     "rag": {
       "approxTokensPerQuery": "~{{k}}k tokens/query",

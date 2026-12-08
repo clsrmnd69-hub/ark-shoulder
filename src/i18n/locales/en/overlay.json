@@ -553,6 +553,7 @@
     "newQuestionSoon": "The answer starts by itself in a moment.",
     "newQuestionPress": "For the answer, press “{{button}}” below.",
     "newQuestionAfter": "To answer this one instead, press “{{button}}”.",
+    "newQuestionQueued": "The answer starts by itself as soon as this one finishes.",
     "previousAnswer": "Answer to the question before",
     "noAnswer": "There is no answer on screen for this question. Press “{{button}}” below.",
     "backToNow": "Back to the answer of now",
@@ -567,6 +568,7 @@
     "error": {
       "title": "The answer did not arrive",
       "login": "ChatGPT is not connected, or the sign-in has expired. Press “{{button}}” below: Settings open, and there you press “Sign in with ChatGPT”. Then come back here and try again.",
+      "noAi": "No AI is connected yet, so no answer can come. Press “{{button}}” below: Settings open, and there you press “Sign in with ChatGPT”. Then come back here and press “{{retry}}”.",
       "quota": "For now you have used up the answers included in your ChatGPT plan. Wait a while, then press “{{button}}” below.",
       "other": "{{reason}} Press “{{button}}” below."
     },

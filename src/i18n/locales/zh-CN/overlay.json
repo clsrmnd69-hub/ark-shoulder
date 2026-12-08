@@ -547,6 +547,7 @@
     "newQuestionSoon": "回答马上会自动开始。",
     "newQuestionPress": "要看回答，请按下方的“{{button}}”。",
     "newQuestionAfter": "要改为回答这个问题，请按“{{button}}”。",
+    "newQuestionQueued": "当前回答结束后，会自动开始回答这个问题。",
     "previousAnswer": "上一个问题的回答",
     "noAnswer": "屏幕上没有这个问题的回答。请按下方的“{{button}}”。",
     "backToNow": "回到当前的回答",
@@ -561,6 +562,7 @@
     "error": {
       "title": "回答没有送达",
       "login": "ChatGPT 未连接，或登录已过期。请按下方的“{{button}}”：会打开设置，在那里按“使用 ChatGPT 登录”。然后回到这里再试一次。",
+      "noAi": "尚未连接 AI，所以无法给出回答。请按下方的“{{button}}”：会打开设置，在那里按“使用 ChatGPT 登录”。然后回到这里，按“{{retry}}”。",
       "quota": "你的 ChatGPT 订阅所含的回答暂时用完了。请稍等一会儿，然后按下方的“{{button}}”。",
       "other": "{{reason}} 请按下方的“{{button}}”。"
     },

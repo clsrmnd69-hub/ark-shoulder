@@ -17,8 +17,8 @@
       {
         "label": "launcher",
         "title": "ARK Shoulder",
-        "width": 900,
-        "height": 650,
+        "width": 1040,
+        "height": 680,
         "minWidth": 700,
         "minHeight": 500,
         "resizable": true,

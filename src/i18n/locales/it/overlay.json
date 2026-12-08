@@ -559,6 +559,7 @@
     "newQuestionSoon": "La risposta parte da sola tra un attimo.",
     "newQuestionPress": "Per la risposta premi «{{button}}» qui sotto.",
     "newQuestionAfter": "Per rispondere a questa premi «{{button}}».",
+    "newQuestionQueued": "La risposta parte da sola appena finisce questa.",
     "previousAnswer": "Risposta alla domanda di prima",
     "noAnswer": "Per questa domanda non c'è una risposta sullo schermo. Premi «{{button}}» qui sotto.",
     "backToNow": "Torna alla risposta di adesso",
@@ -573,6 +574,7 @@
     "error": {
       "title": "La risposta non è arrivata",
       "login": "ChatGPT non è collegato, oppure l'accesso è scaduto. Premi «{{button}}» qui sotto: si aprono le Impostazioni, e lì premi «Accedi con ChatGPT». Poi torna qui e riprova.",
+      "noAi": "L'intelligenza artificiale non è ancora collegata, quindi le risposte non possono arrivare. Premi «{{button}}» qui sotto: si aprono le Impostazioni, e lì premi «Accedi con ChatGPT». Poi torna qui e premi «{{retry}}».",
       "quota": "Per ora hai finito le risposte comprese nel tuo abbonamento ChatGPT. Aspetta un po', poi premi «{{button}}» qui sotto.",
       "other": "{{reason}} Premi «{{button}}» qui sotto."
     },

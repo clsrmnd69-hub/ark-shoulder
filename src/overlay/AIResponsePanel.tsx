@@ -2,7 +2,7 @@ import { readingTextColor } from "../lib/themeText";
 import { useState, useCallback, useRef, useEffect, useMemo } from "react";
 import { useStreamStore } from "../stores/streamStore";
 import { useMeetingStore } from "../stores/meetingStore";
-import { useQuestionStore } from "../stores/questionStore";
+import { isQueued, useQuestionStore } from "../stores/questionStore";
 import { useTranscriptStore } from "../stores/transcriptStore";
 import { Pin, PinOff, Copy, Check, Globe, History, AlertTriangle, ArrowLeft } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -28,6 +28,10 @@ import { useAnswerFocus, useAnswerSubjectStore } from "./answerFocus";
 
 /** The backend's codes for "ChatGPT is not connected (any more)". */
 export const SIGN_IN_CODES: ReadonlySet<string> = new Set(["siwc.notSignedIn", "siwc.signInAgain"]);
+/** The backend's codes for "no AI was chosen or connected at all". */
+export const NO_AI_CODES: ReadonlySet<string> = new Set(["ai.noActiveModel", "ai.noActiveProvider", "ai.noProviderSelected"]);
+/** Whether a failure with this code is fixed by connecting ChatGPT, not by trying again. */
+export const needsConnect = (code: string | null): boolean => !!code && (SIGN_IN_CODES.has(code) || NO_AI_CODES.has(code));
 /** The backend's code for "the plan's quota ran out for now". */
 export const QUOTA_CODE = "siwc.quotaExceeded";
 
@@ -54,6 +58,8 @@ export function AIResponsePanel({ short = false }: { short?: boolean } = {}) {
   const meetingStart = useMeetingStore((s) => s.meetingStartTime);
   const byResponse = useAnswerSubjectStore((s) => s.byResponse);
   const focus = useAnswerFocus();
+  // The new question waits for the running answer to finish, then is answered by itself.
+  const waitingQueued = useQuestionStore((s) => !!focus.waiting && isQueued(focus.waiting, s.queued));
   const suggest = t("modeButtons.suggest");
 
   const aiResponseFontSize = useConfigStore((s) => s.aiResponseFontSize ?? 15);
@@ -174,7 +180,7 @@ export function AIResponsePanel({ short = false }: { short?: boolean } = {}) {
   } else if (focus.running) {
     head = (
       <>
-        {focus.waiting && <NewQuestion text={focus.waiting.text} speakerKey={focus.waiting.speakerKey} note={t("answer.newQuestionAfter", { button: t("modeButtons.answerNew") })} compact />}
+        {focus.waiting && <NewQuestion text={focus.waiting.text} speakerKey={focus.waiting.speakerKey} note={waitingQueued ? t("answer.newQuestionQueued") : t("answer.newQuestionAfter", { button: t("modeButtons.answerNew") })} compact />}
         <Heading subject={focus.subject} mode={currentMode} />
         <ResponseProgress />
       </>
@@ -190,9 +196,11 @@ export function AIResponsePanel({ short = false }: { short?: boolean } = {}) {
     const signIn = !!errorCode && SIGN_IN_CODES.has(errorCode);
     const message = signIn
       ? t("answer.error.login", { button: t("modeButtons.connect") })
-      : errorCode === QUOTA_CODE
-        ? t("answer.error.quota", { button: t("modeButtons.retry") })
-        : t("answer.error.other", { reason: error, button: t("modeButtons.retry") });
+      : errorCode && NO_AI_CODES.has(errorCode)
+        ? t("answer.error.noAi", { button: t("modeButtons.connect"), retry: t("modeButtons.retry") })
+        : errorCode === QUOTA_CODE
+          ? t("answer.error.quota", { button: t("modeButtons.retry") })
+          : t("answer.error.other", { reason: error, button: t("modeButtons.retry") });
     head = <Heading subject={focus.subject ?? focus.newest?.text ?? null} mode={currentMode} />;
     body = (
       <div className="space-y-2.5">

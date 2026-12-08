@@ -48,7 +48,9 @@
       "nothingAdded": "Non è stato aggiunto niente.",
       "withHint": "{{summary}} {{hint}}",
       "restartHint": "La raccolta va riavviata. Esci da ARK Shoulder dal menu nell'area di notifica, poi riaprilo.",
-      "pdfHint": "Il lettore PDF si è fermato su questo file. Esporta di nuovo il PDF o usa un file di testo."
+      "pdfHint": "Il lettore PDF si è fermato su questo file. Esporta di nuovo il PDF o usa un file di testo.",
+      "scanHint": "Questo PDF è fatto di sole immagini (una scansione), quindi non c'è testo da leggere. Usa una versione con il testo vero, oppure un file Word o di testo.",
+      "dismiss": "Chiudi questo avviso"
     },
     "rag": {
       "approxTokensPerQuery": "~{{k}}k token/domanda",

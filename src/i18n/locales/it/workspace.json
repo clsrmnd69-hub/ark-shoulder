@@ -565,7 +565,8 @@
       "downloading": "Sto scaricando la trascrizione: {{percent}}%. Avvia funziona quando ha finito.",
       "needsSpeech": "Manca la trascrizione: va scaricata una volta.",
       "download": "Scarica ora",
-      "downloadHelp": "Scarica una volta sola il componente che scrive quello che si dice (465 MB). Poi funziona senza internet."
+      "downloadHelp": "Scarica una volta sola il componente che scrive quello che si dice (465 MB). Poi funziona senza internet.",
+      "needsAi": "Prima collega ChatGPT (passo 1): senza, in riunione non arrivano le risposte."
     }
   }
 }

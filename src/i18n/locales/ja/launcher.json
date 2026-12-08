@@ -202,7 +202,11 @@
     "recordAudioLabel": "音声を録音",
     "remember": "次回もこの設定を使う",
     "plain": "ARK Shoulder があなたの声と相手の声を聞き取り、話された内容を書き起こします。すでに通話に参加していることを確認し、文字起こしをしていることを相手に伝えてください。",
-    "moreOptions": "その他のオプション"
+    "moreOptions": "その他のオプション",
+    "aiMissingTitle": "ChatGPT が接続されていません。",
+    "aiMissingBody": "接続しなくても会議は始まりますが、話すための回答は届きません。今すぐ接続してください。一度だけで済みます。",
+    "startWithoutAi": "このまま開始（回答なし）",
+    "useChatGpt": "回答に ChatGPT を使う"
   },
   "stealth": {
     "name": "画面共有で非表示",

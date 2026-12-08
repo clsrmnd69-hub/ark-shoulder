@@ -258,7 +258,9 @@
     "useApiKey": "Use an OpenAI API key",
     "signedOut": "ChatGPT disconnected from this PC.",
     "connected": "ChatGPT connected.",
-    "help": "Uses your own ChatGPT plan: the browser opens OpenAI's sign-in page, then ARK Shoulder answers with your plan's models. If the plan's usage runs out, you can use an OpenAI API key instead."
+    "help": "Uses your own ChatGPT plan: the browser opens OpenAI's sign-in page, then ARK Shoulder answers with your plan's models. If the plan's usage runs out, you can use an OpenAI API key instead.",
+    "retry": "再試行",
+    "modelFailed": "サインインはできましたが、ChatGPT はまだ回答を書く準備ができていません。インターネットにつながっているか確認して、「再試行」を押してください。"
   },
   "others": {
     "title": "その他のサービス（詳細設定）",

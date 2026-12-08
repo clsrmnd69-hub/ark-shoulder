@@ -203,7 +203,11 @@
     "recordAudioLabel": "Audio aufnehmen",
     "remember": "Diese Einstellungen für das nächste Mal merken",
     "plain": "ARK Shoulder beginnt, Ihre Stimme und die der anderen zu hören, und schreibt mit, was gesagt wird. Achten Sie darauf, dass Sie bereits im Anruf sind, und sagen Sie den anderen, dass Sie transkribieren.",
-    "moreOptions": "Weitere Optionen"
+    "moreOptions": "Weitere Optionen",
+    "aiMissingTitle": "ChatGPT ist nicht verbunden.",
+    "aiMissingBody": "Ohne startet das Meeting, aber es kommen keine Antworten zum Sagen. Verbinden Sie es jetzt: Das ist nur einmal nötig.",
+    "startWithoutAi": "Trotzdem starten (ohne Antworten)",
+    "useChatGpt": "ChatGPT für die Antworten verwenden"
   },
   "stealth": {
     "name": "Bei Bildschirmfreigabe ausblenden",

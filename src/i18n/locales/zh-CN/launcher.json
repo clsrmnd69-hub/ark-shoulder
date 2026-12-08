@@ -202,7 +202,11 @@
     "recordAudioLabel": "录制音频",
     "remember": "记住这些设置，下次继续使用",
     "plain": "ARK Shoulder 开始收听你和其他人的声音，并记录所说的内容。请确认你已在通话中，并告诉其他人你正在转写。",
-    "moreOptions": "其他选项"
+    "moreOptions": "其他选项",
+    "aiMissingTitle": "ChatGPT 还没有连接。",
+    "aiMissingBody": "不连接的话会议也能开始，但不会有可以说的回答。现在就连接吧：只需做一次。",
+    "startWithoutAi": "仍然开始（没有回答）",
+    "useChatGpt": "用 ChatGPT 写回答"
   },
   "stealth": {
     "name": "共享屏幕时隐藏",

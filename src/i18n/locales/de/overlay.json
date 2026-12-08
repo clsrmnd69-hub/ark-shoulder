@@ -553,6 +553,7 @@
     "newQuestionSoon": "Die Antwort startet gleich von selbst.",
     "newQuestionPress": "Für die Antwort drücken Sie unten auf „{{button}}“.",
     "newQuestionAfter": "Um stattdessen diese zu beantworten, drücken Sie „{{button}}“.",
+    "newQuestionQueued": "Die Antwort startet von selbst, sobald diese fertig ist.",
     "previousAnswer": "Antwort auf die vorige Frage",
     "noAnswer": "Zu dieser Frage steht keine Antwort auf dem Bildschirm. Drücken Sie unten auf „{{button}}“.",
     "backToNow": "Zurück zur aktuellen Antwort",
@@ -567,6 +568,7 @@
     "error": {
       "title": "Die Antwort ist nicht angekommen",
       "login": "ChatGPT ist nicht verbunden oder die Anmeldung ist abgelaufen. Drücken Sie unten auf „{{button}}“: Die Einstellungen öffnen sich, dort drücken Sie „Mit ChatGPT anmelden“. Kommen Sie dann hierher zurück und versuchen Sie es erneut.",
+      "noAi": "Es ist noch keine KI verbunden, deshalb kann keine Antwort kommen. Drücken Sie unten auf „{{button}}“: Die Einstellungen öffnen sich, dort drücken Sie „Mit ChatGPT anmelden“. Kommen Sie dann hierher zurück und drücken Sie „{{retry}}“.",
       "quota": "Die in Ihrem ChatGPT-Abo enthaltenen Antworten sind vorerst aufgebraucht. Warten Sie etwas und drücken Sie dann unten auf „{{button}}“.",
       "other": "{{reason}} Drücken Sie unten auf „{{button}}“."
     },

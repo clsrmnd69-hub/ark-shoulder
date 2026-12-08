@@ -6,14 +6,14 @@ import { liveActionName } from "./liveActionNames";
 import { ActionTip } from "./ActionTip";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStreamStore } from "../stores/streamStore";
-import { useQuestionStore } from "../stores/questionStore";
+import { isQueued, useQuestionStore } from "../stores/questionStore";
 import { useAIActionsStore } from "../stores/aiActionsStore";
 import { useConfigStore } from "../stores/configStore";
 import { useMeetingStore } from "../stores/meetingStore";
 import { cancelGeneration } from "../lib/ipc";
 import { isRefused, runYourAction, useAutoAnswerRunning } from "../lib/autoAnswer";
 import { askAgain, suggestAnswer, useAnswerFocus } from "./answerFocus";
-import { SIGN_IN_CODES } from "./AIResponsePanel";
+import { needsConnect } from "./AIResponsePanel";
 import { AskImageChips, askPlaceholder, useAskImages } from "./AskImages";
 import { imageRefusal } from "../lib/imageAttachments";
 import { SCREENSHOT_EVENT, takePendingScreenshots } from "../lib/screenCapture";
@@ -266,7 +266,9 @@ export function ModeButtons() {
   }, [askInputText, askImages, askSending, locked, removeSentImages, setAskSending, t]);
 
   const scopeInUse = contextScope.kind !== "default";
-  const signIn = focus.failed && !!errorCode && SIGN_IN_CODES.has(errorCode);
+  const signIn = focus.failed && needsConnect(errorCode);
+  // The new question is answered by itself after the running answer: its button is only a shortcut.
+  const waitingQueued = useQuestionStore((s) => !!focus.waiting && isQueued(focus.waiting, s.queued));
   const shortcutOf = (mode: string) => visibleModes.find((m) => m.mode === mode)?.shortcut ?? "";
 
   // Every action by name, behind one button: the meeting needs one thing in sight, the answer.
@@ -301,7 +303,7 @@ export function ModeButtons() {
       <>
         {!locked && focus.waiting && (
           <Tooltip content={<ActionTip name={t("modeButtons.answerNew")} help={t("modeButtons.help.answerNew")} />}>
-            <Button variant="primary" size="lg" onClick={handleSuggest}>
+            <Button variant={waitingQueued ? "quiet" : "primary"} size="lg" onClick={handleSuggest}>
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               {t("modeButtons.answerNew")}
             </Button>

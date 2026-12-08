@@ -544,7 +544,8 @@
       "downloading": "Die Transkription wird heruntergeladen: {{percent}}%. Starten funktioniert, sobald sie fertig ist.",
       "needsSpeech": "Die Transkription fehlt: Sie muss einmal heruntergeladen werden.",
       "download": "Jetzt herunterladen",
-      "downloadHelp": "Lädt einmalig die Komponente herunter, die mitschreibt, was gesagt wird (465 MB). Danach funktioniert sie ohne Internet."
+      "downloadHelp": "Lädt einmalig die Komponente herunter, die mitschreibt, was gesagt wird (465 MB). Danach funktioniert sie ohne Internet.",
+      "needsAi": "Verbinden Sie zuerst ChatGPT (Schritt 1): Ohne kommen im Meeting keine Antworten."
     }
   }
 }

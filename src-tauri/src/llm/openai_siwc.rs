@@ -87,7 +87,10 @@ const CHUNK: usize = 2000;
 const MAX_CHUNKS: usize = 16;
 
 /// How long the browser sign-in may take before the app stops waiting.
-const SIGN_IN_TIMEOUT: Duration = Duration::from_secs(300);
+const SIGN_IN_TIMEOUT: Duration = Duration::from_secs(900);
+/// How long, after that, the local port still answers a late browser with a
+/// plain page instead of leaving it on "site can't be reached".
+const LATE_ANSWER_TIME: Duration = Duration::from_secs(1800);
 /// Refresh the access token this many seconds before it expires.
 const REFRESH_MARGIN_SECS: u64 = 120;
 
@@ -283,6 +286,11 @@ const PAGE_FAIL: &str = "<!doctype html><html lang=\"it\"><meta charset=\"utf-8\
 <div style=\"text-align:center\"><p style=\"font-size:20px\">Accesso non riuscito.</p>\
 <p style=\"color:#999\">Torna ad ARK Shoulder e riprova.</p></div></body></html>";
 
+const PAGE_EXPIRED: &str = "<!doctype html><html lang=\"it\"><meta charset=\"utf-8\"><title>ARK Shoulder</title>\
+<body style=\"background:#000;color:#eee;font-family:Segoe UI,sans-serif;display:grid;place-items:center;height:100vh;margin:0\">\
+<div style=\"text-align:center\"><p style=\"font-size:20px\">Il tempo per l'accesso è scaduto.</p>\
+<p style=\"color:#999\">Niente di grave. Chiudi questa scheda, torna ad ARK Shoulder e premi di nuovo «Accedi con ChatGPT».</p></div></body></html>";
+
 async fn respond(stream: &mut tokio::net::TcpStream, status: &str, body: &str) {
     let resp = format!(
         "HTTP/1.1 {status}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n{body}",
@@ -292,16 +300,53 @@ async fn respond(stream: &mut tokio::net::TcpStream, status: &str, body: &str) {
     let _ = stream.shutdown().await;
 }
 
+/// After the wait has run out: keeps the port a while longer and tells a
+/// browser that comes back late, in plain words, to start again from the app.
+/// The sign-in itself is over: no code is read or used here.
+async fn answer_late(listener: TcpListener) {
+    let deadline = Instant::now() + LATE_ANSWER_TIME;
+    loop {
+        let left = deadline.saturating_duration_since(Instant::now());
+        if left.is_zero() {
+            return;
+        }
+        let accepted = tokio::time::timeout(left, listener.accept()).await;
+        let Ok(Ok((mut stream, peer))) = accepted else {
+            return;
+        };
+        if !peer.ip().is_loopback() {
+            continue;
+        }
+        let mut buf = vec![0u8; 8192];
+        let n = match tokio::time::timeout(Duration::from_secs(5), stream.read(&mut buf)).await {
+            Ok(Ok(n)) => n,
+            _ => continue,
+        };
+        let head = String::from_utf8_lossy(&buf[..n]);
+        let line = head.lines().next().unwrap_or("");
+        if parse_request_line(line).is_some() {
+            respond(&mut stream, "200 OK", PAGE_EXPIRED).await;
+        } else {
+            respond(&mut stream, "404 Not Found", "").await;
+        }
+    }
+}
+
 /// Waits for the browser to come back with the matching `state`.
 async fn wait_for_callback(listener: TcpListener, expected_state: &str) -> Result<Callback, UserError> {
     let deadline = Instant::now() + SIGN_IN_TIMEOUT;
     loop {
         let left = deadline.saturating_duration_since(Instant::now());
         if left.is_zero() {
+            tokio::spawn(answer_late(listener));
             return Err(UserError::new("siwc.timeout"));
         }
-        let (mut stream, peer) = match tokio::time::timeout(left, listener.accept()).await {
-            Err(_) => return Err(UserError::new("siwc.timeout")),
+        let accepted = tokio::time::timeout(left, listener.accept()).await;
+        let (mut stream, peer) = match accepted {
+            Err(_) => {
+                tokio::spawn(answer_late(listener));
+                return Err(UserError::new("siwc.timeout"));
+            }
             Ok(Err(e)) => return Err(UserError::because("siwc.failed", e)),
             Ok(Ok(pair)) => pair,
         };
@@ -709,7 +754,14 @@ impl SiwcClient {
                 let text = resp.text().await.unwrap_or_default();
                 if body.get("reasoning").is_some() && refuses_reasoning(status, &text) {
                     // Never lose the answer over a speed hint: drop it and ask again.
-                    REASONING_REFUSED.store(true, std::sync::atomic::Ordering::Relaxed);
+                    // Logged once: from here on the model thinks at its own default, so answers may come slower.
+                    if !REASONING_REFUSED.swap(true, std::sync::atomic::Ordering::Relaxed) {
+                        log::warn!(
+                            "ChatGPT plan: model {:?} refused reasoning {} (HTTP {status}); the field is left out until the app restarts, answers may be slower",
+                            body.get("model").and_then(Value::as_str).unwrap_or("?"),
+                            body.get("reasoning").map(Value::to_string).unwrap_or_default()
+                        );
+                    }
                     if let Some(map) = body.as_object_mut() {
                         map.remove("reasoning");
                     }

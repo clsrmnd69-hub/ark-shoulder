@@ -19,7 +19,9 @@
     "downloadNext": "Télécharger et continuer",
     "downloadNextHelp": "Lance le téléchargement du programme de transcription et passe à l'étape suivante. Le téléchargement continue tout seul.",
     "later": "Je le ferai plus tard",
-    "laterHelp": "Continuez sans connecter ChatGPT. Tant qu'il n'est pas connecté, vous ne recevez pas de réponses : vous pourrez le faire plus tard depuis l'écran principal, à l'étape 1."
+    "laterHelp": "Continuez sans connecter ChatGPT. Tant qu'il n'est pas connecté, vous ne recevez pas de réponses : vous pourrez le faire plus tard depuis l'écran principal, à l'étape 1.",
+    "checking": "Vérification…",
+    "checkingHelp": "Vérification en cours : le composant de transcription est-il déjà sur ce PC ? Cela prend quelques secondes."
   },
   "stt": {
     "title": "Reconnaissance vocale",
@@ -297,7 +299,11 @@
     "selectModelHint": "Choisissez-en une pour terminer cette étape. En cas de doute, la première de la liste convient.",
     "advancedHelp": "Ouvre les choix pour ceux qui n'utilisent pas ChatGPT. Si vous utilisez ChatGPT, laissez-les fermés : vous n'en avez pas besoin.",
     "doneTitle": "ChatGPT est connecté.",
-    "doneBody": "Il n'y a rien d'autre à choisir : appuyez sur Suivant."
+    "doneBody": "Il n'y a rien d'autre à choisir : appuyez sur Suivant.",
+    "planFailedTitle": "ChatGPT n'est pas encore prêt.",
+    "planFailedBody": "La connexion a réussi, mais la dernière partie n'a pas abouti : pour l'instant vous ne recevriez pas de réponses. Vérifiez qu'internet fonctionne et appuyez sur « Réessayer ».",
+    "planRetry": "Réessayer",
+    "planPreparing": "Connexion réussie. Préparation de ChatGPT…"
   },
   "welcome": {
     "title": "Bienvenue dans ARK Shoulder",

@@ -83,7 +83,32 @@ describe("adding files to a workspace", () => {
     await userEvent.click(screen.getByRole("button", { name: /Add documents/ }));
     await waitFor(() => expect(b.called("load_context_file")).toHaveLength(1));
     expect(b.called("load_context_file")[0].args).toMatchObject({ workspaceId: useWorkspaceStore.getState().openId });
-    expect(await screen.findByRole("status")).toHaveTextContent(/isn't a file type ARK Shoulder can read/);
+    // Something was left out: it is said as a notice that stays (see the next test), not as a passing line.
+    expect(await screen.findByRole("alert")).toHaveTextContent(/isn't a file type ARK Shoulder can read/);
+  });
+
+  it("a file that could not be read stays said until it is closed, in plain words (a scanned PDF)", async () => {
+    mockBackend({
+      load_context_file: () => {
+        throw { code: "library.pdfNoText", params: {}, message: "No text found in this PDF." };
+      },
+    });
+    picked.paths = ["/scan.pdf"];
+    render(<FileUpload />);
+    await userEvent.click(screen.getByRole("button", { name: /Add documents/ }));
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("1 couldn't be read.");
+    expect(alert).toHaveTextContent(/made of pictures only \(a scan\)/);
+    // Still there well after the six seconds a passing message lasts.
+    vi.useFakeTimers();
+    try {
+      act(() => void vi.advanceTimersByTime(20_000));
+      expect(screen.getByRole("alert")).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+    await userEvent.click(screen.getByRole("button", { name: "Close this notice" }));
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });
 

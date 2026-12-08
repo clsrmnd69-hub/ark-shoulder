@@ -41,7 +41,9 @@
       "nothingAdded": "Es wurde nichts hinzugefügt.",
       "withHint": "{{summary}} {{hint}}",
       "restartHint": "Die Bibliothek muss neu gestartet werden. Beenden Sie ARK Shoulder über das Infobereichsmenü und öffnen Sie es erneut.",
-      "pdfHint": "Der PDF-Leser ist bei dieser Datei abgebrochen. Exportieren Sie die PDF neu oder verwenden Sie stattdessen eine Textdatei."
+      "pdfHint": "Der PDF-Leser ist bei dieser Datei abgebrochen. Exportieren Sie die PDF neu oder verwenden Sie stattdessen eine Textdatei.",
+      "scanHint": "Diese PDF besteht nur aus Bildern (ein Scan), es gibt also keinen Text zum Lesen. Verwenden Sie eine Fassung mit echtem Text oder eine Word- oder Textdatei.",
+      "dismiss": "Diesen Hinweis schließen"
     },
     "rag": {
       "approxTokensPerQuery": "~{{k}}k Tokens/Abfrage",

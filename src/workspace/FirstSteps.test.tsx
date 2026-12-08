@@ -44,7 +44,9 @@ const engines = (downloaded: boolean) => [
 ];
 
 describe("the three steps of the main screen", () => {
-  const activate = vi.fn(async () => {});
+  const activate = vi.fn(async (provider: string, options?: { model?: string }) => {
+    useConfigStore.setState({ llmProvider: provider as never, llmModel: options?.model ?? "" });
+  });
   const onStart = vi.fn();
   const steps = (workspace = general) => render(<FirstSteps workspace={workspace} width={700} starting={false} onStart={onStart} />);
 
@@ -69,17 +71,41 @@ describe("the three steps of the main screen", () => {
       expect(screen.getByRole("heading", { name: new RegExp(title) })).toBeInTheDocument();
     }
     expect(screen.getByText("(optional)")).toBeInTheDocument();
+    // Without an AI, Start is not the red button and says why.
+    expect(await screen.findByText(/Connect ChatGPT first \(step 1\)/)).toBeInTheDocument();
+    // One press: the dialog opens and the sign-in starts by itself (no second "Sign in with ChatGPT" to press).
     fireEvent.click(await screen.findByRole("button", { name: "Sign in with ChatGPT" }));
-    // The dialog holds the same card as Settings, in its plain form: one button.
-    const dialog = await screen.findByRole("dialog", { name: "Connect ChatGPT" });
-    expect(dialog).not.toHaveTextContent(/access key/i);
     siwc.siwcStatus.mockResolvedValue({ signed_in: true, account: "me@example.com" });
-    const buttons = screen.getAllByRole("button", { name: "Sign in with ChatGPT" });
-    fireEvent.click(buttons[buttons.length - 1]);
+    await waitFor(() => expect(siwc.siwcSignIn).toHaveBeenCalledTimes(1));
     await waitFor(() =>
       expect(activate).toHaveBeenCalledWith("chatgpt_plan", { model: "gpt-5", providerConfig: JSON.stringify({ provider_type: "chatgpt_plan" }) }),
     );
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("one press on Sign in opens the dialog already waiting for the browser", async () => {
+    siwc.siwcSignIn.mockReturnValue(new Promise(() => {}));
+    steps();
+    fireEvent.click(await screen.findByRole("button", { name: "Sign in with ChatGPT" }));
+    // The dialog holds the same card as Settings, in its plain form.
+    const dialog = await screen.findByRole("dialog", { name: "Connect ChatGPT" });
+    expect(dialog).not.toHaveTextContent(/access key/i);
+    await waitFor(() => expect(siwc.siwcSignIn).toHaveBeenCalledTimes(1));
+    expect(await screen.findByRole("button", { name: "Cancel" })).toBeInTheDocument();
+  });
+
+  it("signed in but no model to use: the step stays open, says it in plain words and offers Try again", async () => {
+    siwc.siwcStatus.mockResolvedValue({ signed_in: true, account: "me@example.com" });
+    ipc.listModels.mockResolvedValue([]);
+    steps();
+    fireEvent.click(await screen.findByRole("button", { name: "Sign in with ChatGPT" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/ChatGPT is not ready to write the answers yet/);
+    expect(activate).not.toHaveBeenCalled();
+    expect(screen.queryByText("Done: ChatGPT writes the answers.")).toBeNull();
+    ipc.listModels.mockResolvedValue([{ id: "gpt-5", name: "GPT-5", provider: "chatgpt_plan" }]);
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("Done: ChatGPT writes the answers.")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("ChatGPT connected: step 1 says done with the account, and Start is the next thing to do", async () => {

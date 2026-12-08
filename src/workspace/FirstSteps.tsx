@@ -4,18 +4,17 @@ import { Button, Dialog, Tooltip, TruncatedText } from "../ui";
 import { cn } from "../lib/utils";
 import { useT } from "../i18n";
 import { formatShortcut } from "../lib/shortcutLabel";
-import { activateChatGptPlan, useAiConnection } from "../lib/planConnect";
+import { useAiConnection, useChatGptPlanConnect } from "../lib/planConnect";
 import { ChatGptPlanCard } from "../settings/ChatGptPlanCard";
 import { FileUpload } from "../context/FileUpload";
 import { useLocalModel } from "../lib/localSpeechModel";
 import { ensureListening } from "../stores/localDownloadStore";
 import { useSttSetupStore } from "../stores/sttSetupStore";
-import { showToast } from "../stores/toastStore";
 import { useWorkspaceStore } from "../stores/workspaceStore";
 import type { WorkspaceSummary } from "../lib/types";
 
 /** Under this width (of the middle pane) the three steps stand one under the other. */
-export const STEPS_STACK_BELOW = 640;
+export const STEPS_STACK_BELOW = 600;
 
 /**
  * The three things the main screen is for, in order and with their state:
@@ -38,7 +37,6 @@ export function FirstSteps({
   const tl = useT("settings-llm");
   const ai = useAiConnection();
   const [signIn, setSignIn] = useState(false);
-  const [connecting, setConnecting] = useState(false);
   const items = useWorkspaceStore((s) => s.details[workspace.id]?.items);
   const documents = items ? items.length : workspace.item_count;
   const speech = useLocalModel();
@@ -49,17 +47,12 @@ export function FirstSteps({
   }, []);
 
   // After the sign-in (or when the account is already signed in but not in use): ChatGPT becomes the AI, with its best model.
+  // A failure stays written in the step, with "Riprova": the step never looks done when it is not.
+  const plan = useChatGptPlanConnect(ai.refresh);
+  const connecting = plan.connecting;
   const connectPlan = async () => {
-    setConnecting(true);
-    try {
-      await activateChatGptPlan();
-      setSignIn(false);
-    } catch (e) {
-      showToast(e instanceof Error ? e.message : String(e), "error");
-    } finally {
-      setConnecting(false);
-      ai.refresh();
-    }
+    setSignIn(false);
+    await plan.connect();
   };
 
   const aiDone = ai.state === "chatgpt" || ai.state === "other";
@@ -92,9 +85,14 @@ export function FirstSteps({
                   onClick={() => (ai.signedIn ? void connectPlan() : setSignIn(true))}
                 >
                   {connecting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                  {tl("chatgpt.signIn")}
+                  {plan.failed && ai.signedIn ? tl("chatgpt.retry") : tl("chatgpt.signIn")}
                 </Button>
               </Tooltip>
+              {plan.failed && (
+                <p role="alert" className="ui-meta mt-2 text-warning">
+                  {tl("chatgpt.modelFailed")}
+                </p>
+              )}
             </>
           )}
         </Step>
@@ -112,7 +110,11 @@ export function FirstSteps({
               {starting ? t("header.starting") : t("header.start")}
             </Button>
           </Tooltip>
-          <p className="ui-meta mt-2 text-center text-muted-foreground">{t("header.orPress", { shortcut: formatShortcut("CmdOrCtrl+M") })}</p>
+          {aiMissing ? (
+            <p className="ui-meta mt-2 text-warning">{t("steps.start.needsAi")}</p>
+          ) : (
+            <p className="ui-meta mt-2 text-center text-muted-foreground">{t("header.orPress", { shortcut: formatShortcut("CmdOrCtrl+M") })}</p>
+          )}
           {/* The speech download of the first run, when it was skipped or is still going: said here, with its button. */}
           {speech.busy ? (
             <p role="status" className="ui-meta mt-2 text-muted-foreground">
@@ -133,7 +135,8 @@ export function FirstSteps({
       </ol>
 
       <Dialog open={signIn} onClose={() => setSignIn(false)} title={t("steps.ai.title")} description={t("steps.ai.dialogBody")}>
-        <ChatGptPlanCard plain onConnected={() => void connectPlan()} />
+        {/* `onStatus`: the card found the account already connected (signed in elsewhere meanwhile): go on from there. */}
+        <ChatGptPlanCard plain autoStart onConnected={() => void connectPlan()} onStatus={(signedIn) => signedIn && void connectPlan()} />
       </Dialog>
     </section>
   );
