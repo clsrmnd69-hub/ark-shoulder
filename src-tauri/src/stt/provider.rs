@@ -197,9 +197,10 @@ impl STTProviderType {
     // Returns an `Option`, not a `Result`, so it cannot be a `FromStr` impl without changing every caller.
     #[allow(clippy::should_implement_trait)]
     pub fn from_str(s: &str) -> Option<Self> {
-        // ARK Shoulder: the audio never leaves the PC, so cloud speech-to-text is
+        // ARK Shoulder: transcription goes only through OpenAI (the same key the
+        // user connects for the answers); every other cloud speech-to-text is
         // refused (only the unit tests, which cover that code, still reach it).
-        if !cfg!(test) && is_cloud_stt(s) {
+        if !cfg!(test) && is_refused_stt(s) {
             return None;
         }
         match s {
@@ -221,12 +222,20 @@ impl STTProviderType {
     }
 }
 
-/// Speech-to-text services that send the audio off the PC (ARK Shoulder never
-/// uses them). `web_speech` is the page's Web Speech API, which in WebView2
-/// sends the audio to an online service.
+/// Speech-to-text services that send the audio off the PC. `web_speech` is the
+/// page's Web Speech API, which in WebView2 sends the audio to an online service.
 pub fn is_cloud_stt(s: &str) -> bool {
     matches!(s, "deepgram" | "whisper_api" | "azure_speech" | "groq_whisper" | "cartesia" | "web_speech")
         || s == super::azure_mai_streaming::ID
+}
+
+/// The one cloud speech-to-text ARK Shoulder uses: OpenAI transcription, with the
+/// key the user connects at first start.
+pub const ALLOWED_CLOUD_STT: &str = "whisper_api";
+
+/// Cloud speech-to-text ARK Shoulder refuses (every cloud service but OpenAI).
+pub fn is_refused_stt(s: &str) -> bool {
+    is_cloud_stt(s) && s != ALLOWED_CLOUD_STT
 }
 
 /// Trait that all STT providers implement.
@@ -539,6 +548,17 @@ pub fn list_available_providers() -> Vec<STTProviderInfo> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The release build refuses every provider for which is_refused_stt is true:
+    /// OpenAI transcription must stay usable, the other cloud services must not.
+    #[test]
+    fn openai_transcription_is_not_refused_in_the_real_app() {
+        assert!(!is_refused_stt("whisper_api"));
+        for p in ["deepgram", "azure_speech", "groq_whisper", "cartesia", "web_speech"] {
+            assert!(is_refused_stt(p), "{p} must stay refused");
+        }
+        assert!(!is_refused_stt("whisper_cpp"));
+    }
 
     /// The audio loop tells a provider about mute only when the flag changes.
     #[test]
