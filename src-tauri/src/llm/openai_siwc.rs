@@ -43,19 +43,24 @@ use crate::credentials::CredentialManager;
 use crate::user_error::UserError;
 
 /// Endpoint paths, parameter names and scope strings of the OpenAI flow.
-/// Checked against developers.openai.com/siwc (token-sharing-open-source):
+/// Checked on 2026-12-08 against developers.openai.com/siwc/token-sharing-open-source
+/// (pages sign-in, token-reference, profiles-and-sessions):
 /// keep this block in step with it when OpenAI changes the preview.
 pub mod wire {
     /// OpenID Connect issuer (the `iss` of the ID token).
     pub const ISSUER: &str = "https://auth.openai.com";
     /// Authorization endpoint (opened in the user's browser).
-    pub const AUTHORIZE_URL: &str = "https://auth.openai.com/oauth/authorize";
+    pub const AUTHORIZE_URL: &str = "https://auth.openai.com/api/accounts/authorize";
     /// Token endpoint (code exchange and refresh).
-    pub const TOKEN_URL: &str = "https://auth.openai.com/oauth/token";
+    pub const TOKEN_URL: &str = "https://auth.openai.com/api/accounts/oauth/token";
     /// Responses API base used with the plan's bearer token.
     pub const API_BASE: &str = "https://api.openai.com/v1";
     /// Identity scopes plus the scope that lets this app spend the user's plan.
-    pub const SCOPE: &str = "openid profile email offline_access chatgpt.tokens.use.direct";
+    pub const SCOPE: &str = "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct";
+    /// The resource the tokens are for: sent with the authorization, the code exchange and the refresh.
+    pub const RESOURCE: &str = "https://api.openai.com/v1";
+    /// The client id of a first registration; OpenAI answers with the issued one. Never stored.
+    pub const DYNAMIC_CLIENT_ID: &str = "dynamic_agent_client";
     /// The scope without which the plan cannot be used (Free accounts can sign in but not spend).
     pub const PLAN_SCOPE: &str = "chatgpt.tokens.use.direct";
     /// Stable, opaque id of this installation, chosen before the first sign-in.
@@ -225,17 +230,20 @@ fn authorize_url(
     {
         let mut q = url.query_pairs_mut();
         q.append_pair("response_type", "code");
-        if let Some(id) = client_id {
-            q.append_pair("client_id", id);
+        // A first registration asks with the dynamic client id and names the app; a later sign-in
+        // uses the issued id and leaves the name out.
+        q.append_pair("client_id", client_id.unwrap_or(wire::DYNAMIC_CLIENT_ID));
+        if client_id.is_none() {
+            q.append_pair(wire::AGENT_NAME_PARAM, AGENT_NAME_HINT);
         }
         q.append_pair("redirect_uri", redirect_uri);
         q.append_pair("scope", wire::SCOPE);
+        q.append_pair("resource", wire::RESOURCE);
         q.append_pair("state", state);
         q.append_pair("nonce", nonce);
         q.append_pair("code_challenge", challenge);
         q.append_pair("code_challenge_method", "S256");
         q.append_pair(wire::HOST_ID_PARAM, host_id);
-        q.append_pair(wire::AGENT_NAME_PARAM, AGENT_NAME_HINT);
     }
     url.into()
 }
@@ -477,6 +485,20 @@ pub struct LoginLink {
     pub opened: bool,
 }
 
+/// The issued client id of a sign-in: the one the callback brings on a first registration, the
+/// saved one on a later sign-in. A callback naming another client than the saved one is refused, and
+/// the dynamic id is never taken as issued (OpenAI: a registration without an issued id is incomplete).
+fn issued_client_id(from_callback: Option<&str>, known: Option<&str>) -> Result<String, UserError> {
+    let from_callback = from_callback.filter(|id| !id.is_empty());
+    match (from_callback, known) {
+        (Some(id), _) if id == wire::DYNAMIC_CLIENT_ID => Err(UserError::because("siwc.failed", "no client id")),
+        (Some(id), Some(saved)) if id != saved => Err(UserError::because("siwc.failed", "client id mismatch")),
+        (Some(id), _) => Ok(id.to_string()),
+        (None, Some(saved)) => Ok(saved.to_string()),
+        (None, None) => Err(UserError::because("siwc.failed", "no client id")),
+    }
+}
+
 /// "Annulla" while the browser sign-in waits: wakes the waiting sign-in.
 fn cancel_signal() -> &'static tokio::sync::Notify {
     static CANCEL: OnceLock<tokio::sync::Notify> = OnceLock::new();
@@ -511,11 +533,7 @@ pub async fn sign_in(on_link: impl FnOnce(LoginLink)) -> Result<SiwcStatus, User
         cb = wait_for_callback(listener, &state) => cb?,
         _ = cancelled => return Err(UserError::new("siwc.cancelled")),
     };
-    let client_id = cb
-        .client_id
-        .clone()
-        .or(known_client)
-        .ok_or_else(|| UserError::because("siwc.failed", "no client id"))?;
+    let client_id = issued_client_id(cb.client_id.as_deref(), known_client.as_deref())?;
     let code = cb.code.unwrap_or_default();
     let tokens = post_token(&[
         ("grant_type", "authorization_code"),
@@ -523,6 +541,7 @@ pub async fn sign_in(on_link: impl FnOnce(LoginLink)) -> Result<SiwcStatus, User
         ("redirect_uri", &redirect_uri),
         ("client_id", &client_id),
         ("code_verifier", &verifier),
+        ("resource", wire::RESOURCE),
     ])
     .await?;
     if let Some(scope) = tokens.scope.as_deref() {
@@ -558,7 +577,12 @@ async fn access_token(force: bool) -> Result<String, UserError> {
     }
     let refresh = read_chunked(CRED_REFRESH).ok_or_else(|| UserError::new("siwc.notSignedIn"))?;
     let client_id = read(CRED_CLIENT_ID).ok_or_else(|| UserError::new("siwc.notSignedIn"))?;
-    let tokens = post_token(&[("grant_type", "refresh_token"), ("refresh_token", &refresh), ("client_id", &client_id)]).await;
+    let tokens = post_token(&[
+        ("grant_type", "refresh_token"),
+        ("refresh_token", &refresh),
+        ("client_id", &client_id),
+        ("resource", wire::RESOURCE),
+    ]).await;
     match tokens {
         Ok(tokens) => {
             save_tokens(&tokens)?;
@@ -970,12 +994,30 @@ mod tests {
         assert_eq!(url.host_str(), Some("auth.openai.com"));
         let q: std::collections::HashMap<_, _> = url.query_pairs().into_owned().collect();
         assert_eq!(q["code_challenge_method"], "S256");
+        assert_eq!(url.path(), "/api/accounts/authorize");
         assert_eq!(q["agent_name_hint"], "ARK Shoulder");
         assert_eq!(q["ext_agent_host_id"], "urn:uuid:x");
+        assert_eq!(q["resource"], "https://api.openai.com/v1");
         assert!(q["scope"].contains(wire::PLAN_SCOPE));
-        assert!(!q.contains_key("client_id"), "first sign-in registers the client");
+        assert!(q["scope"].split(' ').any(|s| s == "resource.invoke"));
+        assert_eq!(q["client_id"], "dynamic_agent_client", "first sign-in registers the client");
         let again = authorize_url("http://127.0.0.1:5000/auth/callback", "st", "no", "ch", "urn:uuid:x", Some("app_1"));
-        assert!(again.contains("client_id=app_1"));
+        let q2: std::collections::HashMap<_, _> = url::Url::parse(&again).unwrap().query_pairs().into_owned().collect();
+        assert_eq!(q2["client_id"], "app_1");
+        assert!(!q2.contains_key("agent_name_hint"), "the name only goes with the first registration");
+        assert_eq!(q2["resource"], "https://api.openai.com/v1");
+    }
+
+    #[test]
+    fn the_issued_client_id_is_checked() {
+        assert_eq!(issued_client_id(Some("oaiapp_1"), None).unwrap(), "oaiapp_1");
+        assert_eq!(issued_client_id(None, Some("oaiapp_1")).unwrap(), "oaiapp_1");
+        assert_eq!(issued_client_id(Some("oaiapp_1"), Some("oaiapp_1")).unwrap(), "oaiapp_1");
+        assert!(issued_client_id(Some("oaiapp_2"), Some("oaiapp_1")).is_err());
+        assert!(issued_client_id(Some("dynamic_agent_client"), None).is_err());
+        assert!(issued_client_id(None, None).is_err());
+        assert!(issued_client_id(Some(""), None).is_err());
+        assert_eq!(wire::TOKEN_URL, "https://auth.openai.com/api/accounts/oauth/token");
     }
 
     #[test]

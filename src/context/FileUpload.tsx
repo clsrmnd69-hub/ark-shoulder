@@ -161,7 +161,6 @@ export function FileUpload({ workspaceId: given, className, compact = false }: {
               type="button"
               onClick={() => setMessage(null)}
               aria-label={t("context.upload.dismiss")}
-              title={t("context.upload.dismiss")}
               className="ui-focus -mr-1 -mt-0.5 shrink-0 rounded-md p-1 text-muted-foreground outline-none hover:bg-accent hover:text-foreground"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />

@@ -131,7 +131,7 @@ mod tests {
 
     #[test]
     fn a_long_link_with_a_query_string_is_kept_whole() {
-        let raw = "https://auth.openai.com/oauth/authorize?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1%3A5000%2Fauth%2Fcallback&scope=openid+profile&state=a&nonce=b";
+        let raw = "https://auth.openai.com/api/accounts/authorize?response_type=code&client_id=dynamic_agent_client&redirect_uri=http%3A%2F%2F127.0.0.1%3A5000%2Fauth%2Fcallback&scope=openid+profile&state=a&nonce=b";
         assert_eq!(checked_https(raw, "x").unwrap().as_str(), raw);
     }
 }

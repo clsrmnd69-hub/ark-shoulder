@@ -1,2 +1,4 @@
 # Shell scripts run on macOS/Linux: always LF.
 *.sh text eol=lf
+# Question packs are read line by line (tabs, marks): always LF, also on Windows.
+src-tauri/resources/question-packs/** text eol=lf

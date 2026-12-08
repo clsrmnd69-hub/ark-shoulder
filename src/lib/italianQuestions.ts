@@ -10,7 +10,7 @@ import italianPack from "../../src-tauri/resources/question-packs/it.toml?raw";
 
 /** The strings of the list `name` in a pack file (`name = [ "a", "b", ... ]`; comment lines are skipped). */
 export function packList(toml: string, name: string): string[] {
-  const body = toml.split("\n").filter((line) => !line.trimStart().startsWith("#")).join("\n");
+  const body = toml.split(/\r?\n/).filter((line) => !line.trimStart().startsWith("#")).join("\n");
   const list = body.match(new RegExp(`^${name}\\s*=\\s*\\[([\\s\\S]*?)^\\]`, "m"));
   return list ? Array.from(list[1].matchAll(/"((?:[^"\\]|\\.)*)"/g), (entry) => entry[1]) : [];
 }

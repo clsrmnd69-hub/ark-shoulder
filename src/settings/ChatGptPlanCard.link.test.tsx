@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SiwcLoginLink, SiwcStatus } from "../lib/siwc";
 
 const LOGIN_URL =
-  "https://auth.openai.com/oauth/authorize?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1%3A51234%2Fauth%2Fcallback&scope=openid+profile+email+offline_access+chatgpt.tokens.use.direct&state=s&nonce=n&code_challenge=c&code_challenge_method=S256&ext_agent_host_id=urn%3Auuid%3Ax&agent_name_hint=ARK+Shoulder";
+  "https://auth.openai.com/api/accounts/authorize?response_type=code&client_id=dynamic_agent_client&redirect_uri=http%3A%2F%2F127.0.0.1%3A51234%2Fauth%2Fcallback&scope=openid+profile+email+offline_access+resource.invoke+chatgpt.tokens.use.direct&resource=https%3A%2F%2Fapi.openai.com%2Fv1&state=s&nonce=n&code_challenge=c&code_challenge_method=S256&ext_agent_host_id=urn%3Auuid%3Ax&agent_name_hint=ARK+Shoulder";
 
 const h = vi.hoisted(() => ({
   linkHandler: null as null | ((l: SiwcLoginLink) => void),

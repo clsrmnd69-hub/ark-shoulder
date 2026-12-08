@@ -573,7 +573,7 @@ describe("QuestionDetector", () => {
     // Every case of it.cases.tsv the engine gets right, the window gets right too (the engine finds a
     // question in any sentence of a case; the window checks each sentence as it becomes the newest one).
     const wrong: string[] = [];
-    for (const line of italianCases.split("\n")) {
+    for (const line of italianCases.split(/\r?\n/)) {
       if (!line.trim() || line.startsWith("#")) continue;
       const [kind, text, mark] = line.split("\t");
       if (mark === "known-miss") continue;
