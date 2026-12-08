@@ -637,7 +637,7 @@ mod tests {
         assert!(groq.prompt.contains("NexQ"));
         assert!(groq.base_url.ends_with("/openai/v1"));
         let FileProvider::Whisper(openai) = resolve(&inventory, &ProviderChoice { id: OPENAI.into(), model: None }, "auto", &[]).unwrap() else { panic!() };
-        assert_eq!((openai.base_url.as_str(), openai.language, openai.model.as_str()), ("https://api.openai.com/v1", None, "whisper-1"));
+        assert_eq!((openai.base_url.as_str(), openai.language, openai.model.as_str()), ("https://api.openai.com/v1", None, "gpt-4o-transcribe"));
         assert_eq!(openai.api_key, "sk-openai");
     }
 
