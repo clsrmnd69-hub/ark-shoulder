@@ -387,6 +387,7 @@
     "askedBy": "{{name}} a demandé",
     "askerTitle": "Qui a demandé",
     "stillRunning": "Une autre réponse est encore en cours",
+    "queued": "En attente : la réponse démarre dès que celle en cours est terminée",
     "generateFailed": "Impossible de générer la réponse de l'IA",
     "help": {
       "assist": "Répond à cette question d'après la transcription récente. Cliquer sur la question fait la même chose.",

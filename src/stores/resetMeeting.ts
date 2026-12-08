@@ -46,6 +46,8 @@ export async function resetMeetingScopedStores(): Promise<void> {
 
   // Transcript + live streaming AI response
   useTranscriptStore.getState().clearSegments();
+  // First, so no queued question is answered when the stream below is reset.
+  useQuestionStore.getState().clearQueue();
   useStreamStore.getState().resetForMeeting();
 
   // Meeting artifacts / panels

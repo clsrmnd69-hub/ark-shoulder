@@ -383,6 +383,7 @@
     "askedBy": "{{name}}提问",
     "askerTitle": "提问的人",
     "stillRunning": "另一个回答仍在进行中",
+    "queued": "排队中：当前回答结束后立即回答",
     "generateFailed": "无法生成 AI 回答",
     "help": {
       "assist": "根据最近的转录文本回答这个问题。点击问题本身效果相同。",

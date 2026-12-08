@@ -207,5 +207,18 @@
     "label": "Demo",
     "exit": "Leave the demo",
     "help": "Closes the demo and goes back to your own data."
+  },
+  "demoPicker": {
+    "title": "Demo Mode",
+    "subtitle": "Select a scenario for screenshots or recordings",
+    "close": "Close (Esc)",
+    "closeLabel": "Close demo picker",
+    "meetingRunning": "A meeting is running. End it before starting a demo.",
+    "screenshot": "Screenshot",
+    "play": "Play",
+    "screenshotOnly": "Screenshot only",
+    "start": "Start Demo",
+    "overlay": "Overlay",
+    "launcher": "Launcher"
   }
 }

@@ -12,7 +12,22 @@ import { useCallLogStore } from '../../stores/callLogStore';
 // Transcript data
 // ---------------------------------------------------------------------------
 
-const SEGMENTS: { id: string; speaker: Speaker; speakerId: string; ms: number; text: string }[] = [
+/** One line of a scripted meeting. `question`: what the detector lists for it, when the line has no question mark (speech as it is recognised). */
+export interface DemoLine { id: string; speaker: Speaker; speakerId: string; ms: number; text: string; question?: string }
+
+/** A scripted live meeting: seven lines, the other party first and last, then the answer to the last question. */
+export interface LiveScript {
+  id: string;
+  name: string;
+  description: string;
+  meetingTitle: string;
+  /** How the other party is called in the transcript. */
+  otherName: string;
+  segments: DemoLine[];
+  answer: string;
+}
+
+const SEGMENTS: DemoLine[] = [
   {
     id: 'demo-seg-101',
     speaker: 'Interviewer',
@@ -88,7 +103,7 @@ For production monitoring of a Kafka-based data pipeline, I'd recommend a layere
 
 // A demo line at its offset from the meeting start. Transcript times are epoch ms, as in a real
 // meeting: the line's clock shows (timestamp - meeting start), so a bare offset showed 0:00 everywhere.
-function makeSegment(data: (typeof SEGMENTS)[number], meetingStartMs: number): TranscriptSegment {
+function makeSegment(data: DemoLine, meetingStartMs: number): TranscriptSegment {
   return {
     id: data.id,
     text: data.text,
@@ -107,11 +122,13 @@ function questionOf(text: string): string | null {
   return last.endsWith('?') ? last : null;
 }
 
-const lastQuestion = (): string => questionOf(SEGMENTS[SEGMENTS.length - 1].text) ?? '';
+const asked = (line: DemoLine): string | null => line.question ?? questionOf(line.text);
+
+const lastQuestion = (script: LiveScript): string => asked(script.segments[script.segments.length - 1]) ?? '';
 
 /** A question of the other party goes to the question list, as the detector would put it there. */
-function hearQuestion(data: (typeof SEGMENTS)[number], meetingStartMs: number, answered = true): void {
-  const text = data.speaker === 'Interviewer' ? questionOf(data.text) : null;
+function hearQuestion(data: DemoLine, meetingStartMs: number, answered = true): void {
+  const text = data.speaker === 'Interviewer' ? asked(data) : null;
   if (!text) return;
   const store = useQuestionStore.getState();
   store.checkLine(data.id, data.text);
@@ -119,7 +136,8 @@ function hearQuestion(data: (typeof SEGMENTS)[number], meetingStartMs: number, a
   if (answered) useQuestionStore.getState().markAssisted(0);
 }
 
-function makeLogEntry(): LogEntry {
+function makeLogEntry(script: LiveScript): LogEntry {
+  const AI_RESPONSE = script.answer;
   const now = Date.now();
   return {
     id: 'demo-log-interview-001',
@@ -136,7 +154,7 @@ function makeLogEntry(): LogEntry {
     responseContent: AI_RESPONSE,
     responseContentClean: AI_RESPONSE,
     actualSystemPrompt: '',
-    actualUserPrompt: 'How do you monitor the health of such a pipeline in production?',
+    actualUserPrompt: lastQuestion(script),
     includeTranscript: true,
     includeRag: false,
     includeInstructions: false,
@@ -160,14 +178,15 @@ function makeLogEntry(): LogEntry {
 // populate() — instant final state for screenshot mode
 // ---------------------------------------------------------------------------
 
-function populate(): void {
+function populate(script: LiveScript): void {
+  const { segments: SEGMENTS, answer: AI_RESPONSE } = script;
   const now = Date.now();
 
   // 1. Meeting state
   useMeetingStore.setState({
     activeMeeting: {
       id: 'demo-interview-001',
-      title: 'Technical Interview',
+      title: script.meetingTitle,
       start_time: new Date(now - 180000).toISOString(),
       end_time: null,
       duration_seconds: null,
@@ -188,7 +207,7 @@ function populate(): void {
 
   // 2. Speakers
   useSpeakerStore.getState().initForOnline();
-  useSpeakerStore.getState().renameSpeaker('them', 'Interviewer');
+  useSpeakerStore.getState().renameSpeaker('them', script.otherName);
   // Update stats for both speakers
   useSpeakerStore.getState().updateStats('them', 48, 22000); // 4 segments worth
   useSpeakerStore.getState().updateStats('them', 0, 0);
@@ -206,7 +225,7 @@ function populate(): void {
 
   // 4. The questions heard, each already answered: the demo never asks the real AI.
   for (const seg of SEGMENTS) hearQuestion(seg, now - 180000);
-  useAnswerSubjectStore.setState({ byRequest: {}, byResponse: { '': lastQuestion() }, last: null, next: null });
+  useAnswerSubjectStore.setState({ byRequest: {}, byResponse: { '': lastQuestion(script) }, last: null, next: null });
 
   // 5. AI response
   useStreamStore.setState({
@@ -221,7 +240,7 @@ function populate(): void {
   });
 
   // 6. Call log
-  const entry = makeLogEntry();
+  const entry = makeLogEntry(script);
   useCallLogStore.getState().beginEntry(entry);
   useCallLogStore.getState().completeEntry(entry.id, 420, 1200);
 }
@@ -230,7 +249,8 @@ function populate(): void {
 // play() — 15-second animated timeline
 // ---------------------------------------------------------------------------
 
-function play(): () => void {
+function play(script: LiveScript): () => void {
+  const { segments: SEGMENTS, answer: AI_RESPONSE } = script;
   const timers: ReturnType<typeof setTimeout>[] = [];
   const now = Date.now();
 
@@ -243,7 +263,7 @@ function play(): () => void {
   useMeetingStore.setState({
     activeMeeting: {
       id: 'demo-interview-001',
-      title: 'Technical Interview',
+      title: script.meetingTitle,
       start_time: new Date(now - 134000).toISOString(),
       end_time: null,
       duration_seconds: null,
@@ -262,7 +282,7 @@ function play(): () => void {
     meetingStartTime: now - 134000,
   });
   useSpeakerStore.getState().initForOnline();
-  useSpeakerStore.getState().renameSpeaker('them', 'Interviewer');
+  useSpeakerStore.getState().renameSpeaker('them', script.otherName);
 
   const { appendSegment } = useTranscriptStore.getState();
 
@@ -321,7 +341,7 @@ function play(): () => void {
 
   // 11.5s — Show question detection via stream store "thinking" state
   schedule(() => {
-    useAnswerSubjectStore.setState({ byRequest: { '': lastQuestion() }, byResponse: {}, last: lastQuestion(), next: null });
+    useAnswerSubjectStore.setState({ byRequest: { '': lastQuestion(script) }, byResponse: {}, last: lastQuestion(script), next: null });
     useQuestionStore.getState().markAssisted(0);
     useStreamStore.getState().startStream('Assist', 'gpt-4o', 'openai');
   }, 11500);
@@ -332,7 +352,7 @@ function play(): () => void {
 
   schedule(() => {
     // Begin call log entry
-    const entry = makeLogEntry();
+    const entry = makeLogEntry(script);
     entry.status = 'sending';
     entry.completedAt = null;
     entry.totalTokens = null;
@@ -367,13 +387,26 @@ function play(): () => void {
 // Export
 // ---------------------------------------------------------------------------
 
-export const liveInterviewScenario: DemoScenario = {
+/** The demo of a live meeting that plays `script`. */
+export function liveScenario(script: LiveScript): DemoScenario {
+  return {
+    id: script.id,
+    name: script.name,
+    description: script.description,
+    icon: '🎤',
+    supportsPlay: true,
+    window: 'overlay',
+    populate: () => populate(script),
+    play: () => play(script),
+  };
+}
+
+export const liveInterviewScenario: DemoScenario = liveScenario({
   id: 'live-interview',
   name: 'Technical Interview',
   description: 'Live interview with real-time transcript, translation, and AI assist',
-  icon: '🎤',
-  supportsPlay: true,
-  window: 'overlay',
-  populate,
-  play,
-};
+  meetingTitle: 'Technical Interview',
+  otherName: 'Interviewer',
+  segments: SEGMENTS,
+  answer: AI_RESPONSE,
+});

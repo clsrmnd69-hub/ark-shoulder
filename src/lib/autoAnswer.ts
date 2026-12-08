@@ -159,7 +159,7 @@ export function inTurn<T>(task: () => T | Promise<T>): Promise<T> {
   return result;
 }
 
-const counts = { early: 0, kept: 0, withdrawn: 0, answered: 0, held: 0, stoppedForYou: 0 };
+const counts = { early: 0, kept: 0, withdrawn: 0, answered: 0, held: 0, queued: 0, stoppedForYou: 0 };
 type AutoAnswerEvent = keyof typeof counts;
 
 /** One log line per event, with running totals; never any transcript text. */

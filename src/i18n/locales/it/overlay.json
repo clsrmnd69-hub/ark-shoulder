@@ -387,6 +387,7 @@
     "askedBy": "Ha chiesto {{name}}",
     "askerTitle": "Chi ha chiesto",
     "stillRunning": "Un'altra risposta è ancora in corso",
+    "queued": "In coda: la risposta parte da sola appena finisce quella in corso",
     "generateFailed": "Non è stato possibile preparare la risposta",
     "help": {
       "assist": "Risponde a questa domanda usando la trascrizione recente. Fare clic sulla domanda fa la stessa cosa.",

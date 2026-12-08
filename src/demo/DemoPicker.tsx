@@ -1,25 +1,30 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { X } from 'lucide-react';
 import { useDemoStore } from './demoStore';
-import { demoScenarios } from './scenarios';
+import { demoScenariosFor } from './scenarios';
 import { launchDemo } from './demoEngine';
 import { useMeetingStore } from '../stores/meetingStore';
 import type { DemoScenario } from './scenarios';
 import { Tooltip } from '../ui';
 import { TruncatedText } from "../ui/TruncatedText";
+import { useLanguage, useT } from '../i18n';
 
+// Its words come from liveNotes, a catalog every window loads (as the badge's do).
 export function DemoPicker() {
+  const t = useT('liveNotes');
+  const demoScenarios = demoScenariosFor(useLanguage());
   const pickerOpen = useDemoStore((s) => s.pickerOpen);
   const closePicker = useDemoStore((s) => s.closePicker);
   // Demo data would overwrite a live meeting's stores, so demos wait until it ends.
   const meetingRunning = useMeetingStore((s) => s.activeMeeting !== null || s.meetingStarting);
 
-  const [selectedScenarioId, setSelectedScenarioId] = useState<string>(demoScenarios[0]?.id ?? '');
+  const [selectedScenarioId, setSelectedScenarioId] = useState<string>('');
   const [selectedMode, setSelectedMode] = useState<'screenshot' | 'play'>('screenshot');
   const [isVisible, setIsVisible] = useState(false);
   const backdropRef = useRef<HTMLDivElement>(null);
 
-  const selectedScenario = demoScenarios.find((s) => s.id === selectedScenarioId);
+  // The first one when nothing of this language's list is chosen.
+  const selectedScenario = demoScenarios.find((s) => s.id === selectedScenarioId) ?? demoScenarios[0];
 
   // Animate in when opened
   useEffect(() => {
@@ -81,7 +86,7 @@ export function DemoPicker() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Demo Mode"
+        aria-label={t('demoPicker.title')}
         className={`w-[520px] max-h-[600px] flex flex-col rounded-2xl border border-border/20 bg-popover shadow-2xl shadow-black/20 transition-all duration-200 ${
           isVisible
             ? 'opacity-100 scale-100 translate-y-0'
@@ -92,16 +97,16 @@ export function DemoPicker() {
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold text-foreground">Demo Mode</h2>
+            <h2 className="text-lg font-bold text-foreground">{t('demoPicker.title')}</h2>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Select a scenario for screenshots or recordings
+              {t('demoPicker.subtitle')}
             </p>
           </div>
-          <Tooltip content="Close (Esc)">
+          <Tooltip content={t('demoPicker.close')}>
             <button
               onClick={handleClose}
               className="rounded-lg p-1.5 text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground cursor-pointer"
-              aria-label="Close demo picker"
+              aria-label={t('demoPicker.closeLabel')}
             >
               <X className="h-4 w-4" />
             </button>
@@ -114,7 +119,7 @@ export function DemoPicker() {
             <ScenarioCard
               key={scenario.id}
               scenario={scenario}
-              isSelected={scenario.id === selectedScenarioId}
+              isSelected={scenario.id === selectedScenario?.id}
               onSelect={() => setSelectedScenarioId(scenario.id)}
             />
           ))}
@@ -122,7 +127,7 @@ export function DemoPicker() {
 
         {meetingRunning && (
           <p role="status" className="px-6 pt-3 text-xs text-muted-foreground">
-            A meeting is running. End it before starting a demo.
+            {t('demoPicker.meetingRunning')}
           </p>
         )}
 
@@ -133,18 +138,18 @@ export function DemoPicker() {
             {selectedScenario?.supportsPlay ? (
               <>
                 <ModeButton
-                  label="Screenshot"
+                  label={t('demoPicker.screenshot')}
                   active={selectedMode === 'screenshot'}
                   onClick={() => setSelectedMode('screenshot')}
                 />
                 <ModeButton
-                  label="Play"
+                  label={t('demoPicker.play')}
                   active={selectedMode === 'play'}
                   onClick={() => setSelectedMode('play')}
                 />
               </>
             ) : (
-              <span className="text-xs text-muted-foreground">Screenshot only</span>
+              <span className="text-xs text-muted-foreground">{t('demoPicker.screenshotOnly')}</span>
             )}
           </div>
 
@@ -153,7 +158,7 @@ export function DemoPicker() {
             disabled={!selectedScenario || meetingRunning}
             className="rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
-            Start Demo
+            {t('demoPicker.start')}
           </button>
         </div>
       </div>
@@ -172,6 +177,7 @@ function ScenarioCard({
   isSelected: boolean;
   onSelect: () => void;
 }) {
+  const t = useT('liveNotes');
   return (
     <button
       onClick={onSelect}
@@ -188,7 +194,7 @@ function ScenarioCard({
         <div className="flex items-center gap-2">
           <span className="text-sm font-semibold text-foreground">{scenario.name}</span>
           <span className="rounded-full bg-muted/50 px-2 py-0.5 text-[10px] font-medium text-muted-foreground capitalize">
-            {scenario.window === 'overlay' ? 'Overlay' : 'Launcher'}
+            {t(scenario.window === 'overlay' ? 'demoPicker.overlay' : 'demoPicker.launcher')}
           </span>
         </div>
         <TruncatedText as="p" text={scenario.description} lines={2} className="text-xs text-muted-foreground mt-0.5" />

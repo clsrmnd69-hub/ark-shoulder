@@ -209,5 +209,18 @@
     "label": "Prueba",
     "exit": "Salir de la prueba",
     "help": "Cierra la prueba y vuelve a tus datos."
+  },
+  "demoPicker": {
+    "title": "Modo de demostración",
+    "subtitle": "Elige un escenario para capturas o grabaciones",
+    "close": "Cerrar (Esc)",
+    "closeLabel": "Cerrar la selección de la prueba",
+    "meetingRunning": "Hay una reunión en curso. Termínala antes de iniciar una prueba.",
+    "screenshot": "Captura",
+    "play": "Reproducir",
+    "screenshotOnly": "Solo captura",
+    "start": "Iniciar la prueba",
+    "overlay": "Superposición",
+    "launcher": "Lanzador"
   }
 }

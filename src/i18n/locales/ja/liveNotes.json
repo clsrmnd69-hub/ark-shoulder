@@ -205,5 +205,18 @@
     "label": "お試し",
     "exit": "お試しを終了",
     "help": "お試しを閉じて、自分のデータに戻ります。"
+  },
+  "demoPicker": {
+    "title": "デモモード",
+    "subtitle": "スクリーンショットや録画用のシナリオを選びます",
+    "close": "閉じる (Esc)",
+    "closeLabel": "お試しの選択を閉じる",
+    "meetingRunning": "会議が進行中です。お試しを始める前に終了してください。",
+    "screenshot": "スクリーンショット",
+    "play": "再生",
+    "screenshotOnly": "スクリーンショットのみ",
+    "start": "お試しを開始",
+    "overlay": "オーバーレイ",
+    "launcher": "ランチャー"
   }
 }

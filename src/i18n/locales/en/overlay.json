@@ -385,6 +385,7 @@
     "askedBy": "{{name}} asked",
     "askerTitle": "Who asked",
     "stillRunning": "Another answer is still running",
+    "queued": "Next up: answered as soon as the current answer finishes",
     "generateFailed": "Couldn't generate AI response",
     "help": {
       "assist": "Answers this question using the recent transcript. Clicking the question does the same.",

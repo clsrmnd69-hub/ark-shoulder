@@ -207,5 +207,18 @@
     "label": "Probelauf",
     "exit": "Probelauf beenden",
     "help": "Schließt den Probelauf und kehrt zu Ihren eigenen Daten zurück."
+  },
+  "demoPicker": {
+    "title": "Demomodus",
+    "subtitle": "Wählen Sie ein Szenario für Screenshots oder Aufnahmen",
+    "close": "Schließen (Esc)",
+    "closeLabel": "Szenarioauswahl schließen",
+    "meetingRunning": "Es läuft ein Meeting. Beenden Sie es, bevor Sie einen Probelauf starten.",
+    "screenshot": "Screenshot",
+    "play": "Abspielen",
+    "screenshotOnly": "Nur Screenshot",
+    "start": "Probelauf starten",
+    "overlay": "Overlay",
+    "launcher": "Launcher"
   }
 }

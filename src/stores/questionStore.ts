@@ -21,6 +21,12 @@ export interface AutoAnswerRef {
   done: Promise<void>;
 }
 
+/** A question from the other party that waits for the running answer to finish. */
+export interface QueuedQuestion {
+  question: DetectedQuestion;
+  segmentId?: string;
+}
+
 /** `tracked`, told who asked when a later sighting of the question knows it (a speaker settled after the first one). */
 function withKey(tracked: TrackedQuestion, seen: DetectedQuestion): TrackedQuestion {
   return seen.speakerKey && seen.speakerKey !== tracked.speakerKey ? { ...tracked, speakerKey: seen.speakerKey } : tracked;
@@ -60,6 +66,14 @@ interface QuestionState {
   holdBack: (segmentId: string | undefined, text: string) => void;
   /** The line's question became `text`: a new question, not answered yet. */
   reviseLine: (segmentId: string, text: string) => void;
+  /**
+   * The question Auto-Answer takes next, once the running answer has finished.
+   * Only the newest one waits: in a live call an answer to an older question
+   * would come too late, so that one stays a card to click.
+   */
+  queued: QueuedQuestion | null;
+  enqueue: (question: DetectedQuestion, segmentId: string | undefined) => void;
+  clearQueue: () => void;
   markTurnLine: (segmentId: string) => void;
   isTurnLine: (segmentId: string | undefined) => boolean;
 }
@@ -70,6 +84,7 @@ export const useQuestionStore = create<QuestionState>((set) => ({
   questions: [],
   panelSeen: false,
   autoAnswer: null,
+  queued: null,
 
   addQuestion: (q, segmentId) =>
     set((state) => {
@@ -116,7 +131,7 @@ export const useQuestionStore = create<QuestionState>((set) => ({
   clear: () => {
     checkedText.clear();
     turnLines.clear();
-    set({ questions: [], panelSeen: false, autoAnswer: null });
+    set({ questions: [], panelSeen: false, autoAnswer: null, queued: null });
   },
 
   setAutoAnswer: (ref) => set({ autoAnswer: ref }),
@@ -146,6 +161,10 @@ export const useQuestionStore = create<QuestionState>((set) => ({
       questions: state.questions.map((q) =>
         q.segmentId === segmentId ? { ...q, text, assisted: false, heldBack: false } : q),
     })),
+
+  enqueue: (question, segmentId) => set({ queued: { question, segmentId } }),
+
+  clearQueue: () => set((state) => (state.queued ? { queued: null } : state)),
 
   markTurnLine: (segmentId) => {
     turnLines.add(segmentId);

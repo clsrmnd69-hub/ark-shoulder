@@ -484,6 +484,8 @@ export const useMeetingStore = create<MeetingState>((set, get) => ({
     // ending the meeting closes its Claude session.
     if (meeting) {
       try {
+        // No queued question gets answered once this answer has stopped.
+        (await import("./questionStore")).useQuestionStore.getState().clearQueue();
         const { cancelGeneration } = await import("../lib/ipc");
         await cancelGeneration();
       } catch { /* nothing in flight */ }

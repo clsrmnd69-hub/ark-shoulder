@@ -209,5 +209,18 @@
     "label": "Prova",
     "exit": "Esci dalla prova",
     "help": "Chiude la prova e torna ai tuoi dati."
+  },
+  "demoPicker": {
+    "title": "Modo prova",
+    "subtitle": "Scegli una scena da mostrare o da registrare",
+    "close": "Chiudi (Esc)",
+    "closeLabel": "Chiudi la scelta della prova",
+    "meetingRunning": "C'è una riunione in corso. Chiudila prima di avviare una prova.",
+    "screenshot": "Schermata",
+    "play": "Animata",
+    "screenshotOnly": "Solo schermata",
+    "start": "Avvia la prova",
+    "overlay": "Pannello",
+    "launcher": "Finestra principale"
   }
 }

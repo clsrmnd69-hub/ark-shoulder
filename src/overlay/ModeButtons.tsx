@@ -6,6 +6,7 @@ import { liveActionName } from "./liveActionNames";
 import { ActionTip } from "./ActionTip";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStreamStore } from "../stores/streamStore";
+import { useQuestionStore } from "../stores/questionStore";
 import { useAIActionsStore } from "../stores/aiActionsStore";
 import { useConfigStore } from "../stores/configStore";
 import { useMeetingStore } from "../stores/meetingStore";
@@ -134,6 +135,8 @@ export function ModeButtons() {
   const handleStop = useCallback(() => {
     const store = useStreamStore.getState();
     const pending = store.pendingRequestId;
+    // You stopped: the question waiting for this answer to finish isn't answered on its own.
+    useQuestionStore.getState().clearQueue();
     (runId ? cancelGeneration(runId) : cancelGeneration())
       .then(() => {
         // Stopped before it started: no end event will come to settle the progress.

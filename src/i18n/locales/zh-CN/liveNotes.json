@@ -205,5 +205,18 @@
     "label": "试用",
     "exit": "退出试用",
     "help": "关闭试用，回到你自己的数据。"
+  },
+  "demoPicker": {
+    "title": "演示模式",
+    "subtitle": "选择一个用于截图或录制的场景",
+    "close": "关闭 (Esc)",
+    "closeLabel": "关闭试用选择",
+    "meetingRunning": "会议正在进行。请先结束会议，再开始试用。",
+    "screenshot": "截图",
+    "play": "播放",
+    "screenshotOnly": "仅截图",
+    "start": "开始试用",
+    "overlay": "悬浮窗",
+    "launcher": "启动器"
   }
 }

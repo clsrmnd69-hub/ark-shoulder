@@ -23,6 +23,7 @@ vi.mock("../lib/ipc", async (importOriginal) => ({
   cancelGeneration: vi.fn(() => Promise.resolve()),
 }));
 
+import { ModeButtons } from "./ModeButtons";
 import { AUTO_TRIGGER_DELAY_MS, QuestionDetector, QuestionPanel, lastSentence, looksLikeQuestion } from "./QuestionDetector";
 import { packList } from "../lib/italianQuestions";
 import italianPack from "../../src-tauri/resources/question-packs/it.toml?raw";
@@ -259,6 +260,97 @@ describe("Auto-Answer without turn signals (Deepgram Nova and the others)", () =
     await act(async () => { await vi.advanceTimersByTimeAsync(1); });
     await settle();
     expect(askedFor()).toEqual(["What would you do", "What would you do if the build broke?"]);
+  });
+});
+
+describe("A question that comes while an answer is being written", () => {
+  const first = "What would you do first?";
+  const second = "Which database did you pick?";
+  const third = "How long would it take?";
+  // The running answer ends as a real stream does.
+  const finishAnswer = () => act(() => useStreamStore.getState().endStream(0));
+
+  async function askDuringAnswer(...questions: string[]) {
+    vi.useFakeTimers();
+    setAutoTrigger(true);
+    answersRunUntilStopped();
+    // No lines left over from the test before.
+    useTranscriptStore.setState({ segments: [] });
+    render(<><QuestionDetector /><ModeButtons /></>);
+    send(turnLine(first, "end", "them_q1"));
+    await settle();
+    questions.forEach((q, i) => send(turnLine(q, "end", `them_q${i + 2}`)));
+    await settle();
+  }
+
+  it("waits its turn without interrupting the answer, and says so", async () => {
+    await askDuringAnswer(second);
+    await act(async () => { await vi.advanceTimersByTimeAsync(AUTO_TRIGGER_DELAY_MS * 3); });
+    expect(askedFor()).toEqual([first]);
+    expect(cancelGeneration).not.toHaveBeenCalled();
+    expect(useStreamStore.getState().isRunning(requestOf(0)!)).toBe(true);
+    expect(screen.getByText("Next up: answered as soon as the current answer finishes")).toBeTruthy();
+  });
+
+  it("is answered with no click as soon as that answer finishes", async () => {
+    await askDuringAnswer(second);
+    finishAnswer();
+    await settle();
+    expect(askedFor()).toEqual([first, second]);
+    expect(useQuestionStore.getState().queued).toBeNull();
+    expect(useQuestionStore.getState().questions[0]).toMatchObject({ text: second, assisted: true });
+    expect(screen.queryByText(/^Next up/)).toBeNull();
+  });
+
+  it("is answered as well when that answer fails", async () => {
+    await askDuringAnswer(second);
+    act(() => useStreamStore.getState().setError("The provider did not answer"));
+    await settle();
+    expect(askedFor()).toEqual([first, second]);
+  });
+
+  it("only the newest one waits: an older one stays a card to click", async () => {
+    await askDuringAnswer(second, third);
+    finishAnswer();
+    await settle();
+    expect(askedFor()).toEqual([first, third]);
+    // The answer to the third one finishes too: the second isn't answered late.
+    finishAnswer();
+    await settle();
+    expect(askedFor()).toEqual([first, third]);
+    expect(useQuestionStore.getState().questions.find((q) => q.text === second)).toMatchObject({ assisted: false });
+  });
+
+  it("never queues a question you asked yourself", async () => {
+    await askDuringAnswer();
+    send({ ...turnLine(second, "end", "you_1"), speaker: "User" });
+    await settle();
+    await act(async () => { await vi.advanceTimersByTimeAsync(AUTO_TRIGGER_DELAY_MS * 3); });
+    expect(useQuestionStore.getState().queued).toBeNull();
+    finishAnswer();
+    await settle();
+    expect(askedFor()).toEqual([first]);
+  });
+
+  it("isn't answered once you stop the answer", async () => {
+    await askDuringAnswer(second);
+    fireEvent.click(screen.getByRole("button", { name: /^Stop/ }));
+    await settle();
+    expect(cancelGeneration).toHaveBeenCalledTimes(1);
+    expect(useStreamStore.getState().isStreaming).toBe(false);
+    expect(askedFor()).toEqual([first]);
+    expect(useQuestionStore.getState().queued).toBeNull();
+    // It stays a card to click.
+    expect(screen.getByText(/Which database did you pick\?/)).toBeTruthy();
+    expect(screen.queryByText(/^Next up/)).toBeNull();
+  });
+
+  it("isn't answered once the meeting is over", async () => {
+    await askDuringAnswer(second);
+    await act(async () => { await resetMeetingScopedStores(); });
+    await settle();
+    expect(useQuestionStore.getState().queued).toBeNull();
+    expect(askedFor()).toEqual([first]);
   });
 });
 

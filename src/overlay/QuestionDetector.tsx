@@ -10,7 +10,8 @@ import {
 import { useMeetingStore } from "../stores/meetingStore";
 import { useTranscriptStore } from "../stores/transcriptStore";
 import { useAIActionsStore } from "../stores/aiActionsStore";
-import { useQuestionStore } from "../stores/questionStore";
+import { useQuestionStore, type QueuedQuestion, type TrackedQuestion } from "../stores/questionStore";
+import { useStreamStore } from "../stores/streamStore";
 import { showToast } from "../stores/toastStore";
 import type { DetectedQuestion, TranscriptSegment, TranscriptUpdateEvent } from "../lib/types";
 import { useT } from "../i18n";
@@ -102,13 +103,17 @@ export function lastSentence(text: string): string {
 
 /**
  * Starts an automatic answer to `question` (a line's question), unless another
- * answer is running: then the question stays a card to click.
+ * answer is running: that one isn't interrupted, and the question waits for it
+ * to finish (see `answerQueued`). A guess made on "probably done" doesn't wait:
+ * it stays a card to click until the turn's end settles the question.
  */
 function startAutoAnswer(question: DetectedQuestion, segmentId: string | undefined, early: boolean, detail?: string) {
   const store = useQuestionStore.getState();
   if (answerRunning()) {
+    // Not answered yet, and the quiet wait leaves it alone.
     store.holdBack(segmentId, question.text);
-    logAutoAnswer("held");
+    if (!early) store.enqueue(question, segmentId);
+    logAutoAnswer(early ? "held" : "queued");
     return;
   }
   if (segmentId !== undefined) store.answerLine(question, segmentId);
@@ -123,6 +128,26 @@ function startAutoAnswer(question: DetectedQuestion, segmentId: string | undefin
   });
   if (segmentId !== undefined) store.setAutoAnswer({ requestId, segmentId, question: question.text, early, done });
   logAutoAnswer(early ? "early" : "answered", detail);
+}
+
+/** Whether `q` is the question waiting for the running answer to finish. */
+function isQueued(q: TrackedQuestion, queued: QueuedQuestion | null): boolean {
+  if (!queued || q.assisted) return false;
+  return q.segmentId !== undefined ? q.segmentId === queued.segmentId : queued.segmentId === undefined && q.text === queued.question.text;
+}
+
+/** The running answer finished (or failed): the question that waited for it is answered now. */
+function answerQueued() {
+  const store = useQuestionStore.getState();
+  const next = store.queued;
+  // Another answer started meanwhile: it keeps waiting.
+  if (!next || answerRunning()) return;
+  store.clearQueue();
+  if (!useAIActionsStore.getState().configs.globalDefaults.autoTrigger) return;
+  const index = store.questions.findIndex((q) => isQueued(q, next));
+  // A question without a line has no card for `startAutoAnswer` to mark.
+  if (index >= 0 && next.segmentId === undefined) store.markAssisted(index);
+  startAutoAnswer(next.question, next.segmentId, false, "after the answer before it");
 }
 
 /** Auto-Answer for a line that carries the provider's turn signal. */
@@ -209,6 +234,21 @@ export function QuestionDetector() {
     };
   }, [autoTrigger]);
 
+  // A question that came while an answer was running is answered as soon as
+  // that answer has finished or failed, with no click.
+  useEffect(() => {
+    if (!autoTrigger) return;
+    const unsubscribe = useStreamStore.subscribe((now, before) => {
+      const wasRunning = before.isStreaming || before.phase === "sending";
+      if (wasRunning && !(now.isStreaming || now.phase === "sending")) void inTurn(answerQueued);
+    });
+    return () => {
+      unsubscribe();
+      // The panel went away or Auto-Answer was turned off: nothing waits.
+      useQuestionStore.getState().clearQueue();
+    };
+  }, [autoTrigger]);
+
   useEffect(() => {
     const store = useQuestionStore.getState();
     const { checkLine, panelSeen, setPanelSeen, holdBackUnanswered } = store;
@@ -243,6 +283,8 @@ export function QuestionDetector() {
     // Its automatic answer is on the way: a click doesn't restart it.
     const store = useQuestionStore.getState();
     if (autoAnswerRunning() && sameQuestion(store.autoAnswer?.question, question.text)) return;
+    // You answer it yourself, so it stops waiting for its turn.
+    if (isQueued(question, store.queued)) store.clearQueue();
     store.markAssisted(index);
     runYourAction("Assist", question.text).catch((err) => {
       // No answer came, so it stays a card to click.
@@ -253,10 +295,14 @@ export function QuestionDetector() {
 
   const handleDismiss = useCallback((index: number, e: React.MouseEvent) => {
     e.stopPropagation();
-    useQuestionStore.getState().dismiss(index);
+    const store = useQuestionStore.getState();
+    const question = store.questions[index];
+    if (question && isQueued(question, store.queued)) store.clearQueue();
+    store.dismiss(index);
   }, []);
 
   const latest = questions.length > 0 ? questions[0] : null;
+  const latestQueued = useQuestionStore((s) => !!latest && isQueued(latest, s.queued));
   // The asker's name for the card's spoken label (a screen reader reads the card as one button).
   const speakers = useSpeakerStore((s) => s.speakers);
   const latestAsker = resolveAsker(latest?.speakerKey, speakers);
@@ -317,6 +363,12 @@ export function QuestionDetector() {
               <p className="text-sm leading-relaxed font-medium text-foreground/90">
                 &ldquo;{latest.text}&rdquo;
               </p>
+              {latestQueued && (
+                <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground" role="status">
+                  <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  {t("questions.queued")}
+                </p>
+              )}
             </>
           ) : (
             <p className="text-[13px] text-muted-foreground">

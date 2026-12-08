@@ -385,6 +385,7 @@
     "askedBy": "{{name}} fragt",
     "askerTitle": "Wer gefragt hat",
     "stillRunning": "Eine andere Antwort läuft noch",
+    "queued": "Als Nächstes: wird beantwortet, sobald die laufende Antwort fertig ist",
     "generateFailed": "Die KI-Antwort konnte nicht erstellt werden",
     "help": {
       "assist": "Beantwortet diese Frage anhand des aktuellen Transkripts. Ein Klick auf die Frage bewirkt dasselbe.",

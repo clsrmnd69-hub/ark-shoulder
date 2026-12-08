@@ -94,7 +94,7 @@
     },
     {
       "path": "demo/",
-      "reason": "Demo mode (Ctrl+Shift+D) plays scripted English sample meetings for presentations and screenshots. Its picker, badge and sample text stay English on purpose (owner decision for 3.4.0)."
+      "reason": "Demo mode (Ctrl+Shift+D) plays scripted sample meetings for presentations and screenshots. The words of its picker and badge are in the liveNotes catalog; the sample meetings are written out in code, in English and (scenarios/liveItalian.ts) in Italian."
     }
   ],
   "logic": [

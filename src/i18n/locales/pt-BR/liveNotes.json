@@ -209,5 +209,18 @@
     "label": "Teste",
     "exit": "Sair do teste",
     "help": "Fecha o teste e volta para os seus dados."
+  },
+  "demoPicker": {
+    "title": "Modo de demonstração",
+    "subtitle": "Escolha um cenário para capturas de tela ou gravações",
+    "close": "Fechar (Esc)",
+    "closeLabel": "Fechar a escolha do teste",
+    "meetingRunning": "Há uma reunião em andamento. Encerre-a antes de iniciar um teste.",
+    "screenshot": "Captura de tela",
+    "play": "Reproduzir",
+    "screenshotOnly": "Só captura de tela",
+    "start": "Iniciar o teste",
+    "overlay": "Sobreposição",
+    "launcher": "Lançador"
   }
 }

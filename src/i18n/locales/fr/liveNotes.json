@@ -209,5 +209,18 @@
     "label": "Essai",
     "exit": "Quitter l'essai",
     "help": "Ferme l'essai et revient à vos propres données."
+  },
+  "demoPicker": {
+    "title": "Mode démo",
+    "subtitle": "Choisissez un scénario pour des captures ou des enregistrements",
+    "close": "Fermer (Échap)",
+    "closeLabel": "Fermer le choix de l'essai",
+    "meetingRunning": "Une réunion est en cours. Terminez-la avant de lancer un essai.",
+    "screenshot": "Capture",
+    "play": "Lecture",
+    "screenshotOnly": "Capture seulement",
+    "start": "Lancer l'essai",
+    "overlay": "Overlay",
+    "launcher": "Lanceur"
   }
 }

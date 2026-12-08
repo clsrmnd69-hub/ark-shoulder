@@ -387,6 +387,7 @@
     "askedBy": "{{name}} perguntou",
     "askerTitle": "Quem perguntou",
     "stillRunning": "Outra resposta ainda está em andamento",
+    "queued": "Na fila: será respondida assim que a resposta em andamento terminar",
     "generateFailed": "Não foi possível gerar a resposta da IA",
     "help": {
       "assist": "Responde a esta pergunta usando a transcrição recente. Clicar na pergunta faz o mesmo.",
