@@ -48,7 +48,7 @@ import {
 } from "../lib/modelPicker";
 import { DEFAULT_AUTO_EXPORT, normalizeAutoExport, savedAutoExport } from "../lib/autoExportConfig";
 import { DEFAULT_RETENTION, normalizeRetention } from "../lib/retentionConfig";
-import { ALL_SYSTEM_AUDIO, normalizeThemAudioSource } from "../lib/themSource";
+import { DEFAULT_THEM_AUDIO_SOURCE, loadThemAudioSource, normalizeThemAudioSource } from "../lib/themSource";
 import { DEFAULT_SPEAKERS, localDiarizationWanted, migrateSpeakers, readSpeakers, speakerMemoryWanted, withDerivedDiarize } from "../lib/speakers";
 import { freshInstallAudioConfig, isFreshInstall, legacyDeviceAudioConfig } from "../lib/freshInstall";
 import { DEFAULT_UI_LANGUAGE, normalizeUiLanguage, type UiLanguage } from "../lib/uiLanguage";
@@ -848,7 +848,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
   assistShortcut: DEFAULT_ASSIST_SHORTCUT,
   captureShortcut: DEFAULT_CAPTURE_SHORTCUT,
   meetingDetection: DEFAULT_MEETING_DETECTION,
-  themAudioSource: ALL_SYSTEM_AUDIO,
+  themAudioSource: DEFAULT_THEM_AUDIO_SOURCE,
   proxy: DEFAULT_PROXY,
   proxyError: null,
   modelIdleMinutes: DEFAULT_MODEL_IDLE_MINUTES,
@@ -1586,8 +1586,8 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       const stealthMode = (await store.get<boolean>("stealthMode")) ?? true;
       // A config saved by v3.1.0 has one boolean per app and none of the newer keys.
       const meetingDetection = normalizeMeetingDetection(await store.get<unknown>("meetingDetection"));
-      // A config saved before per-app audio has no key: that means all system audio.
-      const themAudioSource = normalizeThemAudioSource(await store.get<unknown>("themAudioSource"));
+      // No key: the user never chose, so "Them" follows the call app (whatever output it plays on).
+      const themAudioSource = loadThemAudioSource(await store.get<unknown>("themAudioSource"));
       // A config saved before the proxy setting has no key: that means "system".
       const savedProxy = await store.get<Partial<ProxyConfig>>("proxy");
       const proxy = normalizeProxy(savedProxy);

@@ -11,6 +11,7 @@ import {
   perAppReason,
   planListenTo,
   normalizeThemAudioSource,
+  loadThemAudioSource,
   sourceEquals,
   sourceLabel,
   statusNote,
@@ -32,6 +33,14 @@ describe("normalizeThemAudioSource", () => {
     for (const raw of [undefined, null, {}, "zoom", 7, { mode: "from_the_future" }, { mode: "app" }, { mode: "app", exe: "  " }]) {
       expect(normalizeThemAudioSource(raw)).toEqual(ALL_SYSTEM_AUDIO);
     }
+  });
+
+  it("a source never chosen follows the call app, so a call playing in the headset is still heard", () => {
+    expect(loadThemAudioSource(undefined)).toEqual(CALL_APP_AUTO);
+    expect(loadThemAudioSource(null)).toEqual(CALL_APP_AUTO);
+    // A choice the user made stays as it is.
+    expect(loadThemAudioSource({ mode: "all" })).toEqual(ALL_SYSTEM_AUDIO);
+    expect(loadThemAudioSource({ mode: "app", exe: "zoom.exe", name: "Zoom" })).toEqual({ mode: "app", exe: "zoom.exe", name: "Zoom" });
   });
 
   it("keeps the call app mode and an app by lowercase exe name", () => {

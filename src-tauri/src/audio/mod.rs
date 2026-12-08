@@ -386,7 +386,14 @@ impl AudioCaptureManager {
         let mut source = self.them_source.clone();
         if source.is_per_app() {
             let support = per_app::support();
-            if !support.supported {
+            if !support.supported && source == per_app::ThemAudioSource::CallAppAuto {
+                // Following the call app is the default, not something the user
+                // picked (the option is disabled on this PC): all system audio,
+                // with no warning about a choice that was never made.
+                log::info!("Per-app audio isn't available on this PC; 'Them' captures all system audio");
+                report(per_app::ThemSourceStatus::all("all", None));
+                source = per_app::ThemAudioSource::All;
+            } else if !support.supported {
                 let reason = support.reason.unwrap_or_default();
                 log::warn!("Per-app audio isn't available ({reason}); capturing all system audio");
                 let unavailable = UserError::because("audio.perAppUnavailable", reason.trim_end_matches('.'));

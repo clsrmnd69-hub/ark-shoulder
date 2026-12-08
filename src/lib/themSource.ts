@@ -47,6 +47,20 @@ export function normalizeThemAudioSource(raw: unknown): ThemAudioSource {
   return ALL_SYSTEM_AUDIO;
 }
 
+/**
+ * The source when the user never chose one: follow the call app. Its audio is
+ * captured whichever output plays it (speakers or a headset), so the other
+ * side is heard even when the call doesn't play on the output picked at setup.
+ * A PC that can't capture one app falls back to all system audio, silently.
+ */
+export const DEFAULT_THEM_AUDIO_SOURCE: ThemAudioSource = CALL_APP_AUTO;
+
+/** The saved source as loaded from the store: no key at all means "never chosen". */
+export function loadThemAudioSource(raw: unknown): ThemAudioSource {
+  if (raw === undefined || raw === null) return DEFAULT_THEM_AUDIO_SOURCE;
+  return normalizeThemAudioSource(raw);
+}
+
 /** "zoom.exe" -> "Zoom": the file name without ".exe", first letter capitalized. */
 export function appNameFromExe(exe: string): string {
   const file = exe.split(/[\\/]/).pop() ?? exe;

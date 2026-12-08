@@ -929,7 +929,7 @@ describe("configStore: audio source for Them", () => {
 
   const pushed = (cmd: string) => invoke.mock.calls.filter(([c]) => c === cmd).map(([, args]) => args);
 
-  it("a v3.1.0 config without the key captures all system audio, and loading never writes it", async () => {
+  it("a config without the key follows the call app (heard on any output), and loading never writes it", async () => {
     saved.set("theme", "dark");
     saved.set("meetingAudioConfig", {
       you: { role: "You", device_id: "mic", is_input_device: true, stt_provider: "deepgram" },
@@ -939,8 +939,8 @@ describe("configStore: audio source for Them", () => {
     });
     const store = await freshStore();
     await store.getState().loadConfig();
-    expect(store.getState().themAudioSource).toEqual({ mode: "all" });
-    await vi.waitFor(() => expect(pushed("sync_them_audio_source")).toEqual([{ source: { mode: "all" } }]));
+    expect(store.getState().themAudioSource).toEqual({ mode: "call_app_auto" });
+    await vi.waitFor(() => expect(pushed("sync_them_audio_source")).toEqual([{ source: { mode: "call_app_auto" } }]));
     expect(saved.has("themAudioSource")).toBe(false);
     // the load sync never touches a choice made for the running meeting
     expect(pushed("set_them_audio_source")).toEqual([]);
