@@ -1525,19 +1525,19 @@ pub(crate) mod tests {
         let lost = |kind| lost_message(kind, false).message;
         assert_eq!(
             lost(CaptureKind::Mic),
-            "Your microphone disconnected. ARK Shoulder reconnects it when it's back, or pick another microphone in Audio & Devices."
+            "Your microphone disconnected. ARK Shoulder reconnects it when it's back, or pick another microphone in Settings, Audio."
         );
         assert_eq!(
             lost(CaptureKind::Output),
-            "The speakers or headphones you hear the call on disconnected. ARK Shoulder reconnects them when they're back, or pick another device in Audio & Devices."
+            "The speakers or headphones you hear the call on disconnected. ARK Shoulder reconnects them when they're back, or pick another device in Settings, Audio."
         );
         assert_eq!(
             lost(CaptureKind::InputThem),
-            "The device the other side comes in on disconnected. ARK Shoulder reconnects it when it's back, or pick another device in Audio & Devices."
+            "The device the other side comes in on disconnected. ARK Shoulder reconnects it when it's back, or pick another device in Settings, Audio."
         );
         assert_eq!(
             lost(CaptureKind::Dual),
-            "Your shared input device disconnected. ARK Shoulder reconnects it when it's back, or pick another device in Audio & Devices."
+            "Your shared input device disconnected. ARK Shoulder reconnects it when it's back, or pick another device in Settings, Audio."
         );
         assert_eq!(back_message(CaptureKind::Output, "Speakers").message, "Speakers is back. Listening for the other side again.");
         assert_eq!(back_message(CaptureKind::InputThem, "Cable").message, "Cable is back. Capturing the other side again.");

@@ -3410,7 +3410,7 @@ mod tests {
         assert_eq!(one[0].code, "stt.autoDetect.notTranscribed");
         assert_eq!(
             one[0].message,
-            "You won't be transcribed: Web Speech can't detect the language. Change it in Audio & Devices or pick a language."
+            "You won't be transcribed: Web Speech can't detect the language. Change it in Settings, Audio or pick a language."
         );
         let both = start_warnings(&[("You", Some(you)), ("Room", Some(room))]);
         assert_eq!(both.len(), 2);

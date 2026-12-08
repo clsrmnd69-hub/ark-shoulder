@@ -481,7 +481,7 @@ mod tests {
     fn a_cloud_provider_without_a_key_says_what_to_do_and_says_the_audio_is_sent() {
         let listed = options(&inv(), "en-US");
         for o in &listed {
-            assert!(!o.available && o.unavailable_reason.as_deref().unwrap().contains("Settings, STT Providers"), "{o:?}");
+            assert!(!o.available && o.unavailable_reason.as_deref().unwrap().contains("Settings, Transcription"), "{o:?}");
             assert!(o.uploads && !o.local);
             assert!(o.detail.contains("Your audio is sent to"), "the privacy note is on the option: {}", o.detail);
         }
