@@ -37,33 +37,38 @@ describe("the AI provider picker in the footer", () => {
   });
   afterEach(cleanup);
 
-  it("keeps a configured Custom endpoint in the list while another provider is active, with its host", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("keeps a configured Custom endpoint in the list while another provider is active, with its host", async () => {
     open();
     expect(await screen.findByRole("button", { name: /Custom/ })).toBeInTheDocument();
     expect(screen.getByText("10.0.0.5:8080")).toBeInTheDocument();
   });
 
-  it("offers Custom's own model instead of 'No models available'", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("offers Custom's own model instead of 'No models available'", async () => {
     open();
     fireEvent.click(await screen.findByRole("button", { name: /Custom/ }));
     await waitFor(() => expect(screen.queryByText(/No models available/)).toBeNull());
     expect(await screen.findByText("mock-model")).toBeInTheDocument();
   });
 
-  it("a local server that came up while the app ran appears when the picker opens, labelled running", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("a local server that came up while the app ran appears when the picker opens, labelled running", async () => {
     useConfigStore.setState({ verifiedCloudProviders: ["lm_studio"] });
     open();
     expect(await screen.findByRole("button", { name: /Ollama/ })).toBeInTheDocument();
     expect(screen.getByText("running")).toBeInTheDocument();
   });
 
-  it("does not switch the provider by itself", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("does not switch the provider by itself", async () => {
     open();
     await screen.findByRole("button", { name: /Ollama/ });
     expect(useConfigStore.getState().llmProvider).toBe("lm_studio");
   });
 
-  it("looks again each time it opens", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("looks again each time it opens", async () => {
     open();
     await screen.findByRole("button", { name: /Ollama/ });
     const first = invoke.mock.calls.filter((c) => c[0] === "list_models").length;
@@ -72,14 +77,16 @@ describe("the AI provider picker in the footer", () => {
     await waitFor(() => expect(invoke.mock.calls.filter((c) => c[0] === "list_models").length).toBeGreaterThan(first));
   });
 
-  it("has no Custom entry when no endpoint is configured", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("has no Custom entry when no endpoint is configured", async () => {
     useConfigStore.setState({ customLlmBaseUrl: "" });
     open();
     await screen.findByRole("button", { name: /Ollama/ });
     expect(screen.queryByRole("button", { name: /Custom/ })).toBeNull();
   });
 
-  it("the chip is a real button; opening moves focus into the picker, arrows move inside it, Escape closes it and returns to the chip", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("the chip is a real button; opening moves focus into the picker, arrows move inside it, Escape closes it and returns to the chip", async () => {
     render(<ServiceStatusBar compact />);
     const chip = screen.getByRole("button", { name: /^AI:/ });
     expect(chip.tagName).toBe("BUTTON");

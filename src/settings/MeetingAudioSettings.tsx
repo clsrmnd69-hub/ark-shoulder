@@ -192,6 +192,10 @@ function isExclusiveProvider(provider: string): boolean {
 
 const DEFAULT_DEVICE = "default";
 
+
+// ARK Shoulder: one transcription engine (OpenAI), so the per-side engine choice is not shown.
+const SHOW_ENGINE_PICKER = false;
+
 export function MeetingAudioSettings() {
   const t = useT("audio");
   const {
@@ -730,6 +734,8 @@ function PartyEngine({
 
   return (
     <SettingsSection title={t("party.engineTitle", { side: title })}>
+      {/* ARK Shoulder: transcription is always ChatGPT's (OpenAI): no engine to pick. */}
+      {SHOW_ENGINE_PICKER && (
       <SettingRow label={t("party.stt")} layout="stacked" help={{ term: "stt", defaultValue: undefined }}>
         <ProviderSelect
           ariaLabel={t("party.sttLabel", { side: sideName })}
@@ -743,6 +749,7 @@ function PartyEngine({
           onChange={handleProviderChange}
         />
       </SettingRow>
+      )}
 
       {/* Language for this side alone; empty follows the meeting language */}
       {showLanguage && (

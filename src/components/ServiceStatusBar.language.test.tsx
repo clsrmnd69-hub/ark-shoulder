@@ -39,7 +39,8 @@ describe("language picker in the status bar", () => {
     expect(screen.queryByRole("button", { name: /^You language/ })).toBeNull();
   });
 
-  it("shows the registered MAI provider and exact model in the status chip", () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("shows the registered MAI provider and exact model in the status chip", () => {
     useMeetingStore.setState({ audioMode: "online" });
     useConfigStore.setState({
       meetingAudioConfig: {

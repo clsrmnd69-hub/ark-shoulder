@@ -72,7 +72,8 @@ export function ReadyStep({ onStartMeeting, onGoToLauncher, onFixSetup, onFixAi 
   // "Transcribed on this PC" (the engine's name is a detail for Settings); an online engine is named, since the audio goes there.
   const sideLabel = (provider: STTProviderType) => {
     if (MODEL_ENGINES.includes(provider)) return t("ready.onThisPc");
-    const name = provider === "web_speech" ? "Web Speech API" : STT_LABELS[provider] || provider.replaceAll("_", " ");
+    // ARK Shoulder: the OpenAI transcription is ChatGPT's, as the person connected it.
+    const name = provider === "whisper_api" ? "ChatGPT" : provider === "web_speech" ? "Web Speech API" : STT_LABELS[provider] || provider.replaceAll("_", " ");
     return t("ready.online", { name });
   };
   const needsSetup = (

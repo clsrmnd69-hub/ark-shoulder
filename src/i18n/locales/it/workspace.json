@@ -547,11 +547,11 @@
     "ai": {
       "title": "Collega ChatGPT",
       "checking": "Controllo…",
-      "done": "Fatto: le risposte le scrive ChatGPT.",
+      "done": "Fatto: trascrizione e risposte le fa ChatGPT.",
       "other": "Fatto: le risposte le scrive l'AI che hai scelto nelle Impostazioni.",
-      "missing": "Serve per avere le risposte. Si fa una volta sola.",
-      "signInHelp": "Apre la pagina di ChatGPT nel browser: entri con il tuo account e torni qui.",
-      "dialogBody": "Premi il pulsante: si apre la pagina di ChatGPT, entri con il tuo account e torni qui."
+      "missing": "Serve per trascrivere la riunione e avere le risposte. Si fa una volta sola.",
+      "signInHelp": "Incolli la chiave OpenAI una volta sola: resta su questo PC.",
+      "dialogBody": "Incolla la chiave OpenAI e premi «Collega»."
     },
     "docs": {
       "title": "I tuoi documenti",
@@ -566,7 +566,7 @@
       "needsSpeech": "Manca la trascrizione: va scaricata una volta.",
       "download": "Scarica ora",
       "downloadHelp": "Scarica una volta sola il componente che scrive quello che si dice (465 MB). Poi funziona senza internet.",
-      "needsAi": "Prima collega ChatGPT (passo 1): senza, in riunione non arrivano le risposte."
+      "needsAi": "Prima collega ChatGPT (passo 1): senza, in riunione non arrivano né trascrizione né risposte."
     }
   }
 }

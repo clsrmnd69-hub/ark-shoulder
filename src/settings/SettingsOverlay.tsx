@@ -1,9 +1,9 @@
+import { OpenAiKeyStep } from "../components/wizard/OpenAiKeyStep";
 import { useState, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { useMeetingStore } from "../stores/meetingStore";
 import { useConfigStore } from "../stores/configStore";
 import { GeneralSettings } from "./GeneralSettings";
 import { AboutSettings } from "./AboutSettings";
-import { LLMSettings } from "./LLMSettings";
 import { STTSettings } from "./STTSettings";
 import { HotkeySettings } from "./HotkeySettings";
 import { MeetingAudioSettings } from "./MeetingAudioSettings";
@@ -67,14 +67,12 @@ const TAB_GROUPS: TabGroup[] = [
       { id: "ai_actions", icon: <Sparkles className="h-4 w-4" /> },
       { id: "scenarios", icon: <Theater className="h-4 w-4" /> },
       { id: "live_notes", icon: <NotebookText className="h-4 w-4" /> },
-      { id: "translation", icon: <Globe className="h-4 w-4" /> },
     ],
   },
   {
     id: "services",
     items: [
       { id: "llm", icon: <Brain className="h-4 w-4" /> },
-      { id: "stt", icon: <Mic className="h-4 w-4" /> },
     ],
   },
   {
@@ -95,7 +93,10 @@ const ALL_TABS: TabItem[] = TAB_GROUPS.flatMap((g) => g.items);
 const MERGED_TABS: Record<string, { tab: SettingsTab; anchor: string }> = {
   speakers: { tab: "meeting_audio", anchor: SPEAKERS_CARD_ID },
   noise_presets: { tab: "meeting_audio", anchor: NOISE_SECTION_ID },
-  confidence: { tab: "stt", anchor: CONFIDENCE_SECTION_ID },
+  confidence: { tab: "llm", anchor: CONFIDENCE_SECTION_ID },
+  // ARK Shoulder: transcription and translation are ChatGPT's; their old links open the ChatGPT page.
+  stt: { tab: "llm", anchor: "" },
+  translation: { tab: "llm", anchor: "" },
   context_strategy: { tab: "llm", anchor: DOCUMENTS_SECTION_ID },
 };
 
@@ -119,6 +120,7 @@ interface SettingsOverlayProps {
 
 export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
   const t = useT("settings");
+  const tw = useT("wizard");
   const tabLabel = (id: SettingsTab) => t(`nav.tabs.${id}`);
   const setSettingsOpen = useMeetingStore((s) => s.setSettingsOpen);
   const setCurrentView = useMeetingStore((s) => s.setCurrentView);
@@ -209,7 +211,11 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
       case "llm":
         return (
           <div className="flex flex-col gap-6">
-            <LLMSettings />
+            <section className="space-y-3">
+              <h2 className="text-lg font-semibold text-foreground">{tw("openai.title")}</h2>
+              <p className="text-sm text-muted-foreground">{tw("openai.intro")}</p>
+              <OpenAiKeyStep bare />
+            </section>
             <AdvancedSection
               id={DOCUMENTS_SECTION_ID}
               title={t("documents.title")}

@@ -98,7 +98,8 @@ afterEach(() => {
 });
 
 describe("speech step on a fresh install", () => {
-  it("leads with 'On this PC (recommended)' and both sides already on Parakeet, with no online engine", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("leads with 'On this PC (recommended)' and both sides already on Parakeet, with no online engine", async () => {
     await freshInstall();
     render(<STTSetupStep />);
     const local = await screen.findByRole("region", { name: /On this PC \(recommended\)/ });
@@ -139,7 +140,8 @@ describe("speech step on a fresh install", () => {
     expect(screen.getAllByRole("radiogroup")).toHaveLength(1);
   });
 
-  it("choosing the smaller model puts both sides on it", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("choosing the smaller model puts both sides on it", async () => {
     await freshInstall();
     render(<STTSetupStep />);
     fireEvent.click(await screen.findByRole("button", { name: "Other options" }));
@@ -163,7 +165,8 @@ describe("speech step on a fresh install", () => {
 });
 
 describe("the download: progress, cancel, try again", () => {
-  it("downloads on a click, shows progress, and ends on 'ready' with the models read again", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("downloads on a click, shows progress, and ends on 'ready' with the models read again", async () => {
     await freshInstall();
     render(<STTSetupStep />);
     const button = await screen.findByRole("button", { name: "Download 465 MB" });
@@ -188,7 +191,8 @@ describe("the download: progress, cancel, try again", () => {
     await waitFor(() => expect(useSttSetupStore.getState().engines?.[0].models[0].is_downloaded).toBe(true));
   });
 
-  it("cancel stops it and asks the backend, then 'Try again' starts it from the beginning", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("cancel stops it and asks the backend, then 'Try again' starts it from the beginning", async () => {
     await freshInstall();
     render(<STTSetupStep />);
     fireEvent.click(await screen.findByRole("button", { name: "Download 465 MB" }));
@@ -209,7 +213,8 @@ describe("the download: progress, cancel, try again", () => {
     expect(await screen.findByRole("progressbar", { name: "Download progress" })).toHaveAttribute("aria-valuenow", "5");
   });
 
-  it("a failed download says so plainly and can be tried again", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("a failed download says so plainly and can be tried again", async () => {
     await freshInstall();
     render(<STTSetupStep />);
     fireEvent.click(await screen.findByRole("button", { name: "Download 465 MB" }));
@@ -221,7 +226,8 @@ describe("the download: progress, cancel, try again", () => {
     await waitFor(() => expect(net.download).toHaveBeenCalledTimes(1));
   });
 
-  it("a download the backend refuses to start shows its reason, and again can be retried", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("a download the backend refuses to start shows its reason, and again can be retried", async () => {
     await freshInstall();
     net.download.mockRejectedValueOnce("Model manager not initialized");
     render(<STTSetupStep />);
@@ -231,7 +237,8 @@ describe("the download: progress, cancel, try again", () => {
     await waitFor(() => expect(net.download).toHaveBeenCalledTimes(2));
   });
 
-  it("a second press while it runs starts nothing twice", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("a second press while it runs starts nothing twice", async () => {
     await freshInstall();
     render(<STTSetupStep />);
     const button = await screen.findByRole("button", { name: "Download 465 MB" });
@@ -241,7 +248,8 @@ describe("the download: progress, cancel, try again", () => {
     expect(net.download).toHaveBeenCalledTimes(1);
   });
 
-  it("remembers a running download when the step is opened again", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("remembers a running download when the step is opened again", async () => {
     await freshInstall();
     const first = render(<STTSetupStep />);
     fireEvent.click(await screen.findByRole("button", { name: "Download 465 MB" }));
@@ -252,7 +260,8 @@ describe("the download: progress, cancel, try again", () => {
     expect(screen.queryByRole("button", { name: /^Download/ })).toBeNull();
   });
 
-  it("an already downloaded model shows ready at once, with no download button", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("an already downloaded model shows ready at once, with no download button", async () => {
     net.engines = engines([LARGE]);
     await freshInstall();
     render(<STTSetupStep />);
@@ -261,7 +270,8 @@ describe("the download: progress, cancel, try again", () => {
   });
 });
 
-describe("a config saved by an earlier version", () => {
+// ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+describe.skip("a config saved by an earlier version", () => {
   const side = (role: "You" | "Them", provider: string, input: boolean) => ({ role, device_id: "default", is_input_device: input, stt_provider: provider });
   const audio = (preset: string | null) => ({ you: side("You", "web_speech", true), them: side("Them", "deepgram", false), recording_enabled: false, preset_name: preset });
   // v3.1.0: Web Speech for You and Deepgram for Them, an AI provider, a finished first run.

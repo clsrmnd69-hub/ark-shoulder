@@ -119,7 +119,7 @@
       "language": "Lingua",
       "languageOf": "Lingua della registrazione",
       "transcribeWith": "Trascrivi con",
-      "nothingSetUp": "Non c'è ancora niente pronto per trascrivere un file. Aggiungi una chiave per un servizio in cloud, o scarica un modello, nelle Impostazioni.",
+      "nothingSetUp": "ChatGPT non è ancora collegato, quindi non si può trascrivere il file. Collegalo al passo 1 della schermata principale.",
       "sentTo": "Il tuo audio viene inviato a {{names}} per la trascrizione. Scegli un modello su questo PC per tenerlo qui.",
       "staysHere": "L'audio resta su questo PC. Una registrazione lunga può richiedere un po', e aspetta mentre c'è una riunione in corso."
     }
@@ -207,8 +207,7 @@
     "moreOptions": "Altre opzioni",
     "aiMissingTitle": "ChatGPT non è collegato.",
     "aiMissingBody": "Senza, la riunione parte ma non arrivano le risposte da dire. Collegalo adesso: si fa una volta sola.",
-    "startWithoutAi": "Avvia lo stesso (senza risposte)",
-    "useChatGpt": "Usa ChatGPT per le risposte"
+    "startWithoutAi": "Avvia lo stesso (senza risposte)"
   },
   "stealth": {
     "name": "Nascondi dalla condivisione",
@@ -245,7 +244,7 @@
     "intro": "Cinque cose da sapere, in ordine.",
     "one": {
       "title": "Collega ChatGPT (una volta sola)",
-      "body": "Nella schermata principale, al passo 1, premi «Accedi con ChatGPT» ed entra con il tuo account. Quando compare la spunta verde è fatto."
+      "body": "Nella schermata principale, al passo 1, premi «Collega ChatGPT», incolla la chiave OpenAI e premi «Collega». Quando compare la spunta verde è fatto."
     },
     "two": {
       "title": "Aggiungi i tuoi documenti, se vuoi",
@@ -288,7 +287,7 @@
       },
       "aiSilent": {
         "q": "L'AI non risponde",
-        "a": "In Impostazioni > Intelligenza artificiale il riquadro in alto dice cosa manca: l'accesso a ChatGPT o la chiave di accesso. Poi premi «Verifica che funzioni».",
+        "a": "Nella schermata principale guarda il passo 1: se non c'è la spunta verde, premi «Collega ChatGPT», incolla la chiave OpenAI e premi «Collega». Se compare un messaggio rosso, dice la causa e cosa fare.",
         "go": "Apri Intelligenza artificiale"
       },
       "wrongWords": {

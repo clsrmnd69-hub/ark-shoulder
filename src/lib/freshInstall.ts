@@ -3,7 +3,8 @@
 // until the model is downloaded, or the person picks another engine. A saved config never changes.
 import type { MeetingAudioConfig, STTProviderType } from "./types";
 
-export const FRESH_INSTALL_ENGINE = "parakeet_tdt" as const;
+// ARK Shoulder: a fresh install transcribes with OpenAI (the key of the "Collega ChatGPT" step).
+export const FRESH_INSTALL_ENGINE = "whisper_api" as const;
 /** 465 MB, 25 languages. */
 export const FRESH_INSTALL_MODEL = "parakeet-tdt-0.6b-v3-int8";
 
@@ -40,14 +41,12 @@ export function freshInstallAudioConfig(devices: { micDeviceId?: string | null; 
       device_id: devices.micDeviceId || "default",
       is_input_device: true,
       stt_provider: FRESH_INSTALL_ENGINE,
-      local_model_id: FRESH_INSTALL_MODEL,
     },
     them: {
       role: "Them",
       device_id: devices.systemDeviceId || "default",
       is_input_device: false,
       stt_provider: FRESH_INSTALL_ENGINE,
-      local_model_id: FRESH_INSTALL_MODEL,
     },
     recording_enabled: devices.recordingEnabled ?? false,
     preset_name: null,

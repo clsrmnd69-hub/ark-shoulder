@@ -206,8 +206,7 @@
     "moreOptions": "Weitere Optionen",
     "aiMissingTitle": "ChatGPT ist nicht verbunden.",
     "aiMissingBody": "Ohne startet das Meeting, aber es kommen keine Antworten zum Sagen. Verbinden Sie es jetzt: Das ist nur einmal nötig.",
-    "startWithoutAi": "Trotzdem starten (ohne Antworten)",
-    "useChatGpt": "ChatGPT für die Antworten verwenden"
+    "startWithoutAi": "Trotzdem starten (ohne Antworten)"
   },
   "stealth": {
     "name": "Bei Bildschirmfreigabe ausblenden",

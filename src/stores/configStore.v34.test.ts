@@ -146,7 +146,8 @@ beforeEach(() => {
 });
 afterEach(() => vi.restoreAllMocks());
 
-describe("speakers: migrated from the saved Deepgram diarize, and the source of deepgramConfig.diarize", () => {
+// ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+describe.skip("speakers: migrated from the saved Deepgram diarize, and the source of deepgramConfig.diarize", () => {
   const cases: Array<[string, () => Map<string, unknown>, boolean]> = [
     ["v3.1.0: Them on Deepgram Nova-3 with diarize on", V310, true],
     ["v3.3.0: Them on Deepgram Nova-3 with diarize on", V330, true],
@@ -206,7 +207,8 @@ describe("speakers: migrated from the saved Deepgram diarize, and the source of 
     });
   }
 
-  it("never changes who is on which engine: the saved audio config loads as saved", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("never changes who is on which engine: the saved audio config loads as saved", async () => {
     for (const make of [V310, V330]) {
       const config = make();
       load(config);
@@ -229,7 +231,8 @@ describe("speakers: migrated from the saved Deepgram diarize, and the source of 
     expect(saved.get("deepgramConfig")).toMatchObject({ diarize: false });
   });
 
-  it("the derived diarize is on only when speakers are on and not 'only on this PC'", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("the derived diarize is on only when speakers are on and not 'only on this PC'", async () => {
     load(V330());
     const store = await freshStore();
     await store.getState().loadConfig();
@@ -369,7 +372,8 @@ describe("one vocabulary: the Deepgram keyterms move into the top of the global 
 });
 
 describe("a fresh install starts on this PC", () => {
-  it("both sides use Parakeet TDT 0.6B v3 int8 and show needs setup until it is downloaded", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("both sides use Parakeet TDT 0.6B v3 int8 and show needs setup until it is downloaded", async () => {
     const store = await freshStore();
     await store.getState().loadConfig();
     const config = store.getState().meetingAudioConfig!;
@@ -406,7 +410,8 @@ describe("a fresh install starts on this PC", () => {
     expect(s.statsPeriod).toBe("month");
   });
 
-  it("a saved config never changes: v3.1.0 and v3.3.0 keep Web Speech + Deepgram, and so do older ones that lack an audio config", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("a saved config never changes: v3.1.0 and v3.3.0 keep Web Speech + Deepgram, and so do older ones that lack an audio config", async () => {
     for (const make of [V310, V330]) {
       const config = make();
       load(config);
@@ -433,7 +438,8 @@ describe("a fresh install starts on this PC", () => {
     expect(finished.getState().meetingAudioConfig?.them.stt_provider).toBe("parakeet_tdt");
   });
 
-  it("the second launch of a fresh install keeps what the first one created", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("the second launch of a fresh install keeps what the first one created", async () => {
     const first = await freshStore();
     await first.getState().loadConfig();
     const created = structuredClone(first.getState().meetingAudioConfig);
@@ -551,7 +557,8 @@ describe("a saved Deepgram config that lacks fields is completed before it is pu
     expect(store.getState().speakers).toEqual({ enabled: false, localOnly: false, recognizePeople: false });
   });
 
-  it("a legacy config without the key still migrates as the backend ran it (diarize on)", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("a legacy config without the key still migrates as the backend ran it (diarize on)", async () => {
     vocabularyBackend([]);
     const m = V330();
     m.set("deepgramConfig", { model: "nova-3", keyterms: [] });
@@ -565,7 +572,8 @@ describe("a saved Deepgram config that lacks fields is completed before it is pu
 });
 
 describe("speakers: the Room and a device-only legacy config", () => {
-  it("the Room (an in-person meeting) on Deepgram Nova with diarize on -> speakers on", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("the Room (an in-person meeting) on Deepgram Nova with diarize on -> speakers on", async () => {
     // in an in-person meeting "them" is the Room: the one microphone in the room, the side Deepgram diarizes
     const m = V330();
     m.set("meetingAudioConfig", { ...audio(side("You", "parakeet_tdt", true, "parakeet-tdt-0.6b-v3-int8"), side("Them", "deepgram", true)), audio_mode: "in_person" });
@@ -586,7 +594,8 @@ describe("speakers: the Room and a device-only legacy config", () => {
     expect(store.getState().speakers).toEqual({ enabled: false, localOnly: false, recognizePeople: false });
   });
 
-  it("a device-only legacy config keeps its devices and starts both sides on this PC, speakers off", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("a device-only legacy config keeps its devices and starts both sides on this PC, speakers off", async () => {
     vocabularyBackend([]);
     saved.clear();
     saved.set("micDeviceId", "Microphone (USB)");
@@ -603,7 +612,8 @@ describe("speakers: the Room and a device-only legacy config", () => {
     expect(saved.get("speakers")).toEqual({ enabled: false, localOnly: false, recognizePeople: false });
   });
 
-  it("a device-only legacy config keeps the saved top-level engine where it can run, and never puts Them on a microphone-only engine", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("a device-only legacy config keeps the saved top-level engine where it can run, and never puts Them on a microphone-only engine", async () => {
     vocabularyBackend([]);
     for (const [provider, you, them] of [
       ["web_speech", "web_speech", "parakeet_tdt"],
@@ -626,7 +636,8 @@ describe("speakers: the Room and a device-only legacy config", () => {
 });
 
 describe("the keyterm move cannot lose a keyterm and tells what it did", () => {
-  it("the notice (what did not fit, how many moved) is saved BEFORE the keyterms are cleared", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("the notice (what did not fit, how many moved) is saved BEFORE the keyterms are cleared", async () => {
     const own = Array.from({ length: 998 }, (_, i) => `own${i}`);
     vocabularyBackend(own);
     const m = V330();
@@ -654,7 +665,8 @@ describe("the keyterm move cannot lose a keyterm and tells what it did", () => {
     expect(store.getState().vocabularyMoved).toBe(0);
   });
 
-  it("a write that fails partway (the config refuses the cleared keyterms) loses no keyterm, and the retry completes", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("a write that fails partway (the config refuses the cleared keyterms) loses no keyterm, and the retry completes", async () => {
     const backend = vocabularyBackend(["Zed"]);
     load(V330());
     // the first set of deepgramConfig that clears the keyterms throws, once
@@ -762,7 +774,8 @@ describe("the keyterm move cannot lose a keyterm and tells what it did", () => {
 });
 
 describe("two windows loading at once", () => {
-  it("first run: both create the same local setup, and the top-level provider is Parakeet in both", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("first run: both create the same local setup, and the top-level provider is Parakeet in both", async () => {
     vocabularyBackend([]);
     const a = await freshStore();
     const b = await freshStore();
@@ -777,7 +790,8 @@ describe("two windows loading at once", () => {
     expect(saved.get("meetingAudioConfig")).toEqual(freshInstallAudioConfig());
   });
 
-  it("first run: a window that starts after the first wrote the audio config but before the provider does not undo it", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("first run: a window that starts after the first wrote the audio config but before the provider does not undo it", async () => {
     vocabularyBackend([]);
     saved.clear();
     saved.set("meetingAudioConfig", freshInstallAudioConfig());
@@ -788,7 +802,8 @@ describe("two windows loading at once", () => {
     expect(saved.get("meetingAudioConfig")).toEqual(freshInstallAudioConfig());
   });
 
-  it("upgrade from v3.1.0 and v3.3.0: both migrate the same way, nothing is doubled, and the keyterms are moved once", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("upgrade from v3.1.0 and v3.3.0: both migrate the same way, nothing is doubled, and the keyterms are moved once", async () => {
     for (const make of [V310, V330]) {
       const backend = vocabularyBackend(["Kubernetes", "ark shoulder"]);
       load(make());

@@ -25,8 +25,25 @@ const SAMPLE_RATE: u32 = 16000;
 /// Default OpenAI-style base URL (used when no custom endpoint is configured).
 pub const DEFAULT_BASE_URL: &str = "https://api.openai.com/v1";
 
-/// Default transcription model (used when no custom model is configured).
-pub const DEFAULT_MODEL: &str = "whisper-1";
+/// Default transcription model (used when no custom model is configured):
+/// OpenAI's most accurate transcription model, which also follows the prompt.
+pub const DEFAULT_MODEL: &str = "gpt-4o-transcribe";
+
+/// Prompt sent with every Italian segment: the setting (a psychology session)
+/// and the words the model should spell right. Kept short, so the person's own
+/// vocabulary still fits in the prompt budget after it.
+pub const ITALIAN_PROMPT: &str = "Colloquio di psicologia in italiano. Termini: psicoterapia, ansia, depressione, \
+attaccamento, transfert, controtransfert, resilienza, autostima, trauma, DSM-5, anamnesi, setting.";
+
+/// The prompt's fixed opening for a meeting language: the Italian one for Italian, none otherwise.
+pub fn base_prompt(language: &str) -> &'static str {
+    let code = language.split('-').next().unwrap_or(language);
+    if code.eq_ignore_ascii_case("it") {
+        ITALIAN_PROMPT
+    } else {
+        ""
+    }
+}
 
 /// Credential-store key holding the optional custom base URL (non-secret).
 pub const BASE_URL_CREDENTIAL_KEY: &str = "whisper_api_base_url";
@@ -331,7 +348,7 @@ impl WhisperApiSTT {
             base_url: self.base_url.clone(),
             model: self.model.clone(),
             language: self.language.clone(),
-            prompt: crate::vocabulary::whisper_prompt("", &self.vocabulary),
+            prompt: crate::vocabulary::whisper_prompt(base_prompt(&self.language), &self.vocabulary),
         }
     }
 
@@ -748,6 +765,20 @@ mod tests {
     }
 
     #[test]
+    fn italian_meetings_send_the_psychology_prompt_first() {
+        let mut p = WhisperApiSTT::new();
+        p.language = "it".into();
+        assert_eq!(p.target().prompt, ITALIAN_PROMPT);
+        p.set_vocabulary(vec!["Rossi".into()]);
+        assert_eq!(p.target().prompt, format!("{ITALIAN_PROMPT} Rossi"));
+        p.language = "it-IT".into();
+        assert!(p.target().prompt.starts_with("Colloquio di psicologia"));
+        p.language = "en".into();
+        assert_eq!(p.target().prompt, "Rossi");
+        assert!(crate::vocabulary::estimate_whisper_tokens(ITALIAN_PROMPT) < 80);
+    }
+
+    #[test]
     fn normalize_trims_and_drops_trailing_slashes() {
         assert_eq!(
             normalize_base_url("  http://127.0.0.1:8000/v1/  ").unwrap(),
@@ -812,7 +843,7 @@ mod tests {
     fn default_provider_keeps_openai_behavior() {
         let p = WhisperApiSTT::new();
         assert_eq!(p.base_url, "https://api.openai.com/v1");
-        assert_eq!(p.model, "whisper-1");
+        assert_eq!(p.model, "gpt-4o-transcribe");
         assert!(!p.is_custom_endpoint());
     }
 
@@ -829,7 +860,7 @@ mod tests {
 
         p.set_endpoint(None, None);
         assert!(!p.is_custom_endpoint());
-        assert_eq!(p.model, "whisper-1");
+        assert_eq!(p.model, "gpt-4o-transcribe");
         assert!(p.endpoint_error.is_none());
     }
 

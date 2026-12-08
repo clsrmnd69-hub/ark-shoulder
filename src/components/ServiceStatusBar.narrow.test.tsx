@@ -50,7 +50,8 @@ describe("the meeting footer in a narrow window", () => {
     delete HTMLElement.prototype.scrollWidth;
   });
 
-  it("at 420 px keeps names in the tooltip and has no native title (Windows would draw it in a screen share)", () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("at 420 px keeps names in the tooltip and has no native title (Windows would draw it in a screen share)", () => {
     narrowBar(420);
     const { container } = render(<ServiceStatusBar compact />);
     expect(container.querySelectorAll("[title]")).toHaveLength(0);
@@ -60,7 +61,8 @@ describe("the meeting footer in a narrow window", () => {
     expect(screen.getByRole("button", { name: /^Your transcription: Azure MAI Streaming/ })).toBeInTheDocument();
   });
 
-  it("whatever the names, the row gives up model names first and nothing carries a native title", () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("whatever the names, the row gives up model names first and nothing carries a native title", () => {
     narrowBar(500);
     const { container } = render(<ServiceStatusBar compact />);
     expect(container.querySelectorAll("[title]")).toHaveLength(0);

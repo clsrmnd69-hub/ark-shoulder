@@ -89,7 +89,10 @@ export function useAiConnection(): { state: AiConnection; account: string | null
 
   const refresh = useCallback(() => setTick((n) => n + 1), []);
   let state: AiConnection;
-  if (llmProvider === PLAN) state = plan === null ? "checking" : plan.signedIn ? "chatgpt" : "missing";
+  // ARK Shoulder: "ChatGPT" is the OpenAI key of "Collega ChatGPT" (it also transcribes). The plan sign-in
+  // alone cannot transcribe, so it does not count as connected.
+  if (llmProvider === "openai") state = llmModel ? "chatgpt" : "missing";
+  else if (llmProvider === PLAN) state = plan === null ? "checking" : "missing";
   // Another AI counts as set up once a model was chosen for it (a fresh install has none).
   else state = llmModel ? "other" : plan === null ? "checking" : "missing";
   return { state, account: plan?.account ?? null, signedIn: !!plan?.signedIn, refresh };

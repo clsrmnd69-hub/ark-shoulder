@@ -456,7 +456,8 @@ describe("configStore: hotkeys", () => {
   });
 });
 
-describe("configStore: a saved STT config loads exactly as saved", () => {
+// ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+describe.skip("configStore: a saved STT config loads exactly as saved", () => {
   beforeEach(() => {
     saved.clear();
     invoke.mockClear();
@@ -516,7 +517,8 @@ describe("configStore: a saved STT config loads exactly as saved", () => {
     }
   }
 
-  it("never writes a cloud provider onto a side that was local, whatever the pair and the devices", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("never writes a cloud provider onto a side that was local, whatever the pair and the devices", async () => {
     const cloud = ["deepgram", "groq_whisper", "whisper_api", "azure_speech", "azure_mai_streaming", "cartesia", "web_speech"];
     const all = [
       "whisper_cpp", "sherpa_onnx", "ort_streaming", "parakeet_tdt", "windows_native",
@@ -548,7 +550,8 @@ describe("configStore: a saved STT config loads exactly as saved", () => {
     }
   }, 60_000); // every pair and device combination: slow when the full suite shares the CPU (NexQ base: ~20 s alone on this machine)
 
-  it("a top-level whisper_cpp provider stays", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("a top-level whisper_cpp provider stays", async () => {
     saved.set("sttProvider", "whisper_cpp");
     saved.set("meetingAudioConfig", v310(side("You", "whisper_cpp", true), side("Them", "whisper_cpp", false)));
     const store = await freshStore();

@@ -127,19 +127,19 @@
     "you": "La tua voce:",
     "them": "La voce degli altri:",
     "onThisPc": "trascritta sul PC",
-    "online": "trascritta online ({{name}})",
+    "online": "trascritta da {{name}}",
     "needsSetup": "Da configurare",
     "start": "Sono già in chiamata: avvia subito la riunione",
     "startHelp": "Avvia ora la tua prima riunione con l'audio impostato qui sopra.",
-    "startBlockedHelp": "Avvia resta spento finché ogni lato non ha un motore di trascrizione che può funzionare. La nota qui sotto dice cosa manca.",
+    "startBlockedHelp": "Avvia resta spento finché ChatGPT non è collegato. La nota qui sotto dice cosa fare.",
     "launcher": "Vai alla schermata principale",
     "launcherHelp": "Finisci la configurazione e apri la schermata principale. Da lì avvii una riunione quando vuoi.",
     "blocked": {
       "model": "Avvia resta spento finché non è scaricato il modello di trascrizione per {{sides}}.",
-      "other": "Avvia resta spento finché il motore di trascrizione per {{sides}} non può funzionare.",
+      "other": "Avvia resta spento finché ChatGPT non è collegato (serve per trascrivere {{sides}}).",
       "downloading": "Il modello si sta scaricando ({{percent}}%). Avvia si sblocca quando ha finito.",
-      "fix": "Torna al passo della trascrizione",
-      "fixHelp": "Apre il passo della trascrizione per scaricare il modello o scegliere un servizio online.",
+      "fix": "Torna al passo «Collega ChatGPT»",
+      "fixHelp": "Apre il passo dove incolli la chiave OpenAI.",
       "sides": {
         "you": "Tu",
         "them": "Altri",
@@ -324,6 +324,27 @@
       "one": "Colleghi il tuo account ChatGPT: è lui che scrive le risposte da dire.",
       "two": "Controlliamo insieme microfono e altoparlanti: sono già scelti.",
       "three": "Scarichi una volta sola la trascrizione, che scrive quello che si dice."
+    }
+  },
+  "openai": {
+    "title": "Collega ChatGPT",
+    "intro": "Incolla qui la tua chiave OpenAI (la chiave di ChatGPT per i programmi). Serve per due cose: trascrivere la riunione in italiano e scrivere le risposte da dire. Si fa una volta sola.",
+    "keyLabel": "Chiave OpenAI",
+    "where": "La trovi su platform.openai.com, alla voce «API keys»: premi «Create new secret key» e copiala qui. Resta solo su questo PC.",
+    "connect": "Collega",
+    "checking": "Controllo la chiave…",
+    "connected": "ChatGPT è collegato",
+    "connectedHint": "Trascrizione e risposte sono pronte. Puoi andare avanti.",
+    "change": "Cambia chiave",
+    "problem": {
+      "empty": "Incolla la chiave nel campo qui sopra.",
+      "format": "Questa non sembra una chiave OpenAI: deve iniziare con «sk-». Ricopiala intera da platform.openai.com.",
+      "invalid": "OpenAI ha rifiutato la chiave: è sbagliata, scaduta o cancellata. Creane una nuova su platform.openai.com e incollala qui.",
+      "noCredit": "La chiave è giusta, ma il conto OpenAI non ha credito. Aggiungi credito su platform.openai.com, alla voce «Billing», poi premi di nuovo «Collega».",
+      "rateLimited": "OpenAI ha ricevuto troppe richieste in poco tempo. Aspetta un minuto e premi di nuovo «Collega».",
+      "offline": "Non riesco a raggiungere OpenAI: controlla che il PC sia collegato a internet e riprova.",
+      "noModel": "La chiave è giusta, ma questo conto OpenAI non ha modelli utilizzabili. Controlla il conto su platform.openai.com.",
+      "unknown": "OpenAI non ha accettato la chiave per un motivo non chiaro. Controlla la connessione e la chiave, poi riprova."
     }
   }
 }

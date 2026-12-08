@@ -205,8 +205,7 @@
     "moreOptions": "其他选项",
     "aiMissingTitle": "ChatGPT 还没有连接。",
     "aiMissingBody": "不连接的话会议也能开始，但不会有可以说的回答。现在就连接吧：只需做一次。",
-    "startWithoutAi": "仍然开始（没有回答）",
-    "useChatGpt": "用 ChatGPT 写回答"
+    "startWithoutAi": "仍然开始（没有回答）"
   },
   "stealth": {
     "name": "共享屏幕时隐藏",

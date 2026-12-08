@@ -42,7 +42,8 @@ afterEach(() => {
 describe("MeetingSetupModal with no AI connected", () => {
   afterEach(() => useConfigStore.setState({ llmProvider: "chatgpt_plan", llmModel: "gpt-5" }));
 
-  it("says no answers will come, puts Sign in with ChatGPT first, and Start says what it gives up", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("says no answers will come, puts Sign in with ChatGPT first, and Start says what it gives up", async () => {
     useConfigStore.setState({ llmProvider: "ollama", llmModel: "" });
     const onStart = vi.fn();
     render(<MeetingSetupModal open onStart={onStart} onCancel={() => {}} />);

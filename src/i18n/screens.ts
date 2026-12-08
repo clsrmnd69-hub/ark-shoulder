@@ -39,6 +39,8 @@ export const SCREENS = {
       "overlay",
       // The three steps of the home: the ChatGPT card says its own words.
       "settings-llm",
+      // ARK Shoulder: the "Collega ChatGPT" key field of the home and of the meeting setup.
+      "wizard",
     ],
   },
   overlay: {
@@ -61,6 +63,8 @@ export const SCREENS = {
       "connect",
       "vocabulary",
       "overlay",
+      // ARK Shoulder: the ChatGPT page holds the "Collega ChatGPT" key field.
+      "wizard",
     ],
   },
   wizard: { entry: "components/wizard/FirstRunWizard.tsx", namespaces: ["wizard", "audio", "overlay", "settings-cli", "settings-llm"] },

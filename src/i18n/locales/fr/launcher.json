@@ -207,8 +207,7 @@
     "moreOptions": "Autres options",
     "aiMissingTitle": "ChatGPT n'est pas connecté.",
     "aiMissingBody": "Sans lui, la réunion démarre mais aucune réponse à dire n'arrive. Connectez-le maintenant : cela se fait une seule fois.",
-    "startWithoutAi": "Démarrer quand même (sans réponses)",
-    "useChatGpt": "Utiliser ChatGPT pour les réponses"
+    "startWithoutAi": "Démarrer quand même (sans réponses)"
   },
   "stealth": {
     "name": "Masquer lors du partage d'écran",

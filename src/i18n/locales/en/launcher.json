@@ -206,8 +206,7 @@
     "moreOptions": "Other options",
     "aiMissingTitle": "ChatGPT is not connected.",
     "aiMissingBody": "Without it the meeting starts, but no answers to say will come. Connect it now: you do it only once.",
-    "startWithoutAi": "Start anyway (no answers)",
-    "useChatGpt": "Use ChatGPT for the answers"
+    "startWithoutAi": "Start anyway (no answers)"
   },
   "stealth": {
     "name": "Hide from screen share",

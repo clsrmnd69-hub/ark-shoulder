@@ -5,21 +5,21 @@ import { useMeetingStore } from "../../stores/meetingStore";
 import { cn } from "../../lib/utils";
 import { WelcomeStep } from "./WelcomeStep";
 import { AudioSetupStep } from "./AudioSetupStep";
-import { STTSetupStep } from "./STTSetupStep";
-import { LLMSetupStep } from "./LLMSetupStep";
+import { OpenAiKeyStep } from "./OpenAiKeyStep";
 import { ReadyStep } from "./ReadyStep";
-import { useLocalModel } from "./LocalSpeechCard";
 import { ChevronLeft, ChevronRight, Download, SkipForward } from "lucide-react";
 import { useT } from "../../i18n";
 import { Tooltip } from "../../ui";
 
-const STEP_COUNT = 5;
+// ARK Shoulder: transcription and answers both come from the OpenAI key of the ChatGPT step,
+// so there is no speech-engine step.
+const STEP_COUNT = 4;
 // ChatGPT comes right after the welcome: it is the one thing the person has to do; the rest is already chosen.
-const STEP_KEYS = ["welcome", "llm", "audio", "stt", "ready"] as const;
+const STEP_KEYS = ["welcome", "llm", "audio", "ready"] as const;
 /** The step where ChatGPT is connected ("Go back and connect ChatGPT" on the last screen leads here). */
 const LLM_STEP = 1;
 /** The speech step, where "Go back to the speech step" on the last screen leads. */
-const STT_STEP = 3;
+const STT_STEP = 1;
 /** How long the speech step waits to learn whether the component is on this PC before taking it as missing, and how often it asks again. */
 export const SPEECH_UNKNOWN_MS = 4000;
 const SPEECH_RECHECK_MS = 1500;
@@ -37,7 +37,6 @@ export function FirstRunWizard() {
   const startMeetingFlow = useMeetingStore((s) => s.startMeetingFlow);
 
   const [currentStep, setCurrentStep] = useState(0);
-  const localModel = useLocalModel();
   const scrollRef = useRef<HTMLDivElement>(null);
   // A new step starts at its top (the last step was opening already scrolled to the middle).
   useEffect(() => {
@@ -125,28 +124,12 @@ export function FirstRunWizard() {
   // Not read yet (or the read failed): "Next" would go on without the component and without a word. So the
   // button waits ("Checking...") while the read is tried again, and after a few seconds it is taken as
   // missing: the red button downloads it (a download of something already there ends at once).
-  const speechUnknown = currentStep === STT_STEP && localModel.downloaded === null && !localModel.busy && !localModel.ready;
-  const [speechWaited, setSpeechWaited] = useState(false);
-  useEffect(() => {
-    if (!speechUnknown) {
-      setSpeechWaited(false);
-      return;
-    }
-    const again = setInterval(() => void useSttSetupStore.getState().refresh(), SPEECH_RECHECK_MS);
-    const enough = setTimeout(() => setSpeechWaited(true), SPEECH_UNKNOWN_MS);
-    return () => {
-      clearInterval(again);
-      clearTimeout(enough);
-    };
-  }, [speechUnknown]);
-  const checkingSpeech = speechUnknown && !speechWaited;
-  const downloadAndNext = currentStep === STT_STEP && (localModel.needsDownload || (speechUnknown && speechWaited));
+  const checkingSpeech = false;
+  const downloadAndNext = false;
   const onNext = () => {
-    if (downloadAndNext) localModel.start();
     handleNext();
   };
 
-  // On the AI step with nothing connected, going on is "I'll do it later" (quiet), not the red "Next".
   const later = currentStep === LLM_STEP && !aiReady;
 
   // Can proceed from step 0 only after detection is complete
@@ -220,18 +203,9 @@ export function FirstRunWizard() {
             {currentStep === 0 && (
               <WelcomeStep onDetectionComplete={handleDetectionComplete} />
             )}
-            {currentStep === LLM_STEP && (
-              <LLMSetupStep
-                ollamaRunning={detection.ollamaRunning}
-                ollamaModels={detection.ollamaModels}
-                lmStudioRunning={detection.lmStudioRunning}
-                lmStudioModels={detection.lmStudioModels}
-                onReadyChange={setAiReady}
-              />
-            )}
+            {currentStep === LLM_STEP && <OpenAiKeyStep onReadyChange={setAiReady} />}
             {currentStep === 2 && <AudioSetupStep />}
-            {currentStep === STT_STEP && <STTSetupStep />}
-            {currentStep === 4 && (
+            {currentStep === 3 && (
               <ReadyStep
                 onStartMeeting={handleStartMeeting}
                 onGoToLauncher={handleGoToLauncher}

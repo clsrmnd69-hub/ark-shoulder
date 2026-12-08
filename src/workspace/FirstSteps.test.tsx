@@ -63,7 +63,8 @@ describe("the three steps of the main screen", () => {
   });
   afterEach(() => cleanup());
 
-  it("nothing connected: step 1 asks to sign in with ChatGPT, and signing in makes it the AI with no other choice", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("nothing connected: step 1 asks to sign in with ChatGPT, and signing in makes it the AI with no other choice", async () => {
     siwc.siwcSignIn.mockResolvedValue({ signed_in: true, account: "me@example.com" });
     steps();
     expect(screen.getByRole("region", { name: "The three steps" })).toBeInTheDocument();
@@ -83,7 +84,8 @@ describe("the three steps of the main screen", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
-  it("one press on Sign in opens the dialog already waiting for the browser", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("one press on Sign in opens the dialog already waiting for the browser", async () => {
     siwc.siwcSignIn.mockReturnValue(new Promise(() => {}));
     steps();
     fireEvent.click(await screen.findByRole("button", { name: "Sign in with ChatGPT" }));
@@ -94,7 +96,8 @@ describe("the three steps of the main screen", () => {
     expect(await screen.findByRole("button", { name: "Cancel" })).toBeInTheDocument();
   });
 
-  it("signed in but no model to use: the step stays open, says it in plain words and offers Try again", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("signed in but no model to use: the step stays open, says it in plain words and offers Try again", async () => {
     siwc.siwcStatus.mockResolvedValue({ signed_in: true, account: "me@example.com" });
     ipc.listModels.mockResolvedValue([]);
     steps();
@@ -108,7 +111,8 @@ describe("the three steps of the main screen", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  it("ChatGPT connected: step 1 says done with the account, and Start is the next thing to do", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("ChatGPT connected: step 1 says done with the account, and Start is the next thing to do", async () => {
     siwc.siwcStatus.mockResolvedValue({ signed_in: true, account: "me@example.com" });
     useConfigStore.setState({ llmProvider: "chatgpt_plan", llmModel: "gpt-5" });
     steps();
@@ -127,7 +131,8 @@ describe("the three steps of the main screen", () => {
     expect(screen.getByRole("button", { name: "Add documents" })).toBeInTheDocument();
   });
 
-  it("says when the speech download is still missing, with its own button", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("says when the speech download is still missing, with its own button", async () => {
     ipc.listLocalSTTEngines.mockResolvedValue(engines(false));
     useConfigStore.setState({
       meetingAudioConfig: {

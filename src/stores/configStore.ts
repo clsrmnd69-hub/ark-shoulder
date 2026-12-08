@@ -1688,6 +1688,24 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
         console.log("[configStore] Created default meetingAudioConfig (Parakeet TDT v3 int8 on both sides)");
       }
 
+      // ARK Shoulder: transcription is always OpenAI's (the key of "Collega ChatGPT"). A config saved by an
+      // older version (local engines, other services) is moved to it once, on first load.
+      if (!alreadyLoaded && resolvedMeetingConfig &&
+        (resolvedMeetingConfig.you?.stt_provider !== "whisper_api" || resolvedMeetingConfig.them?.stt_provider !== "whisper_api")) {
+        resolvedMeetingConfig = {
+          ...resolvedMeetingConfig,
+          you: { ...resolvedMeetingConfig.you, stt_provider: "whisper_api", local_model_id: undefined },
+          them: { ...resolvedMeetingConfig.them, stt_provider: "whisper_api", local_model_id: undefined },
+          preset_name: null,
+        };
+        await store.set("meetingAudioConfig", resolvedMeetingConfig);
+        console.log("[configStore] ARK Shoulder: both sides moved to OpenAI transcription");
+      }
+      if (!alreadyLoaded && resolvedSttProvider !== "whisper_api") {
+        resolvedSttProvider = "whisper_api";
+        await store.set("sttProvider", resolvedSttProvider);
+      }
+
       // The missing top-level provider takes the engine of the audio config as it is now resolved (the fresh
       // install's, a legacy one, the default one, or the one another window created a moment ago), never a
       // guess from "is this a fresh install": a second window that starts while the first is writing the audio

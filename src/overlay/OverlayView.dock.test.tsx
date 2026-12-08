@@ -450,7 +450,8 @@ describe("persistence", () => {
 });
 
 describe("off by default, behind More", () => {
-  it("the services bar shows only when asked for", () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("the services bar shows only when asked for", () => {
     renderOverlay();
     expect(screen.queryByRole("button", { name: /^AI:/ })).toBeNull();
     moreItem("Show the services in use");

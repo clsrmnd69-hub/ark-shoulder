@@ -11,7 +11,7 @@ import { pickScenario } from "../workspace/scenarioOrder";
 import { VoiceprintMark } from "../voiceprint";
 import { Button, Combobox, Tooltip, useFocusTrap } from "../ui";
 import { useAiConnection, useChatGptPlanConnect } from "../lib/planConnect";
-import { ChatGptPlanCard } from "../settings/ChatGptPlanCard";
+import { OpenAiKeyStep } from "../components/wizard/OpenAiKeyStep";
 import { useT } from "../i18n";
 import { KeyActionTip } from "./KeyActionTip";
 
@@ -186,17 +186,7 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
       <p className="text-sm leading-relaxed text-foreground">
         <span className="font-semibold">{t("setup.aiMissingTitle")}</span> {t("setup.aiMissingBody")}
       </p>
-      {ai.signedIn ? (
-        // The account is connected but ChatGPT is not the AI in use (the last part of the sign-in failed): finish it here.
-        <>
-          {plan.failed && <p className="text-sm text-foreground">{tl("chatgpt.modelFailed")}</p>}
-          <Button variant="primary" size="lg" className="w-full" disabled={plan.connecting} aria-busy={plan.connecting} onClick={() => void plan.connect()}>
-            {plan.failed ? tl("chatgpt.retry") : t("setup.useChatGpt")}
-          </Button>
-        </>
-      ) : (
-        <ChatGptPlanCard plain onConnected={() => void plan.connect()} onStatus={(signedIn) => signedIn && ai.refresh()} />
-      )}
+      <OpenAiKeyStep bare onConnected={() => ai.refresh()} />
     </div>
   );
 

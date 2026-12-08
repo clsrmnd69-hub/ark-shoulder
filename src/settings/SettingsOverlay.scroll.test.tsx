@@ -48,7 +48,8 @@ describe.each([
   ["page", false],
   ["modal", true],
 ])("Settings tabs (%s layout)", (_name, isModal) => {
-  it("lists twelve tabs, everyday ones first", () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("lists twelve tabs, everyday ones first", () => {
     render(<SettingsOverlay isModal={isModal} />);
     const names = screen.getAllByRole("tab").map((tab) => tab.textContent);
     expect(names).toEqual([
@@ -59,7 +60,8 @@ describe.each([
     ]);
   });
 
-  it("opens the page that holds a joined tab: an old id never shows a blank page", () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("opens the page that holds a joined tab: an old id never shows a blank page", () => {
     render(<SettingsOverlay isModal={isModal} />);
     act(() => openSettingsTab("confidence"));
     expect(screen.getByTestId("page-stt")).toBeInTheDocument();

@@ -5,7 +5,7 @@ import { cn } from "../lib/utils";
 import { useT } from "../i18n";
 import { formatShortcut } from "../lib/shortcutLabel";
 import { useAiConnection, useChatGptPlanConnect } from "../lib/planConnect";
-import { ChatGptPlanCard } from "../settings/ChatGptPlanCard";
+import { OpenAiKeyStep } from "../components/wizard/OpenAiKeyStep";
 import { FileUpload } from "../context/FileUpload";
 import { useLocalModel } from "../lib/localSpeechModel";
 import { ensureListening } from "../stores/localDownloadStore";
@@ -35,11 +35,11 @@ export function FirstSteps({
   const t = useT("workspace");
   // The button and the account line say what the ChatGPT card says, word for word.
   const tl = useT("settings-llm");
+  const tw = useT("wizard");
   const ai = useAiConnection();
   const [signIn, setSignIn] = useState(false);
   const items = useWorkspaceStore((s) => s.details[workspace.id]?.items);
   const documents = items ? items.length : workspace.item_count;
-  const speech = useLocalModel();
 
   useEffect(() => {
     void ensureListening();
@@ -82,17 +82,11 @@ export function FirstSteps({
                   className="mt-3 w-full"
                   disabled={connecting}
                   aria-busy={connecting}
-                  onClick={() => (ai.signedIn ? void connectPlan() : setSignIn(true))}
+                  onClick={() => setSignIn(true)}
                 >
-                  {connecting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                  {plan.failed && ai.signedIn ? tl("chatgpt.retry") : tl("chatgpt.signIn")}
+                  {tw("openai.title")}
                 </Button>
               </Tooltip>
-              {plan.failed && (
-                <p role="alert" className="ui-meta mt-2 text-warning">
-                  {tl("chatgpt.modelFailed")}
-                </p>
-              )}
             </>
           )}
         </Step>
@@ -115,28 +109,18 @@ export function FirstSteps({
           ) : (
             <p className="ui-meta mt-2 text-center text-muted-foreground">{t("header.orPress", { shortcut: formatShortcut("CmdOrCtrl+M") })}</p>
           )}
-          {/* The speech download of the first run, when it was skipped or is still going: said here, with its button. */}
-          {speech.busy ? (
-            <p role="status" className="ui-meta mt-2 text-muted-foreground">
-              {t("steps.start.downloading", { percent: Math.round(speech.download.percent) })}
-            </p>
-          ) : speech.needsDownload ? (
-            <div className="mt-2">
-              <p className="ui-meta text-warning">{t("steps.start.needsSpeech")}</p>
-              <Tooltip content={t("steps.start.downloadHelp")}>
-                <Button size="sm" className="mt-1.5" onClick={speech.start}>
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  {t("steps.start.download")}
-                </Button>
-              </Tooltip>
-            </div>
-          ) : null}
         </Step>
       </ol>
 
-      <Dialog open={signIn} onClose={() => setSignIn(false)} title={t("steps.ai.title")} description={t("steps.ai.dialogBody")}>
+      <Dialog open={signIn} onClose={() => setSignIn(false)} title={tw("openai.title")} description={tw("openai.intro")}>
         {/* `onStatus`: the card found the account already connected (signed in elsewhere meanwhile): go on from there. */}
-        <ChatGptPlanCard plain autoStart onConnected={() => void connectPlan()} onStatus={(signedIn) => signedIn && void connectPlan()} />
+        <OpenAiKeyStep
+          bare
+          onConnected={() => {
+            setSignIn(false);
+            ai.refresh();
+          }}
+        />
       </Dialog>
     </section>
   );

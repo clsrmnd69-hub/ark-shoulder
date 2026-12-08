@@ -527,11 +527,11 @@
     "ai": {
       "title": "Connect ChatGPT",
       "checking": "Checking…",
-      "done": "Done: ChatGPT writes the answers.",
+      "done": "Done: ChatGPT transcribes and writes the answers.",
       "other": "Done: the answers are written by the AI you chose in Settings.",
-      "missing": "You need it to get the answers. You do it only once.",
-      "signInHelp": "Opens the ChatGPT page in the browser: you sign in with your account and come back here.",
-      "dialogBody": "Press the button: the ChatGPT page opens, you sign in with your account and come back here."
+      "missing": "Needed to transcribe the meeting and get answers. Done once.",
+      "signInHelp": "Paste your OpenAI key once: it stays on this PC.",
+      "dialogBody": "Paste your OpenAI key and press «Connect»."
     },
     "docs": {
       "title": "Your documents",
@@ -545,7 +545,7 @@
       "needsSpeech": "The transcription is missing: it has to be downloaded once.",
       "download": "Download now",
       "downloadHelp": "Downloads, once, the component that writes down what is said (465 MB). After that it works offline.",
-      "needsAi": "Connect ChatGPT first (step 1): without it, no answers come during the meeting."
+      "needsAi": "Connect ChatGPT first (step 1): without it there is no transcript and no answers."
     }
   }
 }

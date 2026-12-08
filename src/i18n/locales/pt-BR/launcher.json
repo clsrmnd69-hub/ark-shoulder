@@ -207,8 +207,7 @@
     "moreOptions": "Outras opções",
     "aiMissingTitle": "O ChatGPT não está conectado.",
     "aiMissingBody": "Sem ele a reunião começa, mas as respostas para dizer não chegam. Conecte agora: faz-se uma única vez.",
-    "startWithoutAi": "Iniciar mesmo assim (sem respostas)",
-    "useChatGpt": "Usar o ChatGPT para as respostas"
+    "startWithoutAi": "Iniciar mesmo assim (sem respostas)"
   },
   "stealth": {
     "name": "Ocultar no compartilhamento de tela",

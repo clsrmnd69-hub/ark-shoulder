@@ -205,8 +205,7 @@
     "moreOptions": "その他のオプション",
     "aiMissingTitle": "ChatGPT が接続されていません。",
     "aiMissingBody": "接続しなくても会議は始まりますが、話すための回答は届きません。今すぐ接続してください。一度だけで済みます。",
-    "startWithoutAi": "このまま開始（回答なし）",
-    "useChatGpt": "回答に ChatGPT を使う"
+    "startWithoutAi": "このまま開始（回答なし）"
   },
   "stealth": {
     "name": "画面共有で非表示",

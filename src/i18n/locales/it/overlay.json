@@ -573,8 +573,8 @@
     },
     "error": {
       "title": "La risposta non è arrivata",
-      "login": "ChatGPT non è collegato, oppure l'accesso è scaduto. Premi «{{button}}» qui sotto: si aprono le Impostazioni, e lì premi «Accedi con ChatGPT». Poi torna qui e riprova.",
-      "noAi": "L'intelligenza artificiale non è ancora collegata, quindi le risposte non possono arrivare. Premi «{{button}}» qui sotto: si aprono le Impostazioni, e lì premi «Accedi con ChatGPT». Poi torna qui e premi «{{retry}}».",
+      "login": "ChatGPT non è collegato, oppure la chiave OpenAI non vale più. Premi «{{button}}» qui sotto: nella pagina Intelligenza artificiale delle Impostazioni incolla la chiave e premi «Collega». Poi torna qui e riprova.",
+      "noAi": "ChatGPT non è ancora collegato, quindi le risposte non possono arrivare. Premi «{{button}}» qui sotto: nella pagina Intelligenza artificiale delle Impostazioni incolla la chiave OpenAI e premi «Collega». Poi torna qui e premi «{{retry}}».",
       "quota": "Per ora hai finito le risposte comprese nel tuo abbonamento ChatGPT. Aspetta un po', poi premi «{{button}}» qui sotto.",
       "other": "{{reason}} Premi «{{button}}» qui sotto."
     },

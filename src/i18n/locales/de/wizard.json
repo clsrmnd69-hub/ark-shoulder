@@ -323,5 +323,26 @@
       "two": "Wir prüfen gemeinsam Mikrofon und Lautsprecher: Sie sind bereits ausgewählt.",
       "three": "Sie laden einmalig die Transkription herunter: Sie schreibt mit, was gesagt wird."
     }
+  },
+  "openai": {
+    "title": "Connect ChatGPT",
+    "intro": "Paste your OpenAI key here (the ChatGPT key for apps). It does two things: transcribes the meeting and writes the answers to say. You do this once.",
+    "keyLabel": "OpenAI key",
+    "where": "Find it on platform.openai.com under «API keys»: press «Create new secret key» and copy it here. It stays on this PC only.",
+    "connect": "Connect",
+    "checking": "Checking the key…",
+    "connected": "ChatGPT is connected",
+    "connectedHint": "Transcription and answers are ready. You can go on.",
+    "change": "Change key",
+    "problem": {
+      "empty": "Paste the key in the field above.",
+      "format": "This does not look like an OpenAI key: it starts with «sk-». Copy it again, whole, from platform.openai.com.",
+      "invalid": "OpenAI refused the key: it is wrong, expired or deleted. Create a new one on platform.openai.com and paste it here.",
+      "noCredit": "The key is right, but the OpenAI account has no credit. Add credit on platform.openai.com under «Billing», then press «Connect» again.",
+      "rateLimited": "OpenAI received too many requests in a short time. Wait a minute and press «Connect» again.",
+      "offline": "OpenAI cannot be reached: check that this PC is online and try again.",
+      "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
+      "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
+    }
   }
 }

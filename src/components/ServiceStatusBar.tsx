@@ -38,6 +38,10 @@ import { useT } from "../i18n";
 import { TruncatedText } from "../ui/TruncatedText";
 
 // ── Human-friendly provider labels ──
+
+/** ARK Shoulder: no engine menus in the bottom bar. */
+const ENGINE_PICKERS = false;
+
 export const STT_LABELS: Record<string, string> = {
   web_speech: "Web Speech",
   whisper_cpp: "Whisper.cpp",
@@ -191,7 +195,9 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
   const toggleMuteThem = useConfigStore((s) => s.toggleMuteThem);
 
   // Picker state (LLM or STT)
-  const [pickerOpen, setPickerOpen] = useState<"llm" | "you" | "them" | null>(null);
+  const [pickerOpen, setPickerOpenRaw] = useState<"llm" | "you" | "them" | null>(null);
+  // ARK Shoulder: one engine (ChatGPT / OpenAI) for answers and transcription, so the bar only shows it.
+  const setPickerOpen = (v: "llm" | "you" | "them" | null) => setPickerOpenRaw(ENGINE_PICKERS ? v : null);
   const activateLLMProvider = useConfigStore((s) => s.activateLLMProvider);
 
   // ── Derive display values ──
@@ -200,7 +206,7 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
   // provider until the meeting ends, so it must not outlive the stream.
   const shownProvider = (isStreaming && streamProvider) || llmProvider;
   const shownModel = (isStreaming && streamModel) || llmModel;
-  const llmProviderLabel = LLM_LABELS[shownProvider] || shownProvider;
+  const llmProviderLabel = shownProvider === "openai" ? "ChatGPT" : LLM_LABELS[shownProvider] || shownProvider;
   const llmModelLabel = formatModel(shownModel);
 
   const DEFAULT_MODEL_PER_ENGINE: Record<string, string> = {
@@ -320,7 +326,7 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
             tipTitle={llmPlain}
             tipState={isStreaming ? tc("statusBar.stateAnswering") : tc("statusBar.stateAiReady")}
             muted={false}
-            interactive={true}
+            interactive={ENGINE_PICKERS && (true)}
             pickerOpen={pickerOpen === "llm"}
             onClick={() => setPickerOpen(pickerOpen === "llm" ? null : "llm")}
             tooltip={t("statusBar.llmTooltip", { provider: llmProviderLabel, model: llmModelLabel })}
@@ -361,7 +367,7 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
               tipTitle={`${tc("statusBar.listenRoom")}: ${themWhere}`}
               tipState={state(themActive || youActive, mutedThem)}
               muted={mutedThem}
-              interactive={isRecording}
+              interactive={ENGINE_PICKERS && (isRecording)}
               pickerOpen={pickerOpen === "them"}
               onClick={() => setPickerOpen(pickerOpen === "them" ? null : "them")}
               tooltip={t("statusBar.roomTooltip", { engine: engineLabel(themStt) })}
@@ -401,7 +407,7 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
                 tipTitle={`${tc("statusBar.listenYou")}: ${youWhere}`}
                 tipState={state(youActive, mutedYou)}
                 muted={mutedYou}
-                interactive={isRecording}
+                interactive={ENGINE_PICKERS && (isRecording)}
                 pickerOpen={pickerOpen === "you"}
                 onClick={() => setPickerOpen(pickerOpen === "you" ? null : "you")}
                 tooltip={t("statusBar.youTooltip", { engine: engineLabel(youStt) })}
@@ -442,7 +448,7 @@ export function ServiceStatusBar({ compact = false }: { compact?: boolean }) {
                 tipTitle={`${tc("statusBar.listenThem")}: ${themWhere}`}
                 tipState={state(themActive, mutedThem)}
                 muted={mutedThem}
-                interactive={isRecording}
+                interactive={ENGINE_PICKERS && (isRecording)}
                 pickerOpen={pickerOpen === "them"}
                 onClick={() => setPickerOpen(pickerOpen === "them" ? null : "them")}
                 tooltip={t("statusBar.themTooltip", { engine: engineLabel(themStt) })}

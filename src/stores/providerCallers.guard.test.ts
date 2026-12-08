@@ -29,6 +29,7 @@ describe("who may change the global AI provider or model", () => {
       "components/ServiceStatusBar.tsx",
       "components/wizard/LLMSetupStep.tsx",
       "lib/ipc.ts",
+      "lib/openaiConnect.ts",
       "lib/planConnect.ts",
       "settings/CliAgentSettings.tsx",
       "settings/LLMSettings.tsx",

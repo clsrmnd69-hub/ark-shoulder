@@ -18,42 +18,38 @@ Dentro il programma la stessa guida, in breve, è sempre a portata di mano: in a
 
 Nella schermata principale ci sono tre riquadri numerati. Sono tutto quello che serve.
 
-1. **Collega ChatGPT.** Premi **Accedi con ChatGPT** ed entra con il tuo account. Si fa una volta sola: quando compare la spunta verde è fatto.
+1. **Collega ChatGPT.** Incolla la chiave OpenAI e premi **Collega**. Si fa una volta sola: quando compare la spunta verde è fatto.
 2. **I tuoi documenti (facoltativo).** Premi **Aggiungi documenti** e scegli i file che l'AI deve conoscere. Puoi saltarlo.
 3. **Avvia la riunione.** Entra nella chiamata come fai sempre, poi premi il pulsante rosso **Avvia riunione**. Quando l'altra persona ti fa una domanda, nel pannello compare la risposta da dire.
 
 Il pulsante rosso è sempre la prossima cosa da fare. Tutto il resto (impostazioni, spazi di lavoro, statistiche) resta dov'è e non serve per cominciare.
 
-## 2. Il primo avvio (5 passi)
+## 2. Il primo avvio (4 passi)
 
-Al primo avvio una configurazione guidata ti accompagna in cinque passi. In alto vedi sempre a che passo sei. Non devi scegliere niente di tecnico: è già tutto impostato, in italiano.
+Al primo avvio una configurazione guidata ti accompagna in quattro passi. In alto vedi sempre a che passo sei. Non devi scegliere niente di tecnico: è già tutto impostato, in italiano.
 
 1. **Benvenuto**: ti dice cosa farete e controlla microfono e altoparlanti. Premi **Avanti**.
-2. **Collega ChatGPT**: premi il pulsante rosso **Accedi con ChatGPT**, entra con il tuo account nella pagina che si apre e torna al programma. Quando leggi «ChatGPT è collegato» premi **Avanti**. Se vuoi farlo più tardi premi **Lo faccio dopo**: lo ritrovi nella schermata principale, al passo 1.
+2. **Collega ChatGPT**: incolla la **chiave OpenAI** nel campo e premi **Collega**. Quando leggi «ChatGPT è collegato» premi **Avanti**. Se vuoi farlo più tardi premi **Lo faccio dopo**: lo ritrovi nella schermata principale, al passo 1.
 3. **Microfono e altoparlanti**: sono già scelti quelli che usi di solito. Se vuoi, premi **Prova la mia voce** e parla: la barra deve muoversi. Poi **Avanti**.
-4. **Trascrizione**: premi **Scarica e vai avanti**. Il programma scarica una volta sola il componente che scrive quello che si dice (465 MB); poi lavora sul PC e l'audio non va su internet. Lo scaricamento continua da solo.
-5. **Pronto**: un riepilogo. Premi **Vai alla schermata principale**.
-
-In ogni passo **Altre opzioni** apre le scelte per chi vuole cambiare qualcosa (un altro microfono, un'AI diversa da ChatGPT, la versione leggera della trascrizione). Se non sai cosa sono, lasciale chiuse.
+4. **Pronto**: un riepilogo. Premi **Vai alla schermata principale**.
 
 Puoi rifare tutto quando vuoi: **Impostazioni**, in basso a sinistra **Configurazione guidata**. Le impostazioni attuali restano finché non le cambi.
 
-## 3. Collegare l'AI
+## 3. Collegare ChatGPT
 
-L'AI è quella che scrive le risposte da dire, i riassunti e risponde alle tue domande. La strada più semplice è **ChatGPT**, con il tuo account:
+ChatGPT fa due cose: **scrive quello che si dice** nella riunione (in italiano) e **scrive le risposte** da dire, i riassunti e le risposte alle tue domande. Si collega una volta sola con la **chiave OpenAI**:
 
 - nel primo avvio, al passo 2, oppure
-- nella schermata principale, nel riquadro **1 Collega ChatGPT**.
+- nella schermata principale, nel riquadro **1 Collega ChatGPT**, oppure
+- in **Impostazioni > Intelligenza artificiale**.
 
-Premi **Accedi con ChatGPT**, accedi nella pagina che si apre e torna al programma. Non devi scegliere altro: il programma usa da solo la versione migliore del tuo abbonamento. Se il browser non si apre, premi **Copia link** nel riquadro che compare e incolla il link nel browser. L'accesso resta salvato solo su questo PC, nel portachiavi di Windows.
+**Dove trovi la chiave.** Su platform.openai.com, alla voce **API keys**, premi **Create new secret key** e copiala. Incollala nel campo **Chiave OpenAI** e premi **Collega**. La chiave resta solo su questo PC, nel portachiavi di Windows.
 
-Chi non usa ChatGPT trova le altre scelte in **Impostazioni > Intelligenza artificiale**:
+Se la chiave non va, compare un riquadro rosso che dice **il motivo vero** e cosa fare:
 
-- **Claude, Google Gemini**: serve la **chiave di accesso** del servizio. La crei sul sito del servizio e la incolli nel campo che compare.
-- **Ollama**: modelli che girano sul tuo PC, gratis e privati. Va installato a parte; è facoltativo.
-- **Altri servizi (avanzate)**: OpenAI con chiave, Groq, xAI Grok, OpenRouter, LM Studio o un tuo indirizzo.
-
-Lì, dopo la scelta, premi **Verifica che funzioni**. Il riquadro in alto dice sempre se l'AI è pronta e, se non lo è, cosa manca.
+- chiave sbagliata, scaduta o cancellata: creane una nuova e incollala;
+- conto OpenAI senza credito: aggiungi credito su platform.openai.com, alla voce **Billing**, poi premi di nuovo **Collega**;
+- PC non collegato a internet: controlla la connessione e riprova.
 
 ## 4. La tua prima riunione
 
@@ -61,8 +57,6 @@ Lì, dopo la scelta, premi **Verifica che funzioni**. Il riquadro in alto dice s
 2. Apri Zoom, Teams, Meet o WhatsApp ed entra nella chiamata, come fai sempre.
 3. In ARK Shoulder, nel riquadro **3 Avvia la riunione**, premi il pulsante rosso **Avvia riunione** (oppure **Ctrl+M**). Si apre una finestrella: premi di nuovo **Avvia riunione**. **Altre opzioni**, lì sotto, serve solo a chi vuole cambiare il tipo di riunione o registrare l'audio. Se il programma riconosce la chiamata, compare anche un avviso con **Avvia l'ascolto**: fa la stessa cosa.
 4. **Avvisa sempre gli altri che stai trascrivendo la riunione.**
-
-Se nel riquadro 3 leggi «Manca la trascrizione», premi **Scarica ora** e aspetta che finisca: succede solo se nel primo avvio hai saltato lo scaricamento.
 
 Quando ARK Shoulder ascolta, in alto compare **In ascolto** con la luce rossa. Senza una riunione avviata da te non ascolta mai.
 
@@ -84,7 +78,7 @@ Di solito non devi premere niente: la risposta parte da sola un attimo dopo la d
 | **Rispondi alla nuova domanda** | Ti hanno fatto un'altra domanda mentre arrivava la risposta di prima: premilo per passare a quella nuova. |
 | **Più breve** e **Rifai la risposta** | La risposta è arrivata. Non serve premere niente; se la vuoi più corta o diversa, usa questi. |
 | **Riprova** | La risposta non è arrivata: il riquadro sopra dice perché. |
-| **Collega ChatGPT** | ChatGPT non è collegato o l'accesso è scaduto: apre le Impostazioni, dove premi **Accedi con ChatGPT**. Poi torna al pannello e premi **Riprova**. |
+| **Collega ChatGPT** | ChatGPT non è collegato o la chiave OpenAI non vale più: apre le Impostazioni alla pagina Intelligenza artificiale, dove incolli la chiave e premi **Collega**. Poi torna al pannello e premi **Riprova**. |
 
 Se arriva una domanda nuova mentre stai ancora guardando la risposta di prima, la domanda nuova va in alto con la scritta **Nuova domanda**, e la risposta vecchia resta sotto, più spenta, con scritto a quale domanda rispondeva. Con **Tutte le risposte** rivedi quelle date fin lì.
 
@@ -159,11 +153,9 @@ Si aprono con **Impostazioni** in alto a destra (oppure **Ctrl+,**). Sono divise
 - **Suggerimenti**: come l'AI scrive le risposte che ti propone.
 - **Tipo di riunione**: dici all'AI che riunione è (colloquio, vendita, lezione…), così ti aiuta nel modo giusto.
 - **Appunti automatici**: appunti che l'AI scrive mentre la riunione va avanti.
-- **Traduzione**: traduce quello che si dice mentre le persone parlano.
 
 **Servizi collegati**
-- **Intelligenza artificiale**: il servizio che risponde (vedi il punto 3).
-- **Trascrizione**: come la voce diventa testo, sul PC oppure online.
+- **Intelligenza artificiale**: la chiave OpenAI che trascrive e risponde (vedi il punto 3), e come l'AI usa i tuoi documenti.
 
 **Programma**
 - **Generale**: lingua, aspetto, riservatezza, dove e per quanto tempo si conservano le riunioni.
@@ -175,9 +167,8 @@ Accanto a molte voci c'è il simbolo **ⓘ**: passaci sopra con il mouse per una
 ## 10. Riservatezza
 
 - Le riunioni, la trascrizione, i documenti e la memoria restano **su questo PC**.
-- Con la trascrizione **Su questo PC** l'audio non esce mai dal computer.
-- All'AI online va solo il testo che serve per rispondere, mai l'audio.
-- Le chiavi di accesso e l'accesso a ChatGPT sono conservati nel portachiavi di Windows.
+- Durante la riunione l'audio va a OpenAI (ChatGPT) solo per essere trascritto; per le risposte va solo il testo che serve.
+- La chiave OpenAI è conservata nel portachiavi di Windows.
 - ARK Shoulder ascolta solo durante una riunione che hai avviato tu.
 
 ## 11. Se qualcosa non va
@@ -186,9 +177,7 @@ Accanto a molte voci c'è il simbolo **ⓘ**: passaci sopra con il mouse per una
 
 **Non vedo le mie parole.** In Impostazioni > Audio scegli il microfono che usi in chiamata e parla: la barra del livello deve muoversi.
 
-**L'AI non risponde.** Guarda il riquadro **1 Collega ChatGPT** nella schermata principale: se non c'è la spunta verde, premi **Accedi con ChatGPT**. Se usi un'altra AI, in Impostazioni > Intelligenza artificiale il riquadro in alto dice cosa manca: l'accesso a ChatGPT o la chiave di accesso. Poi premi **Verifica che funzioni**.
-
-**Premo «Accedi con ChatGPT» e il browser non si apre.** Sotto il pulsante compare il link di accesso: premi **Copia link**, apri il browser e incolla il link nella barra degli indirizzi. Se cambi idea, premi **Annulla**.
+**L'AI non risponde o non compaiono le parole.** Guarda il riquadro **1 Collega ChatGPT** nella schermata principale: se non c'è la spunta verde, premi **Collega ChatGPT**, incolla la chiave OpenAI e premi **Collega**. Se compare un riquadro rosso, dice il motivo e cosa fare.
 
 **Scrive male nomi e parole tecniche.** Aggiungili in Impostazioni > Parole da riconoscere.
 

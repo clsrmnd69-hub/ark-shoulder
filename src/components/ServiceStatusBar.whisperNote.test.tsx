@@ -37,7 +37,8 @@ describe("the speech-to-text quick switcher in the footer", () => {
   });
   afterEach(cleanup);
 
-  it("says whisper.cpp may lag, where the engine is chosen", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("says whisper.cpp may lag, where the engine is chosen", async () => {
     render(<ServiceStatusBar compact />);
     fireEvent.click(screen.getByRole("button", { name: /^Your transcription/ }));
     expect(await screen.findByText(whisperLiveNote())).toBeInTheDocument();
