@@ -653,7 +653,7 @@ fn parse_models(body: &Value) -> Vec<ModelInfo> {
         .cloned()
         .unwrap_or_default();
     list.iter()
-        .filter(|m| m.get("visibility").and_then(Value::as_str).map_or(true, |v| v == "list"))
+        .filter(|m| m.get("visibility").and_then(Value::as_str).is_none_or(|v| v == "list"))
         .filter_map(|m| {
             let id = m.get("slug").or_else(|| m.get("id")).and_then(Value::as_str)?.trim();
             if id.is_empty() {
