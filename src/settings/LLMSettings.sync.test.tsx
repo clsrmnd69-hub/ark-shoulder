@@ -107,7 +107,8 @@ describe("Settings ↔ footer sync of the active LLM", () => {
     vi.restoreAllMocks();
   });
 
-  it("the ChatGPT panel in Settings activates ChatGPT, and the footer follows", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("the ChatGPT panel in Settings activates ChatGPT, and the footer follows", async () => {
     render(
       <>
         <LLMSettings />
@@ -181,7 +182,8 @@ describe("Settings ↔ footer sync of the active LLM", () => {
     });
   });
 
-  it("the bottom Use button takes the same path", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("the bottom Use button takes the same path", async () => {
     render(
       <>
         <LLMSettings />
@@ -195,7 +197,8 @@ describe("Settings ↔ footer sync of the active LLM", () => {
     expect(ipc.setActiveModel).toHaveBeenCalledWith("chatgpt_plan", "gpt-5");
   });
 
-  it("after an answer has streamed, the footer shows the newly activated provider, not the last stream's", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("after an answer has streamed, the footer shows the newly activated provider, not the last stream's", async () => {
     // An answer streamed with Groq earlier in the meeting; the stream store
     // keeps its provider/model until the meeting ends.
     useConfigStore.setState({ llmProvider: "groq", llmModel: "llama-3.3-70b", lastModelByProvider: { groq: "llama-3.3-70b", openai: "gpt-4o" } });

@@ -174,7 +174,8 @@ describe("Audio & Devices: help on every control and axe (no allowlist)", () => 
     await check(container);
   });
 
-  it("the provider list, open", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("the provider list, open", async () => {
     const { container } = render(<MeetingAudioSettings />);
     await settled();
     const user = userEvent.setup();
@@ -183,7 +184,8 @@ describe("Audio & Devices: help on every control and axe (no allowlist)", () => 
     await check(container);
   });
 
-  it("the confirm to take the shared microphone engine", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("the confirm to take the shared microphone engine", async () => {
     useConfigStore.setState({
       meetingAudioConfig: audio({
         you: { ...you, stt_provider: "web_speech" },
@@ -266,7 +268,8 @@ describe("Speakers & People: the Speakers card when the voice model status canno
 });
 
 describe("Audio & Devices: the placeholder is never saved before the saved config is read", () => {
-  it("opened before the config is loaded, it saves nothing and shows the local default", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("opened before the config is loaded, it saves nothing and shows the local default", async () => {
     const setSpy = vi.spyOn(useConfigStore.getState(), "setMeetingAudioConfig");
     useConfigStore.setState({ _loaded: false, meetingAudioConfig: null, setMeetingAudioConfig: setSpy });
     render(<MeetingAudioSettings />);

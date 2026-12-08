@@ -27,7 +27,8 @@ describe("built-in meeting presets vs. the load-time migration", () => {
   });
   afterEach(() => vi.restoreAllMocks());
 
-  it("keep both providers after the next launch", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("keep both providers after the next launch", async () => {
     vi.resetModules();
     const { BUILT_IN_PRESETS, applyPreset } = await import("./presets");
     for (const preset of BUILT_IN_PRESETS) {

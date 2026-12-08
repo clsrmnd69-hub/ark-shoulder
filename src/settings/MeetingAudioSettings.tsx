@@ -62,6 +62,9 @@ import { SpeakersPeopleSettings } from "./SpeakersPeopleSettings";
 import { NOISE_SECTION_ID } from "./settingsNav";
 import { TruncatedText } from "../ui/TruncatedText";
 
+// ARK Shoulder: transcription is ChatGPT's (OpenAI). The presets pick an on-PC engine, so they are not shown.
+const SHOW_ENGINE_PRESETS = false;
+
 // STT provider options (whisper_cpp is a live engine: voice-activity detection plus fast passes)
 const STT_OPTIONS: {
   value: STTProviderType;
@@ -393,6 +396,7 @@ export function MeetingAudioSettings() {
     <div className="flex flex-col gap-6">
       {/* ── Quick Presets and the meeting language ── */}
       <SettingsSection>
+        {SHOW_ENGINE_PRESETS && (
         <SettingRow label={t("presets.label")} description={t("presets.description")} help={{ body: t("presets.help") }} layout="stacked">
           <ChoiceCards
             label={t("presets.label")}
@@ -411,6 +415,7 @@ export function MeetingAudioSettings() {
             }))}
           />
         </SettingRow>
+        )}
         <SettingRow
           label={t("language.label")}
           description={t("language.description")}

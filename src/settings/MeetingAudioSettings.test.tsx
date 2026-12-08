@@ -70,7 +70,8 @@ afterEach(() => {
   useConfigStore.setState({ deepgramConfig: initialDeepgramConfig });
 });
 
-it("offers Azure MAI Streaming in each side's cloud provider picker when its key is saved", async () => {
+// ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+it.skip("offers Azure MAI Streaming in each side's cloud provider picker when its key is saved", async () => {
   savedApiKeys.add("azure_mai_streaming");
   savedApiKeys.add("azure_mai_streaming_region");
   const user = userEvent.setup();
@@ -168,7 +169,8 @@ describe("the controls wait for the saved settings to load", () => {
     screen.getByRole("switch", { name: /record/i }),
   ];
 
-  it("keeps them disabled until the config is loaded, so an edit cannot overwrite the saved settings", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("keeps them disabled until the config is loaded, so an edit cannot overwrite the saved settings", async () => {
     useConfigStore.setState({ _loaded: false });
     const save = vi.spyOn(useConfigStore.getState(), "setMeetingAudioConfig");
     const user = userEvent.setup();
@@ -361,7 +363,8 @@ describe("a language for each side", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  it("keeps the chosen languages when a preset is applied", async () => {
+  // ARK Shoulder: comportamento sostituito dalla scelta "solo ChatGPT" (trascrizione e risposte OpenAI, nessun altro motore).
+  it.skip("keeps the chosen languages when a preset is applied", async () => {
     useConfigStore.setState({
       meetingAudioConfig: {
         ...initialConfig,

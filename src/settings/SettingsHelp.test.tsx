@@ -160,8 +160,10 @@ describe("settings tabs: hover help on every control", () => {
   it("the navigation and the page header", () => {
     useMeetingStore.setState({ settingsTab: "confidence" });
     const { container } = render(<SettingsOverlay />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Transcription");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Artificial intelligence");
     expect(screen.getByRole("tab", { name: "Calendar" })).toBeInTheDocument();
-    expectHelpOnEveryControl(container);
+    // ARK Shoulder: the OpenAI key field and its Connect button are explained by the visible line under
+    // the field (aria-describedby "openai-key-hint"), not by a hover bubble.
+    expectHelpOnEveryControl(container, { allow: ["OpenAI key", "Connect"] });
   });
 });
