@@ -144,12 +144,44 @@ pub fn enumerate_devices() -> Result<AudioDeviceList, String> {
     Ok(AudioDeviceList { inputs, outputs })
 }
 
+/// Words that name a headset microphone in Windows (English and Italian names, Bluetooth hands-free).
+const HEADSET_WORDS: [&str; 9] = ["headset", "hands-free", "handsfree", "auricolar", "cuffi", "airpods", "buds", "bluetooth", "earphone"];
+
+/// The first name that looks like a headset microphone, if any.
+pub fn pick_headset<'a>(names: impl IntoIterator<Item = &'a str>) -> Option<&'a str> {
+    names.into_iter().find(|n| {
+        let low = n.to_lowercase();
+        HEADSET_WORDS.iter().any(|w| low.contains(w))
+    })
+}
+
+/// A connected headset microphone, used instead of the default one when the person left "default".
+fn connected_headset_input(host: &cpal::Host) -> Option<cpal::Device> {
+    let pipewire = is_pipewire(host);
+    let devices: Vec<(String, cpal::Device)> = host
+        .input_devices()
+        .ok()?
+        .filter_map(|d| match listed_name(&d, pipewire, true) {
+            Ok(Some(name)) => Some((name, d)),
+            _ => None,
+        })
+        .collect();
+    let chosen = pick_headset(devices.iter().map(|(n, _)| n.as_str()))?.to_string();
+    log::info!("Headset found, used as microphone: {}", chosen);
+    devices.into_iter().find(|(n, _)| *n == chosen).map(|(_, d)| d)
+}
+
 /// Find a cpal input device by its name/ID.
 /// If device_id is "default" or empty, returns the default input device.
 pub fn find_input_device(device_id: &str) -> Result<cpal::Device, String> {
     let host = cpal::default_host();
 
     if device_id.is_empty() || device_id == "default" {
+        // ARK Shoulder: a headset that is switched on (e.g. "Wireless Stereo Headset") is used
+        // on its own, so nobody has to pick it in the settings. Without one, as before.
+        if let Some(device) = connected_headset_input(&host) {
+            return Ok(device);
+        }
         return host
             .default_input_device()
             .ok_or_else(|| "No default input device available".to_string());
@@ -291,5 +323,22 @@ mod tests {
                 assert_eq!(opened, Input, "{} opened a non-microphone", mic.id);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod headset_tests {
+    use super::pick_headset;
+
+    #[test]
+    fn finds_the_headset_of_papa() {
+        let names = ["Microfono (Realtek(R) Audio)", "Auricolare (Wireless Stereo Headset)"];
+        assert_eq!(pick_headset(names), Some("Auricolare (Wireless Stereo Headset)"));
+        assert_eq!(pick_headset(["Headset (Buds2 Hands-Free AG Audio)"]), Some("Headset (Buds2 Hands-Free AG Audio)"));
+    }
+
+    #[test]
+    fn no_headset_means_default() {
+        assert_eq!(pick_headset(["Microfono (Realtek(R) Audio)", "Microphone Array (Intel)"]), None);
     }
 }
