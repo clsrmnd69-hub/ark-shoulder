@@ -344,5 +344,30 @@
       "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
       "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
     }
+  },
+  "gemini": {
+    "title": "Gemini verwenden",
+    "description": "Optional: Antworten von Google Gemini statt ChatGPT schreiben lassen.",
+    "intro": "Mit einem Google-Schlüssel schreibt Gemini die Antworten. Die Transkription bleibt bei OpenAI, mit dem bereits eingegebenen Schlüssel. Sie können jederzeit mit einem Klick zu ChatGPT zurückkehren.",
+    "keyLabel": "Google-Gemini-Schlüssel",
+    "where": "Den Schlüssel erstellen Sie kostenlos in Google AI Studio.",
+    "getKey": "Google AI Studio öffnen",
+    "connect": "Verbinden und Gemini nutzen",
+    "use": "Gemini für Antworten nutzen",
+    "inUse": "Jetzt schreibt Gemini die Antworten.",
+    "back": "Zurück zu ChatGPT",
+    "changeKey": "Gemini-Schlüssel ändern",
+    "cancel": "Abbrechen",
+    "noOpenAi": "Für ChatGPT wird der OpenAI-Schlüssel benötigt: Tragen Sie ihn oben im ChatGPT-Feld ein.",
+    "problem": {
+      "empty": "Fügen Sie den Schlüssel oben ein.",
+      "format": "Das sieht nicht wie ein Google-Schlüssel aus: er beginnt meist mit „AIza“.",
+      "invalid": "Google hat den Schlüssel abgelehnt. Erstellen Sie einen neuen in Google AI Studio.",
+      "noCredit": "Der Schlüssel stimmt, aber das Google-Konto hat kein Kontingent mehr.",
+      "rateLimited": "Zu viele Anfragen an Google. Warten Sie eine Minute und versuchen Sie es erneut.",
+      "offline": "Google ist nicht erreichbar: Prüfen Sie die Internetverbindung.",
+      "noModel": "Der Schlüssel stimmt, aber kein nutzbares Gemini-Modell auf diesem Konto.",
+      "unknown": "Google hat den Schlüssel aus unklarem Grund nicht angenommen. Bitte erneut versuchen."
+    }
   }
 }

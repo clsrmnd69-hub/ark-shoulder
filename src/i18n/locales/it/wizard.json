@@ -346,5 +346,30 @@
       "noModel": "La chiave è giusta, ma questo conto OpenAI non ha modelli utilizzabili. Controlla il conto su platform.openai.com.",
       "unknown": "OpenAI non ha accettato la chiave per un motivo non chiaro. Controlla la connessione e la chiave, poi riprova."
     }
+  },
+  "gemini": {
+    "title": "Usa Gemini",
+    "description": "Facoltativo: far scrivere le risposte a Gemini di Google invece che a ChatGPT.",
+    "intro": "Con una chiave di Google, le risposte le scrive Gemini. La trascrizione della riunione resta a OpenAI, con la chiave che hai già messo. Puoi tornare a ChatGPT quando vuoi con un clic.",
+    "keyLabel": "Chiave di Google Gemini",
+    "where": "La chiave si crea gratis su Google AI Studio.",
+    "getKey": "Apri Google AI Studio",
+    "connect": "Collega e usa Gemini",
+    "use": "Usa Gemini per le risposte",
+    "inUse": "Ora le risposte le scrive Gemini.",
+    "back": "Torna a ChatGPT",
+    "changeKey": "Cambia la chiave di Gemini",
+    "cancel": "Annulla",
+    "noOpenAi": "Per tornare a ChatGPT serve la chiave OpenAI: mettila qui sopra, nel riquadro di ChatGPT.",
+    "problem": {
+      "empty": "Incolla la chiave nel campo qui sopra.",
+      "format": "Questa non sembra una chiave di Google: di solito inizia con «AIza». Ricopiala intera da Google AI Studio.",
+      "invalid": "Google ha rifiutato la chiave: è sbagliata o cancellata. Creane una nuova su Google AI Studio e incollala qui.",
+      "noCredit": "La chiave è giusta, ma il conto Google non ha più credito o quota. Controlla su Google AI Studio.",
+      "rateLimited": "Google ha ricevuto troppe richieste in poco tempo. Aspetta un minuto e riprova.",
+      "offline": "Non riesco a raggiungere Google: controlla che il PC sia collegato a internet e riprova.",
+      "noModel": "La chiave è giusta, ma non trovo un modello Gemini utilizzabile su questo conto.",
+      "unknown": "Google non ha accettato la chiave per un motivo non chiaro. Controlla la connessione e la chiave, poi riprova."
+    }
   }
 }

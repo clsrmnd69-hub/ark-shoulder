@@ -342,5 +342,30 @@
       "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
       "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
     }
+  },
+  "gemini": {
+    "title": "Gemini を使う",
+    "description": "任意：ChatGPT の代わりに Google Gemini に回答を書かせます。",
+    "intro": "Google のキーがあれば Gemini が回答を書きます。会議の文字起こしは入力済みのキーで OpenAI のままです。ワンクリックで ChatGPT に戻せます。",
+    "keyLabel": "Google Gemini のキー",
+    "where": "キーは Google AI Studio で無料で作成できます。",
+    "getKey": "Google AI Studio を開く",
+    "connect": "接続して Gemini を使う",
+    "use": "回答に Gemini を使う",
+    "inUse": "現在は Gemini が回答を書いています。",
+    "back": "ChatGPT に戻す",
+    "changeKey": "Gemini のキーを変更",
+    "cancel": "キャンセル",
+    "noOpenAi": "ChatGPT に戻すには OpenAI のキーが必要です。上の ChatGPT 欄に入力してください。",
+    "problem": {
+      "empty": "上の欄にキーを貼り付けてください。",
+      "format": "Google のキーではないようです。通常「AIza」で始まります。",
+      "invalid": "Google がキーを拒否しました。Google AI Studio で新しく作成してください。",
+      "noCredit": "キーは正しいですが、Google アカウントの割り当てがありません。",
+      "rateLimited": "Google へのリクエストが多すぎます。1分待って再試行してください。",
+      "offline": "Google に接続できません。インターネット接続を確認してください。",
+      "noModel": "キーは正しいですが、使える Gemini モデルがありません。",
+      "unknown": "不明な理由で Google がキーを受け付けませんでした。もう一度お試しください。"
+    }
   }
 }

@@ -33,6 +33,7 @@ import { VocabularySettings } from "./VocabularySettings";
 import { OtherAppsSettings } from "./OtherAppsSettings";
 import { CalendarSettings } from "./CalendarSettings";
 import { AdvancedSection } from "./AdvancedSection";
+import { GeminiSwitch } from "./GeminiSwitch";
 import { useT } from "../i18n";
 import { Tooltip } from "../ui";
 import { CONFIDENCE_SECTION_ID, DOCUMENTS_SECTION_ID, NOISE_SECTION_ID, SPEAKERS_CARD_ID, onOpenSettingsTab } from "./settingsNav";
@@ -223,6 +224,9 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
               forceOpen={anchorRequest?.id === DOCUMENTS_SECTION_ID}
             >
               <ContextStrategySettings />
+            </AdvancedSection>
+            <AdvancedSection id="gemini" title={tw("gemini.title")} description={tw("gemini.description")}>
+              <GeminiSwitch />
             </AdvancedSection>
           </div>
         );

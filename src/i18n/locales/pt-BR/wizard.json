@@ -346,5 +346,30 @@
       "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
       "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
     }
+  },
+  "gemini": {
+    "title": "Usar Gemini",
+    "description": "Opcional: deixar o Google Gemini escrever as respostas em vez do ChatGPT.",
+    "intro": "Com uma chave do Google, o Gemini escreve as respostas. A transcrição continua com a OpenAI, com a chave que você já colocou. Você pode voltar ao ChatGPT com um clique.",
+    "keyLabel": "Chave do Google Gemini",
+    "where": "A chave é criada grátis no Google AI Studio.",
+    "getKey": "Abrir o Google AI Studio",
+    "connect": "Conectar e usar o Gemini",
+    "use": "Usar Gemini nas respostas",
+    "inUse": "Agora o Gemini escreve as respostas.",
+    "back": "Voltar ao ChatGPT",
+    "changeKey": "Trocar a chave do Gemini",
+    "cancel": "Cancelar",
+    "noOpenAi": "Para voltar ao ChatGPT é preciso a chave da OpenAI: coloque-a acima, no quadro do ChatGPT.",
+    "problem": {
+      "empty": "Cole a chave no campo acima.",
+      "format": "Isto não parece uma chave do Google: costuma começar com “AIza”.",
+      "invalid": "O Google recusou a chave. Crie uma nova no Google AI Studio.",
+      "noCredit": "A chave está certa, mas a conta Google não tem cota.",
+      "rateLimited": "Muitas solicitações ao Google. Espere um minuto e tente de novo.",
+      "offline": "Não foi possível acessar o Google: verifique a conexão.",
+      "noModel": "A chave está certa, mas não há modelo Gemini utilizável.",
+      "unknown": "O Google não aceitou a chave por um motivo pouco claro. Tente de novo."
+    }
   }
 }

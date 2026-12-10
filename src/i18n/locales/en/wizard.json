@@ -344,5 +344,30 @@
       "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
       "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
     }
+  },
+  "gemini": {
+    "title": "Use Gemini",
+    "description": "Optional: have Google Gemini write the answers instead of ChatGPT.",
+    "intro": "With a Google key, Gemini writes the answers. Meeting transcription stays with OpenAI, using the key you already added. You can go back to ChatGPT any time with one click.",
+    "keyLabel": "Google Gemini key",
+    "where": "You can create a key for free in Google AI Studio.",
+    "getKey": "Open Google AI Studio",
+    "connect": "Connect and use Gemini",
+    "use": "Use Gemini for answers",
+    "inUse": "Gemini is now writing the answers.",
+    "back": "Back to ChatGPT",
+    "changeKey": "Change the Gemini key",
+    "cancel": "Cancel",
+    "noOpenAi": "Going back to ChatGPT needs the OpenAI key: add it above, in the ChatGPT box.",
+    "problem": {
+      "empty": "Paste the key in the field above.",
+      "format": "This doesn't look like a Google key: it usually starts with \"AIza\". Copy it again in full from Google AI Studio.",
+      "invalid": "Google rejected the key: it is wrong or deleted. Create a new one in Google AI Studio and paste it here.",
+      "noCredit": "The key is right, but the Google account has no credit or quota left. Check Google AI Studio.",
+      "rateLimited": "Google got too many requests in a short time. Wait a minute and try again.",
+      "offline": "Can't reach Google: check that the PC is online and try again.",
+      "noModel": "The key is right, but there is no usable Gemini model on this account.",
+      "unknown": "Google did not accept the key for an unclear reason. Check the connection and the key, then try again."
+    }
   }
 }

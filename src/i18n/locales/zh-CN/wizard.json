@@ -342,5 +342,30 @@
       "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
       "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
     }
+  },
+  "gemini": {
+    "title": "使用 Gemini",
+    "description": "可选：让 Google Gemini 代替 ChatGPT 撰写回答。",
+    "intro": "有了 Google 密钥，回答由 Gemini 撰写。会议转录仍使用你已填写的 OpenAI 密钥。一键即可切回 ChatGPT。",
+    "keyLabel": "Google Gemini 密钥",
+    "where": "可在 Google AI Studio 免费创建密钥。",
+    "getKey": "打开 Google AI Studio",
+    "connect": "连接并使用 Gemini",
+    "use": "回答使用 Gemini",
+    "inUse": "现在由 Gemini 撰写回答。",
+    "back": "切回 ChatGPT",
+    "changeKey": "更换 Gemini 密钥",
+    "cancel": "取消",
+    "noOpenAi": "切回 ChatGPT 需要 OpenAI 密钥：请在上方 ChatGPT 区域填写。",
+    "problem": {
+      "empty": "请在上方字段粘贴密钥。",
+      "format": "这看起来不像 Google 密钥：通常以“AIza”开头。",
+      "invalid": "Google 拒绝了该密钥。请在 Google AI Studio 新建一个。",
+      "noCredit": "密钥正确，但 Google 账户没有配额。",
+      "rateLimited": "对 Google 的请求过多。请等一分钟再试。",
+      "offline": "无法连接 Google：请检查网络。",
+      "noModel": "密钥正确，但没有可用的 Gemini 模型。",
+      "unknown": "Google 因不明原因未接受密钥。请重试。"
+    }
   }
 }
