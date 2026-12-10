@@ -50,6 +50,7 @@ export const STT_LABELS: Record<string, string> = {
   azure_speech: "Azure",
   azure_mai_streaming: "Azure MAI Streaming",
   groq_whisper: "Groq STT",
+  gemini_stt: "Gemini STT",
   cartesia: "Cartesia",
   gigaam: "GigaAM Streaming",
   sherpa_onnx: "Sherpa-ONNX",

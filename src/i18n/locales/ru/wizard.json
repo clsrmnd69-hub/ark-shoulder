@@ -352,7 +352,7 @@
   "gemini": {
     "title": "Использовать Gemini",
     "description": "Необязательно: ответы пишет Google Gemini вместо ChatGPT.",
-    "intro": "С ключом Google ответы пишет Gemini. Расшифровка остаётся у OpenAI с уже введённым ключом. Вернуться к ChatGPT можно одним щелчком.",
+    "intro": "С ключом Google Gemini пишет ответы и расшифровывает встречу: один ключ для всего. Вернуться к ChatGPT можно одним щелчком.",
     "keyLabel": "Ключ Google Gemini",
     "where": "Ключ можно бесплатно создать в Google AI Studio.",
     "getKey": "Открыть Google AI Studio",

@@ -348,7 +348,7 @@
   "gemini": {
     "title": "Use Gemini",
     "description": "Optional: have Google Gemini write the answers instead of ChatGPT.",
-    "intro": "With a Google key, Gemini writes the answers. Meeting transcription stays with OpenAI, using the key you already added. You can go back to ChatGPT any time with one click.",
+    "intro": "With a Google key, Gemini writes the answers and transcribes the meeting: one key for everything. You can go back to ChatGPT any time with one click.",
     "keyLabel": "Google Gemini key",
     "where": "You can create a key for free in Google AI Studio.",
     "getKey": "Open Google AI Studio",

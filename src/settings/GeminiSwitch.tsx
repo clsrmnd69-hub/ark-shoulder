@@ -1,5 +1,6 @@
 // ARK Shoulder: "Usa Gemini", inside a closed section of the ChatGPT page. Paste a Google key
-// and Gemini writes the answers; "Torna a ChatGPT" puts ChatGPT back. Transcription stays OpenAI.
+// and Gemini writes the answers and transcribes the meeting with that one key; "Torna a ChatGPT"
+// puts ChatGPT back for both (answers and OpenAI transcription).
 import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle, KeyRound } from "lucide-react";
 import { backToChatGpt, connectGeminiKey, GEMINI_LLM, GeminiKeyError, useSavedGemini } from "../lib/geminiConnect";

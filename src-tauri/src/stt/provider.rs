@@ -159,6 +159,8 @@ pub enum STTProviderType {
     AzureMaiStreaming,
     /// Sub-PRD 9: Groq Whisper
     GroqWhisper,
+    /// ARK Shoulder: Gemini transcription with the Google key used for the answers.
+    GeminiStt,
     /// Frontend-only Web Speech API — never instantiated in Rust.
     /// Exists so per-party config can reference it as a valid STT choice.
     WebSpeech,
@@ -185,6 +187,7 @@ impl STTProviderType {
             STTProviderType::AzureSpeech => "azure_speech",
             STTProviderType::AzureMaiStreaming => super::azure_mai_streaming::ID,
             STTProviderType::GroqWhisper => "groq_whisper",
+            STTProviderType::GeminiStt => "gemini_stt",
             STTProviderType::WebSpeech => "web_speech",
             STTProviderType::WhisperCpp => "whisper_cpp",
             STTProviderType::SherpaOnnx => "sherpa_onnx",
@@ -212,6 +215,7 @@ impl STTProviderType {
             "azure_speech" => Some(STTProviderType::AzureSpeech),
             super::azure_mai_streaming::ID => Some(STTProviderType::AzureMaiStreaming),
             "groq_whisper" => Some(STTProviderType::GroqWhisper),
+            "gemini_stt" => Some(STTProviderType::GeminiStt),
             "web_speech" => Some(STTProviderType::WebSpeech),
             "sherpa_onnx" => Some(STTProviderType::SherpaOnnx),
             "ort_streaming" => Some(STTProviderType::OrtStreaming),
@@ -225,17 +229,21 @@ impl STTProviderType {
 /// Speech-to-text services that send the audio off the PC. `web_speech` is the
 /// page's Web Speech API, which in WebView2 sends the audio to an online service.
 pub fn is_cloud_stt(s: &str) -> bool {
-    matches!(s, "deepgram" | "whisper_api" | "azure_speech" | "groq_whisper" | "cartesia" | "web_speech")
+    matches!(s, "deepgram" | "whisper_api" | "azure_speech" | "groq_whisper" | "gemini_stt" | "cartesia" | "web_speech")
         || s == super::azure_mai_streaming::ID
 }
 
-/// The one cloud speech-to-text ARK Shoulder uses: OpenAI transcription, with the
+/// The default cloud speech-to-text ARK Shoulder uses: OpenAI transcription, with the
 /// key the user connects at first start.
 pub const ALLOWED_CLOUD_STT: &str = "whisper_api";
 
-/// Cloud speech-to-text ARK Shoulder refuses (every cloud service but OpenAI).
+/// Gemini transcription, used when the person switches the answers to Gemini
+/// (one Google key for answers and transcription).
+pub const GEMINI_CLOUD_STT: &str = "gemini_stt";
+
+/// Cloud speech-to-text ARK Shoulder refuses (every cloud service but OpenAI and Gemini).
 pub fn is_refused_stt(s: &str) -> bool {
-    is_cloud_stt(s) && s != ALLOWED_CLOUD_STT
+    is_cloud_stt(s) && s != ALLOWED_CLOUD_STT && s != GEMINI_CLOUD_STT
 }
 
 /// Trait that all STT providers implement.
@@ -468,6 +476,14 @@ pub fn list_available_providers() -> Vec<STTProviderInfo> {
             ],
         },
         STTProviderInfo {
+            provider_type: "gemini_stt".to_string(),
+            name: "Gemini".to_string(),
+            requires_api_key: true,
+            is_local: false,
+            supported_languages: "auto ar bn bg cs da de el en es et fa fi fr he hi hr hu id it ja ko lt lv ms nl no pl pt ro ru sk sl sr sv sw ta te th tr uk ur vi zh"
+                .split_whitespace().map(str::to_string).collect(),
+        },
+        STTProviderInfo {
             provider_type: "cartesia".to_string(),
             name: "Cartesia".to_string(),
             requires_api_key: true,
@@ -554,6 +570,9 @@ mod tests {
     #[test]
     fn openai_transcription_is_not_refused_in_the_real_app() {
         assert!(!is_refused_stt("whisper_api"));
+        assert!(!is_refused_stt("gemini_stt"));
+        assert_eq!(STTProviderType::from_str("gemini_stt"), Some(STTProviderType::GeminiStt));
+        assert_eq!(STTProviderType::GeminiStt.as_str(), "gemini_stt");
         for p in ["deepgram", "azure_speech", "groq_whisper", "cartesia", "web_speech"] {
             assert!(is_refused_stt(p), "{p} must stay refused");
         }

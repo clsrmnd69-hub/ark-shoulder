@@ -1688,21 +1688,23 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
         console.log("[configStore] Created default meetingAudioConfig (Parakeet TDT v3 int8 on both sides)");
       }
 
-      // ARK Shoulder: transcription is always OpenAI's (the key of "Collega ChatGPT"). A config saved by an
-      // older version (local engines, other services) is moved to it once, on first load.
+      // ARK Shoulder: transcription is OpenAI's (the key of "Collega ChatGPT"), or Gemini's when Gemini writes
+      // the answers (one Google key for both). A config saved by an older version (local engines, other
+      // services) is moved to the engine of the answers once, on first load.
+      const sttEngine: STTProviderType = llmProvider === "gemini" ? "gemini_stt" : "whisper_api";
       if (!alreadyLoaded && resolvedMeetingConfig &&
-        (resolvedMeetingConfig.you?.stt_provider !== "whisper_api" || resolvedMeetingConfig.them?.stt_provider !== "whisper_api")) {
+        (resolvedMeetingConfig.you?.stt_provider !== sttEngine || resolvedMeetingConfig.them?.stt_provider !== sttEngine)) {
         resolvedMeetingConfig = {
           ...resolvedMeetingConfig,
-          you: { ...resolvedMeetingConfig.you, stt_provider: "whisper_api", local_model_id: undefined },
-          them: { ...resolvedMeetingConfig.them, stt_provider: "whisper_api", local_model_id: undefined },
+          you: { ...resolvedMeetingConfig.you, stt_provider: sttEngine, local_model_id: undefined },
+          them: { ...resolvedMeetingConfig.them, stt_provider: sttEngine, local_model_id: undefined },
           preset_name: null,
         };
         await store.set("meetingAudioConfig", resolvedMeetingConfig);
-        console.log("[configStore] ARK Shoulder: both sides moved to OpenAI transcription");
+        console.log(`[configStore] ARK Shoulder: both sides moved to ${sttEngine} transcription`);
       }
-      if (!alreadyLoaded && resolvedSttProvider !== "whisper_api") {
-        resolvedSttProvider = "whisper_api";
+      if (!alreadyLoaded && resolvedSttProvider !== sttEngine) {
+        resolvedSttProvider = sttEngine;
         await store.set("sttProvider", resolvedSttProvider);
       }
 

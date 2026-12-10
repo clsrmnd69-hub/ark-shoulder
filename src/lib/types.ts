@@ -757,6 +757,7 @@ export type STTProviderType =
   | "azure_speech"
   | "azure_mai_streaming"
   | "groq_whisper"
+  | "gemini_stt"
   | "cartesia"
   | "web_speech"
   | "gigaam"

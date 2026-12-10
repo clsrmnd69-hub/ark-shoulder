@@ -1,10 +1,26 @@
-// ARK Shoulder: Gemini as an optional engine for the answers, switched on with a Google key.
-// ChatGPT (OpenAI) stays the engine of the first run and of the transcription: Gemini only
-// writes the answers, and one click goes back to ChatGPT with the OpenAI key already saved.
+// ARK Shoulder: Gemini as an optional engine, switched on with a Google key.
+// ChatGPT (OpenAI) stays the engine of the first run. With Gemini on, the same Google key
+// writes the answers and transcribes the meeting (one key, one provider); one click goes
+// back to ChatGPT (answers and transcription) with the OpenAI key already saved.
 import { hasApiKey, listModels, storeApiKey } from "./ipc";
 import { classifyOpenAiError, OPENAI_LLM, type OpenAiKeyProblem } from "./openaiConnect";
 import { useConfigStore } from "../stores/configStore";
-import type { ModelInfo } from "./types";
+import type { ModelInfo, STTProviderType } from "./types";
+
+/** Both sides of the meeting transcribed by `engine` (the backend reads its key from the store). */
+export function setMeetingTranscription(engine: STTProviderType): void {
+  const store = useConfigStore.getState();
+  const cfg = store.meetingAudioConfig;
+  if (cfg && (cfg.you?.stt_provider !== engine || cfg.them?.stt_provider !== engine)) {
+    store.setMeetingAudioConfig({
+      ...cfg,
+      you: { ...cfg.you, stt_provider: engine, local_model_id: undefined },
+      them: { ...cfg.them, stt_provider: engine, local_model_id: undefined },
+      preset_name: null,
+    });
+  }
+  if (store.sttProvider !== engine) store.setSTTProvider(engine);
+}
 
 export const GEMINI_LLM = "gemini" as const;
 
@@ -53,6 +69,7 @@ export async function connectGeminiKey(rawKey: string): Promise<{ model: string 
   if (!model) throw new GeminiKeyError("noModel");
   await storeApiKey(GEMINI_LLM, key);
   await useConfigStore.getState().activateLLMProvider(GEMINI_LLM, { model, providerConfig });
+  setMeetingTranscription("gemini_stt");
   return { model };
 }
 
@@ -60,6 +77,7 @@ export async function connectGeminiKey(rawKey: string): Promise<{ model: string 
 export async function useSavedGemini(): Promise<boolean> {
   if (!(await hasApiKey(GEMINI_LLM).catch(() => false))) return false;
   await useConfigStore.getState().activateLLMProvider(GEMINI_LLM);
+  setMeetingTranscription("gemini_stt");
   return true;
 }
 
@@ -67,5 +85,6 @@ export async function useSavedGemini(): Promise<boolean> {
 export async function backToChatGpt(): Promise<boolean> {
   if (!(await hasApiKey(OPENAI_LLM).catch(() => false))) return false;
   await useConfigStore.getState().activateLLMProvider(OPENAI_LLM);
+  setMeetingTranscription("whisper_api");
   return true;
 }

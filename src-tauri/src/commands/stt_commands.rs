@@ -58,6 +58,12 @@ pub async fn set_stt_provider(app: AppHandle, provider: String) -> Result<(), Us
                         router.set_groq_whisper_api_key(&key);
                     }
                 }
+                STTProviderType::GeminiStt => {
+                    // Same Google key the answers use (stored under "gemini").
+                    if let Ok(Some(key)) = cred.get_key("gemini") {
+                        router.set_gemini_stt_api_key(&key);
+                    }
+                }
                 STTProviderType::Cartesia => {
                     if let Ok(Some(key)) = cred.get_key("cartesia") {
                         router.set_cartesia_api_key(&key);
@@ -148,6 +154,12 @@ pub async fn test_stt_connection(app: AppHandle, provider: String) -> Result<boo
                 STTProviderType::GroqWhisper => {
                     if let Ok(Some(key)) = cred.get_key("groq_whisper") {
                         router.set_groq_whisper_api_key(&key);
+                    }
+                }
+                STTProviderType::GeminiStt => {
+                    // Same Google key the answers use (stored under "gemini").
+                    if let Ok(Some(key)) = cred.get_key("gemini") {
+                        router.set_gemini_stt_api_key(&key);
                     }
                 }
                 STTProviderType::Cartesia => {

@@ -11,6 +11,7 @@ export function retranscribeReason(info: RetranscribeInfo | null): string | null
 const PROVIDER_NAMES: Record<string, string> = {
   deepgram: "Deepgram",
   groq_whisper: "Groq Whisper",
+  gemini_stt: "Gemini",
   whisper_api: "OpenAI Whisper",
   whisper_cpp: "whisper.cpp",
   parakeet_tdt: "Parakeet",

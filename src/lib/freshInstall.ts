@@ -54,7 +54,7 @@ export function freshInstallAudioConfig(devices: { micDeviceId?: string | null; 
 }
 
 const KNOWN_ENGINES: readonly STTProviderType[] = [
-  "whisper_cpp", "deepgram", "whisper_api", "azure_speech", "azure_mai_streaming", "groq_whisper",
+  "whisper_cpp", "deepgram", "whisper_api", "azure_speech", "azure_mai_streaming", "groq_whisper", "gemini_stt",
   "cartesia", "web_speech", "sherpa_onnx", "ort_streaming", "windows_native", "parakeet_tdt",
 ];
 const MIC_ONLY_ENGINES: readonly STTProviderType[] = ["web_speech", "windows_native"];

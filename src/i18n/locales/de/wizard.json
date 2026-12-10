@@ -348,7 +348,7 @@
   "gemini": {
     "title": "Gemini verwenden",
     "description": "Optional: Antworten von Google Gemini statt ChatGPT schreiben lassen.",
-    "intro": "Mit einem Google-Schlüssel schreibt Gemini die Antworten. Die Transkription bleibt bei OpenAI, mit dem bereits eingegebenen Schlüssel. Sie können jederzeit mit einem Klick zu ChatGPT zurückkehren.",
+    "intro": "Mit einem Google-Schlüssel schreibt Gemini die Antworten und transkribiert das Meeting: ein Schlüssel für alles. Sie können jederzeit mit einem Klick zu ChatGPT zurückkehren.",
     "keyLabel": "Google-Gemini-Schlüssel",
     "where": "Den Schlüssel erstellen Sie kostenlos in Google AI Studio.",
     "getKey": "Google AI Studio öffnen",

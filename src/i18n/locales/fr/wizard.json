@@ -350,7 +350,7 @@
   "gemini": {
     "title": "Utiliser Gemini",
     "description": "Facultatif : faire écrire les réponses par Google Gemini au lieu de ChatGPT.",
-    "intro": "Avec une clé Google, Gemini écrit les réponses. La transcription reste chez OpenAI, avec la clé déjà saisie. Tu peux revenir à ChatGPT d'un clic.",
+    "intro": "Avec une clé Google, Gemini écrit les réponses et transcrit la réunion : une seule clé pour tout. Tu peux revenir à ChatGPT d'un clic.",
     "keyLabel": "Clé Google Gemini",
     "where": "La clé se crée gratuitement dans Google AI Studio.",
     "getKey": "Ouvrir Google AI Studio",

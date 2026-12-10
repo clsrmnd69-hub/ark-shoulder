@@ -14,6 +14,7 @@ pub mod azure_mai_streaming;
 pub mod azure_speech;
 pub mod cartesia;
 pub mod groq_whisper;
+pub mod gemini_stt;
 pub mod whisper_api;
 // STT Engine Overhaul: New streaming providers
 pub mod sherpa_sidecar;
@@ -171,6 +172,8 @@ pub struct STTRouter {
     pub(crate) groq_whisper_api_key: Option<String>,
     /// Groq Whisper configuration (model, temperature, etc.)
     pub(crate) groq_config: groq_whisper::GroqConfig,
+    /// Google key for Gemini transcription (the key stored under "gemini")
+    pub(crate) gemini_stt_api_key: Option<String>,
     /// Cartesia API key (cached from credential store)
     pub(crate) cartesia_api_key: Option<String>,
     /// Counter for generating unique segment IDs
@@ -203,6 +206,7 @@ impl STTRouter {
             azure_speech_region: None,
             groq_whisper_api_key: None,
             groq_config: groq_whisper::GroqConfig::default(),
+            gemini_stt_api_key: None,
             cartesia_api_key: None,
             segment_counter: 0,
             app_handle: None,
@@ -297,6 +301,14 @@ impl STTRouter {
                 }
                 p.set_config(self.groq_config.clone());
                 p.set_language(&self.language); // must be after set_config — set_config overwrites language
+                Box::new(p)
+            }
+            STTProviderType::GeminiStt => {
+                let mut p = gemini_stt::GeminiSTT::new();
+                if let Some(ref key) = self.gemini_stt_api_key {
+                    p.set_api_key(key);
+                }
+                p.set_language(&self.language);
                 Box::new(p)
             }
             STTProviderType::Cartesia => {
@@ -565,6 +577,17 @@ impl STTRouter {
         }
     }
 
+    /// Set the Google key for Gemini transcription.
+    pub fn set_gemini_stt_api_key(&mut self, key: &str) {
+        self.gemini_stt_api_key = Some(key.to_string());
+
+        if self.active_type == Some(STTProviderType::GeminiStt) {
+            let mut p = gemini_stt::GeminiSTT::with_api_key(key);
+            p.set_language(&self.language);
+            self.active_provider = Some(Box::new(p));
+        }
+    }
+
     /// Set the Cartesia API key.
     pub fn set_cartesia_api_key(&mut self, key: &str) {
         self.cartesia_api_key = Some(key.to_string());
@@ -646,6 +669,17 @@ impl STTRouter {
                     .as_deref()
                     .ok_or_else(|| key_missing("Groq"))?;
                 let provider = groq_whisper::GroqWhisperSTT::with_api_key(key);
+                provider
+                    .test_connection()
+                    .await
+                    .map_err(failed)
+            }
+            STTProviderType::GeminiStt => {
+                let key = self
+                    .gemini_stt_api_key
+                    .as_deref()
+                    .ok_or_else(|| key_missing("Gemini"))?;
+                let provider = gemini_stt::GeminiSTT::with_api_key(key);
                 provider
                     .test_connection()
                     .await

@@ -324,6 +324,17 @@ pub async fn start_capture(
                         p.set_language(&lang);
                         Box::new(p)
                     }
+                    STTProviderType::GeminiStt => {
+                        // The Google key the answers use, read fresh from the store.
+                        let mut p = match get_credential_key(&state, "gemini") {
+                            Some(k) => crate::stt::gemini_stt::GeminiSTT::with_api_key(&k),
+                            None => crate::stt::gemini_stt::GeminiSTT::new(),
+                        };
+                        p.set_language(&lang);
+                        p.set_app_handle(app.clone());
+                        p.set_party("Them");
+                        Box::new(p)
+                    }
                     STTProviderType::Cartesia => {
                         let mut p = match ck.as_deref() {
                             Some(k) => crate::stt::cartesia::CartesiaSTT::with_api_key(k),
@@ -2231,6 +2242,24 @@ async fn create_stt_provider_for_party(
             p.set_party(party_role);
             Ok(Some(Box::new(p)))
         }
+        STTProviderType::GeminiStt => {
+            let lang = stt_language.clone();
+            // One Google key for answers and transcription: the one stored under "gemini".
+            let key = get_credential_key(state, "gemini");
+            log::info!("Gemini key for '{}': {}", party_role, if key.is_some() { "present" } else { "MISSING" });
+            let mut p = match key.as_deref() {
+                Some(k) => crate::stt::gemini_stt::GeminiSTT::with_api_key(k),
+                None => crate::stt::gemini_stt::GeminiSTT::new(),
+            };
+            p.set_language(&lang);
+            if let Some(own) = config.own_language() {
+                p.pin_language(own);
+            }
+            p.set_vocabulary(vocabulary());
+            p.set_app_handle(app.clone());
+            p.set_party(party_role);
+            Ok(Some(Box::new(p)))
+        }
         STTProviderType::Cartesia => {
             let lang = stt_language.clone();
             let key = get_credential_key(state, "cartesia");
@@ -2523,6 +2552,7 @@ fn supports_auto_language(provider: &crate::stt::provider::STTProviderType, mode
         STTProviderType::GroqWhisper
         | STTProviderType::WhisperApi
         | STTProviderType::Cartesia
+        | STTProviderType::GeminiStt
         | STTProviderType::AzureMaiStreaming => true,
         STTProviderType::ParakeetTdt => is_multilingual_parakeet_model(model),
         // Only the multilingual Nemotron prompts the language "auto"; the zipformers and the English Nemotron are English.

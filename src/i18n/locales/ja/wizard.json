@@ -346,7 +346,7 @@
   "gemini": {
     "title": "Gemini を使う",
     "description": "任意：ChatGPT の代わりに Google Gemini に回答を書かせます。",
-    "intro": "Google のキーがあれば Gemini が回答を書きます。会議の文字起こしは入力済みのキーで OpenAI のままです。ワンクリックで ChatGPT に戻せます。",
+    "intro": "Google のキーがあれば、Gemini が回答を書き、会議の文字起こしも行います。キーは 1 つだけです。ワンクリックで ChatGPT に戻せます。",
     "keyLabel": "Google Gemini のキー",
     "where": "キーは Google AI Studio で無料で作成できます。",
     "getKey": "Google AI Studio を開く",

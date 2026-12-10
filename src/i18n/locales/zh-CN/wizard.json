@@ -346,7 +346,7 @@
   "gemini": {
     "title": "使用 Gemini",
     "description": "可选：让 Google Gemini 代替 ChatGPT 撰写回答。",
-    "intro": "有了 Google 密钥，回答由 Gemini 撰写。会议转录仍使用你已填写的 OpenAI 密钥。一键即可切回 ChatGPT。",
+    "intro": "有了 Google 密钥，Gemini 会撰写回答并转录会议：一个密钥搞定一切。一键即可切回 ChatGPT。",
     "keyLabel": "Google Gemini 密钥",
     "where": "可在 Google AI Studio 免费创建密钥。",
     "getKey": "打开 Google AI Studio",

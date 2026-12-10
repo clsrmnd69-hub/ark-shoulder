@@ -26,6 +26,7 @@ const ENGINE_NAMES: Record<STTProviderType, string> = {
   azure_speech: "Azure Speech",
   azure_mai_streaming: "Azure MAI Transcribe",
   groq_whisper: "Groq Whisper",
+  gemini_stt: "Gemini",
   cartesia: "Cartesia",
   web_speech: "Web Speech",
   get sherpa_onnx() {

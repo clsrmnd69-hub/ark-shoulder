@@ -122,6 +122,7 @@ export function supportsSTTAutoDetection(
       return isMultilingualNemotron(model);
     case "whisper_api":
     case "groq_whisper":
+    case "gemini_stt":
     case "cartesia":
     case "azure_mai_streaming":
       return true;
