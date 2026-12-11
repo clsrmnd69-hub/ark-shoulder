@@ -384,6 +384,12 @@ export function MeetingAudioSettings() {
         options={youOptions}
         className="w-full"
       />
+      {/* "Default" may open a headset that is on: say which microphone is really used. */}
+      {youValue === `in:${DEFAULT_DEVICE}` && devices.default_mic_in_use && (
+        <p className="ui-body mt-1.5 text-muted-foreground" data-testid="mic-in-use">
+          {t("device.micInUse", { name: devices.default_mic_in_use })}
+        </p>
+      )}
     </SettingRow>
   );
 

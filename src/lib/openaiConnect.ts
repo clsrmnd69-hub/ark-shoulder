@@ -4,7 +4,7 @@
 // transcription (OpenAI's Sign in with ChatGPT does not cover the transcription API).
 import { listModels, storeApiKey } from "./ipc";
 import { pickChatGptModel } from "./chatgptModel";
-import { useConfigStore } from "../stores/configStore";
+import { switchTogether } from "./aiSwitch";
 import type { MeetingAudioConfig, ModelInfo } from "./types";
 
 /** The transcription engine of ARK Shoulder: OpenAI's transcription API. */
@@ -69,10 +69,7 @@ export async function connectOpenAiKey(rawKey: string): Promise<{ model: string 
   if (!model) throw new OpenAiKeyError("noModel");
   await storeApiKey(OPENAI_LLM, key);
   await storeApiKey(OPENAI_STT, key);
-  const store = useConfigStore.getState();
-  await store.activateLLMProvider(OPENAI_LLM, { model, providerConfig });
-  const audio = useConfigStore.getState().meetingAudioConfig;
-  if (audio) store.setMeetingAudioConfig(openAiAudioConfig(audio));
-  store.setSTTProvider(OPENAI_STT);
+  // Answers and transcription move together, or neither does.
+  await switchTogether(OPENAI_LLM, { model, providerConfig }, OPENAI_STT);
   return { model };
 }

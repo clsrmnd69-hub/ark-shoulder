@@ -3,23 +3,10 @@
 // one provider). Switching between the two with a saved key: lib/providerSwitch.ts.
 import { listModels, storeApiKey } from "./ipc";
 import { classifyOpenAiError, type OpenAiKeyProblem } from "./openaiConnect";
-import { useConfigStore } from "../stores/configStore";
-import type { ModelInfo, STTProviderType } from "./types";
+import { GEMINI_STT_MODEL_KEY, setMeetingTranscription, switchTogether } from "./aiSwitch";
+import type { ModelInfo } from "./types";
 
-/** Both sides of the meeting transcribed by `engine` (the backend reads its key from the store). */
-export function setMeetingTranscription(engine: STTProviderType): void {
-  const store = useConfigStore.getState();
-  const cfg = store.meetingAudioConfig;
-  if (cfg && (cfg.you?.stt_provider !== engine || cfg.them?.stt_provider !== engine)) {
-    store.setMeetingAudioConfig({
-      ...cfg,
-      you: { ...cfg.you, stt_provider: engine, local_model_id: undefined },
-      them: { ...cfg.them, stt_provider: engine, local_model_id: undefined },
-      preset_name: null,
-    });
-  }
-  if (store.sttProvider !== engine) store.setSTTProvider(engine);
-}
+export { setMeetingTranscription };
 
 export const GEMINI_LLM = "gemini" as const;
 
@@ -67,7 +54,8 @@ export async function connectGeminiKey(rawKey: string): Promise<{ model: string 
   const model = pickGeminiModel(models);
   if (!model) throw new GeminiKeyError("noModel");
   await storeApiKey(GEMINI_LLM, key);
-  await useConfigStore.getState().activateLLMProvider(GEMINI_LLM, { model, providerConfig });
-  setMeetingTranscription("gemini_stt");
+  // Transcription uses the same flash model (the backend reads it; without it, its own default).
+  await storeApiKey(GEMINI_STT_MODEL_KEY, model).catch(() => {});
+  await switchTogether(GEMINI_LLM, { model, providerConfig }, "gemini_stt");
   return { model };
 }

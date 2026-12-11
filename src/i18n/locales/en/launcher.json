@@ -286,7 +286,7 @@
       },
       "aiSilent": {
         "q": "The AI doesn't answer",
-        "a": "In Settings > Artificial intelligence the box at the top says what is missing: the ChatGPT sign-in or the access key. Then press “Check that it works”.",
+        "a": "On the main screen look at step 1: if there is no green tick, press “Connect ChatGPT or Gemini”, choose the service, paste its key and press “Connect and use ChatGPT” or “Connect and use Gemini”. If a red message appears, it says the cause and what to do.",
         "go": "Open Artificial intelligence"
       },
       "wrongWords": {

@@ -731,7 +731,7 @@
       "meeting_audio": "选择 ARK Shoulder 要听的声音：你的声音和其他人的声音。",
       "vocabulary": "ARK Shoulder 需要识别并正确书写的名称和术语。",
       "calendar": "在主屏幕上查看你的下一个会议。",
-      "llm": "回答问题并撰写摘要的 AI 服务。",
+      "llm": "转录会议、回答问题并撰写摘要的 AI 服务。",
       "stt": "语音如何变成文字。",
       "translation": "在大家说话时翻译所说的内容。",
       "ai_actions": "AI 在会议中为你建议回答的写法。",

@@ -341,7 +341,7 @@
   },
   "gemini": {
     "keyLabel": "Google Gemini key",
-    "where": "You can create a key for free in Google AI Studio.",
+    "where": "For meetings you need a Google key with billing turned on (paid): with the free key Google may use the conversations to improve its products, and its limits stop the transcription in long meetings. You create the key in Google AI Studio.",
     "getKey": "Open Google AI Studio",
     "problem": {
       "empty": "Paste the key in the field above.",

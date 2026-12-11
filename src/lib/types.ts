@@ -26,6 +26,8 @@ export interface AudioDevice {
 export interface AudioDeviceList {
   inputs: AudioDevice[];
   outputs: AudioDevice[];
+  /** The microphone really opened for "default" (a headset that is on, or the Windows default). */
+  default_mic_in_use?: string;
 }
 
 export interface AudioLevel {

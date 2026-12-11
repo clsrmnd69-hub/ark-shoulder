@@ -82,7 +82,8 @@
     "defaultMark": "既定",
     "microphone": "マイク",
     "output": "スピーカーまたは出力",
-    "notConnected": "{{name}}（未接続）"
+    "notConnected": "{{name}}（未接続）",
+    "micInUse": "現在使用中のマイク: {{name}}"
   },
   "record": {
     "label": "音声を録音",

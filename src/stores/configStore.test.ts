@@ -319,6 +319,24 @@ describe("configStore: CLI agent config", () => {
     invoke.mockImplementation(async () => null);
   });
 
+  it("a refused model puts the previous provider back, in the backend and in the window", async () => {
+    const store = await freshStore();
+    store.setState({ llmProvider: "openai", llmModel: "gpt-5.5" });
+    let refuse = true;
+    invoke.mockImplementation(async (cmd: string, args?: unknown) => {
+      if (cmd === "set_active_model" && refuse && (args as { provider: string }).provider === "gemini") throw new Error("unknown model");
+      return null;
+    });
+    await expect(store.getState().activateLLMProvider("gemini", { model: "gemini-9", providerConfig: "{}" })).rejects.toThrow(/not applied/);
+    const providerCalls = invoke.mock.calls.filter(([cmd]) => cmd === "set_llm_provider").map(([, a]) => JSON.parse((a as { provider: string }).provider).provider_type ?? "?");
+    expect(providerCalls[providerCalls.length - 1]).toBe("openai");
+    expect(invoke).toHaveBeenCalledWith("set_active_model", { provider: "openai", modelId: "gpt-5.5" });
+    expect(store.getState().llmProvider).toBe("openai");
+    expect(store.getState().llmModel).toBe("gpt-5.5");
+    refuse = false;
+    invoke.mockImplementation(async () => null);
+  });
+
   it("remembers a model under its own provider even when set before the provider", async () => {
     const store = await freshStore();
     const s = () => store.getState();
@@ -1134,5 +1152,62 @@ describe("configStore: speakers and the voice model on this PC", () => {
     } finally {
       invoke.mockImplementation(async () => null);
     }
+  });
+});
+
+describe("configStore: ARK Shoulder configs with ChatGPT or Gemini", () => {
+  beforeEach(() => {
+    saved.clear();
+    invoke.mockClear();
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const audio = (engine: string) => ({
+    you: { role: "You", device_id: "default", is_input_device: true, stt_provider: engine },
+    them: { role: "Them", device_id: "default", is_input_device: false, stt_provider: engine },
+    recording_enabled: false,
+    preset_name: null,
+  });
+
+  it("Gemini in use: answers on Gemini and both sides keep Gemini transcription", async () => {
+    saved.set("firstRunCompleted", true);
+    saved.set("llmProvider", "gemini");
+    saved.set("llmModel", "gemini-2.5-flash");
+    saved.set("sttProvider", "gemini_stt");
+    saved.set("meetingAudioConfig", audio("gemini_stt"));
+    const store = await freshStore();
+    await store.getState().loadConfig();
+    const s = store.getState();
+    expect(s.llmProvider).toBe("gemini");
+    expect(s.llmModel).toBe("gemini-2.5-flash");
+    expect(s.sttProvider).toBe("gemini_stt");
+    expect([s.meetingAudioConfig?.you.stt_provider, s.meetingAudioConfig?.them.stt_provider]).toEqual(["gemini_stt", "gemini_stt"]);
+    expect(saved.get("meetingAudioConfig")).toEqual(audio("gemini_stt"));
+    expect(s.firstRunCompleted).toBe(true);
+  });
+
+  it("a config saved by the version before Gemini (ChatGPT + OpenAI transcription) loads unchanged, first run not shown again", async () => {
+    saved.set("firstRunCompleted", true);
+    saved.set("llmProvider", "openai");
+    saved.set("llmModel", "gpt-5.5");
+    saved.set("sttProvider", "whisper_api");
+    saved.set("meetingAudioConfig", audio("whisper_api"));
+    const store = await freshStore();
+    await store.getState().loadConfig();
+    const s = store.getState();
+    expect(s.llmProvider).toBe("openai");
+    expect(s.llmModel).toBe("gpt-5.5");
+    expect(s.sttProvider).toBe("whisper_api");
+    expect([s.meetingAudioConfig?.you.stt_provider, s.meetingAudioConfig?.them.stt_provider]).toEqual(["whisper_api", "whisper_api"]);
+    expect(saved.get("meetingAudioConfig")).toEqual(audio("whisper_api"));
+    expect(saved.get("sttProvider")).toBe("whisper_api");
+    expect(saved.get("llmProvider")).toBe("openai");
+    expect(s.firstRunCompleted).toBe(true);
+    expect(saved.get("firstRunCompleted")).toBe(true);
   });
 });

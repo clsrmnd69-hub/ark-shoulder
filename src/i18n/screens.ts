@@ -45,7 +45,8 @@ export const SCREENS = {
   },
   overlay: {
     entry: "overlay/OverlayView.tsx",
-    namespaces: ["overlay", "talkingPoints", "liveBrief", "context", "settings", "settings-sources", "audio", "calllog"],
+    // "wizard": the real names of the connect buttons, in the "AI not connected" messages.
+    namespaces: ["overlay", "talkingPoints", "liveBrief", "context", "settings", "settings-sources", "audio", "calllog", "wizard"],
   },
   settings: {
     entry: "settings/SettingsOverlay.tsx",

@@ -4,7 +4,8 @@
 // transcription together). A key that no longer works leaves the provider in use untouched.
 import { getApiKey, hasApiKey, listModels, storeApiKey } from "./ipc";
 import { classifyOpenAiError, OPENAI_LLM, OPENAI_STT, OpenAiKeyError, pickOpenAiModel, type OpenAiKeyProblem } from "./openaiConnect";
-import { GEMINI_LLM, GeminiKeyError, pickGeminiModel, setMeetingTranscription } from "./geminiConnect";
+import { GEMINI_LLM, GeminiKeyError, pickGeminiModel } from "./geminiConnect";
+import { GEMINI_STT_MODEL_KEY, switchTogether } from "./aiSwitch";
 import { useConfigStore } from "../stores/configStore";
 import type { ModelInfo, STTProviderType } from "./types";
 
@@ -73,8 +74,10 @@ export async function activateSavedService(service: AiService): Promise<{ model:
   if (!model) throw new SwitchError(service, "noModel");
   // ChatGPT transcribes with the same OpenAI key, kept under the transcription engine's name too.
   if (service === "chatgpt" && !(await hasApiKey(OPENAI_STT).catch(() => false))) await storeApiKey(OPENAI_STT, key);
-  await useConfigStore.getState().activateLLMProvider(llm, { model });
-  setMeetingTranscription(SERVICE_STT[service]);
+  // Gemini transcribes with the flash model picked for it (the backend reads it from the store).
+  if (service === "gemini" && picked) await storeApiKey(GEMINI_STT_MODEL_KEY, picked).catch(() => {});
+  // Answers and transcription move together, or neither does.
+  await switchTogether(llm, { model }, SERVICE_STT[service]);
   return { model };
 }
 

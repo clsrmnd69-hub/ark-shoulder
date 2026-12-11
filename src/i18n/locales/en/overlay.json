@@ -567,10 +567,13 @@
     },
     "error": {
       "title": "The answer did not arrive",
-      "login": "ChatGPT is not connected, or the sign-in has expired. Press “{{button}}” below: Settings open, and there you press “Sign in with ChatGPT”. Then come back here and try again.",
-      "noAi": "No AI is connected yet, so no answer can come. Press “{{button}}” below: Settings open, and there you press “Sign in with ChatGPT”. Then come back here and press “{{retry}}”.",
+      "login": "There is no connection to {{name}}, or the key no longer works. Press “{{button}}” below: on the Artificial intelligence page of Settings, paste the key and press {{connect}}. Then come back here and try again.",
+      "noAi": "No AI is connected yet, so no answer can come. Press “{{button}}” below: on the Artificial intelligence page of Settings, choose ChatGPT or Gemini, paste its key and press {{connect}}. Then come back here and press “{{retry}}”.",
       "quota": "For now you have used up the answers included in your ChatGPT plan. Wait a while, then press “{{button}}” below.",
-      "other": "{{reason}} Press “{{button}}” below."
+      "other": "{{reason}} Press “{{button}}” below.",
+      "genericAi": "the AI",
+      "connectOne": "“{{label}}”",
+      "connectEither": "“{{chatgpt}}” or “{{gemini}}”"
     },
     "aboutMode": {
       "Assist": "Suggestion on what was just said",

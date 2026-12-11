@@ -631,8 +631,8 @@ interface ConfigState {
    * path: Settings, the Claude panel, the footer and the first-run wizard. `model` defaults to the model last used with the provider; Claude
    * always takes its Fast model. `providerConfig` is the backend config JSON
    * (defaults to the provider type plus its stored API key). Throws when the
-   * backend refuses the provider (nothing changes) or the model (the
-   * provider is switched, the model is not recorded).
+   * backend refuses the provider (nothing changes) or the model (the previous
+   * provider and model are put back, the refused model is not recorded).
    */
   activateLLMProvider: (
     provider: LLMProviderType,
@@ -927,7 +927,17 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       try {
         await ipc.setActiveModel(provider, model);
       } catch (e) {
-        // The backend kept its previous model: don't record one it refused.
+        // The backend kept its previous model: don't record one it refused, and put the
+        // previous provider back, so the answers never run on a half-switched provider.
+        if (before.llmProvider !== provider) {
+          try {
+            await ipc.setLLMProvider(await storedProviderConfig(before.llmProvider));
+            if (before.llmModel) await ipc.setActiveModel(before.llmProvider, before.llmModel);
+          } catch (restoreError) {
+            console.warn("[configStore] Failed to put the previous AI provider back:", restoreError);
+          }
+          useConfigStore.getState().setLLMProvider(before.llmProvider);
+        }
         throw new Error(`model ${model || "(none)"} not applied: ${e instanceof Error ? e.message : String(e)}`);
       }
       useConfigStore.getState().setLLMModel(model, provider);

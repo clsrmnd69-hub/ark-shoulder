@@ -62,6 +62,8 @@ export function AIResponsePanel({ short = false }: { short?: boolean } = {}) {
   const waitingQueued = useQuestionStore((s) => !!focus.waiting && isQueued(focus.waiting, s.queued));
   const suggest = t("modeButtons.suggest");
 
+  // The service the answers are set on, by name (ChatGPT or Gemini), for the "not connected" messages.
+  const serviceName = useConfigStore((s) => (s.llmProvider === "openai" ? "ChatGPT" : s.llmProvider === "gemini" ? "Gemini" : null));
   const aiResponseFontSize = useConfigStore((s) => s.aiResponseFontSize ?? 15);
   const aiResponseTextColor = useConfigStore((s) => s.aiResponseTextColor ?? "#d4d4d8");
   const aiResponseLineHeight = useConfigStore((s) => s.aiResponseLineHeight ?? 1.6);
@@ -194,10 +196,17 @@ export function AIResponsePanel({ short = false }: { short?: boolean } = {}) {
     );
   } else if (focus.failed) {
     const signIn = !!errorCode && SIGN_IN_CODES.has(errorCode);
+    // The real labels of the buttons on the AI page of the Settings.
+    const connectLabel = (name: string) => t("wizard:provider.connect", { name });
+    const connectEither = t("answer.error.connectEither", { chatgpt: connectLabel("ChatGPT"), gemini: connectLabel("Gemini") });
     const message = signIn
-      ? t("answer.error.login", { button: t("modeButtons.connect") })
+      ? t("answer.error.login", {
+          button: t("modeButtons.connect"),
+          name: serviceName ?? t("answer.error.genericAi"),
+          connect: serviceName ? t("answer.error.connectOne", { label: connectLabel(serviceName) }) : connectEither,
+        })
       : errorCode && NO_AI_CODES.has(errorCode)
-        ? t("answer.error.noAi", { button: t("modeButtons.connect"), retry: t("modeButtons.retry") })
+        ? t("answer.error.noAi", { button: t("modeButtons.connect"), retry: t("modeButtons.retry"), connect: connectEither })
         : errorCode === QUOTA_CODE
           ? t("answer.error.quota", { button: t("modeButtons.retry") })
           : t("answer.error.other", { reason: error, button: t("modeButtons.retry") });

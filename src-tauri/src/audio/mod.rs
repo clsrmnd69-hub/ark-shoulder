@@ -809,6 +809,10 @@ pub struct AudioDevice {
 pub struct AudioDeviceList {
     pub inputs: Vec<AudioDevice>,
     pub outputs: Vec<AudioDevice>,
+    /// The microphone really opened when "default" is chosen (a headset, or the
+    /// Windows default), shown to the person. None when there is no microphone.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub default_mic_in_use: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

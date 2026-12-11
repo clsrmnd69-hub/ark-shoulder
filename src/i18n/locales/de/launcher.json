@@ -286,7 +286,7 @@
       },
       "aiSilent": {
         "q": "Die KI antwortet nicht",
-        "a": "Unter Einstellungen > Künstliche Intelligenz steht im Feld oben, was fehlt: die Anmeldung bei ChatGPT oder der Zugangsschlüssel. Drücken Sie dann „Prüfen, ob es funktioniert“.",
+        "a": "Sehen Sie auf dem Hauptbildschirm bei Schritt 1 nach: Fehlt das grüne Häkchen, drücken Sie „ChatGPT oder Gemini verbinden“, wählen Sie den Dienst, fügen Sie seinen Schlüssel ein und drücken Sie „ChatGPT verbinden und verwenden“ oder „Gemini verbinden und verwenden“. Erscheint eine rote Meldung, nennt sie die Ursache und was zu tun ist.",
         "go": "Künstliche Intelligenz öffnen"
       },
       "wrongWords": {

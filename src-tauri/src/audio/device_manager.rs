@@ -141,18 +141,72 @@ pub fn enumerate_devices() -> Result<AudioDeviceList, String> {
         outputs.len()
     );
 
-    Ok(AudioDeviceList { inputs, outputs })
+    // What "default" really opens (see `find_input_device`), so the window can say it.
+    let default_mic = {
+        let names: Vec<&str> = inputs.iter().map(|d| d.name.as_str()).collect();
+        let communications = super::device_default::default_communications_capture_name();
+        default_mic_in_use(&names, communications.as_deref(), default_input_name.as_deref())
+    };
+
+    Ok(AudioDeviceList { inputs, outputs, default_mic_in_use: default_mic })
 }
 
 /// Words that name a headset microphone in Windows (English and Italian names, Bluetooth hands-free).
 const HEADSET_WORDS: [&str; 9] = ["headset", "hands-free", "handsfree", "auricolar", "cuffi", "airpods", "buds", "bluetooth", "earphone"];
 
-/// The first name that looks like a headset microphone, if any.
-pub fn pick_headset<'a>(names: impl IntoIterator<Item = &'a str>) -> Option<&'a str> {
-    names.into_iter().find(|n| {
-        let low = n.to_lowercase();
-        HEADSET_WORDS.iter().any(|w| low.contains(w))
-    })
+/// Words of the computer's own sound card. Its jack input is often named
+/// "Headset Microphone (Realtek...)" even with nothing plugged in.
+const BUILT_IN_CARD_WORDS: [&str; 10] = [
+    "realtek",
+    "high definition audio",
+    "conexant",
+    "synaptics",
+    "cirrus logic",
+    "idt high definition",
+    "via hd audio",
+    "smart sound",
+    "senary",
+    "sound blaster",
+];
+
+/// The name says headset (or Bluetooth hands-free).
+pub fn looks_like_headset(name: &str) -> bool {
+    let low = name.to_lowercase();
+    HEADSET_WORDS.iter().any(|w| low.contains(w))
+}
+
+/// An input of the computer's own sound card (a jack, the built-in mic).
+fn is_built_in_card(name: &str) -> bool {
+    let low = name.to_lowercase();
+    BUILT_IN_CARD_WORDS.iter().any(|w| low.contains(w))
+}
+
+/// The headset to use when the person left the microphone on "default", or None
+/// to use the default microphone:
+/// 1. the Windows default COMMUNICATIONS microphone, when it is a headset (Windows
+///    was told so, even for a jack of the built-in card);
+/// 2. otherwise the ONE connected headset that is not a jack of the built-in card;
+/// 3. none, or two or more of them: no guess, the default microphone.
+pub fn pick_headset<'a>(names: &[&'a str], communications_default: Option<&str>) -> Option<&'a str> {
+    if let Some(comm) = communications_default {
+        if let Some(found) = names.iter().copied().find(|n| *n == comm && looks_like_headset(n)) {
+            return Some(found);
+        }
+    }
+    let mut candidates = names.iter().copied().filter(|n| looks_like_headset(n) && !is_built_in_card(n));
+    let first = candidates.next()?;
+    if candidates.next().is_some() {
+        return None;
+    }
+    Some(first)
+}
+
+/// The name of the microphone opened for "default": the headset picked by
+/// `pick_headset`, else the default input.
+pub fn default_mic_in_use(input_names: &[&str], communications_default: Option<&str>, default_input: Option<&str>) -> Option<String> {
+    pick_headset(input_names, communications_default)
+        .or(default_input)
+        .map(str::to_string)
 }
 
 /// A connected headset microphone, used instead of the default one when the person left "default".
@@ -166,7 +220,11 @@ fn connected_headset_input(host: &cpal::Host) -> Option<cpal::Device> {
             _ => None,
         })
         .collect();
-    let chosen = pick_headset(devices.iter().map(|(n, _)| n.as_str()))?.to_string();
+    let communications = super::device_default::default_communications_capture_name();
+    let chosen = {
+        let names: Vec<&str> = devices.iter().map(|(n, _)| n.as_str()).collect();
+        pick_headset(&names, communications.as_deref())?.to_string()
+    };
     log::info!("Headset found, used as microphone: {}", chosen);
     devices.into_iter().find(|(n, _)| *n == chosen).map(|(_, d)| d)
 }
@@ -328,17 +386,75 @@ mod tests {
 
 #[cfg(test)]
 mod headset_tests {
-    use super::pick_headset;
+    use super::{default_mic_in_use, pick_headset};
 
     #[test]
     fn finds_the_headset_of_papa() {
         let names = ["Microfono (Realtek(R) Audio)", "Auricolare (Wireless Stereo Headset)"];
-        assert_eq!(pick_headset(names), Some("Auricolare (Wireless Stereo Headset)"));
-        assert_eq!(pick_headset(["Headset (Buds2 Hands-Free AG Audio)"]), Some("Headset (Buds2 Hands-Free AG Audio)"));
+        assert_eq!(pick_headset(&names, None), Some("Auricolare (Wireless Stereo Headset)"));
+        assert_eq!(
+            pick_headset(&["Headset (Buds2 Hands-Free AG Audio)"], Some("Microfono (Realtek(R) Audio)")),
+            Some("Headset (Buds2 Hands-Free AG Audio)")
+        );
     }
 
     #[test]
     fn no_headset_means_default() {
-        assert_eq!(pick_headset(["Microfono (Realtek(R) Audio)", "Microphone Array (Intel)"]), None);
+        assert_eq!(pick_headset(&["Microfono (Realtek(R) Audio)", "Microphone Array (Intel)"], None), None);
+        assert_eq!(pick_headset(&[], Some("Microfono (Realtek(R) Audio)")), None);
+    }
+
+    /// The built-in card's jack is called "Headset Microphone" even with nothing plugged in.
+    #[test]
+    fn the_jack_of_the_built_in_card_is_not_a_headset() {
+        for jack in [
+            "Headset Microphone (Realtek(R) Audio)",
+            "Microfono auricolare (Realtek High Definition Audio)",
+            "Headset Microphone (2- High Definition Audio Device)",
+            "Headset Microphone (Conexant SmartAudio HD)",
+        ] {
+            assert_eq!(pick_headset(&["Microphone Array (Intel® Smart Sound)", jack], None), None, "{jack}");
+        }
+        // Next to a real headset, the headset wins.
+        let names = ["Headset Microphone (Realtek(R) Audio)", "Auricolare (Wireless Stereo Headset)"];
+        assert_eq!(pick_headset(&names, None), Some("Auricolare (Wireless Stereo Headset)"));
+    }
+
+    /// Windows' microphone for calls is a jack headset: it was set on purpose, it is used.
+    #[test]
+    fn the_windows_communications_microphone_wins_when_it_is_a_headset() {
+        let names = ["Headset Microphone (Realtek(R) Audio)", "Microfono (Realtek(R) Audio)"];
+        assert_eq!(
+            pick_headset(&names, Some("Headset Microphone (Realtek(R) Audio)")),
+            Some("Headset Microphone (Realtek(R) Audio)")
+        );
+        // Not a headset: no override from it.
+        assert_eq!(pick_headset(&names, Some("Microfono (Realtek(R) Audio)")), None);
+        // A name not in the list (unplugged) is ignored.
+        assert_eq!(pick_headset(&["Auricolare (Jabra Evolve2)"], Some("Headset (AirPods)")), Some("Auricolare (Jabra Evolve2)"));
+    }
+
+    /// Two headsets: no guess, the default; unless Windows names one for calls.
+    #[test]
+    fn two_headsets_are_never_picked_at_random() {
+        let names = ["Auricolare (Wireless Stereo Headset)", "Headset (Buds2 Hands-Free AG Audio)", "Microfono (Realtek(R) Audio)"];
+        assert_eq!(pick_headset(&names, None), None);
+        assert_eq!(pick_headset(&names, Some("Microfono (Realtek(R) Audio)")), None);
+        assert_eq!(
+            pick_headset(&names, Some("Headset (Buds2 Hands-Free AG Audio)")),
+            Some("Headset (Buds2 Hands-Free AG Audio)")
+        );
+    }
+
+    #[test]
+    fn the_microphone_in_use_is_named() {
+        let names = ["Microfono (Realtek(R) Audio)", "Auricolare (Wireless Stereo Headset)"];
+        assert_eq!(
+            default_mic_in_use(&names, None, Some("Microfono (Realtek(R) Audio)")).as_deref(),
+            Some("Auricolare (Wireless Stereo Headset)")
+        );
+        let plain = ["Microfono (Realtek(R) Audio)"];
+        assert_eq!(default_mic_in_use(&plain, None, Some("Microfono (Realtek(R) Audio)")).as_deref(), Some("Microfono (Realtek(R) Audio)"));
+        assert_eq!(default_mic_in_use(&[], None, None), None);
     }
 }

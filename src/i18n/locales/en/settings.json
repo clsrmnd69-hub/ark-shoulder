@@ -731,7 +731,7 @@
       "meeting_audio": "Choose what ARK Shoulder listens to: your voice and the others' voices.",
       "vocabulary": "Names and terms ARK Shoulder should recognize and write correctly.",
       "calendar": "See your next meeting on the home screen.",
-      "llm": "The AI service that answers questions and writes summaries.",
+      "llm": "The AI service that transcribes the meeting, answers questions and writes summaries.",
       "stt": "How speech is turned into written words.",
       "translation": "Translate what is said while people speak.",
       "ai_actions": "How the AI writes the answers it suggests during the meeting.",

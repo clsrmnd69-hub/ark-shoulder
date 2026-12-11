@@ -343,7 +343,7 @@
   },
   "gemini": {
     "keyLabel": "Chiave di Google Gemini",
-    "where": "La chiave si crea gratis su Google AI Studio.",
+    "where": "Per le riunioni serve una chiave Google con la fatturazione attiva (a pagamento): con la chiave gratuita Google può usare le conversazioni per migliorare i suoi prodotti, e i limiti fermano la trascrizione nelle riunioni lunghe. La chiave si crea su Google AI Studio.",
     "getKey": "Apri Google AI Studio",
     "problem": {
       "empty": "Incolla la chiave nel campo qui sopra.",

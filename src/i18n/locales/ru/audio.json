@@ -82,7 +82,8 @@
     "defaultMark": "По умолчанию",
     "microphone": "Микрофон",
     "output": "Динамики или вывод звука",
-    "notConnected": "{{name}} (не подключено)"
+    "notConnected": "{{name}} (не подключено)",
+    "micInUse": "Сейчас используется микрофон: {{name}}"
   },
   "record": {
     "label": "Записывать звук",

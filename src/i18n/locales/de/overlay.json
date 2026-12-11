@@ -567,10 +567,13 @@
     },
     "error": {
       "title": "Die Antwort ist nicht angekommen",
-      "login": "ChatGPT ist nicht verbunden oder die Anmeldung ist abgelaufen. Drücken Sie unten auf „{{button}}“: Die Einstellungen öffnen sich, dort drücken Sie „Mit ChatGPT anmelden“. Kommen Sie dann hierher zurück und versuchen Sie es erneut.",
-      "noAi": "Es ist noch keine KI verbunden, deshalb kann keine Antwort kommen. Drücken Sie unten auf „{{button}}“: Die Einstellungen öffnen sich, dort drücken Sie „Mit ChatGPT anmelden“. Kommen Sie dann hierher zurück und drücken Sie „{{retry}}“.",
+      "login": "Die Verbindung mit {{name}} fehlt, oder der Schlüssel gilt nicht mehr. Drücken Sie unten auf „{{button}}“: Fügen Sie auf der Seite Künstliche Intelligenz der Einstellungen den Schlüssel ein und drücken Sie {{connect}}. Kommen Sie dann hierher zurück und versuchen Sie es erneut.",
+      "noAi": "Es ist noch keine KI verbunden, deshalb kann keine Antwort kommen. Drücken Sie unten auf „{{button}}“: Wählen Sie auf der Seite Künstliche Intelligenz der Einstellungen ChatGPT oder Gemini, fügen Sie den Schlüssel ein und drücken Sie {{connect}}. Kommen Sie dann hierher zurück und drücken Sie „{{retry}}“.",
       "quota": "Die in Ihrem ChatGPT-Abo enthaltenen Antworten sind vorerst aufgebraucht. Warten Sie etwas und drücken Sie dann unten auf „{{button}}“.",
-      "other": "{{reason}} Drücken Sie unten auf „{{button}}“."
+      "other": "{{reason}} Drücken Sie unten auf „{{button}}“.",
+      "genericAi": "der KI",
+      "connectOne": "„{{label}}“",
+      "connectEither": "„{{chatgpt}}“ oder „{{gemini}}“"
     },
     "aboutMode": {
       "Assist": "Vorschlag zum zuletzt Gesagten",

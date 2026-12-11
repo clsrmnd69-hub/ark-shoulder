@@ -573,10 +573,13 @@
     },
     "error": {
       "title": "La respuesta no ha llegado",
-      "login": "ChatGPT no está conectado o el acceso ha caducado. Pulsa «{{button}}» aquí abajo: se abren los Ajustes y allí pulsas «Iniciar sesión con ChatGPT». Luego vuelve aquí e inténtalo de nuevo.",
-      "noAi": "Todavía no hay ninguna IA conectada, así que no puede llegar ninguna respuesta. Pulsa «{{button}}» aquí abajo: se abren los Ajustes y allí pulsas «Iniciar sesión con ChatGPT». Luego vuelve aquí y pulsa «{{retry}}».",
+      "login": "Falta la conexión con {{name}}, o la clave ya no vale. Pulsa «{{button}}» aquí abajo: en la página Inteligencia artificial de la Configuración pega la clave y pulsa {{connect}}. Luego vuelve aquí e inténtalo de nuevo.",
+      "noAi": "Todavía no hay ninguna IA conectada, así que no puede llegar ninguna respuesta. Pulsa «{{button}}» aquí abajo: en la página Inteligencia artificial de la Configuración elige ChatGPT o Gemini, pega su clave y pulsa {{connect}}. Luego vuelve aquí y pulsa «{{retry}}».",
       "quota": "Por ahora has agotado las respuestas incluidas en tu suscripción de ChatGPT. Espera un poco y luego pulsa «{{button}}» aquí abajo.",
-      "other": "{{reason}} Pulsa «{{button}}» aquí abajo."
+      "other": "{{reason}} Pulsa «{{button}}» aquí abajo.",
+      "genericAi": "la IA",
+      "connectOne": "«{{label}}»",
+      "connectEither": "«{{chatgpt}}» o «{{gemini}}»"
     },
     "aboutMode": {
       "Assist": "Sugerencia sobre lo último que se ha dicho",

@@ -573,10 +573,13 @@
     },
     "error": {
       "title": "La réponse n'est pas arrivée",
-      "login": "ChatGPT n'est pas connecté, ou la connexion a expiré. Appuyez sur « {{button}} » ci-dessous : les Paramètres s'ouvrent, et là vous appuyez sur « Se connecter avec ChatGPT ». Revenez ensuite ici et réessayez.",
-      "noAi": "Aucune IA n'est encore connectée, donc aucune réponse ne peut arriver. Appuyez sur « {{button}} » ci-dessous : les Paramètres s'ouvrent, et là vous appuyez sur « Se connecter avec ChatGPT ». Revenez ensuite ici et appuyez sur « {{retry}} ».",
+      "login": "La connexion avec {{name}} manque, ou la clé n'est plus valable. Appuyez sur « {{button}} » ci-dessous : dans la page Intelligence artificielle des Paramètres, collez la clé et appuyez sur {{connect}}. Revenez ensuite ici et réessayez.",
+      "noAi": "Aucune IA n'est encore connectée, donc aucune réponse ne peut arriver. Appuyez sur « {{button}} » ci-dessous : dans la page Intelligence artificielle des Paramètres, choisissez ChatGPT ou Gemini, collez sa clé et appuyez sur {{connect}}. Revenez ensuite ici et appuyez sur « {{retry}} ».",
       "quota": "Pour l'instant, vous avez épuisé les réponses comprises dans votre abonnement ChatGPT. Attendez un peu, puis appuyez sur « {{button}} » ci-dessous.",
-      "other": "{{reason}} Appuyez sur « {{button}} » ci-dessous."
+      "other": "{{reason}} Appuyez sur « {{button}} » ci-dessous.",
+      "genericAi": "l'IA",
+      "connectOne": "« {{label}} »",
+      "connectEither": "« {{chatgpt}} » ou « {{gemini}} »"
     },
     "aboutMode": {
       "Assist": "Suggestion sur ce qui vient d'être dit",

@@ -82,7 +82,8 @@
     "defaultMark": "默认",
     "microphone": "麦克风",
     "output": "扬声器或输出设备",
-    "notConnected": "{{name}}（未连接）"
+    "notConnected": "{{name}}（未连接）",
+    "micInUse": "当前使用的麦克风：{{name}}"
   },
   "record": {
     "label": "录制音频",

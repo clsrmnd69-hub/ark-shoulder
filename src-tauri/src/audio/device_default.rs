@@ -10,6 +10,46 @@
 //!
 //! The original default is saved in AppState and restored on meeting end or app exit.
 
+/// Friendly name (the cpal name) of the Windows default COMMUNICATIONS capture
+/// device: the microphone Windows gives to calls. None when there is none or it
+/// cannot be read. Handles COM initialization itself (safe from any thread).
+#[cfg(target_os = "windows")]
+pub fn default_communications_capture_name() -> Option<String> {
+    use windows::Win32::System::Com::{CoInitializeEx, CoUninitialize, COINIT_MULTITHREADED};
+
+    unsafe {
+        let hr = CoInitializeEx(None, COINIT_MULTITHREADED);
+        let we_initialized = hr.0 == 0; // S_OK only
+        // RPC_E_CHANGED_MODE: COM already initialized with another model — still usable.
+        if hr.is_err() && hr.0 as u32 != 0x80010106 {
+            return None;
+        }
+        let name = communications_capture_name_inner();
+        if we_initialized {
+            CoUninitialize();
+        }
+        name
+    }
+}
+
+/// The body of `default_communications_capture_name`; COM must be initialized.
+#[cfg(target_os = "windows")]
+fn communications_capture_name_inner() -> Option<String> {
+    use windows::Win32::Media::Audio::{eCapture, eCommunications, IMMDeviceEnumerator, MMDeviceEnumerator};
+    use windows::Win32::System::Com::{CoCreateInstance, CLSCTX_ALL};
+
+    unsafe {
+        let enumerator: IMMDeviceEnumerator = CoCreateInstance(&MMDeviceEnumerator, None, CLSCTX_ALL).ok()?;
+        let device = enumerator.GetDefaultAudioEndpoint(eCapture, eCommunications).ok()?;
+        get_device_friendly_name_internal(&device)
+    }
+}
+
+#[cfg(not(target_os = "windows"))]
+pub fn default_communications_capture_name() -> Option<String> {
+    None
+}
+
 /// Get the current default capture endpoint ID (Windows MMDevice ID).
 /// Returns a string like `{0.0.1.00000000}.{guid}`.
 ///

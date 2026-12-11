@@ -341,7 +341,7 @@
   },
   "gemini": {
     "keyLabel": "Google-Gemini-Schlüssel",
-    "where": "Den Schlüssel erstellen Sie kostenlos in Google AI Studio.",
+    "where": "Für Besprechungen brauchen Sie einen Google-Schlüssel mit aktivierter Abrechnung (kostenpflichtig): Mit dem kostenlosen Schlüssel darf Google die Gespräche zur Verbesserung seiner Produkte nutzen, und die Limits stoppen die Transkription in langen Besprechungen. Den Schlüssel erstellen Sie in Google AI Studio.",
     "getKey": "Google AI Studio öffnen",
     "problem": {
       "empty": "Fügen Sie den Schlüssel oben ein.",

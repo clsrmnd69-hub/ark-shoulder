@@ -108,6 +108,45 @@ describe("switching with the saved key, both ways", () => {
     expect(sides()).toEqual(["whisper_api", "whisper_api", "whisper_api"]);
   });
 
+  it("Gemini transcription gets the flash model picked for it", async () => {
+    startOn("whisper_api", "openai");
+    await activateGemini();
+    expect(ipc.storeApiKey).toHaveBeenCalledWith("gemini_stt_model", "gemini-2.5-flash");
+  });
+
+  it("the answers switch fails half way: answers and transcription both stay on ChatGPT", async () => {
+    startOn("whisper_api", "openai");
+    // The backend took the provider, then refused the model.
+    activate.mockImplementationOnce(async (provider: string) => {
+      useConfigStore.setState({ llmProvider: provider as never });
+      throw new Error("model gemini-2.5-flash not applied");
+    });
+    await expect(activateGemini()).rejects.toThrow(/not applied/);
+    expect(activate).toHaveBeenLastCalledWith("openai", { model: "gpt-5.5" });
+    expect(useConfigStore.getState().llmProvider).toBe("openai");
+    expect(useConfigStore.getState().llmModel).toBe("gpt-5.5");
+    expect(sides()).toEqual(["whisper_api", "whisper_api", "whisper_api"]);
+  });
+
+  it("the transcription switch fails: the answers go back to Gemini too", async () => {
+    startOn("gemini_stt", "gemini");
+    const original = useConfigStore.getState().setMeetingAudioConfig;
+    useConfigStore.setState({
+      setMeetingAudioConfig: () => {
+        throw new Error("settings not saved");
+      },
+    });
+    try {
+      await expect(activateChatGpt()).rejects.toThrow(/settings not saved/);
+    } finally {
+      useConfigStore.setState({ setMeetingAudioConfig: original });
+    }
+    expect(activate).toHaveBeenCalledWith("openai", { model: "gpt-5.5" });
+    expect(activate).toHaveBeenLastCalledWith("gemini", { model: "gemini-2.5-flash" });
+    expect(useConfigStore.getState().llmProvider).toBe("gemini");
+    expect(sides()).toEqual(["gemini_stt", "gemini_stt", "gemini_stt"]);
+  });
+
   it("no key saved: says so and changes nothing", async () => {
     delete keys.saved.openai;
     startOn("gemini_stt", "gemini");

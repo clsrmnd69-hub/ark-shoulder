@@ -731,7 +731,7 @@
       "meeting_audio": "Scegli cosa ascolta ARK Shoulder: la tua voce e quella degli altri.",
       "vocabulary": "Nomi e termini che ARK Shoulder deve riconoscere e scrivere bene.",
       "calendar": "Vedi la prossima riunione nella schermata iniziale.",
-      "llm": "Il servizio di AI che risponde alle domande e scrive i riassunti.",
+      "llm": "Il servizio di AI che trascrive la riunione, risponde alle domande e scrive i riassunti.",
       "stt": "Come la voce diventa testo scritto.",
       "translation": "Traduci quello che si dice mentre le persone parlano.",
       "ai_actions": "Come l'AI scrive le risposte che ti suggerisce durante la riunione.",

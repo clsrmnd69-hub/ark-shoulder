@@ -561,10 +561,13 @@
     },
     "error": {
       "title": "回答没有送达",
-      "login": "ChatGPT 未连接，或登录已过期。请按下方的“{{button}}”：会打开设置，在那里按“使用 ChatGPT 登录”。然后回到这里再试一次。",
-      "noAi": "尚未连接 AI，所以无法给出回答。请按下方的“{{button}}”：会打开设置，在那里按“使用 ChatGPT 登录”。然后回到这里，按“{{retry}}”。",
+      "login": "尚未连接 {{name}}，或密钥已失效。请按下方的“{{button}}”：在设置的“人工智能”页面粘贴密钥，然后按{{connect}}。然后回到这里再试一次。",
+      "noAi": "尚未连接 AI，所以无法给出回答。请按下方的“{{button}}”：在设置的“人工智能”页面选择 ChatGPT 或 Gemini，粘贴它的密钥，然后按{{connect}}。然后回到这里，按“{{retry}}”。",
       "quota": "你的 ChatGPT 订阅所含的回答暂时用完了。请稍等一会儿，然后按下方的“{{button}}”。",
-      "other": "{{reason}} 请按下方的“{{button}}”。"
+      "other": "{{reason}} 请按下方的“{{button}}”。",
+      "genericAi": "AI",
+      "connectOne": "“{{label}}”",
+      "connectEither": "“{{chatgpt}}”或“{{gemini}}”"
     },
     "aboutMode": {
       "Assist": "针对刚才所说内容的建议",

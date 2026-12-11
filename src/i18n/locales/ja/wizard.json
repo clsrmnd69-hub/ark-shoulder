@@ -339,7 +339,7 @@
   },
   "gemini": {
     "keyLabel": "Google Gemini のキー",
-    "where": "キーは Google AI Studio で無料で作成できます。",
+    "where": "会議には、請求を有効にした（有料の）Google のキーが必要です。無料のキーでは、Google が会話を製品の改善に使うことがあり、長い会議では上限のため文字起こしが止まります。キーは Google AI Studio で作成します。",
     "getKey": "Google AI Studio を開く",
     "problem": {
       "empty": "上の欄にキーを貼り付けてください。",

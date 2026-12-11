@@ -82,7 +82,8 @@
     "defaultMark": "Par défaut",
     "microphone": "Microphone",
     "output": "Haut-parleurs ou sortie",
-    "notConnected": "{{name}} (non connecté)"
+    "notConnected": "{{name}} (non connecté)",
+    "micInUse": "Microphone utilisé maintenant : {{name}}"
   },
   "record": {
     "label": "Enregistrer le son",

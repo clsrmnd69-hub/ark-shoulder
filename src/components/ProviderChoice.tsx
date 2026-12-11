@@ -136,6 +136,7 @@ export function ProviderChoice({ bare, onReadyChange, onConnected }: ProviderCho
         {AI_SERVICES.map((service) => {
           const on = selected === service;
           const state = inUse === service ? "inUse" : saved?.[service] ? "saved" : "missing";
+          // The strong mark (red ring) is for the service IN USE; the one only looked at gets a light outline.
           return (
             <button
               key={service}
@@ -144,21 +145,33 @@ export function ProviderChoice({ bare, onReadyChange, onConnected }: ProviderCho
               aria-checked={on}
               tabIndex={on ? 0 : -1}
               data-service={service}
+              data-in-use={state === "inUse" ? "true" : undefined}
               onClick={() => choose(service)}
               className={cn(
                 "ui-focus flex min-w-0 flex-col items-start gap-1 rounded-xl border p-4 text-left transition-colors",
-                on ? "border-primary bg-primary/5 ring-1 ring-primary" : "border-border bg-card hover:bg-accent",
+                state === "inUse"
+                  ? "border-primary bg-primary/5 ring-1 ring-primary"
+                  : on
+                    ? "border-foreground/40 bg-card"
+                    : "border-border bg-card hover:bg-accent",
               )}
             >
               <span className="text-base font-semibold text-foreground">{SERVICE_NAME[service]}</span>{" "}
               <span className="text-sm text-muted-foreground">{SERVICE_MAKER[service]}</span>{" "}
               <span
+                data-status={state}
                 className={cn(
                   "mt-1 inline-flex items-center gap-1.5 text-sm font-medium",
-                  state === "missing" ? "text-muted-foreground" : "text-success",
+                  state === "inUse" ? "text-success" : "text-muted-foreground",
                 )}
               >
-                {state === "missing" ? <Circle className="h-3.5 w-3.5" aria-hidden /> : <CheckCircle className="h-3.5 w-3.5" aria-hidden />}
+                {state === "inUse" ? (
+                  <CheckCircle className="h-3.5 w-3.5" aria-hidden />
+                ) : state === "saved" ? (
+                  <KeyRound className="h-3.5 w-3.5" aria-hidden />
+                ) : (
+                  <Circle className="h-3.5 w-3.5" aria-hidden />
+                )}
                 {saved === null && state === "missing" ? "…" : t(`provider.status.${state}`)}
               </span>
             </button>

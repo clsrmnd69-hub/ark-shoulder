@@ -330,6 +330,10 @@ pub async fn start_capture(
                             Some(k) => crate::stt::gemini_stt::GeminiSTT::with_api_key(&k),
                             None => crate::stt::gemini_stt::GeminiSTT::new(),
                         };
+                        // The model the app picked for Gemini (the default flash one when none is saved).
+                        p.set_model(
+                            get_credential_key(&state, crate::stt::gemini_stt::MODEL_CREDENTIAL_KEY).as_deref(),
+                        );
                         p.set_language(&lang);
                         p.set_app_handle(app.clone());
                         p.set_party("Them");
@@ -2251,6 +2255,8 @@ async fn create_stt_provider_for_party(
                 Some(k) => crate::stt::gemini_stt::GeminiSTT::with_api_key(k),
                 None => crate::stt::gemini_stt::GeminiSTT::new(),
             };
+            // The model the app picked for Gemini (the default flash one when none is saved).
+            p.set_model(get_credential_key(state, crate::stt::gemini_stt::MODEL_CREDENTIAL_KEY).as_deref());
             p.set_language(&lang);
             if let Some(own) = config.own_language() {
                 p.pin_language(own);

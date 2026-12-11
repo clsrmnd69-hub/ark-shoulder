@@ -48,7 +48,7 @@ export function deepgramModelName(model: string): string {
 }
 
 /** Providers that send the list to the engine as a Whisper-style prompt. */
-const PROMPT_PROVIDERS: readonly STTProviderType[] = ["groq_whisper", "whisper_api", "whisper_cpp"];
+const PROMPT_PROVIDERS: readonly STTProviderType[] = ["gemini_stt", "groq_whisper", "whisper_api", "whisper_cpp"];
 
 /**
  * What a side's engine does with the list. `usage` is what the backend counted for the list being

@@ -287,7 +287,7 @@
       },
       "aiSilent": {
         "q": "L'AI non risponde",
-        "a": "Nella schermata principale guarda il passo 1: se non c'è la spunta verde, premi «Collega ChatGPT», incolla la chiave OpenAI e premi «Collega». Se compare un messaggio rosso, dice la causa e cosa fare.",
+        "a": "Nella schermata principale guarda il passo 1: se non c'è la spunta verde, premi «Collega ChatGPT o Gemini», scegli il servizio, incolla la sua chiave e premi «Collega e usa ChatGPT» oppure «Collega e usa Gemini». Se compare un messaggio rosso, dice la causa e cosa fare.",
         "go": "Apri Intelligenza artificiale"
       },
       "wrongWords": {

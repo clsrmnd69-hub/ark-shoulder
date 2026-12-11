@@ -339,7 +339,7 @@
   },
   "gemini": {
     "keyLabel": "Google Gemini 密钥",
-    "where": "可在 Google AI Studio 免费创建密钥。",
+    "where": "开会需要使用已开通结算（付费）的 Google 密钥：使用免费密钥时，Google 可能会用这些对话来改进其产品，而且在长时间的会议中，额度限制会让转录停止。密钥在 Google AI Studio 创建。",
     "getKey": "打开 Google AI Studio",
     "problem": {
       "empty": "请在上方字段粘贴密钥。",

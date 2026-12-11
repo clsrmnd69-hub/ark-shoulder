@@ -103,7 +103,7 @@ fn normalize_text(text: &str) -> String {
 
 /// Text the model invented instead of hearing it: a subtitle credit, or the
 /// prompt (names and terms sent to help spelling) repeated back on its own.
-fn is_invented(text: &str, prompt: &str) -> bool {
+pub(crate) fn is_invented(text: &str, prompt: &str) -> bool {
     let t = normalize_text(text);
     if t.is_empty() {
         return true;
@@ -132,7 +132,7 @@ fn rms_of(samples: &[i16]) -> f64 {
 
 /// Raise quiet speech to a normal level (a quiet headset mic or a low call
 /// volume), never past `MAX_GAIN` and never clipping. Loud audio is left as is.
-fn normalize_level(samples: &mut [i16], speech_rms: f64) {
+pub(crate) fn normalize_level(samples: &mut [i16], speech_rms: f64) {
     let peak = samples.iter().map(|s| s.unsigned_abs() as f64).fold(0.0, f64::max);
     if speech_rms <= 0.0 || peak <= 0.0 {
         return;
@@ -148,18 +148,22 @@ fn normalize_level(samples: &mut [i16], speech_rms: f64) {
 
 /// One piece of speech ready to send.
 #[derive(Debug)]
-struct Segment {
-    samples: Vec<i16>,
+pub(crate) struct Segment {
+    pub(crate) samples: Vec<i16>,
     /// RMS of the speech chunks only (the pauses would pull it down).
-    speech_rms: f64,
+    pub(crate) speech_rms: f64,
 }
 
 /// Cuts the audio into pieces of speech: starts at the first word (with a bit
 /// of audio before it), closes at the first pause after it, and drops what is
 /// only background. "Speech" is measured against the background level, which
 /// follows the room: it drops at once on a quieter chunk and rises slowly.
+/// The pause and the longest segment are this provider's (`new`) or the
+/// caller's (`with_limits`: Gemini sends longer pieces, so fewer requests).
 #[derive(Debug)]
-struct Segmenter {
+pub(crate) struct Segmenter {
+    pause_ms: usize,
+    max_segment_ms: usize,
     noise_floor: f64,
     in_speech: bool,
     buffer: Vec<i16>,
@@ -170,8 +174,15 @@ struct Segmenter {
 }
 
 impl Segmenter {
-    fn new() -> Self {
+    pub(crate) fn new() -> Self {
+        Self::with_limits(PAUSE_MS, MAX_SEGMENT_MS)
+    }
+
+    /// A segmenter that closes a segment after `pause_ms` of pause, or at `max_segment_ms`.
+    pub(crate) fn with_limits(pause_ms: usize, max_segment_ms: usize) -> Self {
         Self {
+            pause_ms,
+            max_segment_ms,
             noise_floor: INITIAL_NOISE_FLOOR,
             in_speech: false,
             buffer: Vec::new(),
@@ -193,7 +204,7 @@ impl Segmenter {
 
     /// Feed one chunk; returns a finished segment when a pause (or the
     /// length limit) closes one.
-    fn push(&mut self, chunk: &[i16]) -> Option<Segment> {
+    pub(crate) fn push(&mut self, chunk: &[i16]) -> Option<Segment> {
         if chunk.is_empty() {
             return None;
         }
@@ -224,13 +235,13 @@ impl Segmenter {
             self.trailing_silence += chunk.len();
         }
 
-        if self.trailing_silence >= PAUSE_MS * SAMPLES_PER_MS {
+        if self.trailing_silence >= self.pause_ms * SAMPLES_PER_MS {
             let drop = self.trailing_silence.saturating_sub(TAIL_KEEP_MS * SAMPLES_PER_MS);
             let keep = self.buffer.len().saturating_sub(drop);
             self.buffer.truncate(keep);
             return self.close();
         }
-        if self.buffer.len() >= MAX_SEGMENT_MS * SAMPLES_PER_MS {
+        if self.buffer.len() >= self.max_segment_ms * SAMPLES_PER_MS {
             // Long speech: send this piece and keep listening without a gap.
             let segment = self.close();
             self.in_speech = true;
@@ -241,7 +252,7 @@ impl Segmenter {
 
     /// End the current segment (on a pause, at the length limit, or on stop).
     /// Returns it only if it holds enough speech to be worth sending.
-    fn close(&mut self) -> Option<Segment> {
+    pub(crate) fn close(&mut self) -> Option<Segment> {
         let samples = std::mem::take(&mut self.buffer);
         let voiced = self.voiced_samples;
         let energy = self.voiced_energy;
@@ -256,8 +267,8 @@ impl Segmenter {
         Some(Segment { samples, speech_rms: (energy / voiced as f64).sqrt() })
     }
 
-    fn reset(&mut self) {
-        *self = Self::new();
+    pub(crate) fn reset(&mut self) {
+        *self = Self::with_limits(self.pause_ms, self.max_segment_ms);
     }
 }
 

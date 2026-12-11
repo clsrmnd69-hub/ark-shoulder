@@ -128,6 +128,26 @@ describe("ProviderChoice", () => {
     expect(useConfigStore.getState().meetingAudioConfig!.them.stt_provider).toBe("whisper_api");
   });
 
+  it("the strong mark is on the service IN USE, not on the one only selected; only 'In use' is green", async () => {
+    keys.saved = { openai: OPENAI_KEY, whisper_api: OPENAI_KEY, gemini: GOOGLE_KEY };
+    config("openai", "gpt-5.5");
+    render(<ProviderChoice bare />);
+    await waitFor(() => expect(card("Gemini")).toHaveTextContent("Connected"));
+    fireEvent.click(card("Gemini"));
+    expect(card("Gemini")).toHaveAttribute("aria-checked", "true");
+    // The ring stays on ChatGPT, in use; Gemini, only looked at, gets a light outline.
+    expect(card("ChatGPT")).toHaveAttribute("data-in-use", "true");
+    expect(card("ChatGPT").className).toContain("ring-primary");
+    expect(card("Gemini")).not.toHaveAttribute("data-in-use");
+    expect(card("Gemini").className).not.toContain("ring-primary");
+    expect(card("Gemini").className).toContain("border-foreground/40");
+    // "In use" green, "Connected" neutral.
+    expect(within(card("ChatGPT")).getByText("In use").className).toContain("text-success");
+    const connected = within(card("Gemini")).getByText("Connected");
+    expect(connected.className).toContain("text-muted-foreground");
+    expect(connected.className).not.toContain("text-success");
+  });
+
   it("a saved key that is refused: says why and leaves the service in use", async () => {
     keys.saved = { openai: OPENAI_KEY, whisper_api: OPENAI_KEY, gemini: GOOGLE_KEY };
     config("openai", "gpt-5.5");

@@ -287,7 +287,7 @@
       },
       "aiSilent": {
         "q": "L'IA ne répond pas",
-        "a": "Dans Paramètres > Intelligence artificielle, l'encadré du haut indique ce qui manque : la connexion à ChatGPT ou la clé d'accès. Appuyez ensuite sur « Vérifier que ça marche ».",
+        "a": "Sur l'écran principal, regardez l'étape 1 : s'il n'y a pas de coche verte, appuyez sur « Connecter ChatGPT ou Gemini », choisissez le service, collez sa clé et appuyez sur « Connecter et utiliser ChatGPT » ou « Connecter et utiliser Gemini ». Si un message rouge apparaît, il indique la cause et quoi faire.",
         "go": "Ouvrir Intelligence artificielle"
       },
       "wrongWords": {

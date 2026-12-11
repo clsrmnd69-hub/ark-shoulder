@@ -375,7 +375,7 @@ function handler(cmd: string, args: Json, state: { store: Record<string, unknown
     case "get_pending_update":
       return null;
     case "list_audio_devices":
-      return JSON.stringify({ inputs: SWEEP_INPUTS, outputs: SWEEP_OUTPUTS });
+      return JSON.stringify({ inputs: SWEEP_INPUTS, outputs: SWEEP_OUTPUTS, default_mic_in_use: "Headset Microphone (WH-1000XM5 Hands-Free)" });
     case "get_per_app_support":
       return { supported: true, reason: null };
     case "list_local_stt_engines":

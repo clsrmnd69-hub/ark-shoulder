@@ -287,7 +287,7 @@
       },
       "aiSilent": {
         "q": "La IA no responde",
-        "a": "En Configuración > Inteligencia artificial el recuadro de arriba dice qué falta: el acceso a ChatGPT o la clave de acceso. Luego pulsa «Comprobar que funciona».",
+        "a": "En la pantalla principal mira el paso 1: si no hay una marca verde, pulsa «Conectar ChatGPT o Gemini», elige el servicio, pega su clave y pulsa «Conectar y usar ChatGPT» o «Conectar y usar Gemini». Si aparece un mensaje rojo, dice la causa y qué hacer.",
         "go": "Abrir Inteligencia artificial"
       },
       "wrongWords": {
