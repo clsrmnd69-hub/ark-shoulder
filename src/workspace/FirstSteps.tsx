@@ -5,7 +5,7 @@ import { cn } from "../lib/utils";
 import { useT } from "../i18n";
 import { formatShortcut } from "../lib/shortcutLabel";
 import { useAiConnection, useChatGptPlanConnect } from "../lib/planConnect";
-import { OpenAiKeyStep } from "../components/wizard/OpenAiKeyStep";
+import { ProviderChoice } from "../components/ProviderChoice";
 import { FileUpload } from "../context/FileUpload";
 import { useLocalModel } from "../lib/localSpeechModel";
 import { ensureListening } from "../stores/localDownloadStore";
@@ -18,8 +18,8 @@ export const STEPS_STACK_BELOW = 600;
 
 /**
  * The three things the main screen is for, in order and with their state:
- * 1 ChatGPT connected, 2 your documents (optional), 3 Start meeting.
- * The red button is always the next thing to do: "Accedi con ChatGPT" until an AI is connected, then Start.
+ * 1 the AI connected (ChatGPT or Gemini), 2 your documents (optional), 3 Start meeting.
+ * The red button is always the next thing to do: "Collega l'AI" until an AI is connected, then Start.
  */
 export function FirstSteps({
   workspace,
@@ -55,7 +55,7 @@ export function FirstSteps({
     await plan.connect();
   };
 
-  const aiDone = ai.state === "chatgpt" || ai.state === "other";
+  const aiDone = ai.state === "chatgpt" || ai.state === "gemini" || ai.state === "other";
   const aiMissing = ai.state === "missing";
   const stacked = width > 0 && width < STEPS_STACK_BELOW;
 
@@ -65,10 +65,10 @@ export function FirstSteps({
         <Step n={1} title={t("steps.ai.title")} done={aiDone}>
           {ai.state === "checking" ? (
             <p className="ui-body text-muted-foreground">{t("steps.ai.checking")}</p>
-          ) : ai.state === "chatgpt" ? (
+          ) : ai.state === "chatgpt" || ai.state === "gemini" ? (
             <>
-              <p className="ui-body text-muted-foreground">{t("steps.ai.done")}</p>
-              {ai.account && <TruncatedText as="p" className="ui-meta mt-1 text-muted-foreground" text={tl("chatgpt.signedInAs", { account: ai.account })} />}
+              <p className="ui-body text-muted-foreground">{t("steps.ai.done", { name: ai.state === "gemini" ? "Gemini" : "ChatGPT" })}</p>
+              {ai.state === "chatgpt" && ai.account && <TruncatedText as="p" className="ui-meta mt-1 text-muted-foreground" text={tl("chatgpt.signedInAs", { account: ai.account })} />}
             </>
           ) : ai.state === "other" ? (
             <p className="ui-body text-muted-foreground">{t("steps.ai.other")}</p>
@@ -84,7 +84,7 @@ export function FirstSteps({
                   aria-busy={connecting}
                   onClick={() => setSignIn(true)}
                 >
-                  {tw("openai.title")}
+                  {t("steps.ai.connect")}
                 </Button>
               </Tooltip>
             </>
@@ -112,9 +112,9 @@ export function FirstSteps({
         </Step>
       </ol>
 
-      <Dialog open={signIn} onClose={() => setSignIn(false)} title={tw("openai.title")} description={tw("openai.intro")}>
+      <Dialog open={signIn} onClose={() => setSignIn(false)} title={tw("provider.title")} description={tw("provider.intro")}>
         {/* `onStatus`: the card found the account already connected (signed in elsewhere meanwhile): go on from there. */}
-        <OpenAiKeyStep
+        <ProviderChoice
           bare
           onConnected={() => {
             setSignIn(false);

@@ -363,7 +363,7 @@ describe("AIResponsePanel: the question and its answer", () => {
     expect(screen.getByTestId("answer-heading")).toHaveTextContent("What is attachment theory?");
     const alert = screen.getByRole("alert");
     expect(alert).toHaveTextContent("The answer did not arrive");
-    expect(alert).toHaveTextContent("Press “Connect ChatGPT” below");
+    expect(alert).toHaveTextContent("Press “Connect the AI” below");
     expect(alert).not.toHaveTextContent("Go to Settings.");
   });
 
@@ -373,7 +373,7 @@ describe("AIResponsePanel: the question and its answer", () => {
       act(() => s().setError("No AI model is chosen. Pick one in Settings, AI.", code));
       const alert = screen.getByRole("alert");
       expect(alert, code).toHaveTextContent("No AI is connected yet");
-      expect(alert, code).toHaveTextContent("Press “Connect ChatGPT” below");
+      expect(alert, code).toHaveTextContent("Press “Connect the AI” below");
       expect(alert, code).not.toHaveTextContent("Pick one in Settings");
     }
   });

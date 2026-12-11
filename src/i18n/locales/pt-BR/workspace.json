@@ -545,12 +545,13 @@
     "label": "Os três passos",
     "optional": "(opcional)",
     "ai": {
-      "title": "Conecte o ChatGPT",
+      "title": "Conecte a IA",
       "checking": "Verificando…",
-      "done": "Pronto: o ChatGPT escreve as respostas.",
+      "done": "Pronto: o {{name}} transcreve e escreve as respostas.",
       "other": "Pronto: as respostas são escritas pela IA que você escolheu nas Configurações.",
       "missing": "É preciso para receber as respostas. Faz-se uma única vez.",
-      "signInHelp": "Abre a página do ChatGPT no navegador: você entra com sua conta e volta para cá.",
+      "connect": "Conectar ChatGPT ou Gemini",
+      "signInHelp": "Escolha ChatGPT ou Gemini e cole a chave uma vez só: ela fica neste PC.",
       "dialogBody": "Clique no botão: a página do ChatGPT abre, você entra com sua conta e volta para cá."
     },
     "docs": {
@@ -566,7 +567,7 @@
       "needsSpeech": "Falta a transcrição: é preciso baixá-la uma vez.",
       "download": "Baixar agora",
       "downloadHelp": "Baixa uma única vez o componente que escreve o que é dito (465 MB). Depois funciona sem internet.",
-      "needsAi": "Primeiro conecte o ChatGPT (passo 1): sem ele, as respostas não chegam durante a reunião."
+      "needsAi": "Primeiro conecte a IA (passo 1): sem ela, não chegam transcrição nem respostas durante a reunião."
     }
   }
 }

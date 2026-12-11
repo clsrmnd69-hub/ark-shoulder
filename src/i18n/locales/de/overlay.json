@@ -227,7 +227,7 @@
       "retry": "Fordert die Antwort, die nicht angekommen ist, erneut an.",
       "redo": "Schreibt eine neue Antwort auf dieselbe Frage.",
       "answerNew": "Verlässt die laufende Antwort und beantwortet die neueste Frage.",
-      "connect": "Öffnet die Einstellungen auf der KI-Seite, wo Sie sich mit ChatGPT anmelden. Die Besprechung läuft weiter.",
+      "connect": "Öffnet die Einstellungen auf der KI-Seite, wo Sie ChatGPT oder Gemini wählen und den Schlüssel einfügen. Die Besprechung läuft weiter.",
       "more": "Was der Assistent sonst noch kann, jeweils mit Namen: was Sie sagen können, Fragen zum Stellen, Zusammenfassung bis hierher, eine Frage schreiben.",
       "advanced": "Zeigt zwei weitere Bedienelemente unter den Schaltflächen: wie viel der Besprechung die Antworten berücksichtigen, und Ihre eigenen Quellen. Sie können sie lassen, wie sie sind."
     },
@@ -246,7 +246,7 @@
     "redo": "Antwort neu erstellen",
     "shorter": "Kürzer",
     "answerNew": "Neue Frage beantworten",
-    "connect": "ChatGPT verbinden",
+    "connect": "KI verbinden",
     "more": "Weitere Aktionen",
     "advanced": "Erweiterte Optionen"
   },

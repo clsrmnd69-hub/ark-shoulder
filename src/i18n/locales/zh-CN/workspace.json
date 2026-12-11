@@ -505,12 +505,13 @@
     "label": "三个步骤",
     "optional": "（可选）",
     "ai": {
-      "title": "连接 ChatGPT",
+      "title": "连接 AI",
       "checking": "正在检查…",
-      "done": "已完成：回答由 ChatGPT 来写。",
+      "done": "已完成：由 {{name}} 负责转写和回答。",
       "other": "已完成：回答由你在设置中选择的 AI 来写。",
       "missing": "要获得回答就需要它。只需做一次。",
-      "signInHelp": "在浏览器中打开 ChatGPT 页面：用你的账号登录后回到这里。",
+      "connect": "连接 ChatGPT 或 Gemini",
+      "signInHelp": "选择 ChatGPT 或 Gemini，粘贴一次它的密钥即可：密钥只保存在这台电脑上。",
       "dialogBody": "按下按钮：会打开 ChatGPT 页面，用你的账号登录后回到这里。"
     },
     "docs": {
@@ -524,7 +525,7 @@
       "needsSpeech": "缺少转写组件：需要下载一次。",
       "download": "立即下载",
       "downloadHelp": "下载一次用于记录所说内容的组件（465 MB）。之后无需联网即可使用。",
-      "needsAi": "请先连接 ChatGPT（第 1 步）：不连接的话，会议中不会有回答。"
+      "needsAi": "请先连接 AI（第 1 步）：不连接的话，会议中既没有转写也没有回答。"
     }
   }
 }

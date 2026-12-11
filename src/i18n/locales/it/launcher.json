@@ -119,7 +119,7 @@
       "language": "Lingua",
       "languageOf": "Lingua della registrazione",
       "transcribeWith": "Trascrivi con",
-      "nothingSetUp": "ChatGPT non è ancora collegato, quindi non si può trascrivere il file. Collegalo al passo 1 della schermata principale.",
+      "nothingSetUp": "L'AI (ChatGPT o Gemini) non è ancora collegata, quindi non si può trascrivere il file. Collegala al passo 1 della schermata principale.",
       "sentTo": "Il tuo audio viene inviato a {{names}} per la trascrizione. Scegli un modello su questo PC per tenerlo qui.",
       "staysHere": "L'audio resta su questo PC. Una registrazione lunga può richiedere un po', e aspetta mentre c'è una riunione in corso."
     }
@@ -205,8 +205,8 @@
     "remember": "Ricorda queste impostazioni per la prossima volta",
     "plain": "ARK Shoulder comincia ad ascoltare la tua voce e quella degli altri, e scrive quello che si dice. Assicurati di essere già nella chiamata e avvisa gli altri che stai trascrivendo.",
     "moreOptions": "Altre opzioni",
-    "aiMissingTitle": "ChatGPT non è collegato.",
-    "aiMissingBody": "Senza, la riunione parte ma non arrivano le risposte da dire. Collegalo adesso: si fa una volta sola.",
+    "aiMissingTitle": "L'AI non è collegata.",
+    "aiMissingBody": "Senza, la riunione parte ma non arrivano le risposte da dire. Collegala adesso: si fa una volta sola.",
     "startWithoutAi": "Avvia lo stesso (senza risposte)"
   },
   "stealth": {
@@ -243,8 +243,8 @@
     "title": "Come si usa ARK Shoulder",
     "intro": "Cinque cose da sapere, in ordine.",
     "one": {
-      "title": "Collega ChatGPT (una volta sola)",
-      "body": "Nella schermata principale, al passo 1, premi «Collega ChatGPT», incolla la chiave OpenAI e premi «Collega». Quando compare la spunta verde è fatto."
+      "title": "Collega l'AI (una volta sola)",
+      "body": "Nella schermata principale, al passo 1, premi «Collega ChatGPT o Gemini», scegli uno dei due, incolla la sua chiave e premi «Collega e usa». Quando compare la spunta verde è fatto."
     },
     "two": {
       "title": "Aggiungi i tuoi documenti, se vuoi",

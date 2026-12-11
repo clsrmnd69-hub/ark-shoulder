@@ -66,10 +66,10 @@ export function useChatGptPlanConnect(onSettled?: () => void): { connect: () => 
 
 /**
  * Who writes the answers right now, in the three words the main screen needs:
- * "chatgpt" (plan connected and in use), "other" (another AI was set up in Settings),
+ * "chatgpt" (the OpenAI key in use), "gemini" (the Google key in use), "other" (another AI was set up in Settings),
  * "missing" (nothing usable yet), "checking" (not known yet).
  */
-export type AiConnection = "checking" | "chatgpt" | "other" | "missing";
+export type AiConnection = "checking" | "chatgpt" | "gemini" | "other" | "missing";
 
 export function useAiConnection(): { state: AiConnection; account: string | null; signedIn: boolean; refresh: () => void } {
   const llmProvider = useConfigStore((s) => s.llmProvider);
@@ -92,6 +92,8 @@ export function useAiConnection(): { state: AiConnection; account: string | null
   // ARK Shoulder: "ChatGPT" is the OpenAI key of "Collega ChatGPT" (it also transcribes). The plan sign-in
   // alone cannot transcribe, so it does not count as connected.
   if (llmProvider === "openai") state = llmModel ? "chatgpt" : "missing";
+  // Gemini is ChatGPT's equal: its Google key also transcribes.
+  else if (llmProvider === "gemini") state = llmModel ? "gemini" : "missing";
   else if (llmProvider === PLAN) state = plan === null ? "checking" : "missing";
   // Another AI counts as set up once a model was chosen for it (a fresh install has none).
   else state = llmModel ? "other" : plan === null ? "checking" : "missing";

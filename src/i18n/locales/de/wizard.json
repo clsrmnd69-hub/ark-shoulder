@@ -7,7 +7,7 @@
       "welcome": "Willkommen",
       "audio": "Audio",
       "stt": "Spracherkennung",
-      "llm": "ChatGPT",
+      "llm": "KI",
       "ready": "Bereit"
     },
     "back": "Zurück",
@@ -19,7 +19,7 @@
     "downloadNext": "Herunterladen und weiter",
     "downloadNextHelp": "Startet den Download des Transkriptionsprogramms und geht zum nächsten Schritt. Der Download läuft von selbst weiter.",
     "later": "Später erledigen",
-    "laterHelp": "Weiter, ohne ChatGPT zu verbinden. Solange es nicht verbunden ist, erhalten Sie keine Antworten: Sie können das später im Hauptfenster bei Schritt 1 nachholen.",
+    "laterHelp": "Weiter, ohne die KI zu verbinden. Solange sie nicht verbunden ist, erhalten Sie weder Transkript noch Antworten: Sie können das später im Hauptfenster bei Schritt 1 nachholen.",
     "checking": "Wird geprüft…",
     "checkingHelp": "Es wird geprüft, ob die Komponente für die Transkription schon auf diesem PC ist. Das dauert ein paar Sekunden."
   },
@@ -121,7 +121,7 @@
   },
   "ready": {
     "title": "Alles bereit!",
-    "subtitle": "Im Hauptfenster finden Sie die drei Schritte: ChatGPT, Ihre Dokumente (wenn Sie möchten) und Meeting starten.",
+    "subtitle": "Im Hauptfenster finden Sie die drei Schritte: die KI (ChatGPT oder Gemini), Ihre Dokumente (wenn Sie möchten) und Meeting starten.",
     "consent": "Sagen Sie den anderen, dass Sie transkribieren, und prüfen Sie, ob das in Ihrem Anruf erlaubt ist.",
     "audioHeading": "So ist es eingerichtet",
     "you": "Ihre Stimme:",
@@ -172,11 +172,11 @@
     "titleAlmost": "Fast fertig",
     "subtitleAlmost": "Es fehlt noch etwas: Sie sehen es unten. Sie können es jetzt abschließen oder später im Hauptfenster.",
     "ai": "Die Antworten:",
-    "aiChatGpt": "schreibt ChatGPT, verbunden",
+    "aiInUse": "schreibt {{name}}, verbunden",
     "aiOther": "schreibt die von Ihnen gewählte KI",
-    "aiMissing": "ChatGPT ist noch nicht verbunden",
-    "aiFix": "Zurück und ChatGPT verbinden",
-    "aiFixHelp": "Öffnet den Schritt, in dem Sie Ihr ChatGPT-Konto verbinden."
+    "aiMissing": "die KI ist noch nicht verbunden",
+    "aiFix": "Zurück und die KI verbinden",
+    "aiFixHelp": "Öffnet den Schritt, in dem Sie ChatGPT oder Gemini wählen und den Schlüssel einfügen."
   },
   "audio": {
     "title": "Mikrofon und Lautsprecher",
@@ -325,15 +325,8 @@
     }
   },
   "openai": {
-    "title": "Connect ChatGPT",
-    "intro": "Paste your OpenAI key here (the ChatGPT key for apps). It does two things: transcribes the meeting and writes the answers to say. You do this once.",
     "keyLabel": "OpenAI key",
     "where": "Find it on platform.openai.com under «API keys»: press «Create new secret key» and copy it here. It stays on this PC only.",
-    "connect": "Connect",
-    "checking": "Checking the key…",
-    "connected": "ChatGPT is connected",
-    "connectedHint": "Transcription and answers are ready. You can go on.",
-    "change": "Change key",
     "problem": {
       "empty": "Paste the key in the field above.",
       "format": "This does not look like an OpenAI key: it starts with «sk-». Copy it again, whole, from platform.openai.com.",
@@ -343,22 +336,13 @@
       "offline": "OpenAI cannot be reached: check that this PC is online and try again.",
       "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
       "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
-    }
+    },
+    "getKey": "Seite mit den OpenAI-Schlüsseln öffnen"
   },
   "gemini": {
-    "title": "Gemini verwenden",
-    "description": "Optional: Antworten von Google Gemini statt ChatGPT schreiben lassen.",
-    "intro": "Mit einem Google-Schlüssel schreibt Gemini die Antworten und transkribiert das Meeting: ein Schlüssel für alles. Sie können jederzeit mit einem Klick zu ChatGPT zurückkehren.",
     "keyLabel": "Google-Gemini-Schlüssel",
     "where": "Den Schlüssel erstellen Sie kostenlos in Google AI Studio.",
     "getKey": "Google AI Studio öffnen",
-    "connect": "Verbinden und Gemini nutzen",
-    "use": "Gemini für Antworten nutzen",
-    "inUse": "Jetzt schreibt Gemini die Antworten.",
-    "back": "Zurück zu ChatGPT",
-    "changeKey": "Gemini-Schlüssel ändern",
-    "cancel": "Abbrechen",
-    "noOpenAi": "Für ChatGPT wird der OpenAI-Schlüssel benötigt: Tragen Sie ihn oben im ChatGPT-Feld ein.",
     "problem": {
       "empty": "Fügen Sie den Schlüssel oben ein.",
       "format": "Das sieht nicht wie ein Google-Schlüssel aus: er beginnt meist mit „AIza“.",
@@ -369,5 +353,25 @@
       "noModel": "Der Schlüssel stimmt, aber kein nutzbares Gemini-Modell auf diesem Konto.",
       "unknown": "Google hat den Schlüssel aus unklarem Grund nicht angenommen. Bitte erneut versuchen."
     }
+  },
+  "provider": {
+    "title": "KI verbinden",
+    "intro": "Wählen Sie den Dienst, der das Meeting transkribiert und die Antworten schreibt: ChatGPT (von OpenAI) oder Gemini (von Google). Ein einziger Schlüssel erledigt beides. Sie tun das nur einmal und können jederzeit wechseln.",
+    "choiceLabel": "KI-Dienst",
+    "status": {
+      "inUse": "In Verwendung",
+      "saved": "Verbunden",
+      "missing": "Nicht verbunden"
+    },
+    "inUse": "{{name}} ist in Verwendung",
+    "inUseHint": "Transkribiert das Meeting und schreibt die Antworten.",
+    "saved": "Der Schlüssel für {{name}} ist bereits auf diesem PC.",
+    "savedHint": "Drücken Sie die Schaltfläche: Ab dann transkribiert {{name}} und schreibt die Antworten.",
+    "use": "{{name}} verwenden",
+    "connect": "{{name}} verbinden und verwenden",
+    "checking": "Schlüssel wird geprüft…",
+    "changeKey": "Schlüssel ändern",
+    "cancel": "Abbrechen",
+    "notSaved": "Der Schlüssel für {{name}} ist nicht mehr auf diesem PC: Fügen Sie ihn unten erneut ein."
   }
 }

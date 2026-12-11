@@ -7,7 +7,7 @@
       "welcome": "Benvenuto",
       "audio": "Audio",
       "stt": "Trascrizione",
-      "llm": "ChatGPT",
+      "llm": "Intelligenza artificiale",
       "ready": "Pronto"
     },
     "back": "Indietro",
@@ -19,7 +19,7 @@
     "downloadNext": "Scarica e vai avanti",
     "downloadNextHelp": "Avvia lo scaricamento del programma di trascrizione e passa al passo successivo. Lo scaricamento continua da solo.",
     "later": "Lo faccio dopo",
-    "laterHelp": "Vai avanti senza collegare ChatGPT. Finché non lo colleghi non ricevi le risposte: puoi farlo dopo dalla schermata principale, al passo 1.",
+    "laterHelp": "Vai avanti senza collegare l'AI. Finché non la colleghi non ricevi né trascrizione né risposte: puoi farlo dopo dalla schermata principale, al passo 1.",
     "checking": "Controllo…",
     "checkingHelp": "Sto controllando se il componente della trascrizione è già su questo PC. Dura pochi secondi."
   },
@@ -121,7 +121,7 @@
   },
   "ready": {
     "title": "Tutto pronto!",
-    "subtitle": "Nella schermata principale trovi i tre passi: ChatGPT, i tuoi documenti (se vuoi) e Avvia riunione.",
+    "subtitle": "Nella schermata principale trovi i tre passi: l'AI (ChatGPT o Gemini), i tuoi documenti (se vuoi) e Avvia riunione.",
     "consent": "avvisa gli altri che stai trascrivendo, e controlla che nella tua chiamata sia permesso.",
     "audioHeading": "Com'è impostato",
     "you": "La tua voce:",
@@ -172,11 +172,11 @@
     "titleAlmost": "Ci siamo quasi",
     "subtitleAlmost": "Manca ancora qualcosa: lo vedi qui sotto. Puoi finire adesso oppure dopo, dalla schermata principale.",
     "ai": "Le risposte:",
-    "aiChatGpt": "le scrive ChatGPT, collegato",
+    "aiInUse": "le scrive {{name}}, collegato",
     "aiOther": "le scrive l'AI che hai scelto",
-    "aiMissing": "ChatGPT non è ancora collegato",
-    "aiFix": "Torna a collegare ChatGPT",
-    "aiFixHelp": "Apre il passo dove colleghi il tuo account ChatGPT."
+    "aiMissing": "l'AI non è ancora collegata",
+    "aiFix": "Torna a collegare l'AI",
+    "aiFixHelp": "Apre il passo dove scegli ChatGPT o Gemini e incolli la sua chiave."
   },
   "audio": {
     "title": "Microfono e altoparlanti",
@@ -327,40 +327,24 @@
     }
   },
   "openai": {
-    "title": "Collega ChatGPT",
-    "intro": "Incolla qui la tua chiave OpenAI (la chiave di ChatGPT per i programmi). Serve per due cose: trascrivere la riunione in italiano e scrivere le risposte da dire. Si fa una volta sola.",
     "keyLabel": "Chiave OpenAI",
     "where": "La trovi su platform.openai.com, alla voce «API keys»: premi «Create new secret key» e copiala qui. Resta solo su questo PC.",
-    "connect": "Collega",
-    "checking": "Controllo la chiave…",
-    "connected": "ChatGPT è collegato",
-    "connectedHint": "Trascrizione e risposte sono pronte. Puoi andare avanti.",
-    "change": "Cambia chiave",
     "problem": {
       "empty": "Incolla la chiave nel campo qui sopra.",
       "format": "Questa non sembra una chiave OpenAI: deve iniziare con «sk-». Ricopiala intera da platform.openai.com.",
       "invalid": "OpenAI ha rifiutato la chiave: è sbagliata, scaduta o cancellata. Creane una nuova su platform.openai.com e incollala qui.",
-      "noCredit": "La chiave è giusta, ma il conto OpenAI non ha credito. Aggiungi credito su platform.openai.com, alla voce «Billing», poi premi di nuovo «Collega».",
-      "rateLimited": "OpenAI ha ricevuto troppe richieste in poco tempo. Aspetta un minuto e premi di nuovo «Collega».",
+      "noCredit": "La chiave è giusta, ma il conto OpenAI non ha credito. Aggiungi credito su platform.openai.com, alla voce «Billing», poi riprova.",
+      "rateLimited": "OpenAI ha ricevuto troppe richieste in poco tempo. Aspetta un minuto e riprova.",
       "offline": "Non riesco a raggiungere OpenAI: controlla che il PC sia collegato a internet e riprova.",
       "noModel": "La chiave è giusta, ma questo conto OpenAI non ha modelli utilizzabili. Controlla il conto su platform.openai.com.",
       "unknown": "OpenAI non ha accettato la chiave per un motivo non chiaro. Controlla la connessione e la chiave, poi riprova."
-    }
+    },
+    "getKey": "Apri la pagina delle chiavi OpenAI"
   },
   "gemini": {
-    "title": "Usa Gemini",
-    "description": "Facoltativo: far scrivere le risposte a Gemini di Google invece che a ChatGPT.",
-    "intro": "Con una chiave di Google, Gemini scrive le risposte e trascrive la riunione: una chiave sola per tutto. Puoi tornare a ChatGPT quando vuoi con un clic.",
     "keyLabel": "Chiave di Google Gemini",
     "where": "La chiave si crea gratis su Google AI Studio.",
     "getKey": "Apri Google AI Studio",
-    "connect": "Collega e usa Gemini",
-    "use": "Usa Gemini per le risposte",
-    "inUse": "Ora le risposte le scrive Gemini.",
-    "back": "Torna a ChatGPT",
-    "changeKey": "Cambia la chiave di Gemini",
-    "cancel": "Annulla",
-    "noOpenAi": "Per tornare a ChatGPT serve la chiave OpenAI: mettila qui sopra, nel riquadro di ChatGPT.",
     "problem": {
       "empty": "Incolla la chiave nel campo qui sopra.",
       "format": "Questa non sembra una chiave di Google: di solito inizia con «AIza». Ricopiala intera da Google AI Studio.",
@@ -371,5 +355,25 @@
       "noModel": "La chiave è giusta, ma non trovo un modello Gemini utilizzabile su questo conto.",
       "unknown": "Google non ha accettato la chiave per un motivo non chiaro. Controlla la connessione e la chiave, poi riprova."
     }
+  },
+  "provider": {
+    "title": "Collega l'intelligenza artificiale",
+    "intro": "Scegli il servizio che trascrive la riunione e scrive le risposte da dire: ChatGPT (di OpenAI) oppure Gemini (di Google). Con una sola chiave fa tutte e due le cose. Si fa una volta sola e puoi cambiare quando vuoi.",
+    "choiceLabel": "Servizio di intelligenza artificiale",
+    "status": {
+      "inUse": "In uso",
+      "saved": "Collegato",
+      "missing": "Da collegare"
+    },
+    "inUse": "{{name}} è in uso",
+    "inUseHint": "Trascrive la riunione e scrive le risposte.",
+    "saved": "La chiave di {{name}} è già su questo PC.",
+    "savedHint": "Premi il pulsante: da quel momento trascrizione e risposte le fa {{name}}.",
+    "use": "Usa {{name}}",
+    "connect": "Collega e usa {{name}}",
+    "checking": "Controllo la chiave…",
+    "changeKey": "Cambia chiave",
+    "cancel": "Annulla",
+    "notSaved": "La chiave di {{name}} non è più su questo PC: incollala di nuovo qui sotto."
   }
 }

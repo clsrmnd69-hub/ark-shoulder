@@ -525,12 +525,13 @@
     "label": "Die drei Schritte",
     "optional": "(optional)",
     "ai": {
-      "title": "ChatGPT verbinden",
+      "title": "KI verbinden",
       "checking": "Wird geprüft…",
-      "done": "Erledigt: ChatGPT schreibt die Antworten.",
+      "done": "Erledigt: {{name}} transkribiert und schreibt die Antworten.",
       "other": "Erledigt: Die Antworten schreibt die KI, die Sie in den Einstellungen gewählt haben.",
       "missing": "Das brauchen Sie, um Antworten zu erhalten. Es ist nur einmal nötig.",
-      "signInHelp": "Öffnet die ChatGPT-Seite im Browser: Sie melden sich mit Ihrem Konto an und kommen hierher zurück.",
+      "connect": "ChatGPT oder Gemini verbinden",
+      "signInHelp": "Wählen Sie ChatGPT oder Gemini und fügen Sie den Schlüssel einmal ein: Er bleibt auf diesem PC.",
       "dialogBody": "Drücken Sie die Schaltfläche: Die ChatGPT-Seite öffnet sich, Sie melden sich mit Ihrem Konto an und kommen hierher zurück."
     },
     "docs": {
@@ -545,7 +546,7 @@
       "needsSpeech": "Die Transkription fehlt: Sie muss einmal heruntergeladen werden.",
       "download": "Jetzt herunterladen",
       "downloadHelp": "Lädt einmalig die Komponente herunter, die mitschreibt, was gesagt wird (465 MB). Danach funktioniert sie ohne Internet.",
-      "needsAi": "Verbinden Sie zuerst ChatGPT (Schritt 1): Ohne kommen im Meeting keine Antworten."
+      "needsAi": "Verbinden Sie zuerst die KI (Schritt 1): Ohne sie gibt es im Meeting weder Transkript noch Antworten."
     }
   }
 }

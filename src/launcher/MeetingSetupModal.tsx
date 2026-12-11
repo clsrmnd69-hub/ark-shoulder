@@ -11,7 +11,7 @@ import { pickScenario } from "../workspace/scenarioOrder";
 import { VoiceprintMark } from "../voiceprint";
 import { Button, Combobox, Tooltip, useFocusTrap } from "../ui";
 import { useAiConnection, useChatGptPlanConnect } from "../lib/planConnect";
-import { OpenAiKeyStep } from "../components/wizard/OpenAiKeyStep";
+import { ProviderChoice } from "../components/ProviderChoice";
 import { useT } from "../i18n";
 import { KeyActionTip } from "./KeyActionTip";
 
@@ -186,7 +186,7 @@ export function MeetingSetupModal({ open, onStart, onCancel, workspaceId }: Meet
       <p className="text-sm leading-relaxed text-foreground">
         <span className="font-semibold">{t("setup.aiMissingTitle")}</span> {t("setup.aiMissingBody")}
       </p>
-      <OpenAiKeyStep bare onConnected={() => ai.refresh()} />
+      <ProviderChoice bare onConnected={() => ai.refresh()} />
     </div>
   );
 

@@ -7,7 +7,7 @@
       "welcome": "Boas-vindas",
       "audio": "Áudio",
       "stt": "Reconhecimento de fala",
-      "llm": "ChatGPT",
+      "llm": "IA",
       "ready": "Pronto"
     },
     "back": "Voltar",
@@ -19,7 +19,7 @@
     "downloadNext": "Baixar e continuar",
     "downloadNextHelp": "Começa a baixar o programa de transcrição e vai para o próximo passo. O download continua sozinho.",
     "later": "Faço depois",
-    "laterHelp": "Continue sem conectar o ChatGPT. Enquanto ele não estiver conectado você não recebe respostas: dá para fazer depois na tela principal, no passo 1.",
+    "laterHelp": "Continue sem conectar a IA. Enquanto ela não estiver conectada você não recebe transcrição nem respostas: dá para fazer depois na tela principal, no passo 1.",
     "checking": "Verificando…",
     "checkingHelp": "Verificando se o componente de transcrição já está neste PC. Leva alguns segundos."
   },
@@ -121,7 +121,7 @@
   },
   "ready": {
     "title": "Tudo pronto!",
-    "subtitle": "Na tela principal você encontra os três passos: ChatGPT, seus documentos (se quiser) e Iniciar reunião.",
+    "subtitle": "Na tela principal você encontra os três passos: a IA (ChatGPT ou Gemini), seus documentos (se quiser) e Iniciar reunião.",
     "consent": "avise os outros que você está transcrevendo e confira se isso é permitido na sua chamada.",
     "audioHeading": "Como está configurado",
     "you": "Sua voz:",
@@ -172,11 +172,11 @@
     "titleAlmost": "Quase lá",
     "subtitleAlmost": "Ainda falta alguma coisa: veja abaixo. Você pode terminar agora ou depois, na tela principal.",
     "ai": "As respostas:",
-    "aiChatGpt": "escritas pelo ChatGPT, conectado",
+    "aiInUse": "escritas pelo {{name}}, conectado",
     "aiOther": "escritas pela IA que você escolheu",
-    "aiMissing": "O ChatGPT ainda não está conectado",
-    "aiFix": "Voltar e conectar o ChatGPT",
-    "aiFixHelp": "Abre o passo em que você conecta sua conta do ChatGPT."
+    "aiMissing": "a IA ainda não está conectada",
+    "aiFix": "Voltar e conectar a IA",
+    "aiFixHelp": "Abre o passo em que você escolhe ChatGPT ou Gemini e cola a chave."
   },
   "audio": {
     "title": "Microfone e alto-falantes",
@@ -327,15 +327,8 @@
     }
   },
   "openai": {
-    "title": "Connect ChatGPT",
-    "intro": "Paste your OpenAI key here (the ChatGPT key for apps). It does two things: transcribes the meeting and writes the answers to say. You do this once.",
     "keyLabel": "OpenAI key",
     "where": "Find it on platform.openai.com under «API keys»: press «Create new secret key» and copy it here. It stays on this PC only.",
-    "connect": "Connect",
-    "checking": "Checking the key…",
-    "connected": "ChatGPT is connected",
-    "connectedHint": "Transcription and answers are ready. You can go on.",
-    "change": "Change key",
     "problem": {
       "empty": "Paste the key in the field above.",
       "format": "This does not look like an OpenAI key: it starts with «sk-». Copy it again, whole, from platform.openai.com.",
@@ -345,22 +338,13 @@
       "offline": "OpenAI cannot be reached: check that this PC is online and try again.",
       "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
       "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
-    }
+    },
+    "getKey": "Abrir a página de chaves da OpenAI"
   },
   "gemini": {
-    "title": "Usar Gemini",
-    "description": "Opcional: deixar o Google Gemini escrever as respostas em vez do ChatGPT.",
-    "intro": "Com uma chave do Google, o Gemini escreve as respostas e transcreve a reunião: uma só chave para tudo. Você pode voltar ao ChatGPT com um clique.",
     "keyLabel": "Chave do Google Gemini",
     "where": "A chave é criada grátis no Google AI Studio.",
     "getKey": "Abrir o Google AI Studio",
-    "connect": "Conectar e usar o Gemini",
-    "use": "Usar Gemini nas respostas",
-    "inUse": "Agora o Gemini escreve as respostas.",
-    "back": "Voltar ao ChatGPT",
-    "changeKey": "Trocar a chave do Gemini",
-    "cancel": "Cancelar",
-    "noOpenAi": "Para voltar ao ChatGPT é preciso a chave da OpenAI: coloque-a acima, no quadro do ChatGPT.",
     "problem": {
       "empty": "Cole a chave no campo acima.",
       "format": "Isto não parece uma chave do Google: costuma começar com “AIza”.",
@@ -371,5 +355,25 @@
       "noModel": "A chave está certa, mas não há modelo Gemini utilizável.",
       "unknown": "O Google não aceitou a chave por um motivo pouco claro. Tente de novo."
     }
+  },
+  "provider": {
+    "title": "Conecte a inteligência artificial",
+    "intro": "Escolha o serviço que transcreve a reunião e escreve as respostas para dizer: ChatGPT (da OpenAI) ou Gemini (do Google). Uma única chave faz as duas coisas. Você faz isso uma vez e pode trocar quando quiser.",
+    "choiceLabel": "Serviço de IA",
+    "status": {
+      "inUse": "Em uso",
+      "saved": "Conectado",
+      "missing": "Não conectado"
+    },
+    "inUse": "{{name}} está em uso",
+    "inUseHint": "Transcreve a reunião e escreve as respostas.",
+    "saved": "A chave do {{name}} já está neste PC.",
+    "savedHint": "Aperte o botão: a partir daí o {{name}} transcreve e escreve as respostas.",
+    "use": "Usar {{name}}",
+    "connect": "Conectar e usar {{name}}",
+    "checking": "Verificando a chave…",
+    "changeKey": "Trocar chave",
+    "cancel": "Cancelar",
+    "notSaved": "A chave do {{name}} não está mais neste PC: cole de novo aqui embaixo."
   }
 }

@@ -227,7 +227,7 @@
       "retry": "Asks again for the answer that did not arrive.",
       "redo": "Writes a new answer to the same question.",
       "answerNew": "Leaves the answer being written and answers the newest question.",
-      "connect": "Opens Settings on the AI page, where you sign in with ChatGPT. The meeting keeps going.",
+      "connect": "Opens Settings on the AI page, where you choose ChatGPT or Gemini and paste the key. The meeting keeps going.",
       "more": "The other things the assistant can do, each by name: what to say, questions to ask, the meeting so far, write a question.",
       "advanced": "Shows two more controls under the buttons: how much of the meeting the answers look at, and your own sources. You can leave them as they are."
     },
@@ -246,7 +246,7 @@
     "redo": "Redo the answer",
     "shorter": "Shorter",
     "answerNew": "Answer the new question",
-    "connect": "Connect ChatGPT",
+    "connect": "Connect the AI",
     "more": "More actions",
     "advanced": "Advanced options"
   },

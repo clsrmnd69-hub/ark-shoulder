@@ -9,7 +9,8 @@ vi.mock("./ipc", async (orig) => ({
   storeApiKey: vi.fn(async () => undefined),
 }));
 
-import { backToChatGpt, connectGeminiKey, pickGeminiModel, useSavedGemini } from "./geminiConnect";
+import { connectGeminiKey, pickGeminiModel } from "./geminiConnect";
+import { listModels } from "./ipc";
 import { useConfigStore } from "../stores/configStore";
 import type { MeetingAudioConfig } from "./types";
 
@@ -48,10 +49,10 @@ describe("one provider for answers and transcription", () => {
     expect(sides()).toEqual(["gemini_stt", "gemini_stt", "gemini_stt"]);
   });
 
-  it("the saved Gemini moves both sides to Gemini, and back to ChatGPT restores OpenAI", async () => {
-    expect(await useSavedGemini()).toBe(true);
-    expect(sides()).toEqual(["gemini_stt", "gemini_stt", "gemini_stt"]);
-    expect(await backToChatGpt()).toBe(true);
+  it("a refused Google key changes nothing: answers and transcription stay where they were", async () => {
+    vi.mocked(listModels).mockRejectedValueOnce(new Error("400 API_KEY_INVALID"));
+    await expect(connectGeminiKey("B".repeat(39))).rejects.toMatchObject({ problem: "invalid" });
+    expect(useConfigStore.getState().activateLLMProvider).not.toHaveBeenCalled();
     expect(sides()).toEqual(["whisper_api", "whisper_api", "whisper_api"]);
   });
 });

@@ -1,5 +1,6 @@
 // Guard: the app's AI provider (and its model) change only when the user says
-// so (footer picker, Settings, the first-run wizard, "Sign in with ChatGPT" on
+// so (footer picker, Settings, the first-run wizard, the ChatGPT / Gemini choice
+// through lib/openaiConnect.ts, lib/geminiConnect.ts and lib/providerSwitch.ts, "Sign in with ChatGPT" on
 // the main screen through lib/planConnect.ts, the CLI agents' "Use" button) and when a window loads its saved settings. No workspace, chat,
 // notes, brief, meeting or model-refresh code may call these. A new caller
 // has to be added here on purpose.
@@ -28,9 +29,11 @@ describe("who may change the global AI provider or model", () => {
     expect(found).toEqual([
       "components/ServiceStatusBar.tsx",
       "components/wizard/LLMSetupStep.tsx",
+      "lib/geminiConnect.ts",
       "lib/ipc.ts",
       "lib/openaiConnect.ts",
       "lib/planConnect.ts",
+      "lib/providerSwitch.ts",
       "settings/CliAgentSettings.tsx",
       "settings/LLMSettings.tsx",
       "stores/configStore.ts",

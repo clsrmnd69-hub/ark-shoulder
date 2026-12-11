@@ -369,7 +369,7 @@ describe("ModeButtons: one main button, by what the meeting needs", () => {
     });
     const openSettings = vi.spyOn(useMeetingStore.getState(), "openSettings").mockImplementation(() => {});
     render(<ModeButtons />);
-    fireEvent.click(button(/^Connect ChatGPT/));
+    fireEvent.click(button(/^Connect the AI/));
     expect(openSettings).toHaveBeenCalledWith("llm");
     fireEvent.click(button(/^Try again/));
     await waitFor(() => expect(runUserAction).toHaveBeenCalled());
@@ -377,11 +377,11 @@ describe("ModeButtons: one main button, by what the meeting needs", () => {
     openSettings.mockRestore();
   });
 
-  it("no AI connected at all: Connect ChatGPT is offered, not only Try again", () => {
+  it("no AI connected at all: Connect the AI is offered, not only Try again", () => {
     act(() => useStreamStore.getState().setError("No AI model is chosen.", "ai.noActiveModel"));
     const openSettings = vi.spyOn(useMeetingStore.getState(), "openSettings").mockImplementation(() => {});
     render(<ModeButtons />);
-    fireEvent.click(button(/^Connect ChatGPT/));
+    fireEvent.click(button(/^Connect the AI/));
     expect(openSettings).toHaveBeenCalledWith("llm");
     expect(button(/^Try again/)).toBeTruthy();
     openSettings.mockRestore();
@@ -391,7 +391,7 @@ describe("ModeButtons: one main button, by what the meeting needs", () => {
     act(() => useStreamStore.getState().setError("The quota ran out.", "siwc.quotaExceeded"));
     render(<ModeButtons />);
     expect(button(/^Try again/)).toBeTruthy();
-    expect(screen.queryByRole("button", { name: /^Connect ChatGPT/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Connect the AI/ })).toBeNull();
   });
 
   it("the scope chip and the source pills stay behind Advanced options until asked for", () => {

@@ -1,4 +1,4 @@
-import { OpenAiKeyStep } from "../components/wizard/OpenAiKeyStep";
+import { ProviderChoice } from "../components/ProviderChoice";
 import { useState, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { useMeetingStore } from "../stores/meetingStore";
 import { useConfigStore } from "../stores/configStore";
@@ -33,7 +33,6 @@ import { VocabularySettings } from "./VocabularySettings";
 import { OtherAppsSettings } from "./OtherAppsSettings";
 import { CalendarSettings } from "./CalendarSettings";
 import { AdvancedSection } from "./AdvancedSection";
-import { GeminiSwitch } from "./GeminiSwitch";
 import { useT } from "../i18n";
 import { Tooltip } from "../ui";
 import { CONFIDENCE_SECTION_ID, DOCUMENTS_SECTION_ID, NOISE_SECTION_ID, SPEAKERS_CARD_ID, onOpenSettingsTab } from "./settingsNav";
@@ -213,9 +212,9 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
         return (
           <div className="flex flex-col gap-6">
             <section className="space-y-3">
-              <h2 className="text-lg font-semibold text-foreground">{tw("openai.title")}</h2>
-              <p className="text-sm text-muted-foreground">{tw("openai.intro")}</p>
-              <OpenAiKeyStep bare />
+              <h2 className="text-lg font-semibold text-foreground">{tw("provider.title")}</h2>
+              <p className="text-sm text-muted-foreground">{tw("provider.intro")}</p>
+              <ProviderChoice bare />
             </section>
             <AdvancedSection
               id={DOCUMENTS_SECTION_ID}
@@ -224,9 +223,6 @@ export function SettingsOverlay({ isModal = false }: SettingsOverlayProps) {
               forceOpen={anchorRequest?.id === DOCUMENTS_SECTION_ID}
             >
               <ContextStrategySettings />
-            </AdvancedSection>
-            <AdvancedSection id="gemini" title={tw("gemini.title")} description={tw("gemini.description")}>
-              <GeminiSwitch />
             </AdvancedSection>
           </div>
         );

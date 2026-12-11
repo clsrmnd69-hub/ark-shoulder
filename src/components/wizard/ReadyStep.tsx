@@ -72,8 +72,8 @@ export function ReadyStep({ onStartMeeting, onGoToLauncher, onFixSetup, onFixAi 
   // "Transcribed on this PC" (the engine's name is a detail for Settings); an online engine is named, since the audio goes there.
   const sideLabel = (provider: STTProviderType) => {
     if (MODEL_ENGINES.includes(provider)) return t("ready.onThisPc");
-    // ARK Shoulder: the OpenAI transcription is ChatGPT's, as the person connected it.
-    const name = provider === "whisper_api" ? "ChatGPT" : provider === "web_speech" ? "Web Speech API" : STT_LABELS[provider] || provider.replaceAll("_", " ");
+    // ARK Shoulder: the OpenAI transcription is ChatGPT's, the Google one Gemini's, as the person connected them.
+    const name = provider === "whisper_api" ? "ChatGPT" : provider === "gemini_stt" ? "Gemini" : provider === "web_speech" ? "Web Speech API" : STT_LABELS[provider] || provider.replaceAll("_", " ");
     return t("ready.online", { name });
   };
   const needsSetup = (
@@ -101,7 +101,7 @@ export function ReadyStep({ onStartMeeting, onGoToLauncher, onFixSetup, onFixAi 
               <Sparkles className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
               <span className="font-medium text-foreground">{t("ready.ai")}</span>
               <span className="text-muted-foreground">
-                {ai.state === "chatgpt" ? t("ready.aiChatGpt") : ai.state === "other" ? t("ready.aiOther") : ai.state === "missing" ? t("ready.aiMissing") : "…"}
+                {ai.state === "chatgpt" || ai.state === "gemini" ? t("ready.aiInUse", { name: ai.state === "gemini" ? "Gemini" : "ChatGPT" }) : ai.state === "other" ? t("ready.aiOther") : ai.state === "missing" ? t("ready.aiMissing") : "…"}
               </span>
               {ai.state === "missing" && needsSetup}
               {ai.state === "missing" && onFixAi && (

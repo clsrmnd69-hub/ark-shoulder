@@ -5,18 +5,18 @@ import { useMeetingStore } from "../../stores/meetingStore";
 import { cn } from "../../lib/utils";
 import { WelcomeStep } from "./WelcomeStep";
 import { AudioSetupStep } from "./AudioSetupStep";
-import { OpenAiKeyStep } from "./OpenAiKeyStep";
+import { ProviderChoice } from "../ProviderChoice";
 import { ReadyStep } from "./ReadyStep";
 import { ChevronLeft, ChevronRight, Download, SkipForward } from "lucide-react";
 import { useT } from "../../i18n";
 import { Tooltip } from "../../ui";
 
-// ARK Shoulder: transcription and answers both come from the OpenAI key of the ChatGPT step,
-// so there is no speech-engine step.
+// ARK Shoulder: transcription and answers both come from the one key of the AI step
+// (ChatGPT or Gemini, the person chooses), so there is no speech-engine step.
 const STEP_COUNT = 4;
-// ChatGPT comes right after the welcome: it is the one thing the person has to do; the rest is already chosen.
+// The AI (ChatGPT or Gemini) comes right after the welcome: it is the one thing the person has to do; the rest is already chosen.
 const STEP_KEYS = ["welcome", "llm", "audio", "ready"] as const;
-/** The step where ChatGPT is connected ("Go back and connect ChatGPT" on the last screen leads here). */
+/** The step where ChatGPT or Gemini is connected ("Go back and connect ChatGPT" on the last screen leads here). */
 const LLM_STEP = 1;
 /** The speech step, where "Go back to the speech step" on the last screen leads. */
 const STT_STEP = 1;
@@ -43,7 +43,7 @@ export function FirstRunWizard() {
     scrollRef.current?.scrollTo?.({ top: 0 });
   }, [currentStep]);
   const [detectionComplete, setDetectionComplete] = useState(false);
-  /** An AI is connected (ChatGPT, or another one from "Other options"): the AI step can say "Next". */
+  /** ChatGPT or Gemini is connected and in use: the AI step can say "Next". */
   const [aiReady, setAiReady] = useState(false);
   const [slideDirection, setSlideDirection] = useState<"left" | "right">("right");
   const [isAnimating, setIsAnimating] = useState(false);
@@ -203,7 +203,7 @@ export function FirstRunWizard() {
             {currentStep === 0 && (
               <WelcomeStep onDetectionComplete={handleDetectionComplete} />
             )}
-            {currentStep === LLM_STEP && <OpenAiKeyStep onReadyChange={setAiReady} />}
+            {currentStep === LLM_STEP && <ProviderChoice onReadyChange={setAiReady} />}
             {currentStep === 2 && <AudioSetupStep />}
             {currentStep === 3 && (
               <ReadyStep
@@ -258,7 +258,7 @@ export function FirstRunWizard() {
                 disabled={!canNext}
                 className={cn(
                   "ui-focus inline-flex items-center gap-1.5 rounded-xl px-5 py-2 text-sm font-semibold outline-none transition-all disabled:cursor-not-allowed disabled:opacity-50",
-                  // While ChatGPT is not connected the one red button of the screen is "Accedi con ChatGPT".
+                  // While no AI is connected the one red button of the screen is the connect button of the step.
                   later
                     ? "border border-[hsl(var(--control-edge))] text-muted-foreground hover:bg-accent hover:text-foreground"
                     : "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 hover:shadow-md",

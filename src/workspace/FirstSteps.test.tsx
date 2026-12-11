@@ -1,6 +1,6 @@
-// The three steps of the main screen: 1 ChatGPT, 2 documents (optional), 3 Start meeting, each with its state.
+// The three steps of the main screen: 1 the AI (ChatGPT or Gemini), 2 documents (optional), 3 Start meeting, each with its state.
 import "@testing-library/jest-dom/vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@tauri-apps/api/event", () => ({ listen: async () => () => {} }));
@@ -51,7 +51,7 @@ describe("the three steps of the main screen", () => {
   const steps = (workspace = general) => render(<FirstSteps workspace={workspace} width={700} starting={false} onStart={onStart} />);
 
   beforeEach(async () => {
-    await loadNamespaces(["workspace", "settings-llm", "context"]);
+    await loadNamespaces(["workspace", "settings-llm", "context", "wizard"]);
     activate.mockClear();
     onStart.mockClear();
     ipc.listModels.mockReset().mockResolvedValue([{ id: "gpt-5", name: "GPT-5", provider: "chatgpt_plan" }]);
@@ -121,6 +121,25 @@ describe("the three steps of the main screen", () => {
     expect(screen.queryByRole("button", { name: "Sign in with ChatGPT" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Start meeting" }));
     expect(onStart).toHaveBeenCalledTimes(1);
+  });
+
+  it("step 1 names the service actually in use: ChatGPT or Gemini", async () => {
+    useConfigStore.setState({ llmProvider: "gemini", llmModel: "gemini-2.5-flash" });
+    steps();
+    expect(await screen.findByText("Done: Gemini transcribes and writes the answers.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Connect the AI/ })).toBeInTheDocument();
+    cleanup();
+    useConfigStore.setState({ llmProvider: "openai", llmModel: "gpt-5.5" });
+    steps();
+    expect(await screen.findByText("Done: ChatGPT transcribes and writes the answers.")).toBeInTheDocument();
+  });
+
+  it("nothing connected: the step offers both services, and its dialog holds the same choice", async () => {
+    steps();
+    fireEvent.click(await screen.findByRole("button", { name: "Connect ChatGPT or Gemini" }));
+    const dialog = await screen.findByRole("dialog", { name: "Connect the AI" });
+    expect(within(dialog).getByRole("radio", { name: /ChatGPT/ })).toHaveAttribute("aria-checked", "true");
+    expect(within(dialog).getByRole("radio", { name: /Gemini/ })).toBeInTheDocument();
   });
 
   it("another AI set up in Settings counts as done, and documents are counted", async () => {

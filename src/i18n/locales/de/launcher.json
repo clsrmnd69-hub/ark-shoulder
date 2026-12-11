@@ -204,8 +204,8 @@
     "remember": "Diese Einstellungen für das nächste Mal merken",
     "plain": "ARK Shoulder beginnt, Ihre Stimme und die der anderen zu hören, und schreibt mit, was gesagt wird. Achten Sie darauf, dass Sie bereits im Anruf sind, und sagen Sie den anderen, dass Sie transkribieren.",
     "moreOptions": "Weitere Optionen",
-    "aiMissingTitle": "ChatGPT ist nicht verbunden.",
-    "aiMissingBody": "Ohne startet das Meeting, aber es kommen keine Antworten zum Sagen. Verbinden Sie es jetzt: Das ist nur einmal nötig.",
+    "aiMissingTitle": "Die KI ist nicht verbunden.",
+    "aiMissingBody": "Ohne sie startet das Meeting, aber es kommen keine Antworten zum Sagen. Verbinden Sie sie jetzt: Das ist nur einmal nötig.",
     "startWithoutAi": "Trotzdem starten (ohne Antworten)"
   },
   "stealth": {
@@ -242,8 +242,8 @@
     "title": "So verwenden Sie ARK Shoulder",
     "intro": "Fünf Dinge, die Sie wissen sollten, der Reihe nach.",
     "one": {
-      "title": "ChatGPT verbinden (nur einmal)",
-      "body": "Drücken Sie im Hauptfenster bei Schritt 1 auf „Sign in with ChatGPT“ und melden Sie sich mit Ihrem Konto an. Wenn der grüne Haken erscheint, ist es erledigt."
+      "title": "KI verbinden (nur einmal)",
+      "body": "Drücken Sie im Hauptfenster bei Schritt 1 auf „ChatGPT oder Gemini verbinden“, wählen Sie einen der beiden, fügen Sie den Schlüssel ein und drücken Sie „verbinden und verwenden“. Wenn der grüne Haken erscheint, ist es erledigt."
     },
     "two": {
       "title": "Fügen Sie Ihre Dokumente hinzu, wenn Sie möchten",

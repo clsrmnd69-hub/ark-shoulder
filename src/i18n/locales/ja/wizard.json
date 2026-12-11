@@ -7,7 +7,7 @@
       "welcome": "ようこそ",
       "audio": "音声",
       "stt": "音声認識",
-      "llm": "ChatGPT",
+      "llm": "AI",
       "ready": "準備完了"
     },
     "back": "戻る",
@@ -19,7 +19,7 @@
     "downloadNext": "ダウンロードして次へ",
     "downloadNextHelp": "文字起こしプログラムのダウンロードを始めて次の手順に進みます。ダウンロードはそのまま続きます。",
     "later": "あとで行う",
-    "laterHelp": "ChatGPT を接続せずに進みます。接続するまで回答は表示されません。あとでメイン画面のステップ 1 から接続できます。",
+    "laterHelp": "AI を接続せずに進みます。接続するまで文字起こしも回答も表示されません。あとでメイン画面のステップ 1 から接続できます。",
     "checking": "確認中…",
     "checkingHelp": "文字起こしのコンポーネントがこの PC にあるか確認しています。数秒で終わります。"
   },
@@ -121,7 +121,7 @@
   },
   "ready": {
     "title": "準備が整いました！",
-    "subtitle": "メイン画面に 3 つのステップがあります。ChatGPT、あなたの文書（任意）、「会議を開始」です。",
+    "subtitle": "メイン画面に 3 つのステップがあります。AI（ChatGPT または Gemini）、あなたの文書（任意）、「会議を開始」です。",
     "consent": "文字起こしをしていることを相手に伝え、その通話で許されているか確認してください。",
     "audioHeading": "現在の設定",
     "you": "あなたの声：",
@@ -172,11 +172,11 @@
     "titleAlmost": "もう少しです",
     "subtitleAlmost": "まだ足りないものがあります。下に表示されています。今すぐ、またはあとでメイン画面から完了できます。",
     "ai": "回答:",
-    "aiChatGpt": "ChatGPT が書きます（接続済み）",
+    "aiInUse": "{{name}} が書きます（接続済み）",
     "aiOther": "選択した AI が書きます",
-    "aiMissing": "ChatGPT はまだ接続されていません",
-    "aiFix": "戻って ChatGPT を接続",
-    "aiFixHelp": "ChatGPT アカウントを接続するステップを開きます。"
+    "aiMissing": "AI はまだ接続されていません",
+    "aiFix": "戻って AI を接続",
+    "aiFixHelp": "ChatGPT か Gemini を選び、そのキーを貼り付けるステップを開きます。"
   },
   "audio": {
     "title": "マイクとスピーカー",
@@ -323,15 +323,8 @@
     }
   },
   "openai": {
-    "title": "Connect ChatGPT",
-    "intro": "Paste your OpenAI key here (the ChatGPT key for apps). It does two things: transcribes the meeting and writes the answers to say. You do this once.",
     "keyLabel": "OpenAI key",
     "where": "Find it on platform.openai.com under «API keys»: press «Create new secret key» and copy it here. It stays on this PC only.",
-    "connect": "Connect",
-    "checking": "Checking the key…",
-    "connected": "ChatGPT is connected",
-    "connectedHint": "Transcription and answers are ready. You can go on.",
-    "change": "Change key",
     "problem": {
       "empty": "Paste the key in the field above.",
       "format": "This does not look like an OpenAI key: it starts with «sk-». Copy it again, whole, from platform.openai.com.",
@@ -341,22 +334,13 @@
       "offline": "OpenAI cannot be reached: check that this PC is online and try again.",
       "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
       "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
-    }
+    },
+    "getKey": "OpenAI のキーのページを開く"
   },
   "gemini": {
-    "title": "Gemini を使う",
-    "description": "任意：ChatGPT の代わりに Google Gemini に回答を書かせます。",
-    "intro": "Google のキーがあれば、Gemini が回答を書き、会議の文字起こしも行います。キーは 1 つだけです。ワンクリックで ChatGPT に戻せます。",
     "keyLabel": "Google Gemini のキー",
     "where": "キーは Google AI Studio で無料で作成できます。",
     "getKey": "Google AI Studio を開く",
-    "connect": "接続して Gemini を使う",
-    "use": "回答に Gemini を使う",
-    "inUse": "現在は Gemini が回答を書いています。",
-    "back": "ChatGPT に戻す",
-    "changeKey": "Gemini のキーを変更",
-    "cancel": "キャンセル",
-    "noOpenAi": "ChatGPT に戻すには OpenAI のキーが必要です。上の ChatGPT 欄に入力してください。",
     "problem": {
       "empty": "上の欄にキーを貼り付けてください。",
       "format": "Google のキーではないようです。通常「AIza」で始まります。",
@@ -367,5 +351,25 @@
       "noModel": "キーは正しいですが、使える Gemini モデルがありません。",
       "unknown": "不明な理由で Google がキーを受け付けませんでした。もう一度お試しください。"
     }
+  },
+  "provider": {
+    "title": "AI を接続",
+    "intro": "会議の文字起こしと回答の作成を行うサービスを選びます: ChatGPT（OpenAI）または Gemini（Google）。キー 1 つで両方を行います。設定は一度だけで、いつでも切り替えられます。",
+    "choiceLabel": "AI サービス",
+    "status": {
+      "inUse": "使用中",
+      "saved": "接続済み",
+      "missing": "未接続"
+    },
+    "inUse": "{{name}} を使用中",
+    "inUseHint": "会議を文字起こしし、回答を書きます。",
+    "saved": "{{name}} のキーはすでにこの PC にあります。",
+    "savedHint": "ボタンを押すと、それ以降は {{name}} が文字起こしと回答を行います。",
+    "use": "{{name}} を使う",
+    "connect": "接続して {{name}} を使う",
+    "checking": "キーを確認中…",
+    "changeKey": "キーを変更",
+    "cancel": "キャンセル",
+    "notSaved": "{{name}} のキーはこの PC にもうありません。下にもう一度貼り付けてください。"
   }
 }

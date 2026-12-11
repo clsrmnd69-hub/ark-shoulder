@@ -545,12 +545,13 @@
     "label": "I tre passi",
     "optional": "(facoltativo)",
     "ai": {
-      "title": "Collega ChatGPT",
+      "title": "Collega l'AI",
       "checking": "Controllo…",
-      "done": "Fatto: trascrizione e risposte le fa ChatGPT.",
+      "done": "Fatto: trascrizione e risposte le fa {{name}}.",
       "other": "Fatto: le risposte le scrive l'AI che hai scelto nelle Impostazioni.",
       "missing": "Serve per trascrivere la riunione e avere le risposte. Si fa una volta sola.",
-      "signInHelp": "Incolli la chiave OpenAI una volta sola: resta su questo PC.",
+      "connect": "Collega ChatGPT o Gemini",
+      "signInHelp": "Scegli ChatGPT o Gemini e incolli la sua chiave una volta sola: resta su questo PC.",
       "dialogBody": "Incolla la chiave OpenAI e premi «Collega»."
     },
     "docs": {
@@ -566,7 +567,7 @@
       "needsSpeech": "Manca la trascrizione: va scaricata una volta.",
       "download": "Scarica ora",
       "downloadHelp": "Scarica una volta sola il componente che scrive quello che si dice (465 MB). Poi funziona senza internet.",
-      "needsAi": "Prima collega ChatGPT (passo 1): senza, in riunione non arrivano né trascrizione né risposte."
+      "needsAi": "Prima collega l'AI (passo 1): senza, in riunione non arrivano né trascrizione né risposte."
     }
   }
 }

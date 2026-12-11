@@ -1,9 +1,8 @@
-// ARK Shoulder: Gemini as an optional engine, switched on with a Google key.
-// ChatGPT (OpenAI) stays the engine of the first run. With Gemini on, the same Google key
-// writes the answers and transcribes the meeting (one key, one provider); one click goes
-// back to ChatGPT (answers and transcription) with the OpenAI key already saved.
-import { hasApiKey, listModels, storeApiKey } from "./ipc";
-import { classifyOpenAiError, OPENAI_LLM, type OpenAiKeyProblem } from "./openaiConnect";
+// ARK Shoulder: Gemini (Google), one of the two equal choices next to ChatGPT (OpenAI).
+// With Gemini, the same Google key writes the answers and transcribes the meeting (one key,
+// one provider). Switching between the two with a saved key: lib/providerSwitch.ts.
+import { listModels, storeApiKey } from "./ipc";
+import { classifyOpenAiError, type OpenAiKeyProblem } from "./openaiConnect";
 import { useConfigStore } from "../stores/configStore";
 import type { ModelInfo, STTProviderType } from "./types";
 
@@ -51,7 +50,7 @@ export function pickGeminiModel(models: ModelInfo[]): string | null {
   return usable.sort(byNewest)[0] ?? null;
 }
 
-/** Checks the key with Google, saves it and makes Gemini write the answers. */
+/** Checks the key with Google first; only then saves it and makes Gemini write the answers and transcribe. */
 export async function connectGeminiKey(rawKey: string): Promise<{ model: string }> {
   const key = rawKey.trim();
   if (!key) throw new GeminiKeyError("empty");
@@ -71,20 +70,4 @@ export async function connectGeminiKey(rawKey: string): Promise<{ model: string 
   await useConfigStore.getState().activateLLMProvider(GEMINI_LLM, { model, providerConfig });
   setMeetingTranscription("gemini_stt");
   return { model };
-}
-
-/** Gemini already saved: use it again with the last model. */
-export async function useSavedGemini(): Promise<boolean> {
-  if (!(await hasApiKey(GEMINI_LLM).catch(() => false))) return false;
-  await useConfigStore.getState().activateLLMProvider(GEMINI_LLM);
-  setMeetingTranscription("gemini_stt");
-  return true;
-}
-
-/** Back to ChatGPT with the OpenAI key already saved (and its last model). */
-export async function backToChatGpt(): Promise<boolean> {
-  if (!(await hasApiKey(OPENAI_LLM).catch(() => false))) return false;
-  await useConfigStore.getState().activateLLMProvider(OPENAI_LLM);
-  setMeetingTranscription("whisper_api");
-  return true;
 }

@@ -229,7 +229,7 @@
       "retry": "Chiede di nuovo la risposta che non è arrivata.",
       "redo": "Scrive una nuova risposta alla stessa domanda.",
       "answerNew": "Lascia la risposta in corso e risponde all'ultima domanda.",
-      "connect": "Apre le Impostazioni alla pagina dell'intelligenza artificiale, dove accedi con ChatGPT. La riunione continua.",
+      "connect": "Apre le Impostazioni alla pagina dell'intelligenza artificiale, dove scegli ChatGPT o Gemini e incolli la chiave. La riunione continua.",
       "more": "Le altre cose che l'assistente sa fare, ognuna con il suo nome: cosa dire, domande da fare, riassunto fin qui, scrivere una domanda.",
       "advanced": "Mostra altri due comandi sotto i pulsanti: quanta parte della riunione guardano le risposte, e le tue fonti personali. Puoi lasciarli come sono."
     },
@@ -248,7 +248,7 @@
     "redo": "Rifai la risposta",
     "shorter": "Più breve",
     "answerNew": "Rispondi alla nuova domanda",
-    "connect": "Collega ChatGPT",
+    "connect": "Collega l'AI",
     "more": "Altre azioni",
     "advanced": "Opzioni avanzate"
   },

@@ -1,0 +1,90 @@
+// ARK Shoulder: ChatGPT (OpenAI) and Gemini (Google) are two equal choices. The chosen one
+// writes the answers AND transcribes the meeting, with its one key. Switching is symmetric:
+// the saved key is checked first, and only when it works does the app move over (answers and
+// transcription together). A key that no longer works leaves the provider in use untouched.
+import { getApiKey, hasApiKey, listModels, storeApiKey } from "./ipc";
+import { classifyOpenAiError, OPENAI_LLM, OPENAI_STT, OpenAiKeyError, pickOpenAiModel, type OpenAiKeyProblem } from "./openaiConnect";
+import { GEMINI_LLM, GeminiKeyError, pickGeminiModel, setMeetingTranscription } from "./geminiConnect";
+import { useConfigStore } from "../stores/configStore";
+import type { ModelInfo, STTProviderType } from "./types";
+
+/** The two services the person chooses between. */
+export type AiService = "chatgpt" | "gemini";
+export const AI_SERVICES: readonly AiService[] = ["chatgpt", "gemini"];
+
+/** The answers engine of each service. */
+export const SERVICE_LLM: Record<AiService, typeof OPENAI_LLM | typeof GEMINI_LLM> = { chatgpt: OPENAI_LLM, gemini: GEMINI_LLM };
+/** The transcription engine of each service (same key). */
+export const SERVICE_STT: Record<AiService, STTProviderType> = { chatgpt: OPENAI_STT, gemini: "gemini_stt" };
+/** Brand names, the same in every language. */
+export const SERVICE_NAME: Record<AiService, string> = { chatgpt: "ChatGPT", gemini: "Gemini" };
+export const SERVICE_MAKER: Record<AiService, string> = { chatgpt: "OpenAI", gemini: "Google" };
+
+/** The service writing the answers now (a model chosen), or null (none of the two, or not set up). */
+export function serviceInUse(llmProvider: string, llmModel: string | null | undefined): AiService | null {
+  if (!llmModel) return null;
+  if (llmProvider === OPENAI_LLM) return "chatgpt";
+  if (llmProvider === GEMINI_LLM) return "gemini";
+  return null;
+}
+
+/** A key for `service` is saved on this PC. */
+export async function hasSavedKey(service: AiService): Promise<boolean> {
+  return hasApiKey(SERVICE_LLM[service]).catch(() => false);
+}
+
+/** Why a saved key could not be used: the usual causes, or no key saved at all. */
+export type SwitchProblem = OpenAiKeyProblem | "notSaved";
+
+export class SwitchError extends Error {
+  constructor(public service: AiService, public problem: SwitchProblem, detail = "") {
+    super(`switch to ${service}: ${problem}${detail ? ` (${detail})` : ""}`);
+    this.name = "SwitchError";
+  }
+}
+
+function pick(service: AiService, models: ModelInfo[]): string | null {
+  return service === "chatgpt" ? pickOpenAiModel(models) : pickGeminiModel(models);
+}
+
+function classify(service: AiService, e: unknown): OpenAiKeyProblem {
+  if (service === "gemini" && /api_key_invalid|api key not valid/i.test(String(e))) return "invalid";
+  return classifyOpenAiError(e);
+}
+
+/**
+ * Makes `service` the one in use with the key already saved: answers and transcription together.
+ * The key is checked with its service first; on any problem nothing changes and `SwitchError` says why.
+ */
+export async function activateSavedService(service: AiService): Promise<{ model: string }> {
+  const llm = SERVICE_LLM[service];
+  const key = await getApiKey(llm).catch(() => null);
+  if (!key) throw new SwitchError(service, "notSaved");
+  let models: ModelInfo[];
+  try {
+    models = await listModels(JSON.stringify({ provider_type: llm, api_key: key }));
+  } catch (e) {
+    throw new SwitchError(service, classify(service, e), String(e));
+  }
+  const picked = pick(service, models);
+  const last = useConfigStore.getState().lastModelByProvider?.[llm];
+  const ids = new Set(models.map((m) => m.id.replace(/^models\//, "")));
+  const model = last && ids.has(last) ? last : picked;
+  if (!model) throw new SwitchError(service, "noModel");
+  // ChatGPT transcribes with the same OpenAI key, kept under the transcription engine's name too.
+  if (service === "chatgpt" && !(await hasApiKey(OPENAI_STT).catch(() => false))) await storeApiKey(OPENAI_STT, key);
+  await useConfigStore.getState().activateLLMProvider(llm, { model });
+  setMeetingTranscription(SERVICE_STT[service]);
+  return { model };
+}
+
+/** ChatGPT for answers and transcription, with the saved OpenAI key. */
+export const activateChatGpt = () => activateSavedService("chatgpt");
+/** Gemini for answers and transcription, with the saved Google key. */
+export const activateGemini = () => activateSavedService("gemini");
+
+/** The cause of any connect or switch failure, for the message under the key. */
+export function problemOf(e: unknown): SwitchProblem {
+  if (e instanceof SwitchError || e instanceof OpenAiKeyError || e instanceof GeminiKeyError) return e.problem;
+  return "unknown";
+}

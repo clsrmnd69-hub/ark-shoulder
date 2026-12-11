@@ -203,7 +203,7 @@
     "remember": "记住这些设置，下次继续使用",
     "plain": "ARK Shoulder 开始收听你和其他人的声音，并记录所说的内容。请确认你已在通话中，并告诉其他人你正在转写。",
     "moreOptions": "其他选项",
-    "aiMissingTitle": "ChatGPT 还没有连接。",
+    "aiMissingTitle": "AI 未连接。",
     "aiMissingBody": "不连接的话会议也能开始，但不会有可以说的回答。现在就连接吧：只需做一次。",
     "startWithoutAi": "仍然开始（没有回答）"
   },
@@ -241,8 +241,8 @@
     "title": "如何使用 ARK Shoulder",
     "intro": "按顺序需要知道的五件事。",
     "one": {
-      "title": "连接 ChatGPT（只需一次）",
-      "body": "在主界面的第 1 步按“Sign in with ChatGPT”，用你的账号登录。出现绿色对勾就完成了。"
+      "title": "连接 AI（只需一次）",
+      "body": "在主界面的第 1 步按“连接 ChatGPT 或 Gemini”，选择其中一个，粘贴它的密钥，然后按“连接并使用”。出现绿色对勾就完成了。"
     },
     "two": {
       "title": "愿意的话，添加你的文档",

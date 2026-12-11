@@ -7,7 +7,7 @@
       "welcome": "Welcome",
       "audio": "Audio",
       "stt": "Speech to text",
-      "llm": "ChatGPT",
+      "llm": "AI",
       "ready": "Ready"
     },
     "back": "Back",
@@ -19,7 +19,7 @@
     "downloadNext": "Download and continue",
     "downloadNextHelp": "Starts downloading the transcription program and goes to the next step. The download keeps going on its own.",
     "later": "I'll do it later",
-    "laterHelp": "Go on without connecting ChatGPT. Until you connect it you get no answers: you can do it later from the main screen, at step 1.",
+    "laterHelp": "Go on without connecting the AI. Until you connect it you get no transcript and no answers: you can do it later from the main screen, at step 1.",
     "checking": "Checking…",
     "checkingHelp": "Checking whether the transcription component is already on this PC. It takes a few seconds."
   },
@@ -121,7 +121,7 @@
   },
   "ready": {
     "title": "All set!",
-    "subtitle": "On the main screen you find the three steps: ChatGPT, your documents (if you like) and Start meeting.",
+    "subtitle": "On the main screen you find the three steps: the AI (ChatGPT or Gemini), your documents (if you like) and Start meeting.",
     "consent": "tell the other people that you are transcribing, and check that it is allowed in your call.",
     "audioHeading": "How it is set up",
     "you": "Your voice:",
@@ -172,11 +172,11 @@
     "titleAlmost": "Almost there",
     "subtitleAlmost": "Something is still missing: you see it below. You can finish now, or later from the main screen.",
     "ai": "The answers:",
-    "aiChatGpt": "written by ChatGPT, connected",
+    "aiInUse": "written by {{name}}, connected",
     "aiOther": "written by the AI you chose",
-    "aiMissing": "ChatGPT is not connected yet",
-    "aiFix": "Go back and connect ChatGPT",
-    "aiFixHelp": "Opens the step where you connect your ChatGPT account."
+    "aiMissing": "the AI is not connected yet",
+    "aiFix": "Go back and connect the AI",
+    "aiFixHelp": "Opens the step where you choose ChatGPT or Gemini and paste its key."
   },
   "audio": {
     "title": "Microphone and speakers",
@@ -325,40 +325,24 @@
     }
   },
   "openai": {
-    "title": "Connect ChatGPT",
-    "intro": "Paste your OpenAI key here (the ChatGPT key for apps). It does two things: transcribes the meeting and writes the answers to say. You do this once.",
     "keyLabel": "OpenAI key",
     "where": "Find it on platform.openai.com under «API keys»: press «Create new secret key» and copy it here. It stays on this PC only.",
-    "connect": "Connect",
-    "checking": "Checking the key…",
-    "connected": "ChatGPT is connected",
-    "connectedHint": "Transcription and answers are ready. You can go on.",
-    "change": "Change key",
     "problem": {
       "empty": "Paste the key in the field above.",
       "format": "This does not look like an OpenAI key: it starts with «sk-». Copy it again, whole, from platform.openai.com.",
       "invalid": "OpenAI refused the key: it is wrong, expired or deleted. Create a new one on platform.openai.com and paste it here.",
-      "noCredit": "The key is right, but the OpenAI account has no credit. Add credit on platform.openai.com under «Billing», then press «Connect» again.",
-      "rateLimited": "OpenAI received too many requests in a short time. Wait a minute and press «Connect» again.",
+      "noCredit": "The key is right, but the OpenAI account has no credit. Add credit on platform.openai.com under «Billing», then try again.",
+      "rateLimited": "OpenAI received too many requests in a short time. Wait a minute and try again.",
       "offline": "OpenAI cannot be reached: check that this PC is online and try again.",
       "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
       "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
-    }
+    },
+    "getKey": "Open the OpenAI keys page"
   },
   "gemini": {
-    "title": "Use Gemini",
-    "description": "Optional: have Google Gemini write the answers instead of ChatGPT.",
-    "intro": "With a Google key, Gemini writes the answers and transcribes the meeting: one key for everything. You can go back to ChatGPT any time with one click.",
     "keyLabel": "Google Gemini key",
     "where": "You can create a key for free in Google AI Studio.",
     "getKey": "Open Google AI Studio",
-    "connect": "Connect and use Gemini",
-    "use": "Use Gemini for answers",
-    "inUse": "Gemini is now writing the answers.",
-    "back": "Back to ChatGPT",
-    "changeKey": "Change the Gemini key",
-    "cancel": "Cancel",
-    "noOpenAi": "Going back to ChatGPT needs the OpenAI key: add it above, in the ChatGPT box.",
     "problem": {
       "empty": "Paste the key in the field above.",
       "format": "This doesn't look like a Google key: it usually starts with \"AIza\". Copy it again in full from Google AI Studio.",
@@ -369,5 +353,25 @@
       "noModel": "The key is right, but there is no usable Gemini model on this account.",
       "unknown": "Google did not accept the key for an unclear reason. Check the connection and the key, then try again."
     }
+  },
+  "provider": {
+    "title": "Connect the AI",
+    "intro": "Choose the service that transcribes the meeting and writes the answers to say: ChatGPT (by OpenAI) or Gemini (by Google). One key does both. You do this once and can change it any time.",
+    "choiceLabel": "AI service",
+    "status": {
+      "inUse": "In use",
+      "saved": "Connected",
+      "missing": "Not connected"
+    },
+    "inUse": "{{name}} is in use",
+    "inUseHint": "It transcribes the meeting and writes the answers.",
+    "saved": "The {{name}} key is already on this PC.",
+    "savedHint": "Press the button: from then on {{name}} transcribes and writes the answers.",
+    "use": "Use {{name}}",
+    "connect": "Connect and use {{name}}",
+    "checking": "Checking the key…",
+    "changeKey": "Change key",
+    "cancel": "Cancel",
+    "notSaved": "The {{name}} key is no longer on this PC: paste it again below."
   }
 }

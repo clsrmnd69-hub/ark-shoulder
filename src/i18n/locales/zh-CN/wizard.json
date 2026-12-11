@@ -7,7 +7,7 @@
       "welcome": "欢迎",
       "audio": "音频",
       "stt": "语音转文字",
-      "llm": "ChatGPT",
+      "llm": "AI",
       "ready": "就绪"
     },
     "back": "返回",
@@ -19,7 +19,7 @@
     "downloadNext": "下载并继续",
     "downloadNextHelp": "开始下载转写程序并进入下一步。下载会在后台继续。",
     "later": "稍后再做",
-    "laterHelp": "不连接 ChatGPT 继续。连接之前不会有回答：之后可以在主界面的第 1 步连接。",
+    "laterHelp": "不连接 AI 继续。连接之前既没有转写也没有回答：之后可以在主界面的第 1 步连接。",
     "checking": "正在检查…",
     "checkingHelp": "正在检查转写组件是否已经在这台电脑上。只需几秒钟。"
   },
@@ -121,7 +121,7 @@
   },
   "ready": {
     "title": "一切就绪！",
-    "subtitle": "主界面上有三步：ChatGPT、你的文档（可选）和“开始会议”。",
+    "subtitle": "主界面上有三步：AI（ChatGPT 或 Gemini）、你的文档（可选）和“开始会议”。",
     "consent": "告诉其他人你在转写，并确认通话中允许这样做。",
     "audioHeading": "当前设置",
     "you": "你的声音：",
@@ -172,11 +172,11 @@
     "titleAlmost": "就快好了",
     "subtitleAlmost": "还缺一点东西：见下方。可以现在完成，也可以稍后在主界面完成。",
     "ai": "回答：",
-    "aiChatGpt": "由 ChatGPT 来写，已连接",
+    "aiInUse": "由 {{name}} 来写，已连接",
     "aiOther": "由你选择的 AI 来写",
-    "aiMissing": "ChatGPT 尚未连接",
-    "aiFix": "返回连接 ChatGPT",
-    "aiFixHelp": "打开连接 ChatGPT 账号的那一步。"
+    "aiMissing": "AI 还没有连接",
+    "aiFix": "返回并连接 AI",
+    "aiFixHelp": "打开选择 ChatGPT 或 Gemini 并粘贴密钥的那一步。"
   },
   "audio": {
     "title": "麦克风和扬声器",
@@ -323,15 +323,8 @@
     }
   },
   "openai": {
-    "title": "Connect ChatGPT",
-    "intro": "Paste your OpenAI key here (the ChatGPT key for apps). It does two things: transcribes the meeting and writes the answers to say. You do this once.",
     "keyLabel": "OpenAI key",
     "where": "Find it on platform.openai.com under «API keys»: press «Create new secret key» and copy it here. It stays on this PC only.",
-    "connect": "Connect",
-    "checking": "Checking the key…",
-    "connected": "ChatGPT is connected",
-    "connectedHint": "Transcription and answers are ready. You can go on.",
-    "change": "Change key",
     "problem": {
       "empty": "Paste the key in the field above.",
       "format": "This does not look like an OpenAI key: it starts with «sk-». Copy it again, whole, from platform.openai.com.",
@@ -341,22 +334,13 @@
       "offline": "OpenAI cannot be reached: check that this PC is online and try again.",
       "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
       "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
-    }
+    },
+    "getKey": "打开 OpenAI 密钥页面"
   },
   "gemini": {
-    "title": "使用 Gemini",
-    "description": "可选：让 Google Gemini 代替 ChatGPT 撰写回答。",
-    "intro": "有了 Google 密钥，Gemini 会撰写回答并转录会议：一个密钥搞定一切。一键即可切回 ChatGPT。",
     "keyLabel": "Google Gemini 密钥",
     "where": "可在 Google AI Studio 免费创建密钥。",
     "getKey": "打开 Google AI Studio",
-    "connect": "连接并使用 Gemini",
-    "use": "回答使用 Gemini",
-    "inUse": "现在由 Gemini 撰写回答。",
-    "back": "切回 ChatGPT",
-    "changeKey": "更换 Gemini 密钥",
-    "cancel": "取消",
-    "noOpenAi": "切回 ChatGPT 需要 OpenAI 密钥：请在上方 ChatGPT 区域填写。",
     "problem": {
       "empty": "请在上方字段粘贴密钥。",
       "format": "这看起来不像 Google 密钥：通常以“AIza”开头。",
@@ -367,5 +351,25 @@
       "noModel": "密钥正确，但没有可用的 Gemini 模型。",
       "unknown": "Google 因不明原因未接受密钥。请重试。"
     }
+  },
+  "provider": {
+    "title": "连接 AI",
+    "intro": "选择负责转写会议并写出回答的服务：ChatGPT（OpenAI）或 Gemini（Google）。一个密钥就能完成这两件事。只需设置一次，随时可以更换。",
+    "choiceLabel": "AI 服务",
+    "status": {
+      "inUse": "使用中",
+      "saved": "已连接",
+      "missing": "未连接"
+    },
+    "inUse": "正在使用 {{name}}",
+    "inUseHint": "它负责转写会议并写出回答。",
+    "saved": "{{name}} 的密钥已经在这台电脑上。",
+    "savedHint": "按下按钮：之后由 {{name}} 负责转写和回答。",
+    "use": "使用 {{name}}",
+    "connect": "连接并使用 {{name}}",
+    "checking": "正在检查密钥…",
+    "changeKey": "更换密钥",
+    "cancel": "取消",
+    "notSaved": "这台电脑上已经没有 {{name}} 的密钥：请在下面重新粘贴。"
   }
 }

@@ -525,12 +525,13 @@
     "label": "The three steps",
     "optional": "(optional)",
     "ai": {
-      "title": "Connect ChatGPT",
+      "title": "Connect the AI",
       "checking": "Checking…",
-      "done": "Done: ChatGPT transcribes and writes the answers.",
+      "done": "Done: {{name}} transcribes and writes the answers.",
       "other": "Done: the answers are written by the AI you chose in Settings.",
       "missing": "Needed to transcribe the meeting and get answers. Done once.",
-      "signInHelp": "Paste your OpenAI key once: it stays on this PC.",
+      "connect": "Connect ChatGPT or Gemini",
+      "signInHelp": "Choose ChatGPT or Gemini and paste its key once: it stays on this PC.",
       "dialogBody": "Paste your OpenAI key and press «Connect»."
     },
     "docs": {
@@ -545,7 +546,7 @@
       "needsSpeech": "The transcription is missing: it has to be downloaded once.",
       "download": "Download now",
       "downloadHelp": "Downloads, once, the component that writes down what is said (465 MB). After that it works offline.",
-      "needsAi": "Connect ChatGPT first (step 1): without it there is no transcript and no answers."
+      "needsAi": "Connect the AI first (step 1): without it there is no transcript and no answers."
     }
   }
 }

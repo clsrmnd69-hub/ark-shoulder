@@ -7,7 +7,7 @@
       "welcome": "Приветствие",
       "audio": "Аудио",
       "stt": "Речь в текст",
-      "llm": "ChatGPT",
+      "llm": "ИИ",
       "ready": "Готово"
     },
     "back": "Назад",
@@ -19,7 +19,7 @@
     "downloadNext": "Скачать и продолжить",
     "downloadNextHelp": "Начинает загрузку программы расшифровки и переходит к следующему шагу. Загрузка продолжится сама.",
     "later": "Сделаю позже",
-    "laterHelp": "Продолжить, не подключая ChatGPT. Пока он не подключён, ответов не будет: это можно сделать позже на главном экране, в шаге 1.",
+    "laterHelp": "Продолжить, не подключая ИИ. Пока он не подключён, не будет ни расшифровки, ни ответов: это можно сделать позже на главном экране, в шаге 1.",
     "checking": "Проверка…",
     "checkingHelp": "Проверяю, есть ли на этом ПК компонент расшифровки. Это займёт несколько секунд."
   },
@@ -121,7 +121,7 @@
   },
   "ready": {
     "title": "Всё готово!",
-    "subtitle": "На главном экране вы найдёте три шага: ChatGPT, ваши документы (по желанию) и «Начать встречу».",
+    "subtitle": "На главном экране вы найдёте три шага: ИИ (ChatGPT или Gemini), ваши документы (по желанию) и «Начать встречу».",
     "consent": "предупредите других, что вы расшифровываете разговор, и проверьте, что это разрешено.",
     "audioHeading": "Как всё настроено",
     "you": "Ваш голос:",
@@ -172,11 +172,11 @@
     "titleAlmost": "Почти готово",
     "subtitleAlmost": "Кое-чего ещё не хватает: смотрите ниже. Можно закончить сейчас или позже, на главном экране.",
     "ai": "Ответы:",
-    "aiChatGpt": "пишет ChatGPT, подключён",
+    "aiInUse": "пишет {{name}}, подключён",
     "aiOther": "пишет выбранный вами ИИ",
-    "aiMissing": "ChatGPT ещё не подключён",
-    "aiFix": "Вернуться и подключить ChatGPT",
-    "aiFixHelp": "Открывает шаг, где подключается ваша учётная запись ChatGPT."
+    "aiMissing": "ИИ ещё не подключён",
+    "aiFix": "Вернуться и подключить ИИ",
+    "aiFixHelp": "Открывает шаг, где вы выбираете ChatGPT или Gemini и вставляете ключ."
   },
   "audio": {
     "title": "Микрофон и динамики",
@@ -329,15 +329,8 @@
     }
   },
   "openai": {
-    "title": "Connect ChatGPT",
-    "intro": "Paste your OpenAI key here (the ChatGPT key for apps). It does two things: transcribes the meeting and writes the answers to say. You do this once.",
     "keyLabel": "OpenAI key",
     "where": "Find it on platform.openai.com under «API keys»: press «Create new secret key» and copy it here. It stays on this PC only.",
-    "connect": "Connect",
-    "checking": "Checking the key…",
-    "connected": "ChatGPT is connected",
-    "connectedHint": "Transcription and answers are ready. You can go on.",
-    "change": "Change key",
     "problem": {
       "empty": "Paste the key in the field above.",
       "format": "This does not look like an OpenAI key: it starts with «sk-». Copy it again, whole, from platform.openai.com.",
@@ -347,22 +340,13 @@
       "offline": "OpenAI cannot be reached: check that this PC is online and try again.",
       "noModel": "The key is right, but this OpenAI account has no usable model. Check the account on platform.openai.com.",
       "unknown": "OpenAI did not accept the key for an unclear reason. Check the connection and the key, then try again."
-    }
+    },
+    "getKey": "Открыть страницу ключей OpenAI"
   },
   "gemini": {
-    "title": "Использовать Gemini",
-    "description": "Необязательно: ответы пишет Google Gemini вместо ChatGPT.",
-    "intro": "С ключом Google Gemini пишет ответы и расшифровывает встречу: один ключ для всего. Вернуться к ChatGPT можно одним щелчком.",
     "keyLabel": "Ключ Google Gemini",
     "where": "Ключ можно бесплатно создать в Google AI Studio.",
     "getKey": "Открыть Google AI Studio",
-    "connect": "Подключить и использовать Gemini",
-    "use": "Использовать Gemini для ответов",
-    "inUse": "Сейчас ответы пишет Gemini.",
-    "back": "Вернуться к ChatGPT",
-    "changeKey": "Сменить ключ Gemini",
-    "cancel": "Отмена",
-    "noOpenAi": "Для возврата к ChatGPT нужен ключ OpenAI: введите его выше, в блоке ChatGPT.",
     "problem": {
       "empty": "Вставьте ключ в поле выше.",
       "format": "Это не похоже на ключ Google: обычно он начинается с «AIza».",
@@ -373,5 +357,25 @@
       "noModel": "Ключ верный, но нет подходящей модели Gemini.",
       "unknown": "Google не принял ключ по неясной причине. Попробуйте ещё раз."
     }
+  },
+  "provider": {
+    "title": "Подключите ИИ",
+    "intro": "Выберите сервис, который расшифровывает встречу и пишет ответы: ChatGPT (от OpenAI) или Gemini (от Google). Один ключ делает и то и другое. Это делается один раз, сменить можно в любой момент.",
+    "choiceLabel": "Сервис ИИ",
+    "status": {
+      "inUse": "Используется",
+      "saved": "Подключён",
+      "missing": "Не подключён"
+    },
+    "inUse": "Используется {{name}}",
+    "inUseHint": "Расшифровывает встречу и пишет ответы.",
+    "saved": "Ключ {{name}} уже есть на этом ПК.",
+    "savedHint": "Нажмите кнопку: с этого момента расшифровку и ответы делает {{name}}.",
+    "use": "Использовать {{name}}",
+    "connect": "Подключить и использовать {{name}}",
+    "checking": "Проверяю ключ…",
+    "changeKey": "Сменить ключ",
+    "cancel": "Отмена",
+    "notSaved": "Ключа {{name}} больше нет на этом ПК: вставьте его снова ниже."
   }
 }
