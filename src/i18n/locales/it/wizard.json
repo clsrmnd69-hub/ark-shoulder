@@ -358,7 +358,7 @@
   },
   "provider": {
     "title": "Collega l'intelligenza artificiale",
-    "intro": "Scegli il servizio che trascrive la riunione e scrive le risposte da dire: ChatGPT (di OpenAI) oppure Gemini (di Google). Con una sola chiave fa tutte e due le cose. Si fa una volta sola e puoi cambiare quando vuoi.",
+    "intro": "Scegli il servizio che scrive le risposte da dire: ChatGPT (di OpenAI), Gemini (di Google) o Claude (di Anthropic). ChatGPT e Gemini trascrivono anche la riunione con la stessa chiave; con Claude la trascrizione resta a uno dei due. Si fa una volta sola e puoi cambiare quando vuoi.",
     "choiceLabel": "Servizio di intelligenza artificiale",
     "status": {
       "inUse": "In uso",
@@ -375,5 +375,22 @@
     "changeKey": "Cambia chiave",
     "cancel": "Annulla",
     "notSaved": "La chiave di {{name}} non è più su questo PC: incollala di nuovo qui sotto."
+  },
+  "claude": {
+    "keyLabel": "Chiave di Claude (Anthropic)",
+    "where": "La chiave si crea sulla console di Anthropic.",
+    "getKey": "Apri la console Anthropic",
+    "inUseHint": "Scrive le risposte. La riunione la trascrive il servizio di cui hai già la chiave (ChatGPT o Gemini).",
+    "problem": {
+      "empty": "Incolla la chiave nel campo qui sopra.",
+      "format": "Questa non sembra una chiave di Claude: di solito inizia con «sk-ant-». Ricopiala intera dalla console di Anthropic.",
+      "invalid": "Anthropic ha rifiutato la chiave: è sbagliata o cancellata. Creane una nuova sulla console e incollala qui.",
+      "noCredit": "La chiave è giusta, ma il conto Anthropic non ha più credito. Ricaricalo sulla console.",
+      "rateLimited": "Anthropic ha ricevuto troppe richieste in poco tempo. Aspetta un minuto e riprova.",
+      "offline": "Non riesco a raggiungere Anthropic: controlla che il PC sia collegato a internet e riprova.",
+      "noModel": "La chiave è giusta, ma non trovo un modello Claude utilizzabile su questo conto.",
+      "unknown": "Anthropic non ha accettato la chiave per un motivo non chiaro. Controlla la connessione e la chiave, poi riprova.",
+      "noTranscription": "Claude scrive le risposte ma non trascrive la riunione: prima collega ChatGPT o Gemini, poi torna qui su Claude."
+    }
   }
 }

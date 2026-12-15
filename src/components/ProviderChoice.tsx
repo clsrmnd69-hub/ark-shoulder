@@ -8,6 +8,7 @@ import { AlertTriangle, CheckCircle, Circle, KeyRound } from "lucide-react";
 import { open as openExternal } from "@tauri-apps/plugin-shell";
 import { connectOpenAiKey } from "../lib/openaiConnect";
 import { connectGeminiKey } from "../lib/geminiConnect";
+import { connectClaudeKey } from "../lib/claudeConnect";
 import {
   activateSavedService,
   AI_SERVICES,
@@ -29,6 +30,7 @@ import { Button } from "../ui";
 const KEY_PAGE: Record<AiService, string> = {
   chatgpt: "https://platform.openai.com/api-keys",
   gemini: "https://aistudio.google.com/apikey",
+  claude: "https://console.anthropic.com/settings/keys",
 };
 
 interface ProviderChoiceProps {
@@ -56,8 +58,8 @@ export function ProviderChoice({ bare, onReadyChange, onConnected }: ProviderCho
   useEffect(() => {
     let alive = true;
     Promise.all(AI_SERVICES.map((s) => hasSavedKey(s)))
-      .then(([chatgpt, gemini]) => alive && setSaved({ chatgpt, gemini }))
-      .catch(() => alive && setSaved({ chatgpt: false, gemini: false }));
+      .then(([chatgpt, gemini, claude]) => alive && setSaved({ chatgpt, gemini, claude }))
+      .catch(() => alive && setSaved({ chatgpt: false, gemini: false, claude: false }));
     return () => {
       alive = false;
     };
@@ -99,9 +101,9 @@ export function ProviderChoice({ bare, onReadyChange, onConnected }: ProviderCho
 
   async function connect(key: string): Promise<boolean> {
     const service = selected;
-    const ok = await run(() => (service === "chatgpt" ? connectOpenAiKey(key) : connectGeminiKey(key)));
+    const ok = await run(() => (service === "chatgpt" ? connectOpenAiKey(key) : service === "gemini" ? connectGeminiKey(key) : connectClaudeKey(key)));
     if (ok) {
-      setSaved((prev) => ({ chatgpt: false, gemini: false, ...prev, [service]: true }));
+      setSaved((prev) => ({ chatgpt: false, gemini: false, claude: false, ...prev, [service]: true }));
       setChanging(false);
       onConnected?.();
     }
@@ -119,9 +121,13 @@ export function ProviderChoice({ bare, onReadyChange, onConnected }: ProviderCho
       ? null
       : problem === "notSaved"
         ? t("provider.notSaved", { name })
-        : selected === "chatgpt"
-          ? t(`openai.problem.${problem}`)
-          : t(`gemini.problem.${problem}`);
+        : problem === "noTranscription"
+          ? t("claude.problem.noTranscription")
+          : selected === "chatgpt"
+            ? t(`openai.problem.${problem}`)
+            : selected === "gemini"
+              ? t(`gemini.problem.${problem}`)
+              : t(`claude.problem.${problem}`);
 
   return (
     <div className="space-y-5">
@@ -132,7 +138,7 @@ export function ProviderChoice({ bare, onReadyChange, onConnected }: ProviderCho
         </div>
       )}
 
-      <div role="radiogroup" aria-label={t("provider.choiceLabel")} onKeyDown={radioArrowKeys} className="grid grid-cols-2 gap-3">
+      <div role="radiogroup" aria-label={t("provider.choiceLabel")} onKeyDown={radioArrowKeys} className="grid grid-cols-3 gap-3">
         {AI_SERVICES.map((service) => {
           const on = selected === service;
           const state = inUse === service ? "inUse" : saved?.[service] ? "saved" : "missing";
@@ -186,7 +192,7 @@ export function ProviderChoice({ bare, onReadyChange, onConnected }: ProviderCho
             {inUse === selected ? (
               <>
                 <p className="font-semibold text-foreground">{t("provider.inUse", { name })}</p>
-                <p className="text-sm text-muted-foreground">{t("provider.inUseHint")}</p>
+                <p className="text-sm text-muted-foreground">{selected === "claude" ? t("claude.inUseHint") : t("provider.inUseHint")}</p>
               </>
             ) : (
               <>
@@ -251,6 +257,7 @@ function KeyForm({
   const words: Record<AiService, { label: string; where: string; link: string; placeholder: string }> = {
     chatgpt: { label: t("openai.keyLabel"), where: t("openai.where"), link: t("openai.getKey"), placeholder: "sk-..." },
     gemini: { label: t("gemini.keyLabel"), where: t("gemini.where"), link: t("gemini.getKey"), placeholder: "AIza..." },
+    claude: { label: t("claude.keyLabel"), where: t("claude.where"), link: t("claude.getKey"), placeholder: "sk-ant-..." },
   };
   const w = words[service];
   const hint: ReactNode = (

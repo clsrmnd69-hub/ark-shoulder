@@ -61,7 +61,8 @@ describe("serviceInUse", () => {
     expect(serviceInUse("openai", "gpt-5.5")).toBe("chatgpt");
     expect(serviceInUse("gemini", "gemini-2.5-flash")).toBe("gemini");
     expect(serviceInUse("gemini", "")).toBeNull();
-    expect(serviceInUse("anthropic", "claude")).toBeNull();
+    expect(serviceInUse("anthropic", "claude-sonnet-5-5")).toBe("claude");
+    expect(serviceInUse("anthropic", null)).toBeNull();
   });
 });
 

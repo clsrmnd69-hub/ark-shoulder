@@ -375,5 +375,22 @@
     "changeKey": "Cambiar clave",
     "cancel": "Cancelar",
     "notSaved": "La clave de {{name}} ya no está en este PC: pégala de nuevo aquí abajo."
+  },
+  "claude": {
+    "keyLabel": "Claude key (Anthropic)",
+    "where": "Create the key in the Anthropic console.",
+    "getKey": "Open the Anthropic console",
+    "inUseHint": "Writes the answers. The meeting is transcribed by the service whose key you already have (ChatGPT or Gemini).",
+    "problem": {
+      "empty": "Paste the key in the field above.",
+      "format": "This does not look like a Claude key: it usually starts with “sk-ant-”. Copy it again from the Anthropic console.",
+      "invalid": "Anthropic refused the key: it is wrong or deleted. Create a new one in the console and paste it here.",
+      "noCredit": "The key is right, but the Anthropic account has no credit left. Top it up in the console.",
+      "rateLimited": "Anthropic got too many requests in a short time. Wait a minute and try again.",
+      "offline": "I cannot reach Anthropic: check that the PC is online and try again.",
+      "noModel": "The key is right, but I cannot find a usable Claude model on this account.",
+      "unknown": "Anthropic did not accept the key for an unclear reason. Check the connection and the key, then try again.",
+      "noTranscription": "Claude writes the answers but does not transcribe the meeting: connect ChatGPT or Gemini first, then come back to Claude."
+    }
   }
 }
