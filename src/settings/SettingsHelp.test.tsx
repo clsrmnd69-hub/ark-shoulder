@@ -162,11 +162,11 @@ describe("settings tabs: hover help on every control", () => {
     const { container } = render(<SettingsOverlay />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Artificial intelligence");
     expect(screen.getByRole("tab", { name: "Calendar" })).toBeInTheDocument();
-    // ARK Shoulder: the ChatGPT / Gemini choice is explained by the visible intro above it and by each
+    // ARK Shoulder: the ChatGPT / Gemini / Claude choice is explained by the visible intro above it and by each
     // card's visible state; the key field and its buttons by the visible line under the field
     // (aria-describedby "<service>-key-hint"), not by a hover bubble.
     expectHelpOnEveryControl(container, {
-      allow: [/^(ChatGPT|Gemini) /, "OpenAI key", "Google Gemini key", /^Connect and use /, /^Use (ChatGPT|Gemini)$/, "Change key", "Cancel", "Open the OpenAI keys page", "Open Google AI Studio"],
+      allow: [/^(ChatGPT|Gemini|Claude) /, "OpenAI key", "Google Gemini key", "Claude key (Anthropic)", /^Connect and use /, /^Use (ChatGPT|Gemini|Claude)$/, "Change key", "Cancel", "Open the OpenAI keys page", "Open Google AI Studio", "Open the Anthropic console"],
     });
   });
 });

@@ -51,7 +51,7 @@ function config(llmProvider: string, llmModel: string, engine = "whisper_api") {
   });
 }
 
-const card = (name: "ChatGPT" | "Gemini") => screen.getByRole("radio", { name: new RegExp(name) });
+const card = (name: "ChatGPT" | "Gemini" | "Claude") => screen.getByRole("radio", { name: new RegExp(name) });
 
 beforeEach(async () => {
   await loadNamespaces(["wizard"]);
@@ -64,15 +64,16 @@ beforeEach(async () => {
 afterEach(() => cleanup());
 
 describe("ProviderChoice", () => {
-  it("fresh install: two equal choices, ChatGPT preselected, each with its own key field", async () => {
+  it("fresh install: three equal choices, ChatGPT preselected, each with its own key field", async () => {
     config("ollama", "");
     const onReady = vi.fn();
     render(<ProviderChoice onReadyChange={onReady} />);
     expect(screen.getByRole("heading", { name: "Connect the AI" })).toBeInTheDocument();
     const group = screen.getByRole("radiogroup", { name: "AI service" });
-    expect(within(group).getAllByRole("radio")).toHaveLength(2);
+    expect(within(group).getAllByRole("radio")).toHaveLength(3);
     expect(card("ChatGPT")).toHaveAttribute("aria-checked", "true");
     expect(card("Gemini")).toHaveAttribute("aria-checked", "false");
+    expect(card("Claude")).toHaveAttribute("aria-checked", "false");
     await waitFor(() => expect(card("ChatGPT")).toHaveTextContent("Not connected"));
     expect(card("Gemini")).toHaveTextContent("Not connected");
     expect(await screen.findByLabelText("OpenAI key")).toBeInTheDocument();
