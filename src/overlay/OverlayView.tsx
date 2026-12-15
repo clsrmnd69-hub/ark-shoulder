@@ -25,6 +25,7 @@ import { useConfigStore } from "../stores/configStore";
 import { useSpeakerDetection } from "../hooks/useSpeakerDetection";
 import { useTopicDetection } from "../hooks/useTopicDetection";
 import { useTranslation } from "../hooks/useTranslation";
+import { useScreenMemory } from "../hooks/useScreenMemory";
 import { showLauncherWindow } from "../lib/windows";
 import { SCREENSHOT_EVENT } from "../lib/screenCapture";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
@@ -289,6 +290,9 @@ export function OverlayView() {
 
   // Translation event subscriptions + auto-translate trigger
   useTranslation();
+
+  // Short screen memory for "Read the screen" (preview; does nothing while that is off)
+  useScreenMemory();
 
   const handleEndMeeting = useCallback(async () => {
     try { await endMeetingFlow(); showToast(t("toasts.meetingEnded"), "info"); }

@@ -254,6 +254,7 @@
     "trySpokenRequests": "Prova: richieste a voce",
     "tryScreenReading": "Prova: leggi lo schermo",
     "readScreen": "Leggi lo schermo",
+    "readScreenBusy": "Leggo lo schermo…",
     "readScreenModelOnly": "Leggi lo schermo funziona solo con Claude o Gemini come modello delle risposte."
   },
   "focusTooltip": {

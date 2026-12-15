@@ -23,7 +23,8 @@ import { askerDisplayName, askerKeyOf, resolveAsker } from "../lib/questionAsker
 import { remoteSpeakerId } from "../lib/speakerLabels";
 import { useSpeakerStore } from "../stores/speakerStore";
 import { isItalianQuestion, ITALIAN_LEAD_INS, ITALIAN_TAGS, normalized, wordsOf } from "../lib/italianQuestions";
-import { isSpokenRequest } from "../lib/spokenRequests";
+import { isSpokenRequest, isVisualRequest } from "../lib/spokenRequests";
+import { screenReadingWorks, screenRequest } from "../lib/screenReading";
 import { useConfigStore } from "../stores/configStore";
 
 /**
@@ -128,13 +129,29 @@ export function newestQuestion(text: string, before?: string): string | null {
   return null;
 }
 
+/** Longest wait for the screen before a spoken request is answered without it. */
+export const SCREEN_WAIT_MS = 1500;
+
+/**
+ * Whether the automatic answer to `text` goes with the screen: both previews on (spoken requests and
+ * screen reading), an answer model that reads pictures, and a request about something in sight.
+ */
+function answersWithScreen(text: string): boolean {
+  const config = useConfigStore.getState();
+  return config.spokenRequests && config.screenReading && screenReadingWorks(config.llmProvider) && isVisualRequest(text);
+}
+
 /**
  * Starts an automatic answer to `question` (a line's question), unless another
  * answer is running: that one isn't interrupted, and the question waits for it
  * to finish (see `answerQueued`). A guess made on "probably done" doesn't wait:
  * it stays a card to click until the turn's end settles the question.
+ *
+ * A request about something in sight (see `answersWithScreen`) is answered with
+ * the screen: then this returns a promise that settles once the request is on
+ * its way, for the caller to hold its Auto-Answer step until then.
  */
-function startAutoAnswer(question: DetectedQuestion, segmentId: string | undefined, early: boolean, detail?: string) {
+function startAutoAnswer(question: DetectedQuestion, segmentId: string | undefined, early: boolean, detail?: string): void | Promise<void> {
   const store = useQuestionStore.getState();
   if (answerRunning()) {
     // Not answered yet, and the quiet wait leaves it alone.
@@ -145,14 +162,59 @@ function startAutoAnswer(question: DetectedQuestion, segmentId: string | undefin
   }
   if (segmentId !== undefined) store.answerLine(question, segmentId);
   const requestId = crypto.randomUUID();
-  const done = runUserAction("Assist", question.text, { requestId }).catch((err) => {
+  const refused = (err: unknown) => {
     // Refused: an answer started elsewhere in the meantime.
     if (!isRefused(err)) return;
     const now = useQuestionStore.getState();
     now.holdBack(segmentId, question.text);
     if (now.autoAnswer?.requestId === requestId) now.setAutoAnswer(null);
     logAutoAnswer("held");
-  });
+  };
+  // An early guess is never answered with the screen: it may be stopped a moment later.
+  if (!early && answersWithScreen(question.text)) {
+    let onItsWay = () => {};
+    const sent = new Promise<void>((resolve) => { onItsWay = resolve; });
+    const meeting = useMeetingStore.getState().activeMeeting?.id;
+    const answer = async () => {
+      let running: Promise<void> | undefined;
+      try {
+        let giveUp: ReturnType<typeof setTimeout> | undefined;
+        const captured = await Promise.race([
+          screenRequest(() => ({ text: question.text, at: question.timestamp_ms })),
+          new Promise<null>((resolve) => { giveUp = setTimeout(() => resolve(null), SCREEN_WAIT_MS); }),
+        ])
+          // No picture (the capture failed or took too long): the plain answer.
+          .catch(() => null)
+          .finally(() => clearTimeout(giveUp));
+        // The answer model changed while the screen was read: one that reads no pictures gets none.
+        const withScreen = captured && screenReadingWorks(useConfigStore.getState().llmProvider) ? captured : null;
+        const now = useQuestionStore.getState();
+        // Given up while the screen was read: the line grew into another question, or the meeting changed.
+        const gone = useMeetingStore.getState().activeMeeting?.id !== meeting
+          || (segmentId !== undefined && now.autoAnswer?.requestId !== requestId);
+        if (gone) return;
+        // An answer started meanwhile, outside the Auto-Answer steps: the question stays a card to click.
+        if (answerRunning()) {
+          now.holdBack(segmentId, question.text);
+          if (now.autoAnswer?.requestId === requestId) now.setAutoAnswer(null);
+          logAutoAnswer("held");
+          return;
+        }
+        // `runUserAction` marks the request as sending at once, so the next step finds it running.
+        running = withScreen
+          ? runUserAction("Assist", withScreen.question, { requestId, images: withScreen.images }).catch(refused)
+          : runUserAction("Assist", question.text, { requestId }).catch(refused);
+      } finally {
+        onItsWay();
+      }
+      await running;
+    };
+    const done = answer().catch(() => {});
+    if (segmentId !== undefined) store.setAutoAnswer({ requestId, segmentId, question: question.text, early, done });
+    logAutoAnswer("answered", detail ? `${detail}, with the screen` : "with the screen");
+    return sent;
+  }
+  const done = runUserAction("Assist", question.text, { requestId }).catch(refused);
   if (segmentId !== undefined) store.setAutoAnswer({ requestId, segmentId, question: question.text, early, done });
   logAutoAnswer(early ? "early" : "answered", detail);
 }
@@ -168,7 +230,7 @@ function answerQueued() {
   const index = store.questions.findIndex((q) => isQueued(q, next));
   // A question without a line has no card for `startAutoAnswer` to mark.
   if (index >= 0 && next.segmentId === undefined) store.markAssisted(index);
-  startAutoAnswer(next.question, next.segmentId, false, "after the answer before it");
+  return startAutoAnswer(next.question, next.segmentId, false, "after the answer before it");
 }
 
 /** Auto-Answer for a line that carries the provider's turn signal. */
@@ -195,7 +257,8 @@ async function onTurnSignal(seg: TranscriptSegment, signalAt: number) {
     // The line as the store has it (its speaker settled), else the event's own copy.
     const stored = useTranscriptStore.getState().segments.find((s) => s.id === seg.id) ?? seg;
     const q = { text: step.question, confidence: 0.9, timestamp_ms: seg.timestamp_ms, source: seg.speaker, speakerKey: askerKeyOf(stored) };
-    startAutoAnswer(q, seg.id, step.early, `${seg.turn}, ${Date.now() - signalAt} ms after the signal`);
+    const sent = startAutoAnswer(q, seg.id, step.early, `${seg.turn}, ${Date.now() - signalAt} ms after the signal`);
+    if (sent) await sent;
   }
 }
 
@@ -340,7 +403,7 @@ export function QuestionDetector() {
     const q = useQuestionStore.getState().questions[0];
     if (!q || q.assisted || q.heldBack) return;
     useQuestionStore.getState().markAssisted(0);
-    startAutoAnswer(q, q.segmentId, false, "after the quiet wait");
+    return startAutoAnswer(q, q.segmentId, false, "after the quiet wait");
   }, []);
   useEffect(() => {
     if (!waiting) return;

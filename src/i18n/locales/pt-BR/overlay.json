@@ -254,6 +254,7 @@
     "trySpokenRequests": "Teste: pedidos falados",
     "tryScreenReading": "Teste: ler a tela",
     "readScreen": "Ler a tela",
+    "readScreenBusy": "Lendo a tela…",
     "readScreenModelOnly": "Ler a tela só funciona com Claude ou Gemini como modelo das respostas."
   },
   "focusTooltip": {

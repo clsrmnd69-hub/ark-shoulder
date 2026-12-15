@@ -20,7 +20,7 @@ import { SCREENSHOT_EVENT, takePendingScreenshots } from "../lib/screenCapture";
 import { sendAsk } from "./sendAsk";
 import { DEFAULT_CONTEXT_SCOPE, scopeHint } from "../lib/contextScope";
 import { showToast } from "../stores/toastStore";
-import { readScreenAndAnswer, screenReadingWorks } from "../lib/screenReading";
+import { readScreenAndAnswer, screenReadingWorks, useScreenPreparing } from "../lib/screenReading";
 import { ContextScopePicker } from "./ContextScopePicker";
 import { SourcePills } from "../sources/SourcePills";
 import type { IntelligenceMode } from "../lib/types";
@@ -73,6 +73,8 @@ export function ModeButtons() {
   const hotkeys = useConfigStore((s) => s.hotkeys);
   const spokenRequests = useConfigStore((s) => s.spokenRequests);
   const screenReading = useConfigStore((s) => s.screenReading);
+  // The screen is being captured and prepared: the button says so until the request is on its way.
+  const readingScreen = useScreenPreparing();
   const [askInputText, setAskInputText] = useState("");
   const [askInputVisible, setAskInputVisible] = useState(false);
   // The transcript-scope chip and the source pills: advanced, so behind "More actions" until asked for
@@ -410,9 +412,9 @@ export function ModeButtons() {
       <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t("modeButtons.group")}>
         {main}
         {screenReading && (
-          <Button variant="quiet" size="lg" onClick={handleReadScreen}>
+          <Button variant="quiet" size="lg" onClick={handleReadScreen} disabled={readingScreen} aria-busy={readingScreen || undefined}>
             <ScanEye className="h-4 w-4" aria-hidden="true" />
-            {t("modeButtons.readScreen")}
+            {t(readingScreen ? "modeButtons.readScreenBusy" : "modeButtons.readScreen")}
           </Button>
         )}
         <div className="ml-auto">

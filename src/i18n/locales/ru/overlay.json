@@ -256,6 +256,7 @@
     "trySpokenRequests": "Проба: устные просьбы",
     "tryScreenReading": "Проба: читать экран",
     "readScreen": "Прочитать экран",
+    "readScreenBusy": "Читаю экран…",
     "readScreenModelOnly": "Чтение экрана работает только с Claude или Gemini в качестве модели ответов."
   },
   "focusTooltip": {

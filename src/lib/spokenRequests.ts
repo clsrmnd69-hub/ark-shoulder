@@ -5,18 +5,55 @@ const REQUESTS = ["fammi vedere", "facci vedere", "fammi capire", "fammi un esem
   "spiegamelo", "mostrami", "mostraci", "mostramelo", "scrivimi", "descrivimi", "raccontami", "dimmi", "dicci",
   "puoi spiegarmi", "puoi mostrarmi", "puoi farmi vedere", "puoi dirmi", "puoi scrivermi", "può spiegarmi",
   "può mostrarmi", "può farmi vedere", "può dirmi"];
+// The polite tu-forms the question lists do not know ("mi spieghi" is already a question there). They ask only
+// when the sentence starts with them: later in a line they state something ("domani mi fai vedere la casa").
+const OPENING_REQUESTS = ["mi fai vedere", "ci fai vedere", "mi mostri", "mi dici come", "mi dici cosa",
+  "mi dici perché", "mi dici perche"];
 const NOT = ["dimmi pure", "dimmi tutto", "dimmi tu", "dimmi se", "dimmi quando", "fammi sapere", "fammi pensare",
-  "fammi controllare", "fammi vedere un attimo", "fammi vedere se", "aspetta fammi vedere"];
+  "fammi controllare", "fammi vedere un attimo", "fammi vedere se", "aspetta fammi vedere",
+  // The tu-forms that put something off or check something ask nothing to answer now.
+  "non mi fai vedere", "mi fai vedere dopo", "mi fai vedere con calma", "mi mostri dopo", "mi fai vedere se",
+  "ci fai vedere se"];
 const LEAD_INS = new Set(ITALIAN_LEAD_INS);
 
-/** Whether a sentence is a spoken request ("fammi vedere il file", "spiegami questa funzione"). */
-export function isSpokenRequest(sentence: string): boolean {
+// Requests to show or look at something: the answer needs what is on the screen.
+const VISUAL = ["fammi vedere", "facci vedere", "mostrami", "mostraci", "mostramelo", "puoi mostrarmi",
+  "puoi farmi vedere", "può mostrarmi", "può farmi vedere", "guarda qui", "guarda qua", "guardate qui", "guardate qua"];
+// The same in the tu-form, only at the start of the sentence.
+const OPENING_VISUAL = ["mi fai vedere", "ci fai vedere", "mi mostri"];
+// Words that point at something in sight ("spiegami questa funzione").
+const DEICTICS = new Set(["questo", "questa", "questi", "queste", "qui", "qua"]);
+
+/** The sentence without its lead-ins, padded to match whole words; null when it is too short or one of the non-requests. */
+function requestText(sentence: string): Request | null {
   const words = wordsOf(normalized(sentence));
   let from = 0;
   while (from < words.length && LEAD_INS.has(words[from])) from++;
   const core = words.slice(from);
-  if (core.length < 3) return false; // "dimmi", "sì, dimmi", "spiegami meglio" ask nothing to answer
+  if (core.length < 3) return null; // "dimmi", "sì, dimmi", "spiegami meglio" ask nothing to answer
   const text = ` ${core.join(" ")} `;
-  if (NOT.some((p) => text.includes(` ${p} `))) return false;
-  return REQUESTS.some((p) => text.includes(` ${p} `));
+  if (NOT.some((p) => text.includes(` ${p} `))) return null;
+  return { text, core };
+}
+
+type Request = { text: string; core: string[] };
+const says = (request: Request, phrases: string[]) => phrases.some((p) => request.text.includes(` ${p} `));
+const opensWith = (request: Request, phrases: string[]) => phrases.some((p) => request.text.startsWith(` ${p} `));
+const asks = (request: Request) => says(request, REQUESTS) || opensWith(request, OPENING_REQUESTS);
+
+/** Whether a sentence is a spoken request ("fammi vedere il file", "spiegami questa funzione"). */
+export function isSpokenRequest(sentence: string): boolean {
+  const request = requestText(sentence);
+  return !!request && asks(request);
+}
+
+/**
+ * Whether a sentence asks about something in sight ("fammi vedere il log", "guarda qui, cosa manca",
+ * "spiegami questa funzione"): a request to show or look, or a spoken request that points at something.
+ */
+export function isVisualRequest(sentence: string): boolean {
+  const request = requestText(sentence);
+  if (!request) return false;
+  if (says(request, VISUAL) || opensWith(request, OPENING_VISUAL)) return true;
+  return asks(request) && request.core.some((w) => DEICTICS.has(w));
 }

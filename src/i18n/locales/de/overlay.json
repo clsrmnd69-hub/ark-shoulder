@@ -252,6 +252,7 @@
     "trySpokenRequests": "Test: gesprochene Bitten",
     "tryScreenReading": "Test: Bildschirm lesen",
     "readScreen": "Bildschirm lesen",
+    "readScreenBusy": "Bildschirm wird gelesen…",
     "readScreenModelOnly": "Bildschirm lesen funktioniert nur mit Claude oder Gemini als Antwortmodell."
   },
   "focusTooltip": {

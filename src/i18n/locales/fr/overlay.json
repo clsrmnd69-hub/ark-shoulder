@@ -254,6 +254,7 @@
     "trySpokenRequests": "Essai : demandes à l'oral",
     "tryScreenReading": "Essai : lire l'écran",
     "readScreen": "Lire l'écran",
+    "readScreenBusy": "Lecture de l'écran…",
     "readScreenModelOnly": "Lire l'écran ne fonctionne qu'avec Claude ou Gemini comme modèle de réponse."
   },
   "focusTooltip": {

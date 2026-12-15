@@ -252,6 +252,7 @@
     "trySpokenRequests": "Trial: spoken requests",
     "tryScreenReading": "Trial: read the screen",
     "readScreen": "Read the screen",
+    "readScreenBusy": "Reading the screen…",
     "readScreenModelOnly": "Read the screen only works with Claude or Gemini as the answer model."
   },
   "focusTooltip": {
