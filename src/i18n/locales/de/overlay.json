@@ -229,7 +229,8 @@
       "answerNew": "Verlässt die laufende Antwort und beantwortet die neueste Frage.",
       "connect": "Öffnet die Einstellungen auf der KI-Seite, wo Sie ChatGPT oder Gemini wählen und den Schlüssel einfügen. Die Besprechung läuft weiter.",
       "more": "Was der Assistent sonst noch kann, jeweils mit Namen: was Sie sagen können, Fragen zum Stellen, Zusammenfassung bis hierher, eine Frage schreiben.",
-      "advanced": "Zeigt zwei weitere Bedienelemente unter den Schaltflächen: wie viel der Besprechung die Antworten berücksichtigen, und Ihre eigenen Quellen. Sie können sie lassen, wie sie sind."
+      "advanced": "Zeigt zwei weitere Bedienelemente unter den Schaltflächen: wie viel der Besprechung die Antworten berücksichtigen, und Ihre eigenen Quellen. Sie können sie lassen, wie sie sind.",
+      "tryPointerSense": "Wenn die sprechende Person die Maus auf etwas ruhen lässt und eine Frage stellt, wird der Bildschirm von selbst an das Antwortmodell gesendet, mit einem Kreis an der Stelle, auf die sie gezeigt hat."
     },
     "label": {
       "Assist": "Vorschlag",
@@ -251,6 +252,8 @@
     "advanced": "Erweiterte Optionen",
     "trySpokenRequests": "Test: gesprochene Bitten",
     "tryScreenReading": "Test: Bildschirm lesen",
+    "tryPointerSense": "Test: dem Mauszeiger folgen",
+    "tryPointerSenseSlow": "Test: dem Mauszeiger folgen (verlangsamt)",
     "readScreen": "Bildschirm lesen",
     "readScreenBusy": "Bildschirm wird gelesen…",
     "readScreenModelOnly": "Bildschirm lesen funktioniert nur mit Claude oder Gemini als Antwortmodell."
@@ -391,6 +394,7 @@
     "askerTitle": "Wer gefragt hat",
     "stillRunning": "Eine andere Antwort läuft noch",
     "queued": "Als Nächstes: wird beantwortet, sobald die laufende Antwort fertig ist",
+    "screenSent": "Bildschirm mit der Antwort gesendet",
     "generateFailed": "Die KI-Antwort konnte nicht erstellt werden",
     "help": {
       "assist": "Beantwortet diese Frage anhand des aktuellen Transkripts. Ein Klick auf die Frage bewirkt dasselbe.",

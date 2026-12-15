@@ -231,7 +231,8 @@
       "answerNew": "Deja la respuesta en curso y responde a la última pregunta.",
       "connect": "Abre la Configuración en la página de IA, donde eliges ChatGPT o Gemini y pegas la clave. La reunión sigue.",
       "more": "Las demás cosas que sabe hacer el asistente, cada una con su nombre: qué decir, preguntas para hacer, resumen hasta ahora, escribir una pregunta.",
-      "advanced": "Muestra dos controles más bajo los botones: cuánta parte de la reunión miran las respuestas, y tus fuentes personales. Puedes dejarlos como están."
+      "advanced": "Muestra dos controles más bajo los botones: cuánta parte de la reunión miran las respuestas, y tus fuentes personales. Puedes dejarlos como están.",
+      "tryPointerSense": "Cuando quien habla deja el ratón quieto sobre algo y hace una pregunta, la pantalla se envía sola al modelo de respuestas, con un círculo donde señalaba."
     },
     "label": {
       "Assist": "Sugerencia",
@@ -253,6 +254,8 @@
     "advanced": "Opciones avanzadas",
     "trySpokenRequests": "Prueba: peticiones habladas",
     "tryScreenReading": "Prueba: leer la pantalla",
+    "tryPointerSense": "Prueba: seguir el cursor",
+    "tryPointerSenseSlow": "Prueba: seguir el cursor (ralentizado)",
     "readScreen": "Leer la pantalla",
     "readScreenBusy": "Leyendo la pantalla…",
     "readScreenModelOnly": "Leer la pantalla solo funciona con Claude o Gemini como modelo de respuestas."
@@ -393,6 +396,7 @@
     "askerTitle": "Quién preguntó",
     "stillRunning": "Otra respuesta sigue en curso",
     "queued": "En cola: se responderá en cuanto termine la respuesta en curso",
+    "screenSent": "Pantalla enviada con la respuesta",
     "generateFailed": "No se pudo generar la respuesta de IA",
     "help": {
       "assist": "Responde a esta pregunta usando la transcripción reciente. Hacer clic en la pregunta hace lo mismo.",

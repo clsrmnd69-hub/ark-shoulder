@@ -229,7 +229,8 @@
       "answerNew": "Leaves the answer being written and answers the newest question.",
       "connect": "Opens Settings on the AI page, where you choose ChatGPT or Gemini and paste the key. The meeting keeps going.",
       "more": "The other things the assistant can do, each by name: what to say, questions to ask, the meeting so far, write a question.",
-      "advanced": "Shows two more controls under the buttons: how much of the meeting the answers look at, and your own sources. You can leave them as they are."
+      "advanced": "Shows two more controls under the buttons: how much of the meeting the answers look at, and your own sources. You can leave them as they are.",
+      "tryPointerSense": "When the speaker rests the mouse on something and asks a question, the screen is sent by itself to the answer model, with a circle where they were pointing."
     },
     "label": {
       "Assist": "Suggestion",
@@ -251,6 +252,8 @@
     "advanced": "Advanced options",
     "trySpokenRequests": "Trial: spoken requests",
     "tryScreenReading": "Trial: read the screen",
+    "tryPointerSense": "Trial: follow the pointer",
+    "tryPointerSenseSlow": "Trial: follow the pointer (slowed down)",
     "readScreen": "Read the screen",
     "readScreenBusy": "Reading the screen…",
     "readScreenModelOnly": "Read the screen only works with Claude or Gemini as the answer model."
@@ -391,6 +394,7 @@
     "askerTitle": "Who asked",
     "stillRunning": "Another answer is still running",
     "queued": "Next up: answered as soon as the current answer finishes",
+    "screenSent": "Screen sent with the answer",
     "generateFailed": "Couldn't generate AI response",
     "help": {
       "assist": "Answers this question using the recent transcript. Clicking the question does the same.",

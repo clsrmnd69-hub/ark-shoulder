@@ -231,7 +231,8 @@
       "answerNew": "Lascia la risposta in corso e risponde all'ultima domanda.",
       "connect": "Apre le Impostazioni alla pagina dell'intelligenza artificiale, dove scegli ChatGPT o Gemini e incolli la chiave. La riunione continua.",
       "more": "Le altre cose che l'assistente sa fare, ognuna con il suo nome: cosa dire, domande da fare, riassunto fin qui, scrivere una domanda.",
-      "advanced": "Mostra altri due comandi sotto i pulsanti: quanta parte della riunione guardano le risposte, e le tue fonti personali. Puoi lasciarli come sono."
+      "advanced": "Mostra altri due comandi sotto i pulsanti: quanta parte della riunione guardano le risposte, e le tue fonti personali. Puoi lasciarli come sono.",
+      "tryPointerSense": "Quando chi parla ferma il mouse su qualcosa e fa una domanda, lo schermo viene inviato da solo al modello delle risposte, con un cerchio dove indicava."
     },
     "label": {
       "Assist": "Suggerimento",
@@ -253,6 +254,8 @@
     "advanced": "Opzioni avanzate",
     "trySpokenRequests": "Prova: richieste a voce",
     "tryScreenReading": "Prova: leggi lo schermo",
+    "tryPointerSense": "Prova: segui il cursore",
+    "tryPointerSenseSlow": "Prova: segui il cursore (rallentato)",
     "readScreen": "Leggi lo schermo",
     "readScreenBusy": "Leggo lo schermo…",
     "readScreenModelOnly": "Leggi lo schermo funziona solo con Claude o Gemini come modello delle risposte."
@@ -393,6 +396,7 @@
     "askerTitle": "Chi ha chiesto",
     "stillRunning": "Un'altra risposta è ancora in corso",
     "queued": "In coda: la risposta parte da sola appena finisce quella in corso",
+    "screenSent": "Schermo inviato con la risposta",
     "generateFailed": "Non è stato possibile preparare la risposta",
     "help": {
       "assist": "Risponde a questa domanda usando la trascrizione recente. Fare clic sulla domanda fa la stessa cosa.",

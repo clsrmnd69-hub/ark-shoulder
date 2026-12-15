@@ -231,7 +231,8 @@
       "answerNew": "Abandonne la réponse en cours et répond à la dernière question.",
       "connect": "Ouvre les Paramètres sur la page de l'IA, où vous choisissez ChatGPT ou Gemini et collez la clé. La réunion continue.",
       "more": "Les autres choses que l'assistant sait faire, chacune par son nom : quoi dire, questions à poser, résumé jusqu'ici, écrire une question.",
-      "advanced": "Affiche deux commandes de plus sous les boutons : quelle partie de la réunion les réponses regardent, et vos sources personnelles. Vous pouvez les laisser telles quelles."
+      "advanced": "Affiche deux commandes de plus sous les boutons : quelle partie de la réunion les réponses regardent, et vos sources personnelles. Vous pouvez les laisser telles quelles.",
+      "tryPointerSense": "Quand la personne qui parle arrête la souris sur quelque chose et pose une question, l'écran est envoyé automatiquement au modèle de réponse, avec un cercle à l'endroit qu'elle montrait."
     },
     "label": {
       "Assist": "Suggestion",
@@ -253,6 +254,8 @@
     "advanced": "Options avancées",
     "trySpokenRequests": "Essai : demandes à l'oral",
     "tryScreenReading": "Essai : lire l'écran",
+    "tryPointerSense": "Essai : suivre le curseur",
+    "tryPointerSenseSlow": "Essai : suivre le curseur (ralenti)",
     "readScreen": "Lire l'écran",
     "readScreenBusy": "Lecture de l'écran…",
     "readScreenModelOnly": "Lire l'écran ne fonctionne qu'avec Claude ou Gemini comme modèle de réponse."
@@ -393,6 +396,7 @@
     "askerTitle": "Qui a demandé",
     "stillRunning": "Une autre réponse est encore en cours",
     "queued": "En attente : la réponse démarre dès que celle en cours est terminée",
+    "screenSent": "Écran envoyé avec la réponse",
     "generateFailed": "Impossible de générer la réponse de l'IA",
     "help": {
       "assist": "Répond à cette question d'après la transcription récente. Cliquer sur la question fait la même chose.",

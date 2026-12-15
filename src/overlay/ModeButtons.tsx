@@ -73,6 +73,7 @@ export function ModeButtons() {
   const hotkeys = useConfigStore((s) => s.hotkeys);
   const spokenRequests = useConfigStore((s) => s.spokenRequests);
   const screenReading = useConfigStore((s) => s.screenReading);
+  const pointerSense = useConfigStore((s) => s.pointerSense);
   // The screen is being captured and prepared: the button says so until the request is on its way.
   const readingScreen = useScreenPreparing();
   const [askInputText, setAskInputText] = useState("");
@@ -325,6 +326,15 @@ export function ModeButtons() {
       label: t("modeButtons.tryScreenReading"),
       checked: screenReading,
       onSelect: () => useConfigStore.getState().setScreenReading(!screenReading),
+    },
+    {
+      id: "pointerSense",
+      label: t("modeButtons.tryPointerSense"),
+      help: t("modeButtons.help.tryPointerSense"),
+      checked: pointerSense,
+      // It sends the screen by itself: only with the two trials it builds on.
+      disabled: !(spokenRequests && screenReading),
+      onSelect: () => useConfigStore.getState().setPointerSense(!pointerSense),
     },
   ];
 

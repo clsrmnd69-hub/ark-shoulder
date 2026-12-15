@@ -450,3 +450,48 @@ describe("ModeButtons with transcript lines picked", () => {
     expect(screen.queryByLabelText("Ask a question")).toBeNull();
   });
 });
+
+describe("ModeButtons: the pointer trial in the menu", () => {
+  const trials = (spokenRequests: boolean, screenReading: boolean, pointerSense = false) =>
+    useConfigStore.setState({ spokenRequests, screenReading, pointerSense });
+  const item = () => action(/^Trial: follow the pointer/);
+
+  afterEach(() => {
+    trials(false, false);
+  });
+
+  it.each([
+    ["both other trials are off", false, false],
+    ["spoken requests are off", false, true],
+    ["screen reading is off", true, false],
+  ])("cannot be turned on while %s", (_why, spoken, reading) => {
+    trials(spoken, reading);
+    render(<ModeButtons />);
+    expect(item().getAttribute("aria-disabled")).toBe("true");
+    expect(item().getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(item());
+    expect(useConfigStore.getState().pointerSense).toBe(false);
+  });
+
+  it("comes after the screen reading trial and turns on and off once the other two are on", () => {
+    trials(true, true);
+    render(<ModeButtons />);
+    expect(item().getAttribute("aria-disabled")).toBeNull();
+    const names = within(screen.getByRole("menu")).getAllByRole("menuitemcheckbox").map((el) => el.textContent ?? "");
+    const at = names.findIndex((name) => name.startsWith("Trial: follow the pointer"));
+    expect(names[at - 1]).toMatch(/^Trial: read the screen/);
+    fireEvent.click(item());
+    expect(useConfigStore.getState().pointerSense).toBe(true);
+    expect(item().getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(item());
+    expect(useConfigStore.getState().pointerSense).toBe(false);
+  });
+
+  it("says in the menu that the screen is sent by itself", () => {
+    trials(true, true);
+    render(<ModeButtons />);
+    fireEvent.mouseMove(item());
+    fireEvent.focus(item());
+    expect(document.body.textContent).toContain("the screen is sent by itself to the answer model");
+  });
+});
