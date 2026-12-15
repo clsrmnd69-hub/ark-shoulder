@@ -51,6 +51,34 @@ pub(crate) fn build_messages_body(
         }
     }
 
+    if !params.images.is_empty() {
+        // The last user message becomes a list of blocks: the images first,
+        // then its text. Without images the body is exactly the old one.
+        let last_user = api_messages
+            .iter_mut()
+            .rev()
+            .find(|m| m.get("role").and_then(serde_json::Value::as_str) == Some("user"));
+        if let Some(last_user) = last_user {
+            let text = last_user.get("content").cloned().unwrap_or(serde_json::Value::Null);
+            let mut blocks: Vec<serde_json::Value> = params
+                .images
+                .iter()
+                .map(|image| {
+                    json!({
+                        "type": "image",
+                        "source": {
+                            "type": "base64",
+                            "media_type": image.media_type,
+                            "data": image.data_base64,
+                        },
+                    })
+                })
+                .collect();
+            blocks.push(json!({ "type": "text", "text": text }));
+            last_user["content"] = serde_json::Value::Array(blocks);
+        }
+    }
+
     let max_tokens = params.max_tokens.unwrap_or(DEFAULT_MAX_TOKENS);
     // No `temperature`: current Claude models reject sampling parameters
     // with a 400, so `params.temperature` is not sent.
@@ -535,5 +563,43 @@ mod thinking_tests {
         let (live, _) = build_messages_body(&messages, "claude-sonnet-5-5", &GenerationParams::default(), ThinkingSetting::Auto, true);
         assert_eq!(live["system"], "stable");
         assert!(!live.to_string().contains("cache_control"));
+    }
+
+    #[test]
+    fn images_go_before_the_text_of_the_last_user_message() {
+        use crate::llm::provider::{ImagePart, ImageParts};
+        let messages = vec![
+            LLMMessage { role: "system".into(), content: "sys".into() },
+            LLMMessage { role: "user".into(), content: "first".into() },
+            LLMMessage { role: "assistant".into(), content: "ok".into() },
+            LLMMessage { role: "user".into(), content: "what is this?".into() },
+        ];
+        // Without images: content stays a plain string everywhere.
+        let (plain, _) = build_messages_body(&messages, "claude-sonnet-5-5", &GenerationParams::default(), Auto, true);
+        assert_eq!(plain["messages"][2]["content"], "what is this?");
+        assert!(!plain.to_string().contains("\"image\""));
+
+        let params = GenerationParams {
+            images: ImageParts(vec![ImagePart { media_type: "image/png".into(), data_base64: "iVBORw0K".into() }]),
+            ..Default::default()
+        };
+        let (b, _) = build_messages_body(&messages, "claude-sonnet-5-5", &params, Auto, true);
+        // Earlier messages are untouched.
+        assert_eq!(b["messages"][0]["content"], "first");
+        assert_eq!(b["messages"][1]["content"], "ok");
+        let content = &b["messages"][2]["content"];
+        assert_eq!(content.as_array().unwrap().len(), 2);
+        assert_eq!(content[0]["type"], "image");
+        assert_eq!(content[0]["source"]["type"], "base64");
+        assert_eq!(content[0]["source"]["media_type"], "image/png");
+        assert_eq!(content[0]["source"]["data"], "iVBORw0K");
+        assert_eq!(content[1]["type"], "text");
+        assert_eq!(content[1]["text"], "what is this?");
+        // Everything else in the body is the same as without images.
+        let mut same = b;
+        same["messages"][2]["content"] = serde_json::json!("what is this?");
+        assert_eq!(same, plain);
+        // The images are never printed.
+        assert!(!format!("{params:?}").contains("iVBORw0K"));
     }
 }

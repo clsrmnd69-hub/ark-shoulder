@@ -55,6 +55,11 @@ pub struct GenerationParams {
     /// sets it. Ignored by other providers.
     #[serde(default)]
     pub num_ctx: Option<u64>,
+    /// Images sent with the question (pasted into Ask), attached to the last
+    /// user message. Only Anthropic and Gemini read them; empty everywhere else.
+    /// Never serialized, never printed (see `ImageParts`' `Debug`).
+    #[serde(skip)]
+    pub images: ImageParts,
 }
 
 impl Default for GenerationParams {
@@ -71,7 +76,46 @@ impl Default for GenerationParams {
             thinking_auto_off: false,
             cache_system: false,
             num_ctx: None,
+            images: ImageParts::default(),
         }
+    }
+}
+
+/// One image for the model: its type (`image/png`, ...) and the file as
+/// base64 without a `data:` prefix.
+#[derive(Clone, PartialEq, Eq)]
+pub struct ImagePart {
+    pub media_type: String,
+    pub data_base64: String,
+}
+
+impl std::fmt::Debug for ImagePart {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // Never the data: it would end up in logs.
+        f.debug_struct("ImagePart")
+            .field("media_type", &self.media_type)
+            .field("data_base64_len", &self.data_base64.len())
+            .finish()
+    }
+}
+
+/// The images of one request. `Debug` prints only how many there are.
+#[derive(Clone, Default, PartialEq, Eq)]
+pub struct ImageParts(pub Vec<ImagePart>);
+
+impl ImageParts {
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
+    pub fn iter(&self) -> std::slice::Iter<'_, ImagePart> {
+        self.0.iter()
+    }
+}
+
+impl std::fmt::Debug for ImageParts {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "ImageParts({} images)", self.0.len())
     }
 }
 

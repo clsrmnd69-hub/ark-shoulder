@@ -20,6 +20,7 @@ import { SCREENSHOT_EVENT, takePendingScreenshots } from "../lib/screenCapture";
 import { sendAsk } from "./sendAsk";
 import { DEFAULT_CONTEXT_SCOPE, scopeHint } from "../lib/contextScope";
 import { showToast } from "../stores/toastStore";
+import { readScreenAndAnswer, screenReadingWorks } from "../lib/screenReading";
 import { ContextScopePicker } from "./ContextScopePicker";
 import { SourcePills } from "../sources/SourcePills";
 import type { IntelligenceMode } from "../lib/types";
@@ -41,6 +42,7 @@ import {
   RotateCcw,
   ChevronDown,
   LogIn,
+  ScanEye,
 } from "lucide-react";
 
 // Icon mapping for built-in modes
@@ -168,6 +170,19 @@ export function ModeButtons() {
     if (askAboutSelection("Assist")) return;
     suggestAnswer().catch(refusedToast);
   }, [locked, refusedToast]);
+
+  /** Read the screen (preview): the screen under the pointer goes with the newest question. */
+  const handleReadScreen = useCallback(() => {
+    if (locked) return;
+    if (!screenReadingWorks(useConfigStore.getState().llmProvider)) {
+      showToast(t("modeButtons.readScreenModelOnly"), "error");
+      return;
+    }
+    readScreenAndAnswer().catch((err) => {
+      if (isRefused(err)) refusedToast(err);
+      else showToast(err instanceof Error ? err.message : t("modeButtons.generateFailed"), "error");
+    });
+  }, [locked, refusedToast, t]);
 
   /** Again: the same action on the same question (after an answer, or after a failure). */
   const handleAgain = useCallback(() => {
@@ -394,6 +409,12 @@ export function ModeButtons() {
     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
       <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t("modeButtons.group")}>
         {main}
+        {screenReading && (
+          <Button variant="quiet" size="lg" onClick={handleReadScreen}>
+            <ScanEye className="h-4 w-4" aria-hidden="true" />
+            {t("modeButtons.readScreen")}
+          </Button>
+        )}
         <div className="ml-auto">
           <Menu
             label={t("modeButtons.more")}

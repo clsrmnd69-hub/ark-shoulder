@@ -23,12 +23,42 @@ pub struct GeminiClient {
 /// whether `thinkingConfig` is in it.
 pub(crate) fn build_request_body(
     system_instruction: Option<String>,
-    contents: Vec<serde_json::Value>,
+    mut contents: Vec<serde_json::Value>,
     model: &str,
     params: &GenerationParams,
     thinking: ThinkingSetting,
     with_thinking: bool,
 ) -> (serde_json::Value, bool) {
+    if !params.images.is_empty() {
+        // The images go in the last user message, before its text. Without
+        // images the contents (and so the body) are exactly the old ones.
+        let last_user = contents
+            .iter_mut()
+            .rev()
+            .find(|c| c.get("role").and_then(serde_json::Value::as_str) == Some("user"));
+        if let Some(last_user) = last_user {
+            let old_parts: Vec<serde_json::Value> = last_user
+                .get("parts")
+                .and_then(serde_json::Value::as_array)
+                .cloned()
+                .unwrap_or_default();
+            let mut parts: Vec<serde_json::Value> = params
+                .images
+                .iter()
+                .map(|image| {
+                    json!({
+                        "inlineData": {
+                            "mimeType": image.media_type,
+                            "data": image.data_base64,
+                        }
+                    })
+                })
+                .collect();
+            parts.extend(old_parts);
+            last_user["parts"] = serde_json::Value::Array(parts);
+        }
+    }
+
     let max_output = params.max_tokens.unwrap_or(4096);
     let mut gen_config = json!({
         "maxOutputTokens": max_output
@@ -421,6 +451,41 @@ mod thinking_tests {
         let (b, sent) = body("gemini-2.5-flash", Off, cached, false);
         assert!(!sent);
         assert!(b["generationConfig"].get("thinkingConfig").is_none());
+    }
+
+    #[test]
+    fn images_go_before_the_text_of_the_last_user_message() {
+        use crate::llm::provider::{ImagePart, ImageParts};
+        let messages = vec![
+            LLMMessage { role: "system".into(), content: "sys".into() },
+            LLMMessage { role: "user".into(), content: "first".into() },
+            LLMMessage { role: "assistant".into(), content: "ok".into() },
+            LLMMessage { role: "user".into(), content: "what is this?".into() },
+        ];
+        let (system, contents) = GeminiClient::convert_messages(&messages);
+        // Without images: every message keeps its single text part.
+        let (plain, _) =
+            build_request_body(system.clone(), contents.clone(), "gemini-2.5-flash", &GenerationParams::default(), Auto, true);
+        assert_eq!(plain["contents"][2]["parts"], json!([{ "text": "what is this?" }]));
+        assert!(!plain.to_string().contains("inlineData"));
+
+        let params = GenerationParams {
+            images: ImageParts(vec![ImagePart { media_type: "image/jpeg".into(), data_base64: "/9j/4AAQ".into() }]),
+            ..Default::default()
+        };
+        let (b, _) = build_request_body(system, contents, "gemini-2.5-flash", &params, Auto, true);
+        assert_eq!(b["contents"][0]["parts"], json!([{ "text": "first" }]));
+        assert_eq!(b["contents"][1]["parts"], json!([{ "text": "ok" }]));
+        let parts = &b["contents"][2]["parts"];
+        assert_eq!(parts.as_array().unwrap().len(), 2);
+        assert_eq!(parts[0]["inlineData"]["mimeType"], "image/jpeg");
+        assert_eq!(parts[0]["inlineData"]["data"], "/9j/4AAQ");
+        assert_eq!(parts[1]["text"], "what is this?");
+        // Everything else in the body is the same as without images.
+        let mut same = b;
+        same["contents"][2]["parts"] = json!([{ "text": "what is this?" }]);
+        assert_eq!(same, plain);
+        assert!(!format!("{params:?}").contains("/9j/4AAQ"));
     }
 
     #[tokio::test]

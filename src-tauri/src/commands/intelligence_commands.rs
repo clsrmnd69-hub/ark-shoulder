@@ -17,8 +17,8 @@ use crate::llm::cli_agent::routing::{
     self, AgentFallbackPayload, AskFailure, ClaudeHealth, Route,
 };
 use crate::llm::provider::{
-    emit_activity, emit_error, emit_token, is_cancelled, CancelToken, GenerationParams, LLMProvider,
-    RagChunkInfo, StreamEndPayload, StreamStartPayload,
+    emit_activity, emit_error, emit_token, is_cancelled, CancelToken, GenerationParams, ImagePart, ImageParts,
+    LLMProvider, RagChunkInfo, StreamEndPayload, StreamStartPayload,
 };
 use crate::llm::{create_provider, ProviderConfig, ProviderType};
 use crate::rag;
@@ -545,8 +545,25 @@ pub(crate) fn images_refusal(active: Option<&ProviderType>) -> &'static str {
         Some(ProviderType::OpenCodeCli) => {
             "OpenCode can't take images right now. Try again in a moment, or remove the image and ask again."
         }
-        _ => "Images work with Claude (subscription) or OpenCode. Choose one in Settings > LLM, or remove the image and ask again.",
+        _ => "Images work with Claude (subscription), OpenCode, Anthropic or Gemini. Choose one in Settings > LLM, or remove the image and ask again.",
     }
+}
+
+/// Whether the stateless path can send images to this provider: only the
+/// Anthropic and Gemini clients attach them (`GenerationParams::images`).
+pub(crate) fn stateless_takes_images(provider: Option<&ProviderType>) -> bool {
+    matches!(provider, Some(ProviderType::Anthropic) | Some(ProviderType::Gemini))
+}
+
+/// The validated images of a request (base64, as the frontend sent them) in
+/// the form the provider clients attach.
+pub(crate) fn image_parts(images: &[ImageAttachment]) -> ImageParts {
+    ImageParts(
+        images
+            .iter()
+            .map(|image| ImagePart { media_type: image.media_type.clone(), data_base64: image.data.clone() })
+            .collect(),
+    )
 }
 
 /// Fallback provider, model and display name for `config` (type only): the
@@ -1368,29 +1385,37 @@ pub async fn generate_assist(
         emit_activity(&app_handle, &params, sources_unavailable_notice());
     }
 
-    // Only a Claude session carries images; no other route can send them, and
-    // answering without the image would silently ignore what the user attached.
+    // Besides a Claude session, only Anthropic and Gemini (with the user's key)
+    // read images on this path; any other provider would silently ignore what
+    // the user attached, so the request is refused.
     if !images.is_empty() {
         let active = state
             .llm
             .as_ref()
             .and_then(|l| l.lock().ok())
             .and_then(|r| r.active_provider_type().cloned());
-        let message = images_refusal(active.as_ref()).to_string();
-        // End the stream too: a session attempt above may already have started
-        // it, and the frontend ignores errors for streams it never started, so
-        // this is harmless otherwise (the rejection below reports it then).
-        emit_error(
-            &app_handle,
-            &GenerationParams {
-                request_id: Some(request_id.clone()),
-                cancel: Some(cancel_token.clone()),
-                ..GenerationParams::default()
-            },
-            &message,
-        );
-        drop(generation_guard);
-        return Err(UserError::from(message));
+        // The provider that would answer: the fallback one, else the active one.
+        let answering = match &route {
+            Route::Fallback(config) => ProviderType::from_str(&config.provider_type).ok(),
+            _ => active.clone(),
+        };
+        if !stateless_takes_images(answering.as_ref()) {
+            let message = images_refusal(active.as_ref()).to_string();
+            // End the stream too: a session attempt above may already have started
+            // it, and the frontend ignores errors for streams it never started, so
+            // this is harmless otherwise (the rejection below reports it then).
+            emit_error(
+                &app_handle,
+                &GenerationParams {
+                    request_id: Some(request_id.clone()),
+                    cancel: Some(cancel_token.clone()),
+                    ..GenerationParams::default()
+                },
+                &message,
+            );
+            drop(generation_guard);
+            return Err(UserError::from(message));
+        }
     }
 
     // Determine transcript window: per-action override or global default,
@@ -1510,6 +1535,9 @@ pub async fn generate_assist(
         thinking: Default::default(),
         // The background JSON tasks want no thinking unless the user chose otherwise.
         thinking_auto_off: matches!(mode.as_str(), "ActionItemsExtraction" | "BookmarkSuggestions"),
+        // Only reached with images when the provider reads them (Anthropic or
+        // Gemini, checked above); empty otherwise.
+        images: image_parts(&images),
         ..Default::default()
     };
 
@@ -1894,14 +1922,34 @@ mod tests {
 
     #[test]
     fn images_refusal_names_the_provider_problem() {
-        assert!(images_refusal(Some(&ProviderType::Openai)).starts_with("Images work with Claude (subscription) or OpenCode"));
-        assert!(images_refusal(None).starts_with("Images work with Claude (subscription) or OpenCode"));
+        assert!(images_refusal(Some(&ProviderType::Openai)).starts_with("Images work with Claude (subscription), OpenCode, Anthropic or Gemini"));
+        assert!(images_refusal(None).starts_with("Images work with Claude (subscription), OpenCode, Anthropic or Gemini"));
         assert!(images_refusal(Some(&ProviderType::ClaudeCli)).starts_with("Claude can't read images right now"));
         assert!(images_refusal(Some(&ProviderType::OpenCodeCli)).starts_with("OpenCode can't take images right now"));
         // Antigravity and Codex sessions never take images: they get the "which providers" message.
         for other in [ProviderType::AntigravityCli, ProviderType::CodexCli] {
-            assert!(images_refusal(Some(&other)).starts_with("Images work with Claude (subscription) or OpenCode"));
+            assert!(images_refusal(Some(&other)).starts_with("Images work with Claude (subscription), OpenCode, Anthropic or Gemini"));
         }
+    }
+
+    #[test]
+    fn only_anthropic_and_gemini_take_images_on_the_stateless_path() {
+        assert!(stateless_takes_images(Some(&ProviderType::Anthropic)));
+        assert!(stateless_takes_images(Some(&ProviderType::Gemini)));
+        assert!(!stateless_takes_images(None));
+        for other in [ProviderType::Openai, ProviderType::Ollama, ProviderType::Openrouter, ProviderType::ClaudeCli] {
+            assert!(!stateless_takes_images(Some(&other)));
+        }
+    }
+
+    #[test]
+    fn image_parts_keep_type_and_data() {
+        let attached = [ImageAttachment { media_type: "image/png".into(), data: "iVBORw0K".into() }];
+        let parts = image_parts(&attached);
+        assert_eq!(parts.0.len(), 1);
+        assert_eq!(parts.0[0].media_type, "image/png");
+        assert_eq!(parts.0[0].data_base64, "iVBORw0K");
+        assert!(image_parts(&[]).is_empty());
     }
 
     const SEGS: &str = r#"[
