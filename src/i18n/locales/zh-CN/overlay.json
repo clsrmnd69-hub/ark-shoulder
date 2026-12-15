@@ -246,7 +246,11 @@
     "answerNew": "回答新问题",
     "connect": "连接 AI",
     "more": "更多操作",
-    "advanced": "高级选项"
+    "advanced": "高级选项",
+    "trySpokenRequests": "试用：口头请求",
+    "tryScreenReading": "试用：读取屏幕",
+    "readScreen": "读取屏幕",
+    "readScreenModelOnly": "读取屏幕仅在回答模型为 Claude 或 Gemini 时可用。"
   },
   "focusTooltip": {
     "split": "聚焦 AI 面板",

@@ -335,6 +335,14 @@
     {
       "key": "backend:mcp.*",
       "reason": "ARK Shoulder removed the MCP server and the setup in other AI apps; the messages stay until upstream catalogs are pruned"
+    },
+    {
+      "key": "overlay:modeButtons.readScreen",
+      "reason": "Read-the-screen button of the screen reading trial; the button lands in the next change"
+    },
+    {
+      "key": "overlay:modeButtons.readScreenModelOnly",
+      "reason": "Warning of the read-the-screen button (Claude or Gemini only); the button lands in the next change"
     }
   ]
 }

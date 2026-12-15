@@ -246,7 +246,11 @@
     "answerNew": "新しい質問に答える",
     "connect": "AI を接続",
     "more": "その他の操作",
-    "advanced": "詳細オプション"
+    "advanced": "詳細オプション",
+    "trySpokenRequests": "試用: 話し言葉の依頼",
+    "tryScreenReading": "試用: 画面を読む",
+    "readScreen": "画面を読む",
+    "readScreenModelOnly": "画面を読む機能は、回答モデルが Claude または Gemini の場合のみ使えます。"
   },
   "focusTooltip": {
     "split": "AIパネルを拡大",

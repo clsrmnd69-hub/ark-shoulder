@@ -250,7 +250,11 @@
     "answerNew": "Responder a la nueva pregunta",
     "connect": "Conectar la IA",
     "more": "Más acciones",
-    "advanced": "Opciones avanzadas"
+    "advanced": "Opciones avanzadas",
+    "trySpokenRequests": "Prueba: peticiones habladas",
+    "tryScreenReading": "Prueba: leer la pantalla",
+    "readScreen": "Leer la pantalla",
+    "readScreenModelOnly": "Leer la pantalla solo funciona con Claude o Gemini como modelo de respuestas."
   },
   "focusTooltip": {
     "split": "Centrar en el panel de IA",

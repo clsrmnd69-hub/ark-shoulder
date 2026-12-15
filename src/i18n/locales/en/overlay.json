@@ -248,7 +248,11 @@
     "answerNew": "Answer the new question",
     "connect": "Connect the AI",
     "more": "More actions",
-    "advanced": "Advanced options"
+    "advanced": "Advanced options",
+    "trySpokenRequests": "Trial: spoken requests",
+    "tryScreenReading": "Trial: read the screen",
+    "readScreen": "Read the screen",
+    "readScreenModelOnly": "Read the screen only works with Claude or Gemini as the answer model."
   },
   "focusTooltip": {
     "split": "Focus AI panel",

@@ -248,7 +248,11 @@
     "answerNew": "Neue Frage beantworten",
     "connect": "KI verbinden",
     "more": "Weitere Aktionen",
-    "advanced": "Erweiterte Optionen"
+    "advanced": "Erweiterte Optionen",
+    "trySpokenRequests": "Test: gesprochene Bitten",
+    "tryScreenReading": "Test: Bildschirm lesen",
+    "readScreen": "Bildschirm lesen",
+    "readScreenModelOnly": "Bildschirm lesen funktioniert nur mit Claude oder Gemini als Antwortmodell."
   },
   "focusTooltip": {
     "split": "KI-Bereich fokussieren",

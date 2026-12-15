@@ -23,6 +23,8 @@ import { askerDisplayName, askerKeyOf, resolveAsker } from "../lib/questionAsker
 import { remoteSpeakerId } from "../lib/speakerLabels";
 import { useSpeakerStore } from "../stores/speakerStore";
 import { isItalianQuestion, ITALIAN_LEAD_INS, ITALIAN_TAGS, normalized, wordsOf } from "../lib/italianQuestions";
+import { isSpokenRequest } from "../lib/spokenRequests";
+import { useConfigStore } from "../stores/configStore";
 
 /**
  * Quiet time after the other party's last words before Auto-Trigger answers
@@ -86,7 +88,8 @@ export function looksLikeQuestion(text: string): boolean {
     "can you", "could you", "would you", "do you", "are you",
     "is there", "have you", "tell me", "explain",
   ];
-  return qWords.some((w) => lower.startsWith(w)) || isItalianQuestion(lower);
+  return qWords.some((w) => lower.startsWith(w)) || isItalianQuestion(lower)
+    || (useConfigStore.getState().spokenRequests && isSpokenRequest(lower));
 }
 
 /**

@@ -1,6 +1,6 @@
 import { FileText, AlertCircle, HelpCircle, FolderOpen, Copy, Check } from "lucide-react";
 import { GithubMark } from "../components/icons/GithubMark";
-import { NEXQ_VERSION, NEXQ_BUILD_DATE, NEXQ_DEVELOPER } from "../lib/version";
+import { NEXQ_VERSION, NEXQ_BUILD_DATE, NEXQ_BUILD_TIME, NEXQ_DEVELOPER } from "../lib/version";
 import { useEffect, useState, type ReactNode } from "react";
 import { getLogInfo, getRecentLogs, openLogFolder, setVerboseLogging } from "../lib/ipc";
 import type { LogInfo } from "../lib/types";
@@ -33,6 +33,16 @@ function formatBuildDate(dateStr: string): string {
     return formatDate(dateStr, { year: "numeric", month: "short", day: "numeric" });
   } catch {
     return dateStr;
+  }
+}
+
+/** Date and local time of the build when Vite set it; otherwise the release day. */
+function formatBuildTime(iso: string, fallbackDay: string): string {
+  if (!iso) return formatBuildDate(fallbackDay);
+  try {
+    return formatDate(iso, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  } catch {
+    return formatBuildDate(fallbackDay);
   }
 }
 
@@ -254,7 +264,7 @@ export function AboutSettings() {
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <Fact label={t("about.facts.buildDate")}>{formatBuildDate(NEXQ_BUILD_DATE)}</Fact>
+          <Fact label={t("about.facts.buildDate")}>{formatBuildTime(NEXQ_BUILD_TIME, NEXQ_BUILD_DATE)}</Fact>
           <Fact label={t("about.facts.developer")}>{NEXQ_DEVELOPER}</Fact>
           <Fact label={t("about.facts.architecture")}>{t("about.facts.architectureValue")}</Fact>
           <Fact label={t("about.facts.license")}>{t("about.facts.licenseValue")}</Fact>

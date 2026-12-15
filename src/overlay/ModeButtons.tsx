@@ -69,6 +69,8 @@ export function ModeButtons() {
   const contextScope = useConfigStore((s) => s.contextScope ?? DEFAULT_CONTEXT_SCOPE);
   const actions = useAIActionsStore((s) => s.configs.actions);
   const hotkeys = useConfigStore((s) => s.hotkeys);
+  const spokenRequests = useConfigStore((s) => s.spokenRequests);
+  const screenReading = useConfigStore((s) => s.screenReading);
   const [askInputText, setAskInputText] = useState("");
   const [askInputVisible, setAskInputVisible] = useState(false);
   // The transcript-scope chip and the source pills: advanced, so behind "More actions" until asked for
@@ -293,6 +295,19 @@ export function ModeButtons() {
       disabled: scopeInUse,
       separatorBefore: true,
       onSelect: () => setAdvancedOpen((v) => !v),
+    },
+    {
+      id: "spokenRequests",
+      label: t("modeButtons.trySpokenRequests"),
+      checked: spokenRequests,
+      separatorBefore: true,
+      onSelect: () => useConfigStore.getState().setSpokenRequests(!spokenRequests),
+    },
+    {
+      id: "screenReading",
+      label: t("modeButtons.tryScreenReading"),
+      checked: screenReading,
+      onSelect: () => useConfigStore.getState().setScreenReading(!screenReading),
     },
   ];
 

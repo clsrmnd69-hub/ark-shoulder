@@ -580,6 +580,10 @@ interface ConfigState {
    * the user but are left out of screen sharing, recordings and screenshots.
    */
   stealthMode: boolean;
+  /** Trial: spoken requests ("fammi vedere...", "spiegami...") count as questions. Off by default. */
+  spokenRequests: boolean;
+  /** Trial: reading the shared screen on request. Off by default. */
+  screenReading: boolean;
   /** Global shortcut that toggles stealth mode. */
   stealthShortcut: string;
   /** Fixed system-wide shortcuts (Ctrl+M, Ctrl+B, Ctrl+,) the person turned off, as accelerators. */
@@ -730,6 +734,8 @@ interface ConfigState {
   setStealthMode: (enabled: boolean) => Promise<void>;
   /** Record a stealth change the backend already applied (tray toggle). */
   stealthModeApplied: (enabled: boolean) => void;
+  setSpokenRequests: (enabled: boolean) => void;
+  setScreenReading: (enabled: boolean) => void;
   setStealthShortcut: (shortcut: string) => void;
   /** Turn one fixed system-wide shortcut on or off (persisted, every window follows). */
   setGlobalShortcutOn: (shortcut: string, on: boolean) => void;
@@ -843,6 +849,8 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
   trayAutoDetectMeeting: false,
   trayStealthEnabled: true,
   stealthMode: true,
+  spokenRequests: false,
+  screenReading: false,
   stealthShortcut: DEFAULT_STEALTH_SHORTCUT,
   globalShortcutsOff: [],
   assistShortcut: DEFAULT_ASSIST_SHORTCUT,
@@ -1453,6 +1461,14 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
     set({ stealthMode: enabled });
     persistValue("stealthMode", enabled);
   },
+  setSpokenRequests: (enabled) => {
+    set({ spokenRequests: enabled });
+    persistValue("spokenRequests", enabled);
+  },
+  setScreenReading: (enabled) => {
+    set({ screenReading: enabled });
+    persistValue("screenReading", enabled);
+  },
   setStealthShortcut: (shortcut) => {
     set({ stealthShortcut: shortcut });
     persistValue("stealthShortcut", shortcut);
@@ -1594,6 +1610,8 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       const captureShortcut = await store.get<string>("captureShortcut");
       // ARK Shoulder: a new install (no saved key) starts hidden from screen share.
       const stealthMode = (await store.get<boolean>("stealthMode")) ?? true;
+      const spokenRequests = (await store.get<boolean>("spokenRequests")) ?? false;
+      const screenReading = (await store.get<boolean>("screenReading")) ?? false;
       // A config saved by v3.1.0 has one boolean per app and none of the newer keys.
       const meetingDetection = normalizeMeetingDetection(await store.get<unknown>("meetingDetection"));
       // No key: the user never chose, so "Them" follows the call app (whatever output it plays on).
@@ -1835,6 +1853,8 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
         ...(assistShortcut != null && { assistShortcut }),
         ...(captureShortcut != null && { captureShortcut }),
         stealthMode,
+        spokenRequests,
+        screenReading,
         meetingDetection,
         themAudioSource,
         proxy,
@@ -1983,6 +2003,12 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       });
       store.onKeyChange<boolean>("stealthMode", (val) => {
         if (val != null) set({ stealthMode: val });
+      });
+      store.onKeyChange<boolean>("spokenRequests", (val) => {
+        if (val != null) set({ spokenRequests: val });
+      });
+      store.onKeyChange<boolean>("screenReading", (val) => {
+        if (val != null) set({ screenReading: val });
       });
       store.onKeyChange<string>("stealthShortcut", (val) => {
         if (val != null) set({ stealthShortcut: val });
