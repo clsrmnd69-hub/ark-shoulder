@@ -12,13 +12,19 @@ const REQUESTS = ["fammi vedere", "facci vedere", "fammi capire", "fammi un esem
 // when the sentence starts with them: later in a line they state something ("domani mi fai vedere la casa").
 const OPENING_REQUESTS = ["mi fai vedere", "ci fai vedere", "mi mostri", "mi dici come", "mi dici cosa",
   "mi dici perché", "mi dici perche", "mi parli di", "ci parli di", "mi parli del", "ci parli del",
-  "mi parli della", "ci parli della", "mi faccia vedere", "ci faccia vedere"];
+  "mi parli della", "ci parli della", "mi parli dei", "ci parli dei", "mi parli delle", "ci parli delle",
+  "mi parli dello", "ci parli dello", "mi parli degli", "ci parli degli",
+  "mi parla di", "ci parla di", "mi parla del", "ci parla del", "mi parla della", "ci parla della",
+  "mi parla dei", "ci parla dei", "mi parla delle", "ci parla delle", "mi parla dello", "ci parla dello",
+  "mi parla degli", "ci parla degli", "mi faccia vedere", "ci faccia vedere"];
 const NOT = ["dimmi pure", "dimmi tutto", "dimmi tu", "dimmi se", "dimmi quando", "fammi sapere", "fammi pensare",
   "fammi controllare", "fammi vedere un attimo", "fammi vedere se", "aspetta fammi vedere",
   // The tu-forms that put something off or check something ask nothing to answer now.
   "non mi fai vedere", "mi fai vedere dopo", "mi fai vedere con calma", "mi mostri dopo", "mi fai vedere se",
   "ci fai vedere se", "scrivimi quando", "scrivimi dopo", "scrivimi pure", "parlami dopo", "parlaci dopo", "parlami pure", "parlami con calma", "parlami quando",
-  "parlaci quando", "mi parli dopo", "ci parli dopo"];
+  "parlaci quando", "mi parli dopo", "ci parli dopo", "mi parla dopo", "ci parla dopo"];
+// The same before an elided article ("ci parli dell'integrazione"): the apostrophe keeps it one word.
+const OPENING_ELIDED = ["mi parli dell'", "ci parli dell'", "mi parla dell'", "ci parla dell'"];
 const LEAD_INS = new Set(ITALIAN_LEAD_INS);
 
 // Requests to show or look at something: the answer needs what is on the screen.
@@ -64,7 +70,7 @@ const NOT_ORDERED = ["bene", "benissimo", "male", "sempre", "spesso", "mai", "an
   "la porta", "il cancello", "gli occhi", "la bocca", "il microfono", "l'audio", "audio", "il video",
   "la telecamera", "la webcam", "la cam", "le cuffie", "un bacio", "un abbraccio", "i saluti", "saluti",
   "lo schermo", "a quel paese", "il caffè", "il caffe", "un caffè", "un caffe", "su il", "su un", "su la", "su lo",
-  "da mangiare", "la cena", "il pranzo"];
+  "da mangiare", "la cena", "il pranzo", "conto"];
 // "Fai che…", "metti che…": a supposition, not an order ("annota che…" is one).
 const SUPPOSING = new Set(["fai", "faccia", "fate", "metti", "metta", "mettete"]);
 // An order put off, or left to the user's choice, asks for nothing now ("scrivi tu dopo", "fai con calma").
@@ -170,7 +176,10 @@ function requestText(sentence: string): Request | null {
 type Request = { text: string; core: string[] };
 const says = (request: Request, phrases: string[]) => phrases.some((p) => request.text.includes(` ${p} `));
 const opensWith = (request: Request, phrases: string[]) => phrases.some((p) => request.text.startsWith(` ${p} `));
-const asks = (request: Request) => says(request, REQUESTS) || opensWith(request, OPENING_REQUESTS);
+const asks = (request: Request) =>
+  says(request, REQUESTS) ||
+  opensWith(request, OPENING_REQUESTS) ||
+  OPENING_ELIDED.some((p) => request.text.startsWith(` ${p}`));
 
 /** Whether a sentence is a spoken request ("fammi vedere il file", "spiegami questa funzione") or an order ("scrivi in chat il link"). */
 export function isSpokenRequest(sentence: string): boolean {

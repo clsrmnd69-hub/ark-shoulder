@@ -106,6 +106,11 @@ describe("isSpokenOrder", () => {
     "scrivete i prossimi passi nel documento",
     "allora scrivi tu il verbale",
     "Marco, scrivi in chat il prezzo del pacchetto",
+    "Segna che il Mac è da verificare",
+    "Mandami in chat il listino",
+    "Traduci in inglese questa frase per il cliente",
+    "Elencami i vantaggi",
+    "fai il conto delle ore di questo mese",
     "ok perfetto, mandami il preventivo",
     "Mi mandi il riepilogo della riunione",
     "me lo mandi in chat il link",
@@ -144,6 +149,11 @@ describe("isSpokenOrder", () => {
     "fai pure con calma",
     "fai con calma",
     "fai con calma il preventivo",
+    "Fai conto che siamo in trenta",
+    "fate conto di avere tre sedi",
+    "Metti su un caffè",
+    "Apri bene le orecchie",
+    "Scrivimi pure con calma stasera",
     "faccia pure lei",
     "fate pure come volete",
     "apri la finestra che fa caldo",
@@ -235,6 +245,12 @@ describe("parlami di", () => {
     "puoi parlarmi del contratto",
     "potrebbe parlarci dei tempi di consegna",
     "parlaci un po' del vostro team",
+    // Articulated prepositions and the Lei form.
+    "Ci parli dei costi",
+    "mi parli delle scadenze",
+    "ci parli dell'integrazione con Meet",
+    "Mi parla del piano Studio",
+    "ci parla degli altri clienti",
   ])("counts %j as a request", (sentence) => {
     expect(isSpokenRequest(sentence)).toBe(true);
   });
@@ -246,6 +262,8 @@ describe("parlami di", () => {
     "quando mi parli di soldi mi agito",
     "ne parliamo dopo",
     "mi parli dopo della demo",
+    "mi parla dopo dei costi",
+    "ieri mi parlava dei costi",
   ])("does not count %j", (sentence) => {
     expect(isSpokenRequest(sentence)).toBe(false);
   });
