@@ -10,7 +10,7 @@
 
 import { logToFile } from "./logger";
 import {
-  ANALYSIS_EDGE, dwells, feed, forget, moved, newTracker, toGray,
+  ANALYSIS_EDGE, dwells, feed, forget, moved, newTracker, samples, stats, toGray,
   type Tracker,
 } from "./pointerTrack";
 import {
@@ -68,6 +68,92 @@ let lastFedAt = -Infinity;
 let canvas: HTMLCanvasElement | null = null;
 let captureRuns: number[] = [];
 let analysisRuns: number[] = [];
+
+// ---------------------------------------------------------------- the log (counts and times only)
+
+/** One line of counts goes to the log this often: never one for each picture. */
+export const LOG_EVERY_MS = 60_000;
+/** The rule and the request ask about the same sentence one after the other: one line for both. */
+export const REQUEST_LOG_GAP_MS = 10_000;
+/** No more measures than this are kept for one line (a minute at the fastest pace, with room). */
+const MINUTE_MOST = 120;
+
+let minuteFrom = 0;
+let minuteCapture: number[] = [];
+let minuteAnalysis: number[] = [];
+let lastRequest: { key: string; at: number } | null = null;
+
+const whole = (value: number) => (Number.isFinite(value) ? Math.max(0, Math.round(value)) : 0);
+function median(values: readonly number[]): number {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = sorted.length >> 1;
+  return sorted.length % 2 === 1 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+/**
+ * The line of the minute: the pictures taken in it and what they cost, then what the tracker has
+ * seen since it started (scenes, tracks born and lost) and the zones it holds as moving by
+ * themselves now. Written from the turn of the memory: no timer of its own.
+ */
+function logMinute(now: number): void {
+  if (!tracker || now - minuteFrom < LOG_EVERY_MS) return;
+  try {
+    const seen = stats(tracker);
+    const cost = minuteCapture.length > 0
+      ? `, analysis median ${whole(median(minuteAnalysis))} ms max ${whole(Math.max(...minuteAnalysis))} ms, capture median ${whole(median(minuteCapture))} ms`
+      : "";
+    logToFile(
+      "info",
+      "pointer",
+      `frames ${minuteCapture.length}${cost}, scenes ${whole(seen.scenes)}, tracks born ${whole(seen.born)} lost ${whole(seen.lost)}, live cells ${whole(seen.liveCells)}`,
+    );
+  } catch {
+    // The log is never in the way.
+  }
+  minuteFrom = now;
+  minuteCapture = [];
+  minuteAnalysis = [];
+}
+
+/**
+ * The line of a request: how long the window is and whether the line was known, how many samples
+ * and stops fell in it, how many stops are kept, how long the main one lasted, whether the pointer
+ * moved. `how` is "press" when the window reaches the press. Never a position, never a word.
+ */
+function logRequest(
+  how: "auto" | "press",
+  segmentId: string | undefined,
+  sentence: string | undefined,
+  now: number,
+  seen: { window: SpeechWindow; samples: number; dwells: number; marks: number; mainMs: number; moved: boolean },
+): void {
+  try {
+    const key = `${how}|${segmentId ?? ""}|${sentence?.length ?? 0}`;
+    const again = how === "auto" && lastRequest !== null && lastRequest.key === key && Math.abs(now - lastRequest.at) < REQUEST_LOG_GAP_MS;
+    if (again) return;
+    lastRequest = { key, at: now };
+    logToFile(
+      "info",
+      "pointer",
+      `request ${how}: window ${whole(seen.window.to - seen.window.from)} ms ${seen.window.known ? "known" : "fallback"}, `
+        + `samples ${whole(seen.samples)}, dwells ${whole(seen.dwells)}, marks ${whole(seen.marks)}, main ${whole(seen.mainMs)} ms, `
+        + `moved ${seen.moved ? "yes" : "no"}`,
+    );
+  } catch {
+    // The log is never in the way.
+  }
+}
+
+function countSamples(t: Tracker, from: number, to: number): number {
+  try {
+    let count = 0;
+    for (const sample of samples(t)) if (sample.at >= from && sample.at <= to) count += 1;
+    return count;
+  } catch {
+    return 0;
+  }
+}
 
 const mean = (values: readonly number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
 const theirs = (segment: TranscriptSegment) => segment.is_final && (segment.speaker === "Them" || segment.speaker === "Interviewer");
@@ -149,8 +235,13 @@ async function onFrame(png: ArrayBuffer, at: number, captureMs: number): Promise
   const started = Date.now();
   await analyse(png, at);
   if (mine !== tracker) return;
+  const analysisMs = Math.max(0, Date.now() - started);
   captureRuns = [...captureRuns, Math.max(0, captureMs)].slice(-PACE_TURNS);
-  analysisRuns = [...analysisRuns, Math.max(0, Date.now() - started)].slice(-PACE_TURNS);
+  analysisRuns = [...analysisRuns, analysisMs].slice(-PACE_TURNS);
+  if (minuteCapture.length < MINUTE_MOST) {
+    minuteCapture.push(Math.max(0, captureMs));
+    minuteAnalysis.push(analysisMs);
+  }
   const capture = mean(captureRuns);
   const analysis = mean(analysisRuns);
   const next = paceFor(capture, analysis);
@@ -162,6 +253,7 @@ async function onFrame(png: ArrayBuffer, at: number, captureMs: number): Promise
 /** Each turn of the faster memory: what is too old is forgotten also while nobody speaks. */
 function onTurn(now: number): void {
   if (pieces) prunePieces(pieces, now);
+  logMinute(now);
 }
 
 // ---------------------------------------------------------------- life cycle
@@ -174,6 +266,7 @@ export function startPointerSense(): void {
   tracker = mine;
   pieces = lines;
   const now = Date.now();
+  minuteFrom = now;
   // What is already there was not said now: when such a line grows, only the new part is a piece.
   for (const segment of useTranscriptStore.getState().segments) {
     if (theirs(segment)) noteLine(lines, segment.id, segment.text, now - OLD_LINE_MS);
@@ -209,6 +302,10 @@ export function stopPointerSense(): void {
   canvas = null;
   captureRuns = [];
   analysisRuns = [];
+  minuteFrom = 0;
+  minuteCapture = [];
+  minuteAnalysis = [];
+  lastRequest = null;
 }
 
 // ---------------------------------------------------------------- which stops go with a sentence
@@ -247,7 +344,8 @@ export function pointingFor(segmentId: string | undefined, sentence: string | un
     const said = speechWindow(pieces, segmentId, sentence, now);
     window = until !== undefined && Number.isFinite(until) ? { ...said, to: Math.max(until, said.from) } : said;
     const within = (rest: { from: number; to: number }) => Math.min(rest.to, window.to) - Math.max(rest.from, window.from);
-    let rests = dwells(tracker, window.from, window.to).filter((rest) => rest.arrivedAt >= window.from - ARRIVE_BEFORE_MS);
+    const found = dwells(tracker, window.from, window.to);
+    let rests = found.filter((rest) => rest.arrivedAt >= window.from - ARRIVE_BEFORE_MS);
     if (rests.length > MAX_CIRCLES) {
       rests = [...rests].sort((a, b) => within(b) - within(a)).slice(0, MAX_CIRCLES).sort((a, b) => a.from - b.from);
     }
@@ -256,7 +354,7 @@ export function pointingFor(segmentId: string | undefined, sentence: string | un
     rests.forEach((rest, index) => {
       if (within(rest) >= longest - MAIN_TIE_MS) main = index;
     });
-    return {
+    const pointing: Pointing = {
       marks: rests.map((rest) => ({
         x: rest.x,
         y: rest.y,
@@ -267,6 +365,15 @@ export function pointingFor(segmentId: string | undefined, sentence: string | un
       moved: moved(tracker, window.from - MOVED_BEFORE_MS, window.to),
       window,
     };
+    logRequest(until !== undefined && Number.isFinite(until) ? "press" : "auto", segmentId, sentence, now, {
+      window,
+      samples: countSamples(tracker, window.from, window.to),
+      dwells: found.length,
+      marks: rests.length,
+      mainMs: main >= 0 ? within(rests[main]) : 0,
+      moved: pointing.moved,
+    });
+    return pointing;
   } catch {
     return none(window);
   }
