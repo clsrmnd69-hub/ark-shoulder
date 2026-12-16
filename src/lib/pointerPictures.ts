@@ -4,6 +4,7 @@
 // replace. Everything lives in memory: nothing here writes to disk or to any store.
 
 import { MAX_IMAGE_BASE64_LEN, base64Length, fitWithin, readImage } from "./imageAttachments";
+import type { Pointing } from "./pointerSense";
 import type { ImageAttachment } from "./types";
 
 /** Long edge of the picture with the circles. */
@@ -32,13 +33,10 @@ export const HALO_COLOR = "#ffffff";
 export interface Mark { x: number; y: number; label?: string; main: boolean }
 
 /**
- * What `marksFor` reads of the stops chosen for a sentence. The full `Pointing` belongs to
- * `pointerSense.ts` and satisfies this: `main` is the index, in `marks`, of the longest stop.
+ * What `marksFor` reads of the `Pointing` of `pointerSense.ts` (the one place that defines it):
+ * where and when each stop was, and `main`, the index in `marks` of the longest stop.
  */
-export interface Pointing {
-  marks: ReadonlyArray<{ x: number; y: number; at: number }>;
-  main: number;
-}
+type Stops = Pick<Pointing, "main"> & { marks: ReadonlyArray<Pick<Pointing["marks"][number], "x" | "y" | "at">> };
 
 export interface Rect { x: number; y: number; width: number; height: number }
 
@@ -71,7 +69,7 @@ export function circleRadius(width: number, height: number): number {
  * The circles for the chosen stops, in order of time. One stop: no number. Two or more: "1", "2",
  * "3" by time. Exactly one is the main one: `p.main`, or the last when that index is not a stop.
  */
-export function marksFor(p: Pointing): Mark[] {
+export function marksFor(p: Stops): Mark[] {
   const stops = p.marks
     .map((stop, index) => ({ stop, index }))
     .filter(({ stop }) => Number.isFinite(stop.x) && Number.isFinite(stop.y));
