@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSpokenRequest, isVisualRequest } from "./spokenRequests";
+import { isSpokenRequest, isVisualRequest, pointsAtSomething } from "./spokenRequests";
 
 describe("isSpokenRequest", () => {
   it.each([
@@ -95,5 +95,86 @@ describe("isVisualRequest", () => {
     "",
   ])("does not count %j", (sentence) => {
     expect(isVisualRequest(sentence)).toBe(false);
+  });
+});
+
+describe("pointsAtSomething", () => {
+  it.each([
+    "questo qui",
+    "quella riga",
+    "qua sopra",
+    "questa funzione cosa fa",
+    "e questo numero da dove viene",
+    "Questa cella è sbagliata.",
+    "quello in alto a destra",
+    "quelle due colonne non tornano",
+    "quelli rossi sono i ritardi",
+    "queste righe le togliamo",
+    "questi valori da dove arrivano",
+    "ecco, guardate il totale",
+    "qui c'è un errore",
+    "allora qua manca una virgola",
+    "se vedete qui in basso",
+    "il margine è questo",
+    "Ecco il grafico delle vendite",
+    "cosa vuol dire quella sigla",
+    "QUESTO PULSANTE NON FUNZIONA",
+    "e quella freccia cosa indica",
+    // An exclusion takes out its own words only: what else points still counts.
+    "per questo cliente il prezzo è questo qui",
+    "in questo caso guardate questa riga",
+    "quello che vedete qui è il fatturato",
+    "la settimana scorsa era diverso da questo",
+    "fin qui tutto bene, ma questa colonna no",
+    "ecco perché questo totale non torna",
+    // The words alone cannot tell a thing in sight from a topic: the cursor decides (rule E).
+    "questo progetto in generale",
+  ])("counts %j as pointing at something", (sentence) => {
+    expect(pointsAtSomething(sentence)).toBe(true);
+  });
+
+  it.each([
+    "per questo dobbiamo rimandare",
+    "detto questo, passiamo oltre",
+    "con questo ho finito",
+    "e questo perché mancano i dati",
+    "questo perche non ci hanno risposto",
+    "in questo momento non posso",
+    "in questo caso aspettiamo",
+    "in questo senso hai ragione",
+    "questa settimana chiudiamo il contratto",
+    "questo mese siamo sotto budget",
+    "questo anno è andata meglio",
+    "questa volta non sbagliamo",
+    "questa mattina ho sentito il cliente",
+    "questa sera mando il verbale",
+    "quello che dici è giusto",
+    "quella che abbiamo scelto costa meno",
+    "quelli che mancano li sentiamo domani",
+    "quelle che restano le vediamo dopo",
+    "è quello di cui parlavamo ieri",
+    "da questa parte siamo tutti d'accordo",
+    "in questa parte dell'anno si vende meno",
+    "fin qui tutto chiaro",
+    "da qui a venerdì chiudiamo",
+    "qui da noi si fa così",
+    "corre di qua e di là tutto il giorno",
+    "va di qua e di la senza concludere",
+    "ecco perché non funzionava",
+    "ecco perche siamo in ritardo",
+    "ecco fatto",
+    "quella volta che abbiamo perso il cliente",
+    // "lì / là" without the accent are "li / la": they never count.
+    "li abbiamo già sentiti",
+    "la settimana scorsa",
+    "la vediamo dopo",
+    "li mando io domani",
+    "mettilo la in fondo",
+    "quest'anno va meglio",
+    "mi sentite bene",
+    "la questione è la qualità",
+    "",
+  ])("does not count %j", (sentence) => {
+    expect(pointsAtSomething(sentence)).toBe(false);
   });
 });

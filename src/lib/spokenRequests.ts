@@ -57,3 +57,24 @@ export function isVisualRequest(sentence: string): boolean {
   if (says(request, VISUAL) || opensWith(request, OPENING_VISUAL)) return true;
   return asks(request) && request.core.some((w) => DEICTICS.has(w));
 }
+
+// Words that point at something in sight. No "lì / là": transcripts often drop the accent and they become "li / la".
+const POINTERS = new Set(["questo", "questa", "questi", "queste", "quello", "quella", "quelli", "quelle", "qui",
+  "qua", "ecco"]);
+const TIMES = ["settimana", "mese", "anno", "volta", "mattina", "sera"];
+// Ways of speaking where the same words point at nothing: they come out, as whole words, before looking.
+const NOT_POINTING = ["per questo", "detto questo", "con questo", "questo perché", "questo perche",
+  "in questo momento", "in questo caso", "in questo senso",
+  // "quella volta che…" tells of the past as "questa volta" tells of now.
+  ...["questo", "questa", "quella"].flatMap((w) => TIMES.map((t) => `${w} ${t}`)),
+  "quello che", "quella che", "quelli che", "quelle che", "quello di cui", "da questa parte", "in questa parte",
+  "fin qui", "da qui a", "qui da noi", "di qua e di là", "di qua e di la", "ecco perché", "ecco perche",
+  "ecco fatto"].sort((a, b) => b.length - a.length);
+
+/** Whether the sentence has a word that points at something in sight ("questo numero", "qui", "ecco"). */
+export function pointsAtSomething(sentence: string): boolean {
+  let text = ` ${wordsOf(normalized(sentence)).join(" ")} `;
+  // The gap left behind is marked, so that the words around it do not join into another phrase.
+  for (const phrase of NOT_POINTING) text = text.split(` ${phrase} `).join(" | ");
+  return text.split(" ").some((word) => POINTERS.has(word));
+}
