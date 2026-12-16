@@ -500,7 +500,10 @@ export async function readScreenAndAnswer(): Promise<void> {
       const newest = useQuestionStore.getState().questions[0];
       return { text: newest?.text, at: newest?.timestamp_ms };
     };
-    const { question, images } = pointerSenseOn() ? await pointerRequest(asked, "press") : await screenRequest(asked);
+    // With the pointer preview the line of the question tells when it was said.
+    const { question, images } = pointerSenseOn()
+      ? await pointerRequest(() => ({ ...asked(), segmentId: useQuestionStore.getState().questions[0]?.segmentId }), "press")
+      : await screenRequest(asked);
     await runYourAction("Assist", question, images);
   } finally {
     busy = false;

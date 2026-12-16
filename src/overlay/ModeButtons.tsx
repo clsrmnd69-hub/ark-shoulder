@@ -20,7 +20,7 @@ import { SCREENSHOT_EVENT, takePendingScreenshots } from "../lib/screenCapture";
 import { sendAsk } from "./sendAsk";
 import { DEFAULT_CONTEXT_SCOPE, scopeHint } from "../lib/contextScope";
 import { showToast } from "../stores/toastStore";
-import { readScreenAndAnswer, screenReadingWorks, useScreenPreparing } from "../lib/screenReading";
+import { POINTER_INTERVAL_MS, readScreenAndAnswer, screenReadingWorks, useMemoryPace, useScreenPreparing } from "../lib/screenReading";
 import { ContextScopePicker } from "./ContextScopePicker";
 import { SourcePills } from "../sources/SourcePills";
 import type { IntelligenceMode } from "../lib/types";
@@ -74,6 +74,8 @@ export function ModeButtons() {
   const spokenRequests = useConfigStore((s) => s.spokenRequests);
   const screenReading = useConfigStore((s) => s.screenReading);
   const pointerSense = useConfigStore((s) => s.pointerSense);
+  // The pointer trial says so when its screen memory was slowed down to spare the machine.
+  const pointerSlowed = useMemoryPace() > POINTER_INTERVAL_MS && pointerSense;
   // The screen is being captured and prepared: the button says so until the request is on its way.
   const readingScreen = useScreenPreparing();
   const [askInputText, setAskInputText] = useState("");
@@ -329,7 +331,7 @@ export function ModeButtons() {
     },
     {
       id: "pointerSense",
-      label: t("modeButtons.tryPointerSense"),
+      label: pointerSlowed ? t("modeButtons.tryPointerSenseSlow") : t("modeButtons.tryPointerSense"),
       help: t("modeButtons.help.tryPointerSense"),
       checked: pointerSense,
       // It sends the screen by itself: only with the two trials it builds on.

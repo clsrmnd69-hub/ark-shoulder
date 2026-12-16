@@ -357,14 +357,6 @@
     {
       "key": "backend:mcp.*",
       "reason": "ARK Shoulder removed the MCP server and the setup in other AI apps; the messages stay until upstream catalogs are pruned"
-    },
-    {
-      "key": "overlay:modeButtons.tryPointerSenseSlow",
-      "reason": "Preview E, built in blocks: the label of the slowed-down pointer trial is used from block 6; remove this entry there"
-    },
-    {
-      "key": "overlay:questions.screenSent",
-      "reason": "Preview E, built in blocks: the notice for a screen sent by itself is used from block 6; remove this entry there"
     }
   ]
 }

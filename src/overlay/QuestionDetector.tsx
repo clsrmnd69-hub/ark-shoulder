@@ -13,8 +13,8 @@ import { useAIActionsStore } from "../stores/aiActionsStore";
 import { isQueued, useQuestionStore } from "../stores/questionStore";
 import { useStreamStore } from "../stores/streamStore";
 import { showToast } from "../stores/toastStore";
-import type { DetectedQuestion, TranscriptSegment, TranscriptUpdateEvent } from "../lib/types";
-import { useT } from "../i18n";
+import type { DetectedQuestion, ImageAttachment, TranscriptSegment, TranscriptUpdateEvent } from "../lib/types";
+import i18n, { useT } from "../i18n";
 import { Tooltip } from "../ui/Tooltip";
 import { ActionTip } from "./ActionTip";
 import { TruncatedText } from "../ui/TruncatedText";
@@ -23,8 +23,9 @@ import { askerDisplayName, askerKeyOf, resolveAsker } from "../lib/questionAsker
 import { remoteSpeakerId } from "../lib/speakerLabels";
 import { useSpeakerStore } from "../stores/speakerStore";
 import { isItalianQuestion, ITALIAN_LEAD_INS, ITALIAN_TAGS, normalized, wordsOf } from "../lib/italianQuestions";
-import { isSpokenRequest, isVisualRequest } from "../lib/spokenRequests";
-import { screenReadingWorks, screenRequest } from "../lib/screenReading";
+import { isSpokenRequest, isVisualRequest, pointsAtSomething } from "../lib/spokenRequests";
+import { pointerRequest, screenReadingWorks, screenRequest } from "../lib/screenReading";
+import { pointerSenseOn, pointingFor } from "../lib/pointerSense";
 import { useConfigStore } from "../stores/configStore";
 
 /**
@@ -132,13 +133,28 @@ export function newestQuestion(text: string, before?: string): string | null {
 /** Longest wait for the screen before a spoken request is answered without it. */
 export const SCREEN_WAIT_MS = 1500;
 
+/** With the pointer preview, the screen goes by itself for a pointing word no more often than this. */
+export const SCREEN_AUTO_GAP_MS = 4000;
+
+// The last time the screen went for a pointing word, and in which meeting.
+let lastPointing: { meeting: string | undefined; at: number } | null = null;
+
 /**
- * Whether the automatic answer to `text` goes with the screen: both previews on (spoken requests and
- * screen reading), an answer model that reads pictures, and a request about something in sight.
+ * Whether the automatic answer to `question` goes with the screen, and why. "request": both previews
+ * on (spoken requests and screen reading), an answer model that reads pictures, and a request about
+ * something in sight. "pointing" (only with the pointer preview on): the sentence points at something
+ * and the speaker's pointer moved while it was said, and the screen did not just go for that reason.
  */
-function answersWithScreen(text: string): boolean {
+function answersWithScreen(question: DetectedQuestion, segmentId?: string): false | "request" | "pointing" {
   const config = useConfigStore.getState();
-  return config.spokenRequests && config.screenReading && screenReadingWorks(config.llmProvider) && isVisualRequest(text);
+  if (config.spokenRequests && config.screenReading && screenReadingWorks(config.llmProvider) && isVisualRequest(question.text)) return "request";
+  if (!pointerSenseOn(config) || !pointsAtSomething(question.text)) return false;
+  const now = Date.now();
+  const meeting = useMeetingStore.getState().activeMeeting?.id;
+  if (lastPointing && lastPointing.meeting === meeting && now >= lastPointing.at && now - lastPointing.at < SCREEN_AUTO_GAP_MS) return false;
+  if (!pointingFor(segmentId, question.text, now).moved) return false;
+  lastPointing = { meeting, at: now };
+  return "pointing";
 }
 
 /**
@@ -171,7 +187,11 @@ function startAutoAnswer(question: DetectedQuestion, segmentId: string | undefin
     logAutoAnswer("held");
   };
   // An early guess is never answered with the screen: it may be stopped a moment later.
-  if (!early && answersWithScreen(question.text)) {
+  const why = early ? false : answersWithScreen(question, segmentId);
+  if (why) {
+    // With the pointer preview on, the pictures may carry a circle where the speaker's pointer stopped.
+    const pointer = pointerSenseOn();
+    const asked = () => ({ text: question.text, at: question.timestamp_ms });
     let onItsWay = () => {};
     const sent = new Promise<void>((resolve) => { onItsWay = resolve; });
     const meeting = useMeetingStore.getState().activeMeeting?.id;
@@ -179,8 +199,10 @@ function startAutoAnswer(question: DetectedQuestion, segmentId: string | undefin
       let running: Promise<void> | undefined;
       try {
         let giveUp: ReturnType<typeof setTimeout> | undefined;
-        const captured = await Promise.race([
-          screenRequest(() => ({ text: question.text, at: question.timestamp_ms })),
+        const captured = await Promise.race<{ question: string; images: ImageAttachment[]; circles?: number } | null>([
+          pointer
+            ? pointerRequest(() => ({ ...asked(), segmentId }), "auto")
+            : screenRequest(asked),
           new Promise<null>((resolve) => { giveUp = setTimeout(() => resolve(null), SCREEN_WAIT_MS); }),
         ])
           // No picture (the capture failed or took too long): the plain answer.
@@ -204,6 +226,13 @@ function startAutoAnswer(question: DetectedQuestion, segmentId: string | undefin
         running = withScreen
           ? runUserAction("Assist", withScreen.question, { requestId, images: withScreen.images }).catch(refused)
           : runUserAction("Assist", question.text, { requestId }).catch(refused);
+        if (pointer) {
+          // The screen went by itself: said in the overlay, and logged with the reason and the count of circles only.
+          const circles = withScreen?.circles ?? 0;
+          const how = withScreen ? `with the screen, ${why}${circles > 0 ? `, circles ${circles}` : ""}` : "the screen did not come";
+          logAutoAnswer("answered", detail ? `${detail}, ${how}` : how);
+          if (withScreen) showToast(i18n.t("overlay:questions.screenSent"), "info");
+        }
       } finally {
         onItsWay();
       }
@@ -211,7 +240,8 @@ function startAutoAnswer(question: DetectedQuestion, segmentId: string | undefin
     };
     const done = answer().catch(() => {});
     if (segmentId !== undefined) store.setAutoAnswer({ requestId, segmentId, question: question.text, early, done });
-    logAutoAnswer("answered", detail ? `${detail}, with the screen` : "with the screen");
+    // With the pointer preview the line is written once the request leaves: only then is the count of circles known.
+    if (!pointer) logAutoAnswer("answered", detail ? `${detail}, with the screen` : "with the screen");
     return sent;
   }
   const done = runUserAction("Assist", question.text, { requestId }).catch(refused);
