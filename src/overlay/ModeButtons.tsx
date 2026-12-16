@@ -74,6 +74,7 @@ export function ModeButtons() {
   const spokenRequests = useConfigStore((s) => s.spokenRequests);
   const screenReading = useConfigStore((s) => s.screenReading);
   const pointerSense = useConfigStore((s) => s.pointerSense);
+  const preciseHints = useConfigStore((s) => s.preciseHints);
   // The pointer trial says so when its screen memory was slowed down to spare the machine.
   const pointerSlowed = useMemoryPace() > POINTER_INTERVAL_MS && pointerSense;
   // The screen is being captured and prepared: the button says so until the request is on its way.
@@ -337,6 +338,13 @@ export function ModeButtons() {
       // It sends the screen by itself: only with the two trials it builds on.
       disabled: !(spokenRequests && screenReading),
       onSelect: () => useConfigStore.getState().setPointerSense(!pointerSense),
+    },
+    {
+      id: "preciseHints",
+      label: t("modeButtons.tryPreciseHints"),
+      help: t("modeButtons.help.tryPreciseHints"),
+      checked: preciseHints,
+      onSelect: () => useConfigStore.getState().setPreciseHints(!preciseHints),
     },
   ];
 

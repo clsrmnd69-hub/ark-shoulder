@@ -1249,3 +1249,39 @@ describe("configStore: the pointer trial", () => {
     expect(saved.has("screenReading")).toBe(false);
   });
 });
+
+describe("configStore: the more precise suggestions trial", () => {
+  beforeEach(() => {
+    saved.clear();
+    vi.spyOn(console, "log").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("is off by default, also for a config saved before it existed", async () => {
+    const fresh = await freshStore();
+    expect(fresh.getState().preciseHints).toBe(false);
+    saved.set("screenReading", true);
+    const store = await freshStore();
+    await store.getState().loadConfig();
+    expect(store.getState().preciseHints).toBe(false);
+  });
+
+  it("restores a saved choice and persists a change, without touching the other trials", async () => {
+    saved.set("preciseHints", true);
+    const store = await freshStore();
+    await store.getState().loadConfig();
+    expect(store.getState().preciseHints).toBe(true);
+
+    store.getState().setPreciseHints(false);
+    expect(store.getState().preciseHints).toBe(false);
+    await vi.waitFor(() => expect(saved.get("preciseHints")).toBe(false));
+    store.getState().setPreciseHints(true);
+    await vi.waitFor(() => expect(saved.get("preciseHints")).toBe(true));
+    expect(saved.has("spokenRequests")).toBe(false);
+    expect(saved.has("screenReading")).toBe(false);
+    expect(saved.has("pointerSense")).toBe(false);
+  });
+});

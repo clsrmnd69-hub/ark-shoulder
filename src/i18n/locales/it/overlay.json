@@ -232,7 +232,8 @@
       "connect": "Apre le Impostazioni alla pagina dell'intelligenza artificiale, dove scegli ChatGPT o Gemini e incolli la chiave. La riunione continua.",
       "more": "Le altre cose che l'assistente sa fare, ognuna con il suo nome: cosa dire, domande da fare, riassunto fin qui, scrivere una domanda.",
       "advanced": "Mostra altri due comandi sotto i pulsanti: quanta parte della riunione guardano le risposte, e le tue fonti personali. Puoi lasciarli come sono.",
-      "tryPointerSense": "Quando chi parla ferma il mouse su qualcosa e fa una domanda, lo schermo viene inviato da solo al modello delle risposte, con un cerchio dove indicava."
+      "tryPointerSense": "Quando chi parla ferma il mouse su qualcosa e fa una domanda, lo schermo viene inviato da solo al modello delle risposte, con un cerchio dove indicava.",
+      "tryPreciseHints": "Risposte più brevi e più fedeli ai tuoi documenti. Quando la domanda non è per te, non compare nessun suggerimento."
     },
     "label": {
       "Assist": "Suggerimento",
@@ -256,6 +257,7 @@
     "tryScreenReading": "Prova: leggi lo schermo",
     "tryPointerSense": "Prova: segui il cursore",
     "tryPointerSenseSlow": "Prova: segui il cursore (rallentato)",
+    "tryPreciseHints": "Prova: suggerimenti più precisi",
     "readScreen": "Leggi lo schermo",
     "readScreenBusy": "Leggo lo schermo…",
     "readScreenModelOnly": "Leggi lo schermo funziona solo con Claude o Gemini come modello delle risposte."

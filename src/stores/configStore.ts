@@ -586,6 +586,8 @@ interface ConfigState {
   screenReading: boolean;
   /** Trial: follow the pointer of whoever shares their screen. Off by default; it runs only with the two trials above. */
   pointerSense: boolean;
+  /** Trial: the newer, more precise answer instructions (and the silent answer). Off by default. */
+  preciseHints: boolean;
   /** Global shortcut that toggles stealth mode. */
   stealthShortcut: string;
   /** Fixed system-wide shortcuts (Ctrl+M, Ctrl+B, Ctrl+,) the person turned off, as accelerators. */
@@ -739,6 +741,7 @@ interface ConfigState {
   setSpokenRequests: (enabled: boolean) => void;
   setScreenReading: (enabled: boolean) => void;
   setPointerSense: (enabled: boolean) => void;
+  setPreciseHints: (enabled: boolean) => void;
   setStealthShortcut: (shortcut: string) => void;
   /** Turn one fixed system-wide shortcut on or off (persisted, every window follows). */
   setGlobalShortcutOn: (shortcut: string, on: boolean) => void;
@@ -855,6 +858,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
   spokenRequests: false,
   screenReading: false,
   pointerSense: false,
+  preciseHints: false,
   stealthShortcut: DEFAULT_STEALTH_SHORTCUT,
   globalShortcutsOff: [],
   assistShortcut: DEFAULT_ASSIST_SHORTCUT,
@@ -1477,6 +1481,10 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
     set({ pointerSense: enabled });
     persistValue("pointerSense", enabled);
   },
+  setPreciseHints: (enabled) => {
+    set({ preciseHints: enabled });
+    persistValue("preciseHints", enabled);
+  },
   setStealthShortcut: (shortcut) => {
     set({ stealthShortcut: shortcut });
     persistValue("stealthShortcut", shortcut);
@@ -1621,6 +1629,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       const spokenRequests = (await store.get<boolean>("spokenRequests")) ?? false;
       const screenReading = (await store.get<boolean>("screenReading")) ?? false;
       const pointerSense = (await store.get<boolean>("pointerSense")) ?? false;
+      const preciseHints = (await store.get<boolean>("preciseHints")) ?? false;
       // A config saved by v3.1.0 has one boolean per app and none of the newer keys.
       const meetingDetection = normalizeMeetingDetection(await store.get<unknown>("meetingDetection"));
       // No key: the user never chose, so "Them" follows the call app (whatever output it plays on).
@@ -1865,6 +1874,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
         spokenRequests,
         screenReading,
         pointerSense,
+        preciseHints,
         meetingDetection,
         themAudioSource,
         proxy,
@@ -2022,6 +2032,9 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       });
       store.onKeyChange<boolean>("pointerSense", (val) => {
         if (val != null) set({ pointerSense: val });
+      });
+      store.onKeyChange<boolean>("preciseHints", (val) => {
+        if (val != null) set({ preciseHints: val });
       });
       store.onKeyChange<string>("stealthShortcut", (val) => {
         if (val != null) set({ stealthShortcut: val });

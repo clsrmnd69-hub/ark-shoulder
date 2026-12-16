@@ -11,7 +11,7 @@ import { useMeetingStore } from "../stores/meetingStore";
 import { useTranscriptStore } from "../stores/transcriptStore";
 import { useAIActionsStore } from "../stores/aiActionsStore";
 import { isQueued, useQuestionStore } from "../stores/questionStore";
-import { useStreamStore } from "../stores/streamStore";
+import { allowSilence, useStreamStore } from "../stores/streamStore";
 import { showToast } from "../stores/toastStore";
 import type { DetectedQuestion, ImageAttachment, TranscriptSegment, TranscriptUpdateEvent } from "../lib/types";
 import i18n, { useT } from "../i18n";
@@ -178,6 +178,8 @@ function startAutoAnswer(question: DetectedQuestion, segmentId: string | undefin
   }
   if (segmentId !== undefined) store.answerLine(question, segmentId);
   const requestId = crypto.randomUUID();
+  // With the "more precise suggestions" preview the model may answer that there is nothing to say.
+  if (useConfigStore.getState().preciseHints) allowSilence(requestId);
   const refused = (err: unknown) => {
     // Refused: an answer started elsewhere in the meantime.
     if (!isRefused(err)) return;

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useStreamStore, RESPONSE_HISTORY_CAP } from "./streamStore";
+import { useStreamStore, RESPONSE_HISTORY_CAP, allowSilence, isSilentAnswer } from "./streamStore";
 import type { SourceActivity } from "../lib/types";
 
 const T0 = 1_700_000_000_000;
@@ -285,5 +285,76 @@ describe("streamStore", () => {
       s().addActivity(null, tool);
       expect(s().currentActivity).toEqual([]);
     });
+  });
+});
+
+describe("streamStore: the silent answer (a lone hyphen) of the more precise suggestions trial", () => {
+  beforeEach(() => s().resetForMeeting());
+
+  /** One answer arriving in pieces; returns what was on screen after each piece. */
+  function stream(mode: string, pieces: string[], requestId: string) {
+    s().setPending(mode, requestId);
+    s().startStream(mode as never, "m", "p", { requestId });
+    const seen = pieces.map((piece) => {
+      s().appendToken(piece);
+      return s().currentContent;
+    });
+    s().endStream(10);
+    return seen;
+  }
+
+  it("knows a lone hyphen from an answer", () => {
+    expect(["-", " - \n", "–", "—"].every(isSilentAnswer)).toBe(true);
+    expect(["- punto", "--", "", "-a", "Sì - certo"].some(isSilentAnswer)).toBe(false);
+  });
+
+  it("without the trial nothing changes: a hyphen is an answer like any other", () => {
+    expect(stream("Assist", ["-"], "r1")).toEqual(["-"]);
+    expect(s()).toMatchObject({ currentContent: "-", isStreaming: false });
+    expect(s().responseHistory.map((r) => r.content)).toEqual(["-"]);
+    expect(s().currentId).toBe(s().responseHistory[0].id);
+  });
+
+  it("an automatic Assist answer that may be silent leaves a hyphen neither on screen nor in history", () => {
+    answer("Assist", "Before");
+    allowSilence("r1");
+    s().setPending("Assist", "r1");
+    s().startStream("Assist", "m", "p", { requestId: "r1" });
+    s().appendToken("-");
+    expect(s()).toMatchObject({ currentContent: "", phase: "waiting", firstTokenAt: null });
+    s().appendToken("\n");
+    expect(s().currentContent).toBe("");
+    s().endStream(10);
+    expect(s()).toMatchObject({ currentContent: "", currentId: null, isStreaming: false, phase: "idle" });
+    expect(s().responseHistory.map((r) => r.content)).toEqual(["Before"]);
+  });
+
+  it("a hyphen that comes after the model's reasoning is silent too", () => {
+    allowSilence("r1");
+    expect(stream("Assist", ["<think>not for the user</think>", "-"], "r1")).toEqual(["", ""]);
+    expect(s().responseHistory).toEqual([]);
+  });
+
+  it("keeps a bullet point: the hyphen shows as soon as words follow it", () => {
+    allowSilence("r1");
+    expect(stream("Assist", ["-", " punto"], "r1")).toEqual(["", "- punto"]);
+    expect(s().currentContent).toBe("- punto");
+    expect(s().responseHistory.map((r) => r.content)).toEqual(["- punto"]);
+  });
+
+  it("an answer the user asked for is never silent, also while the trial is on", () => {
+    allowSilence("auto");
+    expect(stream("Assist", ["-"], "wanted")).toEqual(["-"]);
+    expect(s().currentContent).toBe("-");
+    expect(s().responseHistory.map((r) => r.content)).toEqual(["-"]);
+  });
+
+  it("only Assist can be silent, and the permission is used up by its answer", () => {
+    allowSilence("r1");
+    expect(stream("Recap", ["-"], "r1")).toEqual(["-"]);
+    expect(stream("Assist", ["-"], "r1")).toEqual(["-"]);
+    allowSilence("r2");
+    s().resetForMeeting();
+    expect(stream("Assist", ["-"], "r2")).toEqual(["-"]);
   });
 });

@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const disk = vi.hoisted(() => ({ saved: undefined as unknown }));
+const disk = vi.hoisted(() => ({ saved: undefined as unknown, write: undefined as ((value: unknown) => void) | undefined }));
 vi.mock("@tauri-apps/plugin-store", () => ({
-  load: async () => ({ get: async () => disk.saved, set: async () => {} }),
+  load: async () => ({ get: async () => disk.saved, set: async (_key: string, value: unknown) => disk.write?.(value) }),
 }));
 vi.mock("../lib/ipc", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../lib/ipc")>()),
@@ -11,7 +11,10 @@ vi.mock("../lib/ipc", async (importOriginal) => ({
 }));
 
 import promptTemplates from "../../src-tauri/src/intelligence/prompt_templates.rs?raw";
-import { useAIActionsStore } from "./aiActionsStore";
+import { PRECISE_PROMPTS, configsForBackend, useAIActionsStore } from "./aiActionsStore";
+import { useConfigStore } from "./configStore";
+import { updateActionConfigs } from "../lib/ipc";
+import type { AllActionConfigs } from "../lib/types";
 
 // A prompt constant of prompt_templates.rs, as the Rust compiler reads its literal.
 function rustPrompt(name: string): string {
@@ -121,5 +124,107 @@ describe("loadConfigs with saved settings", () => {
     disk.saved = { actions: {}, globalDefaults: { questionDetection: false, autoTrigger: false } };
     await useAIActionsStore.getState().loadConfigs();
     expect(useAIActionsStore.getState().configs.globalDefaults.questionDetection).toBe(false);
+  });
+});
+
+describe("the more precise suggestions trial (off by default)", () => {
+  const sent = () => vi.mocked(updateActionConfigs).mock.calls.slice(-1)[0][0];
+  const today = { Assist: rustPrompt("ASSIST_PROMPT"), Recap: rustPrompt("RECAP_PROMPT") };
+
+  beforeEach(async () => {
+    useConfigStore.setState({ preciseHints: false });
+    disk.saved = { actions: {}, globalDefaults: {}, defaultsVersion: 2 };
+    await useAIActionsStore.getState().loadConfigs();
+    vi.mocked(updateActionConfigs).mockClear();
+  });
+
+  it("off: the backend gets the very settings of the window, with today's prompts", async () => {
+    const { configs } = useAIActionsStore.getState();
+    expect(configsForBackend(configs, false)).toBe(configs);
+    await useAIActionsStore.getState().saveConfigs();
+    expect(sent()).toBe(configs);
+    expect(sent().actions.Assist.systemPrompt).toBe(today.Assist);
+    expect(sent().actions.Recap.systemPrompt).toBe(today.Recap);
+  });
+
+  it("the new texts are not today's, and say what they are for", () => {
+    expect(PRECISE_PROMPTS.Assist).not.toBe(today.Assist);
+    expect(PRECISE_PROMPTS.Recap).not.toBe(today.Recap);
+    expect(Object.keys(PRECISE_PROMPTS)).toEqual(["Assist", "Recap"]);
+    expect(PRECISE_PROMPTS.Assist.split("\n")).toHaveLength(7);
+    expect(PRECISE_PROMPTS.Assist).toMatch(/the first sentence holds the whole answer in at most 18 words/);
+    expect(PRECISE_PROMPTS.Assist).toMatch(/write only - \(a single hyphen\) and nothing else\. You are not told the user's name/);
+    expect(PRECISE_PROMPTS.Assist).toMatch(/in the language of the question/);
+    expect(PRECISE_PROMPTS.Assist.length).toBeLessThan(4900);
+    expect(PRECISE_PROMPTS.Recap).toMatch(/^Write a recap of the meeting so far that the user can read aloud/);
+  });
+
+  it("turned on while the app runs: the backend gets the new prompts at once, the window keeps today's", () => {
+    const before = useAIActionsStore.getState().configs;
+    useConfigStore.getState().setPreciseHints(true);
+    expect(updateActionConfigs).toHaveBeenCalledTimes(1);
+    expect(sent().actions.Assist.systemPrompt).toBe(PRECISE_PROMPTS.Assist);
+    expect(sent().actions.Recap.systemPrompt).toBe(PRECISE_PROMPTS.Recap);
+    expect(sent().actions.Assist.isDefaultPrompt).toBe(true);
+    // Everything else is as it was.
+    expect(sent().actions.WhatToSay).toBe(before.actions.WhatToSay);
+    expect(sent().globalDefaults).toBe(before.globalDefaults);
+    expect(useAIActionsStore.getState().configs).toBe(before);
+    expect(before.actions.Assist.systemPrompt).toBe(today.Assist);
+  });
+
+  it("turned off again: the backend gets exactly today's prompts back", () => {
+    useConfigStore.getState().setPreciseHints(true);
+    useConfigStore.getState().setPreciseHints(false);
+    expect(updateActionConfigs).toHaveBeenCalledTimes(2);
+    expect(sent()).toBe(useAIActionsStore.getState().configs);
+    expect(sent().actions.Assist.systemPrompt).toBe(today.Assist);
+    expect(sent().actions.Recap.systemPrompt).toBe(today.Recap);
+  });
+
+  it("on: what is saved to disk is still today's text, what is sent is the new one", async () => {
+    const written: unknown[] = [];
+    disk.write = (value) => written.push(value);
+    useConfigStore.setState({ preciseHints: true });
+    vi.mocked(updateActionConfigs).mockClear();
+    await useAIActionsStore.getState().saveConfigs();
+    disk.write = undefined;
+    expect(written).toHaveLength(1);
+    expect((written[0] as AllActionConfigs).actions.Assist.systemPrompt).toBe(today.Assist);
+    expect((written[0] as AllActionConfigs).actions.Recap.systemPrompt).toBe(today.Recap);
+    expect(sent().actions.Assist.systemPrompt).toBe(PRECISE_PROMPTS.Assist);
+  });
+
+  it("on already when the settings load: the new prompts go with the first sync", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    vi.mocked(updateActionConfigs).mockClear();
+    await useAIActionsStore.getState().loadConfigs();
+    expect(sent().actions.Assist.systemPrompt).toBe(PRECISE_PROMPTS.Assist);
+    expect(useAIActionsStore.getState().configs.actions.Assist.systemPrompt).toBe(today.Assist);
+  });
+
+  it("a prompt the user wrote stays theirs, on and off", async () => {
+    disk.saved = {
+      actions: { Assist: { id: "Assist", isDefaultPrompt: false, systemPrompt: "Mine." } },
+      globalDefaults: {},
+      defaultsVersion: 2,
+    };
+    await useAIActionsStore.getState().loadConfigs();
+    useConfigStore.getState().setPreciseHints(true);
+    expect(sent().actions.Assist.systemPrompt).toBe("Mine.");
+    expect(sent().actions.Recap.systemPrompt).toBe(PRECISE_PROMPTS.Recap);
+    useConfigStore.getState().setPreciseHints(false);
+    expect(sent().actions.Assist.systemPrompt).toBe("Mine.");
+    expect(sent().actions.Recap.systemPrompt).toBe(today.Recap);
+  });
+
+  it("going back to the built-in prompt while it is on sends the new text and keeps today's in the window", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    useAIActionsStore.getState().updateActionConfig("Assist", { systemPrompt: "Mine.", isDefaultPrompt: false });
+    useAIActionsStore.getState().resetActionPrompt("Assist");
+    vi.mocked(updateActionConfigs).mockClear();
+    await useAIActionsStore.getState().saveConfigs();
+    expect(useAIActionsStore.getState().configs.actions.Assist.systemPrompt).toBe(today.Assist);
+    expect(sent().actions.Assist.systemPrompt).toBe(PRECISE_PROMPTS.Assist);
   });
 });

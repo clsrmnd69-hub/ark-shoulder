@@ -495,3 +495,27 @@ describe("ModeButtons: the pointer trial in the menu", () => {
     expect(document.body.textContent).toContain("the screen is sent by itself to the answer model");
   });
 });
+
+describe("ModeButtons: the more precise suggestions trial in the menu", () => {
+  const item = () => action(/^Trial: more precise suggestions/);
+
+  afterEach(() => {
+    useConfigStore.setState({ preciseHints: false });
+  });
+
+  it("is off at first, comes after the pointer trial, and turns on and off by itself", () => {
+    render(<ModeButtons />);
+    expect(item().getAttribute("aria-checked")).toBe("false");
+    expect(item().getAttribute("aria-disabled")).toBeNull();
+    const names = within(screen.getByRole("menu")).getAllByRole("menuitemcheckbox").map((el) => el.textContent ?? "");
+    const at = names.findIndex((name) => name.startsWith("Trial: more precise suggestions"));
+    expect(names[at - 1]).toMatch(/^Trial: follow the pointer/);
+    fireEvent.click(item());
+    expect(useConfigStore.getState().preciseHints).toBe(true);
+    expect(item().getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(item());
+    expect(useConfigStore.getState().preciseHints).toBe(false);
+    // The other trials are left alone.
+    expect(useConfigStore.getState()).toMatchObject({ spokenRequests: false, screenReading: false, pointerSense: false });
+  });
+});

@@ -792,3 +792,46 @@ describe("who asked", () => {
     expect(useQuestionStore.getState().questions[0]).toMatchObject({ speakerKey: "them:S1", assisted: true });
   });
 });
+
+describe("Auto-Answer and the silent answer of the more precise suggestions trial", () => {
+  afterEach(() => {
+    useConfigStore.setState({ preciseHints: false });
+  });
+
+  /** The automatic answer to a line, then the model answering it with `text`. */
+  async function autoAnswered(text: string) {
+    vi.useFakeTimers();
+    setAutoTrigger(true);
+    render(<QuestionDetector />);
+    send(turnLine("Franco, tu cosa ne pensi?", "end"));
+    await settle();
+    expect(vi.mocked(runUserAction).mock.calls[0][0]).toBe("Assist");
+    const requestId = requestOf(0)!;
+    const stream = useStreamStore.getState();
+    stream.setPending("Assist", requestId);
+    stream.startStream("Assist", "m", "p", { requestId });
+    stream.appendToken(text);
+    const whileArriving = useStreamStore.getState().currentContent;
+    stream.endStream(10);
+    return whileArriving;
+  }
+
+  it("off: a hyphen from the model is shown and kept, as today", async () => {
+    expect(await autoAnswered("-")).toBe("-");
+    expect(useStreamStore.getState().currentContent).toBe("-");
+    expect(useStreamStore.getState().responseHistory.map((r) => r.content)).toEqual(["-"]);
+  });
+
+  it("on: a hyphen from the model is neither shown nor kept", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    expect(await autoAnswered("-")).toBe("");
+    expect(useStreamStore.getState().currentContent).toBe("");
+    expect(useStreamStore.getState().responseHistory).toEqual([]);
+  });
+
+  it("on: an answer that starts with a bullet point stays", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    expect(await autoAnswered("- punto")).toBe("- punto");
+    expect(useStreamStore.getState().responseHistory.map((r) => r.content)).toEqual(["- punto"]);
+  });
+});

@@ -7,6 +7,27 @@ import { NO_USER_REQUESTS, type LastUserRequests } from "../lib/contextScope";
 /** Every answer of the meeting is kept, up to this many (newest first). */
 export const RESPONSE_HISTORY_CAP = 100;
 
+/** The answer that means "say nothing": a lone hyphen (see the precise Assist prompt). */
+export const isSilentAnswer = (content: string) => /^[-–—]$/.test(content.trim());
+
+/** The automatic answers (by request id) that may be silent; an answer the user asked for never is. */
+const maySilence = new Set<string>();
+const MAY_SILENCE_KEPT = 32;
+
+/** Request `requestId` is an automatic answer started with the precise prompt: a lone hyphen from it is not shown nor kept. */
+export function allowSilence(requestId: string): void {
+  maySilence.add(requestId);
+  while (maySilence.size > MAY_SILENCE_KEPT) {
+    const oldest = maySilence.values().next().value;
+    if (oldest === undefined) break;
+    maySilence.delete(oldest);
+  }
+}
+
+/** Whether the answer streaming now may be silent. */
+const silenceAllowed = (state: { currentMode: string | null; streamRequestId: string | null }) =>
+  state.currentMode === "Assist" && state.streamRequestId !== null && maySilence.has(state.streamRequestId);
+
 /**
  * Where the current request is:
  * - `sending`: the user acted, no `llm_stream_start` yet
@@ -167,12 +188,14 @@ export const useStreamStore = create<StreamState>((set, get) => ({
   appendToken: (token) =>
     set((state) => {
       const raw = state._rawContent + token;
-      const content = stripThinkTags(raw);
+      const visible = stripThinkTags(raw);
+      // A lone hyphen from an answer that may be silent is not shown while it arrives.
+      const content = silenceAllowed(state) && isSilentAnswer(visible) ? "" : visible;
       const progress: Partial<StreamState> = {};
       if (state.firstTokenAt === null && content.trim().length > 0) {
         progress.firstTokenAt = Date.now();
         progress.phase = "writing";
-      } else if (state.firstTokenAt === null && raw.trim().length > 0) {
+      } else if (state.firstTokenAt === null && raw.trim().length > 0 && content === visible) {
         // Only <think> content so far.
         progress.phase = "thinking";
       }
@@ -302,7 +325,9 @@ export const useStreamStore = create<StreamState>((set, get) => ({
     };
     // A stream stopped before any words is nothing to keep, nor is one NexQ
     // stopped and asked to drop.
-    const dropped = state.streamRequestId !== null && discarded.delete(state.streamRequestId);
+    const silent = silenceAllowed(state) && isSilentAnswer(content);
+    if (state.streamRequestId !== null) maySilence.delete(state.streamRequestId);
+    const dropped = (state.streamRequestId !== null && discarded.delete(state.streamRequestId)) || silent;
     const keep = !dropped && content.trim().length > 0;
 
     set((s) => ({
@@ -360,6 +385,7 @@ export const useStreamStore = create<StreamState>((set, get) => ({
 
   resetForMeeting: () => {
     discarded.clear();
+    maySilence.clear();
     earlyActivity.clear();
     get().clearCurrent();
     set({ isStreaming: false, responseHistory: [], pinnedResponses: [], lastUserRequest: NO_USER_REQUESTS });

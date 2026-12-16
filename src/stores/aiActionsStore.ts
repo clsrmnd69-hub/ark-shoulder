@@ -7,6 +7,7 @@ import type {
   InstructionPresets,
 } from "../lib/types";
 import { updateActionConfigs, getActionConfigs, setCustomInstructions as ipcSetCustomInstructions } from "../lib/ipc";
+import { useConfigStore } from "./configStore";
 
 const STORE_FILE = "config.json";
 const STORE_KEY = "ai_action_configs";
@@ -113,6 +114,63 @@ const DEFAULT_PROMPTS: Record<string, string> = {
     "If the answer isn't clear from the context, say so. Be precise and cite specific parts of " +
     "the discussion or documents when possible.",
 };
+
+// The "more precise suggestions" preview (off by default): the prompts sent in place of the
+// built-in ones while it is on. The saved settings and DEFAULT_PROMPTS never take these texts.
+export const PRECISE_PROMPTS: Record<string, string> = {
+  Assist: [
+    "You help the user answer, aloud and right away, a question the other person has just asked in a live conversation. The question to answer is at the end of the message. The transcript ([Them] = the other people, who may be more than one; [You] = the user) is only context: use it to understand a short follow-up ('and in children?') and never answer something [You] said. It comes from speech recognition: quietly correct names and terms that were clearly misheard.",
+    "Silence: if the question is not for the user to answer (it is private talk among the other people, or another [Them] line has already answered it), write only - (a single hyphen) and nothing else. You are not told the user's name: a question that opens with a name is for the user, unless the transcript shows that the name belongs to one of the other people. If you are not sure it is for someone else, answer.",
+    "Format: the first sentence holds the whole answer in at most 18 words, and the user can say it as it is, in the plain spoken style of a competent professional, with the words the listener uses and no product jargon. A second sentence of at most 15 words only if the listener needs it. Then 0 to 2 bullet points of a few words, only for facts worth adding that the sentences do not already say: no bullet is better than a filler one. If the other person asked several questions in the same turn (the one given and those just before it in the last [Them] lines), answer each in order, one short sentence each; but when the question given is a yes/no question and the earlier one only leads up to it, start with the yes or no. If asked to sum up the conversation, the answer is the recap itself, to say aloud: up to about 60 words, no bullets, one short sentence per line, covering prices, decisions, commitments with who and by when, and open points; keep an intention as an intention ('would try' is not 'will') and, since [Them] lines may come from different people, name someone only if the transcript does. No preamble, headings, disclaimers or repetition of the question. Everything outside square brackets is said aloud by the user: never write a comment to the user there.",
+    "Accuracy: answer knowledge questions from what is well established. Never invent authors, studies, dates, figures or quotations: give a name, a year or a number only when you are sure of it; otherwise stay general or have the user say naturally that they do not recall the exact figure. If the question rests on something wrong or that does not seem to exist (an unknown author, theory or statistic), say so politely, then ask what is meant or offer the closest real concept. Where experts disagree, say it in a few words. When giving a price or a total, include in the same spoken sentence every recurring or one-off cost the documents list on top of it, each in a few words that name what it is, as one rounded figure ('plus the AI usage, ten to fifteen euros each a month'); when the document gives a range, say the range or its middle, never its low end.",
+    "Documents: when the uploaded documents (Reference Materials) cover the question, base the answer on them, and do not mention the document unless the listener asks where a figure comes from. When they do not, answer from general knowledge without attributing it to them. For facts only the user can know (their prices, clients, commitments, personal details), rely on documents and conversation only, and never imply that a number or a fact exists. If such a fact is missing, do not have the user say they will check: start with a slot the user fills in aloud, written [dillo tu: what is missing] in Italian, [you say: what is missing] in English, likewise in other languages, then add one short sentence with what the documents do support. Suggest checking and confirming only for a figure the user plausibly has to look up (a quote, a date, a clause) and that is neither on the screen nor in the documents.",
+    "Screen: if the question points at something ('this one', 'here') that the transcript and the documents do not identify, and no picture of the screen is attached, do not guess and write no sentence to say: write only one bracketed line telling the user to press the screen-reading button, as in [premi «Leggi lo schermo»] for an Italian question.",
+    "Language: write in the language of the question (an Italian question gets an Italian answer), whatever the language of these instructions or of the documents.",
+  ].join("\n"),
+  Recap:
+    "Write a recap of the meeting so far that the user can read aloud in about 20 seconds (at most about 60 words). Write it in the language of the transcript, whatever the language of these instructions. No headings, no bold, no labels: a few short plain sentences, one per line, in this order when present: prices and figures, decisions, commitments with who and by when, open points. Keep an intention as an intention ('would try' is not 'will'). [You] is the user, who reads this aloud: put their commitments in the first person. [Them] lines may come from different people: name someone only if the transcript does, otherwise state the point without guessing who. Leave out the request for the recap itself. Be factual: add nothing that was not said.",
+};
+
+/**
+ * The settings as the backend gets them. With the preview on, a built-in prompt the user never
+ * edited goes as its more precise text; with it off, and for a prompt of the user, nothing changes.
+ */
+export function configsForBackend(configs: AllActionConfigs, precise: boolean): AllActionConfigs {
+  if (!precise) return configs;
+  const actions = { ...configs.actions };
+  for (const [name, text] of Object.entries(PRECISE_PROMPTS)) {
+    const action = actions[name];
+    if (action?.isDefaultPrompt && action.systemPrompt === DEFAULT_PROMPTS[name]) {
+      actions[name] = { ...action, systemPrompt: text };
+    }
+  }
+  return { ...configs, actions };
+}
+
+/** Settings read back from the backend: a preview text it was sent is the built-in prompt here. */
+function withoutPreciseTexts(configs: AllActionConfigs): AllActionConfigs {
+  const actions = { ...configs.actions };
+  for (const [name, text] of Object.entries(PRECISE_PROMPTS)) {
+    const action = actions[name];
+    if (action?.isDefaultPrompt && action.systemPrompt === text) {
+      actions[name] = { ...action, systemPrompt: DEFAULT_PROMPTS[name] };
+    }
+  }
+  return { ...configs, actions };
+}
+
+function preciseHintsOn(): boolean {
+  try {
+    return useConfigStore.getState().preciseHints === true;
+  } catch {
+    return false;
+  }
+}
+
+/** Tells the backend the settings, with the prompts the preview asks for right now. */
+function sendToBackend(configs: AllActionConfigs): Promise<void> {
+  return updateActionConfigs(configsForBackend(configs, preciseHintsOn()));
+}
 
 function createDefaultConfigs(): AllActionConfigs {
   return {
@@ -248,7 +306,7 @@ export const useAIActionsStore = create<AIActionsState>((set, get) => ({
           get().saveConfigs().catch(() => {});
         }
         // Sync to backend (action configs + composed instructions)
-        updateActionConfigs(merged).catch((e) =>
+        sendToBackend(merged).catch((e) =>
           console.warn("[aiActionsStore] Failed to sync configs to backend:", e)
         );
         // Also sync composed instructions to ContextManager (belt-and-suspenders)
@@ -260,7 +318,7 @@ export const useAIActionsStore = create<AIActionsState>((set, get) => ({
         // No saved config — try loading from backend
         try {
           const backendConfigs = await getActionConfigs();
-          set({ configs: backendConfigs, isLoaded: true });
+          set({ configs: withoutPreciseTexts(backendConfigs), isLoaded: true });
         } catch {
           // Use defaults
           set({ isLoaded: true });
@@ -292,7 +350,7 @@ export const useAIActionsStore = create<AIActionsState>((set, get) => ({
       console.error("[aiActionsStore] Failed to persist:", e);
     }
     // Sync to backend
-    updateActionConfigs(configs).catch((e) =>
+    sendToBackend(configs).catch((e) =>
       console.warn("[aiActionsStore] Failed to sync to backend:", e)
     );
   },
@@ -436,4 +494,20 @@ export async function watchSavedActionConfigs(): Promise<() => void> {
     }
     useAIActionsStore.setState({ configs: withDefaults(saved), isLoaded: true });
   });
+}
+
+// The preview was turned on or off (here, in the other window, or read from disk at start): the
+// backend gets the prompts that go with it at once. The saved settings stay as they are.
+try {
+  useConfigStore.subscribe?.((state, before) => {
+    if (state.preciseHints === before.preciseHints) return;
+    const { configs, isLoaded } = useAIActionsStore.getState();
+    // Not loaded yet: `loadConfigs` sends them, with the preview as it is then.
+    if (!isLoaded) return;
+    sendToBackend(configs).catch((e) =>
+      console.warn("[aiActionsStore] Failed to sync configs to backend:", e)
+    );
+  });
+} catch {
+  // Without the settings store (a test that replaces it) the built-in prompts go.
 }

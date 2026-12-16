@@ -230,7 +230,8 @@
       "connect": "Öffnet die Einstellungen auf der KI-Seite, wo Sie ChatGPT oder Gemini wählen und den Schlüssel einfügen. Die Besprechung läuft weiter.",
       "more": "Was der Assistent sonst noch kann, jeweils mit Namen: was Sie sagen können, Fragen zum Stellen, Zusammenfassung bis hierher, eine Frage schreiben.",
       "advanced": "Zeigt zwei weitere Bedienelemente unter den Schaltflächen: wie viel der Besprechung die Antworten berücksichtigen, und Ihre eigenen Quellen. Sie können sie lassen, wie sie sind.",
-      "tryPointerSense": "Wenn die sprechende Person die Maus auf etwas ruhen lässt und eine Frage stellt, wird der Bildschirm von selbst an das Antwortmodell gesendet, mit einem Kreis an der Stelle, auf die sie gezeigt hat."
+      "tryPointerSense": "Wenn die sprechende Person die Maus auf etwas ruhen lässt und eine Frage stellt, wird der Bildschirm von selbst an das Antwortmodell gesendet, mit einem Kreis an der Stelle, auf die sie gezeigt hat.",
+      "tryPreciseHints": "Kürzere Antworten, die sich an Ihre Dokumente halten. Wenn die Frage nicht an Sie gerichtet ist, erscheint kein Vorschlag."
     },
     "label": {
       "Assist": "Vorschlag",
@@ -254,6 +255,7 @@
     "tryScreenReading": "Test: Bildschirm lesen",
     "tryPointerSense": "Test: dem Mauszeiger folgen",
     "tryPointerSenseSlow": "Test: dem Mauszeiger folgen (verlangsamt)",
+    "tryPreciseHints": "Test: genauere Vorschläge",
     "readScreen": "Bildschirm lesen",
     "readScreenBusy": "Bildschirm wird gelesen…",
     "readScreenModelOnly": "Bildschirm lesen funktioniert nur mit Claude oder Gemini als Antwortmodell."
