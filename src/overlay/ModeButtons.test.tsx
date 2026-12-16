@@ -17,6 +17,7 @@ import { runUserAction } from "../lib/userAction";
 import { useQuestionStore } from "../stores/questionStore";
 import { useStreamStore } from "../stores/streamStore";
 import { useConfigStore } from "../stores/configStore";
+import { useAIActionsStore } from "../stores/aiActionsStore";
 import { useMeetingStore } from "../stores/meetingStore";
 import { useToastStore } from "../stores/toastStore";
 import { DEFAULT_IMAGE_QUESTION } from "./sendAsk";
@@ -517,5 +518,49 @@ describe("ModeButtons: the more precise suggestions trial in the menu", () => {
     expect(useConfigStore.getState().preciseHints).toBe(false);
     // The other trials are left alone.
     expect(useConfigStore.getState()).toMatchObject({ spokenRequests: false, screenReading: false, pointerSense: false });
+  });
+});
+
+describe("ModeButtons: the more precise suggestions trial and an Assist prompt of the user's", () => {
+  const item = () => action(/^Trial: more precise suggestions/);
+  const builtIn = useAIActionsStore.getState().configs;
+  const help = () => {
+    fireEvent.mouseMove(item());
+    fireEvent.focus(item());
+    return document.body.textContent ?? "";
+  };
+
+  afterEach(() => {
+    useConfigStore.setState({ preciseHints: false });
+    useAIActionsStore.setState({ configs: builtIn });
+  });
+
+  it("with the built-in prompt the help says what the trial does", () => {
+    render(<ModeButtons />);
+    expect(help()).toContain("Shorter answers that keep to your documents");
+    expect(help()).not.toContain("Has no effect now");
+  });
+
+  it("with a prompt of the user's it can still be picked, and the help says it has no effect", () => {
+    useAIActionsStore.setState({
+      configs: { ...builtIn, actions: { ...builtIn.actions, Assist: { ...builtIn.actions.Assist, systemPrompt: "Mine.", isDefaultPrompt: false } } },
+    });
+    render(<ModeButtons />);
+    expect(item().getAttribute("aria-disabled")).toBeNull();
+    expect(help()).toContain("Has no effect now: your Suggest prompt is your own text.");
+    expect(help()).not.toContain("Shorter answers that keep to your documents");
+    fireEvent.click(item());
+    expect(useConfigStore.getState().preciseHints).toBe(true);
+  });
+
+  it("the no-effect help is there in each of the nine languages", () => {
+    const files = import.meta.glob("../i18n/locales/*/overlay.json", { eager: true, import: "default" }) as Record<
+      string,
+      { modeButtons: { help: Record<string, string> } }
+    >;
+    const texts = Object.values(files).map((f) => f.modeButtons.help.tryPreciseHintsCustom);
+    expect(texts).toHaveLength(9);
+    expect(texts.every((text) => typeof text === "string" && text.length > 10)).toBe(true);
+    expect(new Set(texts).size).toBe(9);
   });
 });

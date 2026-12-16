@@ -231,7 +231,8 @@
       "more": "The other things the assistant can do, each by name: what to say, questions to ask, the meeting so far, write a question.",
       "advanced": "Shows two more controls under the buttons: how much of the meeting the answers look at, and your own sources. You can leave them as they are.",
       "tryPointerSense": "When the speaker rests the mouse on something and asks a question, the screen is sent by itself to the answer model, with a circle where they were pointing.",
-      "tryPreciseHints": "Shorter answers that keep to your documents. When a question is not for you, no suggestion appears."
+      "tryPreciseHints": "Shorter answers that keep to your documents. When a question is not for you, no suggestion appears.",
+      "tryPreciseHintsCustom": "Has no effect now: your Suggest prompt is your own text. Go back to the built-in prompt to try it."
     },
     "label": {
       "Assist": "Suggestion",

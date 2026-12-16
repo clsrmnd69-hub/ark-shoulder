@@ -233,7 +233,8 @@
       "more": "Las demás cosas que sabe hacer el asistente, cada una con su nombre: qué decir, preguntas para hacer, resumen hasta ahora, escribir una pregunta.",
       "advanced": "Muestra dos controles más bajo los botones: cuánta parte de la reunión miran las respuestas, y tus fuentes personales. Puedes dejarlos como están.",
       "tryPointerSense": "Cuando quien habla deja el ratón quieto sobre algo y hace una pregunta, la pantalla se envía sola al modelo de respuestas, con un círculo donde señalaba.",
-      "tryPreciseHints": "Respuestas más breves y más fieles a tus documentos. Cuando la pregunta no es para ti, no aparece ninguna sugerencia."
+      "tryPreciseHints": "Respuestas más breves y más fieles a tus documentos. Cuando la pregunta no es para ti, no aparece ninguna sugerencia.",
+      "tryPreciseHintsCustom": "Ahora no tiene efecto: tu prompt de sugerencias es un texto propio. Vuelve al prompt predeterminado para probarla."
     },
     "label": {
       "Assist": "Sugerencia",

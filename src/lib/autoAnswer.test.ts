@@ -6,7 +6,8 @@ vi.mock("./ipc", async (importOriginal) => ({
 }));
 vi.mock("./userAction", () => ({ runUserAction: vi.fn(() => Promise.resolve()) }));
 
-import { decideTurnStep, makeWayForYou, runYourAction } from "./autoAnswer";
+import { decideTurnStep, makeWayForYou, runYourAction, yourQuestion } from "./autoAnswer";
+import { MUST_ANSWER, useAIActionsStore } from "../stores/aiActionsStore";
 import { cancelGeneration } from "./ipc";
 import { runUserAction } from "./userAction";
 import { useQuestionStore, type AutoAnswerRef } from "../stores/questionStore";
@@ -222,4 +223,72 @@ describe("runYourAction and the Knowledge / Tools pills", () => {
     expect(runUserAction).toHaveBeenCalledWith("Assist", undefined, { sources: { library: true, tools: false } });
   });
 
+});
+
+describe("an Assist answer you ask for, and the more precise suggestions trial", () => {
+  const asked = () => vi.mocked(runUserAction).mock.calls.slice(-1)[0][1];
+  const builtIn = useAIActionsStore.getState().configs;
+
+  afterEach(() => {
+    useConfigStore.setState({ preciseHints: false });
+    useAIActionsStore.setState({ configs: builtIn });
+    useQuestionStore.getState().clear();
+    vi.mocked(runUserAction).mockReset().mockImplementation(() => Promise.resolve());
+  });
+
+  it("off: the question goes as it is, and no question stays no question", async () => {
+    await runYourAction("Assist", "Quanto costa?");
+    expect(asked()).toBe("Quanto costa?");
+    await runYourAction("Assist");
+    expect(asked()).toBeUndefined();
+    expect(yourQuestion("Assist", "Quanto costa?")).toBe("Quanto costa?");
+    expect(yourQuestion("Assist", undefined)).toBeUndefined();
+  });
+
+  it("on: a line after the question says to answer anyway, never with a lone hyphen", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    await runYourAction("Assist", "Quanto costa?");
+    expect(asked()).toBe(`Quanto costa?\n\n${MUST_ANSWER}`);
+    expect(MUST_ANSWER).toMatch(/Always write an answer to say aloud, never a lone hyphen/);
+    // In brackets: the precise prompt has everything outside them said aloud.
+    expect(MUST_ANSWER.startsWith("[") && MUST_ANSWER.endsWith("]")).toBe(true);
+  });
+
+  it("on: the pictures of the screen go along as before, with the line after the question", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    const images = [{ media_type: "image/png", data: "eA==" }] as never;
+    await runYourAction("Assist", "[Attached: the screen.]\n\nQuanto costa questo?", images);
+    expect(asked()).toBe(`[Attached: the screen.]\n\nQuanto costa questo?\n\n${MUST_ANSWER}`);
+    expect(vi.mocked(runUserAction).mock.calls.slice(-1)[0][2]).toMatchObject({ images });
+  });
+
+  it("on, with no question of its own: the newest question goes with the line, or the line alone", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    await runYourAction("Assist");
+    expect(asked()).toBe(MUST_ANSWER);
+    useQuestionStore.setState({ questions: [{ text: "E per i bambini?" }] as never });
+    await runYourAction("Assist");
+    expect(asked()).toBe(`E per i bambini?\n\n${MUST_ANSWER}`);
+    // Picked transcript lines are the subject themselves: no other question is named.
+    expect(yourQuestion("Assist", undefined, true)).toBe(MUST_ANSWER);
+  });
+
+  it("on: the other actions are asked as before", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    await runYourAction("Recap");
+    expect(asked()).toBeUndefined();
+    await runYourAction("AskQuestion", "Che ore sono?");
+    expect(asked()).toBe("Che ore sono?");
+  });
+
+  it("on, but the Assist prompt is the user's own: the question goes as it is", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    useAIActionsStore.setState({
+      configs: { ...builtIn, actions: { ...builtIn.actions, Assist: { ...builtIn.actions.Assist, systemPrompt: "Mine.", isDefaultPrompt: false } } },
+    });
+    await runYourAction("Assist", "Quanto costa?");
+    expect(asked()).toBe("Quanto costa?");
+    await runYourAction("Assist");
+    expect(asked()).toBeUndefined();
+  });
 });

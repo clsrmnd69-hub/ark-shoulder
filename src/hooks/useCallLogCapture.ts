@@ -16,6 +16,8 @@ import { useCallLogStore } from "../stores/callLogStore";
 import { useMeetingStore } from "../stores/meetingStore";
 import { saveMeetingAiInteractions } from "../lib/ipc";
 import type { IntelligenceMode, LogEntry } from "../lib/types";
+import { stripThinkTags } from "../lib/utils";
+import { preciseHintsEffective } from "../stores/aiActionsStore";
 
 /**
  * With nothing at all arriving for this long, an entry shows "No response
@@ -162,6 +164,15 @@ export function useCallLogCapture() {
         if (!entryId) return;
         entryIds.delete(event.request_id);
         const store = useCallLogStore.getState();
+        // The "more precise suggestions" preview acts and the model said there is nothing to say
+        // (a lone hyphen): no suggestion was shown, and none is kept here or with the meeting.
+        if (preciseHintsEffective()) {
+          const ended = store.entries.find((e) => e.id === entryId);
+          if (ended && stripThinkTags(ended.responseContent).trim() === "-") {
+            store.dropEntry(entryId);
+            return;
+          }
+        }
         if (event.cancelled) {
           store.cancelEntry(entryId, event.latency_ms);
         } else {

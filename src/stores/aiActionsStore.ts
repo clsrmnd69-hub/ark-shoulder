@@ -8,6 +8,7 @@ import type {
 } from "../lib/types";
 import { updateActionConfigs, getActionConfigs, setCustomInstructions as ipcSetCustomInstructions } from "../lib/ipc";
 import { useConfigStore } from "./configStore";
+import { screenReadingWorks } from "../lib/screenProviders";
 
 const STORE_FILE = "config.json";
 const STORE_KEY = "ai_action_configs";
@@ -115,6 +116,16 @@ const DEFAULT_PROMPTS: Record<string, string> = {
     "the discussion or documents when possible.",
 };
 
+// The Screen rule of the precise Assist prompt. Its end names the "Read the screen" button, which is
+// there only with the screen-reading preview on and an answer model that reads pictures: without
+// the button the rule has the user ask which item is meant instead.
+const SCREEN_RULE =
+  "Screen: if the question points at something ('this one', 'here') that the transcript and the documents do not identify, and no picture of the screen is attached, do not guess";
+const SCREEN_RULE_BUTTON =
+  " and write no sentence to say: write only one bracketed line telling the user to press the screen-reading button, as in [premi «Leggi lo schermo»] for an Italian question.";
+const SCREEN_RULE_NO_BUTTON =
+  ": the answer is one short sentence the user says to ask which item is meant.";
+
 // The "more precise suggestions" preview (off by default): the prompts sent in place of the
 // built-in ones while it is on. The saved settings and DEFAULT_PROMPTS never take these texts.
 export const PRECISE_PROMPTS: Record<string, string> = {
@@ -124,23 +135,44 @@ export const PRECISE_PROMPTS: Record<string, string> = {
     "Format: the first sentence holds the whole answer in at most 18 words, and the user can say it as it is, in the plain spoken style of a competent professional, with the words the listener uses and no product jargon. A second sentence of at most 15 words only if the listener needs it. Then 0 to 2 bullet points of a few words, only for facts worth adding that the sentences do not already say: no bullet is better than a filler one. If the other person asked several questions in the same turn (the one given and those just before it in the last [Them] lines), answer each in order, one short sentence each; but when the question given is a yes/no question and the earlier one only leads up to it, start with the yes or no. If asked to sum up the conversation, the answer is the recap itself, to say aloud: up to about 60 words, no bullets, one short sentence per line, covering prices, decisions, commitments with who and by when, and open points; keep an intention as an intention ('would try' is not 'will') and, since [Them] lines may come from different people, name someone only if the transcript does. No preamble, headings, disclaimers or repetition of the question. Everything outside square brackets is said aloud by the user: never write a comment to the user there.",
     "Accuracy: answer knowledge questions from what is well established. Never invent authors, studies, dates, figures or quotations: give a name, a year or a number only when you are sure of it; otherwise stay general or have the user say naturally that they do not recall the exact figure. If the question rests on something wrong or that does not seem to exist (an unknown author, theory or statistic), say so politely, then ask what is meant or offer the closest real concept. Where experts disagree, say it in a few words. When giving a price or a total, include in the same spoken sentence every recurring or one-off cost the documents list on top of it, each in a few words that name what it is, as one rounded figure ('plus the AI usage, ten to fifteen euros each a month'); when the document gives a range, say the range or its middle, never its low end.",
     "Documents: when the uploaded documents (Reference Materials) cover the question, base the answer on them, and do not mention the document unless the listener asks where a figure comes from. When they do not, answer from general knowledge without attributing it to them. For facts only the user can know (their prices, clients, commitments, personal details), rely on documents and conversation only, and never imply that a number or a fact exists. If such a fact is missing, do not have the user say they will check: start with a slot the user fills in aloud, written [dillo tu: what is missing] in Italian, [you say: what is missing] in English, likewise in other languages, then add one short sentence with what the documents do support. Suggest checking and confirming only for a figure the user plausibly has to look up (a quote, a date, a clause) and that is neither on the screen nor in the documents.",
-    "Screen: if the question points at something ('this one', 'here') that the transcript and the documents do not identify, and no picture of the screen is attached, do not guess and write no sentence to say: write only one bracketed line telling the user to press the screen-reading button, as in [premi «Leggi lo schermo»] for an Italian question.",
+    SCREEN_RULE + SCREEN_RULE_BUTTON,
     "Language: write in the language of the question (an Italian question gets an Italian answer), whatever the language of these instructions or of the documents.",
   ].join("\n"),
-  Recap:
-    "Write a recap of the meeting so far that the user can read aloud in about 20 seconds (at most about 60 words). Write it in the language of the transcript, whatever the language of these instructions. No headings, no bold, no labels: a few short plain sentences, one per line, in this order when present: prices and figures, decisions, commitments with who and by when, open points. Keep an intention as an intention ('would try' is not 'will'). [You] is the user, who reads this aloud: put their commitments in the first person. [Them] lines may come from different people: name someone only if the transcript does, otherwise state the point without guessing who. Leave out the request for the recap itself. Be factual: add nothing that was not said.",
 };
+
+/** The precise texts with the Screen rule for when there is no "Read the screen" button to press. */
+const PRECISE_PROMPTS_NO_BUTTON: Record<string, string> = {
+  ...PRECISE_PROMPTS,
+  Assist: PRECISE_PROMPTS.Assist.replace(SCREEN_RULE + SCREEN_RULE_BUTTON, SCREEN_RULE + SCREEN_RULE_NO_BUTTON),
+};
+
+/** The precise text of `name`: with `readButton` false it never tells the user to press "Read the screen". */
+export function precisePrompt(name: string, readButton = true): string | undefined {
+  return (readButton ? PRECISE_PROMPTS : PRECISE_PROMPTS_NO_BUTTON)[name];
+}
+
+/** Whether `action` still has the built-in prompt of `name`, the only one the preview replaces. */
+function hasBuiltInPrompt(name: string, action: ActionConfig | undefined): action is ActionConfig {
+  return !!action && action.isDefaultPrompt === true && action.systemPrompt === DEFAULT_PROMPTS[name];
+}
+
+/** Whether the Assist prompt is the built-in one: with a prompt of the user the preview changes nothing. */
+export function assistPromptIsBuiltIn(actions: AllActionConfigs["actions"]): boolean {
+  return hasBuiltInPrompt("Assist", actions.Assist);
+}
 
 /**
  * The settings as the backend gets them. With the preview on, a built-in prompt the user never
  * edited goes as its more precise text; with it off, and for a prompt of the user, nothing changes.
+ * `readButton`: whether the "Read the screen" button is there for the Screen rule to name.
  */
-export function configsForBackend(configs: AllActionConfigs, precise: boolean): AllActionConfigs {
+export function configsForBackend(configs: AllActionConfigs, precise: boolean, readButton = true): AllActionConfigs {
   if (!precise) return configs;
   const actions = { ...configs.actions };
-  for (const [name, text] of Object.entries(PRECISE_PROMPTS)) {
+  for (const name of Object.keys(PRECISE_PROMPTS)) {
     const action = actions[name];
-    if (action?.isDefaultPrompt && action.systemPrompt === DEFAULT_PROMPTS[name]) {
+    const text = precisePrompt(name, readButton);
+    if (text && hasBuiltInPrompt(name, action)) {
       actions[name] = { ...action, systemPrompt: text };
     }
   }
@@ -150,14 +182,16 @@ export function configsForBackend(configs: AllActionConfigs, precise: boolean): 
 /** Settings read back from the backend: a preview text it was sent is the built-in prompt here. */
 function withoutPreciseTexts(configs: AllActionConfigs): AllActionConfigs {
   const actions = { ...configs.actions };
-  for (const [name, text] of Object.entries(PRECISE_PROMPTS)) {
+  for (const name of Object.keys(PRECISE_PROMPTS)) {
     const action = actions[name];
-    if (action?.isDefaultPrompt && action.systemPrompt === text) {
+    if (action?.isDefaultPrompt && (action.systemPrompt === PRECISE_PROMPTS[name] || action.systemPrompt === PRECISE_PROMPTS_NO_BUTTON[name])) {
       actions[name] = { ...action, systemPrompt: DEFAULT_PROMPTS[name] };
     }
   }
   return { ...configs, actions };
 }
+
+type PreviewSettings = { preciseHints?: boolean; screenReading?: boolean; llmProvider?: string };
 
 function preciseHintsOn(): boolean {
   try {
@@ -167,9 +201,43 @@ function preciseHintsOn(): boolean {
   }
 }
 
+/** Whether the "Read the screen" button is shown and works: its preview on, and an answer model that reads pictures. */
+function readButtonShown(state: PreviewSettings): boolean {
+  return state.screenReading === true && screenReadingWorks(state.llmProvider ?? "");
+}
+
+function readButtonNow(): boolean {
+  try {
+    return readButtonShown(useConfigStore.getState());
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Whether the "more precise suggestions" preview really acts: it is on, and the Assist prompt is the
+ * built-in one (the only one it replaces). What goes with the precise prompt (the silent answer, the
+ * sentences sent with the screen, the call log) asks this, not the switch alone.
+ */
+export function preciseHintsEffective(): boolean {
+  try {
+    return preciseHintsOn() && assistPromptIsBuiltIn(useAIActionsStore.getState().configs.actions);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Added to a request for an Assist answer the user asked for (a button, a card, a shortcut) while the
+ * preview acts: the precise prompt lets the model answer with a lone hyphen, and only an automatic
+ * answer may be silent.
+ */
+export const MUST_ANSWER =
+  "[The user asked for this answer by pressing a button: the Silence rule does not apply. Always write an answer to say aloud, never a lone hyphen.]";
+
 /** Tells the backend the settings, with the prompts the preview asks for right now. */
 function sendToBackend(configs: AllActionConfigs): Promise<void> {
-  return updateActionConfigs(configsForBackend(configs, preciseHintsOn()));
+  return updateActionConfigs(configsForBackend(configs, preciseHintsOn(), readButtonNow()));
 }
 
 function createDefaultConfigs(): AllActionConfigs {
@@ -322,6 +390,13 @@ export const useAIActionsStore = create<AIActionsState>((set, get) => ({
         } catch {
           // Use defaults
           set({ isLoaded: true });
+        }
+        // Nothing saved means nothing was sent: with the preview on already, the backend would keep
+        // the built-in prompts. With it off no call is made here, as before the preview existed.
+        if (preciseHintsOn()) {
+          sendToBackend(get().configs).catch((e) =>
+            console.warn("[aiActionsStore] Failed to sync configs to backend:", e)
+          );
         }
       }
     } catch (err) {
@@ -500,7 +575,10 @@ export async function watchSavedActionConfigs(): Promise<() => void> {
 // backend gets the prompts that go with it at once. The saved settings stay as they are.
 try {
   useConfigStore.subscribe?.((state, before) => {
-    if (state.preciseHints === before.preciseHints) return;
+    // With the preview on, the "Read the screen" button coming or going (screen reading, the answer
+    // provider) changes the Screen rule that is sent. With it off nothing more is sent than before.
+    const buttonChanged = state.preciseHints === true && readButtonShown(state) !== readButtonShown(before);
+    if (state.preciseHints === before.preciseHints && !buttonChanged) return;
     const { configs, isLoaded } = useAIActionsStore.getState();
     // Not loaded yet: `loadConfigs` sends them, with the preview as it is then.
     if (!isLoaded) return;

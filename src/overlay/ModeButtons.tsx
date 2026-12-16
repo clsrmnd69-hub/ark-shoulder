@@ -7,7 +7,7 @@ import { ActionTip } from "./ActionTip";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStreamStore } from "../stores/streamStore";
 import { isQueued, useQuestionStore } from "../stores/questionStore";
-import { useAIActionsStore } from "../stores/aiActionsStore";
+import { assistPromptIsBuiltIn, useAIActionsStore } from "../stores/aiActionsStore";
 import { useConfigStore } from "../stores/configStore";
 import { useMeetingStore } from "../stores/meetingStore";
 import { cancelGeneration } from "../lib/ipc";
@@ -342,7 +342,8 @@ export function ModeButtons() {
     {
       id: "preciseHints",
       label: t("modeButtons.tryPreciseHints"),
-      help: t("modeButtons.help.tryPreciseHints"),
+      // It replaces only the built-in Assist prompt: with one of the user's it can be picked, and says it does nothing.
+      help: assistPromptIsBuiltIn(actions) ? t("modeButtons.help.tryPreciseHints") : t("modeButtons.help.tryPreciseHintsCustom"),
       checked: preciseHints,
       onSelect: () => useConfigStore.getState().setPreciseHints(!preciseHints),
     },

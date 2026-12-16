@@ -233,7 +233,8 @@
       "more": "Le altre cose che l'assistente sa fare, ognuna con il suo nome: cosa dire, domande da fare, riassunto fin qui, scrivere una domanda.",
       "advanced": "Mostra altri due comandi sotto i pulsanti: quanta parte della riunione guardano le risposte, e le tue fonti personali. Puoi lasciarli come sono.",
       "tryPointerSense": "Quando chi parla ferma il mouse su qualcosa e fa una domanda, lo schermo viene inviato da solo al modello delle risposte, con un cerchio dove indicava.",
-      "tryPreciseHints": "Risposte più brevi e più fedeli ai tuoi documenti. Quando la domanda non è per te, non compare nessun suggerimento."
+      "tryPreciseHints": "Risposte più brevi e più fedeli ai tuoi documenti. Quando la domanda non è per te, non compare nessun suggerimento.",
+      "tryPreciseHintsCustom": "Ora non ha effetto: il prompt di Suggerisci è un testo tuo. Torna al prompt di serie per provarla."
     },
     "label": {
       "Assist": "Suggerimento",

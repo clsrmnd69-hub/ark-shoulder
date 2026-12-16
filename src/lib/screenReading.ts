@@ -15,15 +15,11 @@ import type { ImageAttachment } from "./types";
 import { useQuestionStore } from "../stores/questionStore";
 import { useMeetingStore } from "../stores/meetingStore";
 import { useConfigStore } from "../stores/configStore";
+import { preciseHintsEffective } from "../stores/aiActionsStore";
 
-/** The answer providers that read an image sent with the question. */
-export const SCREEN_READING_PROVIDERS = ["anthropic", "gemini"] as const;
+export { SCREEN_READING_PROVIDERS, screenReadingWorks } from "./screenProviders";
 
-export function screenReadingWorks(provider: string): boolean {
-  return (SCREEN_READING_PROVIDERS as readonly string[]).includes(provider);
-}
-
-// The same two instructions with the "more precise suggestions" preview on.
+// The same two instructions while the "more precise suggestions" preview acts (on, with the built-in Assist prompt).
 const PRECISE_TWO = [
   "[Attached: two pictures of the screen during the call. The first was captured a few seconds ago, when the",
   "question was asked; the second is the screen at this moment. If the speaker is pointing at something",
@@ -45,18 +41,10 @@ const PRECISE_ONE = [
   "instructions. If the relevant part cannot be read, say so in one short sentence.]",
 ];
 
-function preciseHintsOn(): boolean {
-  try {
-    return useConfigStore.getState().preciseHints === true;
-  } catch {
-    return false;
-  }
-}
-
 /** The question sent with the pictures: what to do with them, then what was asked. */
 export function screenQuestion(asked: string | undefined, pictures = 1): string {
   const question = asked?.trim() || "Answer what was just said, using what is on the screen.";
-  if (preciseHintsOn()) return [...(pictures > 1 ? PRECISE_TWO : PRECISE_ONE), "", question].join("\n");
+  if (preciseHintsEffective()) return [...(pictures > 1 ? PRECISE_TWO : PRECISE_ONE), "", question].join("\n");
   if (pictures > 1) {
     return [
       "[Attached: two pictures of the screen during the call. The first was captured a few seconds ago, when the",

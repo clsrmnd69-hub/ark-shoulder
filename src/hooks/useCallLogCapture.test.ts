@@ -30,6 +30,8 @@ vi.mock("../lib/ipc", () => ({
 import { STALL_TIMEOUT_MS, useCallLogCapture } from "./useCallLogCapture";
 import { stalledMessage, useCallLogStore } from "../stores/callLogStore";
 import { useMeetingStore } from "../stores/meetingStore";
+import { useAIActionsStore } from "../stores/aiActionsStore";
+import { useConfigStore } from "../stores/configStore";
 
 const start = (request_id: string, over: Record<string, unknown> = {}) =>
   handlers.start({
@@ -168,5 +170,69 @@ describe("useCallLogCapture", () => {
     });
     expect(entry().status).toBe("cancelled");
     expect(entry().errorMessage).toBeNull();
+  });
+});
+
+describe("useCallLogCapture and the silent answer of the more precise suggestions trial", () => {
+  const builtIn = useAIActionsStore.getState().configs;
+
+  beforeEach(() => {
+    useCallLogStore.setState({ entries: [] });
+    useMeetingStore.setState({ activeMeeting: { id: "m1" } as Meeting });
+    ipc.saveMeetingAiInteractions.mockReset().mockResolvedValue(undefined);
+  });
+
+  afterEach(() => {
+    useConfigStore.setState({ preciseHints: false });
+    useAIActionsStore.setState({ configs: builtIn });
+    useMeetingStore.setState({ activeMeeting: null });
+  });
+
+  const answer = (requestId: string, text: string) =>
+    act(() => {
+      start(requestId);
+      handlers.token({ token: text, request_id: requestId });
+      handlers.end({ total_tokens: 1, latency_ms: 300, request_id: requestId, cancelled: false });
+    });
+  async function answered(requestId: string, text: string) {
+    renderHook(() => useCallLogCapture());
+    await act(async () => {});
+    answer(requestId, text);
+  }
+  const savedResponses = () => {
+    const last = ipc.saveMeetingAiInteractions.mock.calls.slice(-1)[0];
+    return last ? (JSON.parse(last[1] as string) as { response: string }[]).map((i) => i.response) : [];
+  };
+
+  it("off: a lone hyphen is an answer like any other, kept and saved as today", async () => {
+    await answered("s1", "-");
+    expect(useCallLogStore.getState().entries.map((e) => e.responseContent)).toEqual(["-"]);
+    expect(savedResponses()).toEqual(["-"]);
+  });
+
+  it("on: a lone hyphen is not kept in the log nor saved with the meeting", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    await answered("s2", " -\n");
+    expect(useCallLogStore.getState().entries).toEqual([]);
+    expect(ipc.saveMeetingAiInteractions).not.toHaveBeenCalled();
+  });
+
+  it("on: an answer that starts with a bullet point, and the answers before a silent one, stay", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    await answered("s3", "- punto");
+    answer("s4", "-");
+    expect(useCallLogStore.getState().entries.map((e) => e.responseContent)).toEqual(["- punto"]);
+    expect(ipc.saveMeetingAiInteractions).toHaveBeenCalledTimes(1);
+    expect(savedResponses()).toEqual(["- punto"]);
+  });
+
+  it("on, but the Assist prompt is the user's own: the hyphen is kept", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    useAIActionsStore.setState({
+      configs: { ...builtIn, actions: { ...builtIn.actions, Assist: { ...builtIn.actions.Assist, systemPrompt: "Mine.", isDefaultPrompt: false } } },
+    });
+    await answered("s5", "-");
+    expect(useCallLogStore.getState().entries.map((e) => e.responseContent)).toEqual(["-"]);
+    expect(savedResponses()).toEqual(["-"]);
   });
 });

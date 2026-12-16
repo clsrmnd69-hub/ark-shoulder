@@ -14,6 +14,7 @@ import type { ImageAttachment, SelectionAbout, TurnSignal } from "./types";
 import { useQuestionStore, type AutoAnswerRef } from "../stores/questionStore";
 import { useStreamStore } from "../stores/streamStore";
 import { isBackendCode } from "./backendMessage";
+import { MUST_ANSWER, preciseHintsEffective } from "../stores/aiActionsStore";
 
 /** Longest wait for a stopped answer to let go before the next one starts. */
 export const RELEASE_WAIT_MS = 2000;
@@ -116,12 +117,27 @@ export async function makeWayForYou(): Promise<void> {
 }
 
 /**
+ * The question sent for an answer you asked for. Unchanged, except for Assist while the "more precise
+ * suggestions" preview acts: its prompt lets the model stay silent (a lone hyphen), which only an
+ * automatic answer may do, so a line is added that asks for an answer anyway. A request with no
+ * question of its own then names the newest question (not for picked transcript lines, which are
+ * the subject themselves), so the answer and the document search still have one to go by.
+ */
+export function yourQuestion(mode: string, asked: string | undefined, picked = false): string | undefined {
+  if (mode !== "Assist" || !preciseHintsEffective()) return asked;
+  const newest = picked ? undefined : useQuestionStore.getState().questions[0]?.text;
+  const question = asked?.trim() ? asked : newest?.trim() ? newest : "";
+  return question ? `${question}\n\n${MUST_ANSWER}` : MUST_ANSWER;
+}
+
+/**
  * An answer you asked for (a click or a shortcut). A running automatic answer
  * stops for it; an answer you asked for earlier doesn't, so this one is refused.
  * Settles with your answer, without holding up the Auto-Answer steps meanwhile.
  */
-export function runYourAction(mode: string, question?: string, images?: ImageAttachment[], about?: SelectionAbout): Promise<void> {
+export function runYourAction(mode: string, asked?: string, images?: ImageAttachment[], about?: SelectionAbout): Promise<void> {
   let answer: Promise<void> = Promise.resolve();
+  const question = yourQuestion(mode, asked, !!about);
   // The pills as they are when you ask: a flip while this answer streams is for the next one.
   const sources = requestToggles();
   return inTurn(async () => {

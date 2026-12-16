@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { screenQuestion } from "./screenReading";
 import { useConfigStore } from "../stores/configStore";
+import { useAIActionsStore } from "../stores/aiActionsStore";
 
 // The sentences sent with the screen before the "more precise suggestions" trial existed, word for word.
 const TODAY_TWO = [
@@ -51,5 +52,25 @@ describe("the question sent with the screen, and the more precise suggestions tr
     useConfigStore.setState({ preciseHints: true });
     useConfigStore.setState({ preciseHints: false });
     expect(screenQuestion("Q?", 2)).toBe(`${TODAY_TWO}\n\nQ?`);
+  });
+});
+
+describe("the question sent with the screen when the Assist prompt is the user's own", () => {
+  const builtIn = useAIActionsStore.getState().configs;
+
+  afterEach(() => {
+    useAIActionsStore.setState({ configs: builtIn });
+  });
+
+  it("on, but the precise prompt is not the one sent: the sentences stay today's", () => {
+    useConfigStore.setState({ preciseHints: true });
+    useAIActionsStore.setState({
+      configs: { ...builtIn, actions: { ...builtIn.actions, Assist: { ...builtIn.actions.Assist, systemPrompt: "Mine.", isDefaultPrompt: false } } },
+    });
+    expect(screenQuestion("Quanto costa questo?")).toBe(`${TODAY_ONE}\n\nQuanto costa questo?`);
+    expect(screenQuestion("Quanto costa questo?", 2)).toBe(`${TODAY_TWO}\n\nQuanto costa questo?`);
+    // Back to the built-in prompt: the new sentences go again.
+    useAIActionsStore.setState({ configs: builtIn });
+    expect(screenQuestion("Quanto costa questo?")).toContain("do not pick one silently");
   });
 });

@@ -233,7 +233,8 @@
       "more": "Les autres choses que l'assistant sait faire, chacune par son nom : quoi dire, questions à poser, résumé jusqu'ici, écrire une question.",
       "advanced": "Affiche deux commandes de plus sous les boutons : quelle partie de la réunion les réponses regardent, et vos sources personnelles. Vous pouvez les laisser telles quelles.",
       "tryPointerSense": "Quand la personne qui parle arrête la souris sur quelque chose et pose une question, l'écran est envoyé automatiquement au modèle de réponse, avec un cercle à l'endroit qu'elle montrait.",
-      "tryPreciseHints": "Des réponses plus courtes et plus fidèles à vos documents. Quand la question ne s'adresse pas à vous, aucune suggestion n'apparaît."
+      "tryPreciseHints": "Des réponses plus courtes et plus fidèles à vos documents. Quand la question ne s'adresse pas à vous, aucune suggestion n'apparaît.",
+      "tryPreciseHintsCustom": "Sans effet pour l'instant : votre prompt de suggestion est un texte personnel. Revenez au prompt par défaut pour l'essayer."
     },
     "label": {
       "Assist": "Suggestion",

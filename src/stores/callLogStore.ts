@@ -28,6 +28,8 @@ interface CallLogState {
   failEntry: (id: string, message: string) => void;
   /** Nothing arrived for a long time: error-styled, but late tokens or the end revive it. */
   markStalled: (id: string) => void;
+  /** Takes an entry out (a silent answer of the "more precise suggestions" preview: nothing to keep). */
+  dropEntry: (id: string) => void;
 
   // UI actions
   setOpen: (open: boolean) => void;
@@ -104,6 +106,12 @@ export const useCallLogStore = create<CallLogState>((set, get) => ({
           ? e
           : { ...e, status: "error" as LogEntryStatus, stalled: true, errorMessage: stalledMessage() }
       ),
+    })),
+
+  dropEntry: (id) =>
+    set((state) => ({
+      entries: state.entries.filter((e) => e.id !== id),
+      expandedEntryId: state.expandedEntryId === id ? null : state.expandedEntryId,
     })),
 
   failEntry: (id, message) =>

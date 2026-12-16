@@ -158,6 +158,12 @@
       "reason": "The default prompts sent to the LLM; prompts stay English."
     },
     {
+      "file": "stores/aiActionsStore.ts",
+      "kind": "constant",
+      "match": "Screen: if the question points at something",
+      "reason": "A rule of the precise Assist prompt sent to the LLM; prompts stay English."
+    },
+    {
       "file": "settings/PromptPreviewDialog.tsx",
       "kind": "prose",
       "reason": "Previews the prompt text that is sent to the LLM, which stays English."

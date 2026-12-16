@@ -7,13 +7,14 @@ vi.mock("@tauri-apps/plugin-store", () => ({
 vi.mock("../lib/ipc", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../lib/ipc")>()),
   updateActionConfigs: vi.fn(() => Promise.resolve()),
+  getActionConfigs: vi.fn(() => Promise.reject(new Error("no backend"))),
   setCustomInstructions: vi.fn(() => Promise.resolve()),
 }));
 
 import promptTemplates from "../../src-tauri/src/intelligence/prompt_templates.rs?raw";
-import { PRECISE_PROMPTS, configsForBackend, useAIActionsStore } from "./aiActionsStore";
+import { PRECISE_PROMPTS, assistPromptIsBuiltIn, configsForBackend, precisePrompt, preciseHintsEffective, useAIActionsStore } from "./aiActionsStore";
 import { useConfigStore } from "./configStore";
-import { updateActionConfigs } from "../lib/ipc";
+import { getActionConfigs, updateActionConfigs } from "../lib/ipc";
 import type { AllActionConfigs } from "../lib/types";
 
 // A prompt constant of prompt_templates.rs, as the Rust compiler reads its literal.
@@ -131,8 +132,11 @@ describe("the more precise suggestions trial (off by default)", () => {
   const sent = () => vi.mocked(updateActionConfigs).mock.calls.slice(-1)[0][0];
   const today = { Assist: rustPrompt("ASSIST_PROMPT"), Recap: rustPrompt("RECAP_PROMPT") };
 
+  // What is sent while there is no "Read the screen" button (screen reading is off by default).
+  const NO_BUTTON = precisePrompt("Assist", false)!;
+
   beforeEach(async () => {
-    useConfigStore.setState({ preciseHints: false });
+    useConfigStore.setState({ preciseHints: false, screenReading: false, llmProvider: "ollama" });
     disk.saved = { actions: {}, globalDefaults: {}, defaultsVersion: 2 };
     await useAIActionsStore.getState().loadConfigs();
     vi.mocked(updateActionConfigs).mockClear();
@@ -149,22 +153,22 @@ describe("the more precise suggestions trial (off by default)", () => {
 
   it("the new texts are not today's, and say what they are for", () => {
     expect(PRECISE_PROMPTS.Assist).not.toBe(today.Assist);
-    expect(PRECISE_PROMPTS.Recap).not.toBe(today.Recap);
-    expect(Object.keys(PRECISE_PROMPTS)).toEqual(["Assist", "Recap"]);
+    // The recap stays today's, with the trial on too.
+    expect(Object.keys(PRECISE_PROMPTS)).toEqual(["Assist"]);
     expect(PRECISE_PROMPTS.Assist.split("\n")).toHaveLength(7);
     expect(PRECISE_PROMPTS.Assist).toMatch(/the first sentence holds the whole answer in at most 18 words/);
     expect(PRECISE_PROMPTS.Assist).toMatch(/write only - \(a single hyphen\) and nothing else\. You are not told the user's name/);
     expect(PRECISE_PROMPTS.Assist).toMatch(/in the language of the question/);
     expect(PRECISE_PROMPTS.Assist.length).toBeLessThan(4900);
-    expect(PRECISE_PROMPTS.Recap).toMatch(/^Write a recap of the meeting so far that the user can read aloud/);
   });
 
   it("turned on while the app runs: the backend gets the new prompts at once, the window keeps today's", () => {
     const before = useAIActionsStore.getState().configs;
     useConfigStore.getState().setPreciseHints(true);
     expect(updateActionConfigs).toHaveBeenCalledTimes(1);
-    expect(sent().actions.Assist.systemPrompt).toBe(PRECISE_PROMPTS.Assist);
-    expect(sent().actions.Recap.systemPrompt).toBe(PRECISE_PROMPTS.Recap);
+    expect(sent().actions.Assist.systemPrompt).toBe(NO_BUTTON);
+    expect(sent().actions.Recap).toBe(before.actions.Recap);
+    expect(sent().actions.Recap.systemPrompt).toBe(today.Recap);
     expect(sent().actions.Assist.isDefaultPrompt).toBe(true);
     // Everything else is as it was.
     expect(sent().actions.WhatToSay).toBe(before.actions.WhatToSay);
@@ -192,14 +196,14 @@ describe("the more precise suggestions trial (off by default)", () => {
     expect(written).toHaveLength(1);
     expect((written[0] as AllActionConfigs).actions.Assist.systemPrompt).toBe(today.Assist);
     expect((written[0] as AllActionConfigs).actions.Recap.systemPrompt).toBe(today.Recap);
-    expect(sent().actions.Assist.systemPrompt).toBe(PRECISE_PROMPTS.Assist);
+    expect(sent().actions.Assist.systemPrompt).toBe(NO_BUTTON);
   });
 
   it("on already when the settings load: the new prompts go with the first sync", async () => {
     useConfigStore.setState({ preciseHints: true });
     vi.mocked(updateActionConfigs).mockClear();
     await useAIActionsStore.getState().loadConfigs();
-    expect(sent().actions.Assist.systemPrompt).toBe(PRECISE_PROMPTS.Assist);
+    expect(sent().actions.Assist.systemPrompt).toBe(NO_BUTTON);
     expect(useAIActionsStore.getState().configs.actions.Assist.systemPrompt).toBe(today.Assist);
   });
 
@@ -212,7 +216,7 @@ describe("the more precise suggestions trial (off by default)", () => {
     await useAIActionsStore.getState().loadConfigs();
     useConfigStore.getState().setPreciseHints(true);
     expect(sent().actions.Assist.systemPrompt).toBe("Mine.");
-    expect(sent().actions.Recap.systemPrompt).toBe(PRECISE_PROMPTS.Recap);
+    expect(sent().actions.Recap.systemPrompt).toBe(today.Recap);
     useConfigStore.getState().setPreciseHints(false);
     expect(sent().actions.Assist.systemPrompt).toBe("Mine.");
     expect(sent().actions.Recap.systemPrompt).toBe(today.Recap);
@@ -225,6 +229,87 @@ describe("the more precise suggestions trial (off by default)", () => {
     vi.mocked(updateActionConfigs).mockClear();
     await useAIActionsStore.getState().saveConfigs();
     expect(useAIActionsStore.getState().configs.actions.Assist.systemPrompt).toBe(today.Assist);
+    expect(sent().actions.Assist.systemPrompt).toBe(NO_BUTTON);
+  });
+
+  it("the Screen rule names the Read the screen button only while the button is there", () => {
+    const { configs } = useAIActionsStore.getState();
+    expect(PRECISE_PROMPTS.Assist).toContain("[premi «Leggi lo schermo»]");
+    expect(precisePrompt("Assist", true)).toBe(PRECISE_PROMPTS.Assist);
+    expect(NO_BUTTON).not.toMatch(/Leggi lo schermo|screen-reading button/);
+    expect(NO_BUTTON).toMatch(/do not guess: the answer is one short sentence the user says to ask which item is meant\./);
+    expect(NO_BUTTON.split("\n")).toHaveLength(7);
+    // Only that rule differs.
+    const differing = NO_BUTTON.split("\n").filter((line, i) => line !== PRECISE_PROMPTS.Assist.split("\n")[i]);
+    expect(differing).toHaveLength(1);
+    expect(differing[0].startsWith("Screen: ")).toBe(true);
+    expect(configsForBackend(configs, true, true).actions.Assist.systemPrompt).toBe(PRECISE_PROMPTS.Assist);
+    expect(configsForBackend(configs, true, false).actions.Assist.systemPrompt).toBe(NO_BUTTON);
+  });
+
+  it("on: the button coming or going (screen reading, the answer model) sends the settings again", () => {
+    useConfigStore.getState().setPreciseHints(true);
+    expect(sent().actions.Assist.systemPrompt).toBe(NO_BUTTON);
+    // Screen reading on, but a model that reads no pictures: still no button, nothing more is sent.
+    useConfigStore.setState({ screenReading: true });
+    expect(updateActionConfigs).toHaveBeenCalledTimes(1);
+    useConfigStore.setState({ llmProvider: "anthropic" });
+    expect(updateActionConfigs).toHaveBeenCalledTimes(2);
     expect(sent().actions.Assist.systemPrompt).toBe(PRECISE_PROMPTS.Assist);
+    useConfigStore.setState({ llmProvider: "gemini" });
+    expect(updateActionConfigs).toHaveBeenCalledTimes(2);
+    useConfigStore.setState({ llmProvider: "ollama" });
+    expect(updateActionConfigs).toHaveBeenCalledTimes(3);
+    expect(sent().actions.Assist.systemPrompt).toBe(NO_BUTTON);
+    useConfigStore.setState({ llmProvider: "anthropic" });
+    useConfigStore.setState({ screenReading: false });
+    expect(updateActionConfigs).toHaveBeenCalledTimes(5);
+    expect(sent().actions.Assist.systemPrompt).toBe(NO_BUTTON);
+  });
+
+  it("off: screen reading and the answer model changing send nothing", () => {
+    useConfigStore.setState({ screenReading: true });
+    useConfigStore.setState({ llmProvider: "anthropic" });
+    useConfigStore.setState({ screenReading: false, llmProvider: "ollama" });
+    expect(updateActionConfigs).not.toHaveBeenCalled();
+  });
+
+  it("nothing saved yet, off: nothing is sent to the backend, as before the trial existed", async () => {
+    disk.saved = undefined;
+    await useAIActionsStore.getState().loadConfigs();
+    expect(useAIActionsStore.getState().isLoaded).toBe(true);
+    expect(updateActionConfigs).not.toHaveBeenCalled();
+  });
+
+  it("nothing saved yet, on already: the backend gets the new prompt all the same", async () => {
+    disk.saved = undefined;
+    useConfigStore.setState({ preciseHints: true });
+    vi.mocked(updateActionConfigs).mockClear();
+    // The backend cannot be read: the built-in settings go.
+    await useAIActionsStore.getState().loadConfigs();
+    expect(updateActionConfigs).toHaveBeenCalledTimes(1);
+    expect(sent().actions.Assist.systemPrompt).toBe(NO_BUTTON);
+    // The backend answers with a text of the trial it was sent earlier: the window keeps today's.
+    const backend = configsForBackend(useAIActionsStore.getState().configs, true, false);
+    vi.mocked(getActionConfigs).mockResolvedValueOnce(backend);
+    vi.mocked(updateActionConfigs).mockClear();
+    await useAIActionsStore.getState().loadConfigs();
+    expect(useAIActionsStore.getState().configs.actions.Assist.systemPrompt).toBe(today.Assist);
+    expect(updateActionConfigs).toHaveBeenCalledTimes(1);
+    expect(sent().actions.Assist.systemPrompt).toBe(NO_BUTTON);
+  });
+
+  it("acts only with the built-in Assist prompt: with one of the user's it is on but has no effect", () => {
+    expect(preciseHintsEffective()).toBe(false);
+    useConfigStore.setState({ preciseHints: true });
+    expect(preciseHintsEffective()).toBe(true);
+    expect(assistPromptIsBuiltIn(useAIActionsStore.getState().configs.actions)).toBe(true);
+    useAIActionsStore.getState().updateActionConfig("Assist", { systemPrompt: "Mine.", isDefaultPrompt: false });
+    expect(assistPromptIsBuiltIn(useAIActionsStore.getState().configs.actions)).toBe(false);
+    expect(preciseHintsEffective()).toBe(false);
+    useAIActionsStore.getState().resetActionPrompt("Assist");
+    expect(preciseHintsEffective()).toBe(true);
+    useConfigStore.setState({ preciseHints: false });
+    expect(preciseHintsEffective()).toBe(false);
   });
 });

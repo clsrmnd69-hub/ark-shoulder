@@ -231,7 +231,8 @@
       "more": "Was der Assistent sonst noch kann, jeweils mit Namen: was Sie sagen können, Fragen zum Stellen, Zusammenfassung bis hierher, eine Frage schreiben.",
       "advanced": "Zeigt zwei weitere Bedienelemente unter den Schaltflächen: wie viel der Besprechung die Antworten berücksichtigen, und Ihre eigenen Quellen. Sie können sie lassen, wie sie sind.",
       "tryPointerSense": "Wenn die sprechende Person die Maus auf etwas ruhen lässt und eine Frage stellt, wird der Bildschirm von selbst an das Antwortmodell gesendet, mit einem Kreis an der Stelle, auf die sie gezeigt hat.",
-      "tryPreciseHints": "Kürzere Antworten, die sich an Ihre Dokumente halten. Wenn die Frage nicht an Sie gerichtet ist, erscheint kein Vorschlag."
+      "tryPreciseHints": "Kürzere Antworten, die sich an Ihre Dokumente halten. Wenn die Frage nicht an Sie gerichtet ist, erscheint kein Vorschlag.",
+      "tryPreciseHintsCustom": "Hat derzeit keine Wirkung: Ihr Prompt für Vorschläge ist ein eigener Text. Stellen Sie den Standardprompt wieder her, um es zu testen."
     },
     "label": {
       "Assist": "Vorschlag",

@@ -835,3 +835,34 @@ describe("Auto-Answer and the silent answer of the more precise suggestions tria
     expect(useStreamStore.getState().responseHistory.map((r) => r.content)).toEqual(["- punto"]);
   });
 });
+
+describe("Auto-Answer, the silent answer, and an Assist prompt of the user's", () => {
+  const builtIn = useAIActionsStore.getState().configs.actions.Assist;
+
+  afterEach(() => {
+    useConfigStore.setState({ preciseHints: false });
+    const { configs } = useAIActionsStore.getState();
+    useAIActionsStore.setState({ configs: { ...configs, actions: { ...configs.actions, Assist: builtIn } } });
+  });
+
+  it("on, but the precise prompt is not the one sent: a hyphen from the model is shown and kept", async () => {
+    useConfigStore.setState({ preciseHints: true });
+    const { configs } = useAIActionsStore.getState();
+    useAIActionsStore.setState({
+      configs: { ...configs, actions: { ...configs.actions, Assist: { ...builtIn, systemPrompt: "Mine.", isDefaultPrompt: false } } },
+    });
+    vi.useFakeTimers();
+    setAutoTrigger(true);
+    render(<QuestionDetector />);
+    send(turnLine("Franco, tu cosa ne pensi?", "end"));
+    await settle();
+    const requestId = requestOf(0)!;
+    const stream = useStreamStore.getState();
+    stream.setPending("Assist", requestId);
+    stream.startStream("Assist", "m", "p", { requestId });
+    stream.appendToken("-");
+    expect(useStreamStore.getState().currentContent).toBe("-");
+    stream.endStream(10);
+    expect(useStreamStore.getState().responseHistory.map((r) => r.content)).toEqual(["-"]);
+  });
+});
