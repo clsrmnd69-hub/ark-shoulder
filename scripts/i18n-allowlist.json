@@ -164,6 +164,12 @@
       "reason": "A rule of the precise Assist prompt sent to the LLM; prompts stay English."
     },
     {
+      "file": "stores/aiActionsStore.ts",
+      "kind": "constant",
+      "match": "Instructions: the line to answer may be an instruction to the user",
+      "reason": "The order rule of the Assist prompt sent to the LLM; prompts stay English."
+    },
+    {
       "file": "settings/PromptPreviewDialog.tsx",
       "kind": "prose",
       "reason": "Previews the prompt text that is sent to the LLM, which stays English."

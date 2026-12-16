@@ -12,7 +12,7 @@ vi.mock("../lib/ipc", async (importOriginal) => ({
 }));
 
 import promptTemplates from "../../src-tauri/src/intelligence/prompt_templates.rs?raw";
-import { PRECISE_PROMPTS, assistPromptIsBuiltIn, configsForBackend, precisePrompt, preciseHintsEffective, useAIActionsStore } from "./aiActionsStore";
+import { ORDER_RULE, PRECISE_PROMPTS, assistPromptIsBuiltIn, configsForBackend, precisePrompt, preciseHintsEffective, useAIActionsStore, withOrderRule } from "./aiActionsStore";
 import { useConfigStore } from "./configStore";
 import { getActionConfigs, updateActionConfigs } from "../lib/ipc";
 import type { AllActionConfigs } from "../lib/types";
@@ -311,5 +311,74 @@ describe("the more precise suggestions trial (off by default)", () => {
     expect(preciseHintsEffective()).toBe(true);
     useConfigStore.setState({ preciseHints: false });
     expect(preciseHintsEffective()).toBe(false);
+  });
+});
+
+describe("the order rule of the spoken requests trial (off by default)", () => {
+  const sent = () => vi.mocked(updateActionConfigs).mock.calls.slice(-1)[0][0];
+  const today = rustPrompt("ASSIST_PROMPT");
+  const NO_BUTTON = precisePrompt("Assist", false)!;
+
+  beforeEach(async () => {
+    useConfigStore.setState({ preciseHints: false, spokenRequests: false, screenReading: false, llmProvider: "ollama" });
+    disk.saved = { actions: {}, globalDefaults: {}, defaultsVersion: 2 };
+    await useAIActionsStore.getState().loadConfigs();
+    vi.mocked(updateActionConfigs).mockClear();
+  });
+
+  it("goes just before the Language rule and asks for the text to copy, with [dillo tu: …] for what is missing", () => {
+    const withRule = withOrderRule(today).split("\n");
+    expect(withRule).toHaveLength(today.split("\n").length + 1);
+    expect(withRule[withRule.length - 2]).toBe(ORDER_RULE);
+    expect(withRule[withRule.length - 1].startsWith("Language:")).toBe(true);
+    expect(ORDER_RULE).toMatch(/write only that text, ready to copy and paste as it is/);
+    expect(ORDER_RULE).toMatch(/\[dillo tu: what is missing\]/);
+    expect(ORDER_RULE).toMatch(/only the steps, numbered/);
+    // "Fammi vedere…" while showing something stays a question: no steps instead of the sentence to say.
+    expect(ORDER_RULE).toMatch(/'fammi vedere', 'mostrami', 'spiegami', 'parlami di'\) is a question, not an instruction/);
+    expect(withOrderRule(PRECISE_PROMPTS.Assist).split("\n")).toHaveLength(8);
+  });
+
+  it("off: nothing changes, nothing more is sent", async () => {
+    const { configs } = useAIActionsStore.getState();
+    expect(configsForBackend(configs, false, true, false)).toBe(configs);
+    await useAIActionsStore.getState().saveConfigs();
+    expect(sent().actions.Assist.systemPrompt).toBe(today);
+  });
+
+  it("on: the built-in prompt goes with the rule, precise or not, and the window keeps today's", () => {
+    useConfigStore.getState().setSpokenRequests(true);
+    expect(updateActionConfigs).toHaveBeenCalledTimes(1);
+    expect(sent().actions.Assist.systemPrompt).toBe(withOrderRule(today));
+    expect(sent().actions.Recap.systemPrompt).toBe(rustPrompt("RECAP_PROMPT"));
+    useConfigStore.getState().setPreciseHints(true);
+    expect(sent().actions.Assist.systemPrompt).toBe(withOrderRule(NO_BUTTON));
+    expect(useAIActionsStore.getState().configs.actions.Assist.systemPrompt).toBe(today);
+    useConfigStore.getState().setSpokenRequests(false);
+    expect(sent().actions.Assist.systemPrompt).toBe(NO_BUTTON);
+    useConfigStore.getState().setPreciseHints(false);
+    expect(sent().actions.Assist.systemPrompt).toBe(today);
+  });
+
+  it("with a prompt of the user's the rule is never added", () => {
+    useAIActionsStore.getState().updateActionConfig("Assist", { systemPrompt: "Mine.", isDefaultPrompt: false });
+    const { configs } = useAIActionsStore.getState();
+    expect(configsForBackend(configs, false, true, true).actions.Assist.systemPrompt).toBe("Mine.");
+    expect(configsForBackend(configs, true, true, true).actions.Assist.systemPrompt).toBe("Mine.");
+  });
+
+  it("nothing saved yet, on already: sent; and a text with the rule read back is today's prompt in the window", async () => {
+    disk.saved = undefined;
+    useConfigStore.setState({ spokenRequests: true });
+    vi.mocked(updateActionConfigs).mockClear();
+    await useAIActionsStore.getState().loadConfigs();
+    expect(updateActionConfigs).toHaveBeenCalledTimes(1);
+    expect(sent().actions.Assist.systemPrompt).toBe(withOrderRule(today));
+    for (const precise of [false, true]) {
+      const backend = configsForBackend(useAIActionsStore.getState().configs, precise, false, true);
+      vi.mocked(getActionConfigs).mockResolvedValueOnce(backend);
+      await useAIActionsStore.getState().loadConfigs();
+      expect(useAIActionsStore.getState().configs.actions.Assist.systemPrompt).toBe(today);
+    }
   });
 });

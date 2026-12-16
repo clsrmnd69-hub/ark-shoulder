@@ -518,6 +518,20 @@ describe("QuestionDetector", () => {
     }
   });
 
+  it("answers an order or a 'parlami di' only with spoken requests on", () => {
+    const orders = ["Scrivi in chat il link del documento", "Scrivete i prossimi passi", "Parlami del piano di rilascio", "Ci parli del budget"];
+    const chatter = ["Scrivi tu dopo", "Fai pure", "Fai con calma", "Ieri ho scritto al cliente"];
+    useConfigStore.setState({ spokenRequests: false });
+    for (const s of orders.slice(0, 2)) expect(looksLikeQuestion(s), s).toBe(false);
+    useConfigStore.setState({ spokenRequests: true });
+    try {
+      for (const s of orders) expect(looksLikeQuestion(s), s).toBe(true);
+      for (const s of chatter) expect(looksLikeQuestion(s), s).toBe(false);
+    } finally {
+      useConfigStore.setState({ spokenRequests: false });
+    }
+  });
+
   it("ignores a bare tag, which leaves nothing to answer", () => {
     for (const tag of ["Right?", "right", "Okay?", "Yeah, right?", "So, right?", "You know?", "Isn't it?", "Really?"]) {
       expect(looksLikeQuestion(tag), tag).toBe(false);

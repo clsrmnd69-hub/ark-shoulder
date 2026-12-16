@@ -151,6 +151,25 @@ export function precisePrompt(name: string, readButton = true): string | undefin
   return (readButton ? PRECISE_PROMPTS : PRECISE_PROMPTS_NO_BUTTON)[name];
 }
 
+// The "spoken requests" preview (off by default) also answers an order of the other person ("scrivi in chat il
+// link"): this rule goes into the built-in Assist prompt while it is on, so the answer is the text to copy or
+// the steps to do, not a sentence to say. In the prompt, not in the question: the question also drives the
+// document search, which an instruction would throw off.
+export const ORDER_RULE =
+  "Instructions: the line to answer may be an instruction to the user rather than a question: the other person tells the user to write, send, paste, put, prepare, open or do something now ('scrivi in chat il link', 'mi mandi il riepilogo', 'scrivete i prossimi passi'). For such a line, and only for it, this rule takes the place of the Format rule for the form of the answer, not for what it covers: every point the Format rule asks for still goes in (each question of the turn; for a recap or minutes, the decisions, commitments with who and by when, and open points). " +
+  "If it asks for a text to write or send (a chat message, a mail, a line for the minutes or a document, a list, a formula, a query, a translation), write only that text, ready to copy and paste as it is: no sentence to say before or after it, no quotes, no code fences, no bullets of key concepts; as long as the instruction asks, in the language the text is for (the language of the conversation unless the instruction names another). " +
+  "If it asks to do something on the computer (open, find, set up a file or a program), write only the steps, numbered, at most 5, one short line each. When the text states a price, it also names every recurring or one-off cost the documents list on top of it, in a few words. " +
+  "If what it asks for is something to say aloud (an example, an estimate, a summary of the call), answer as for a question. A request to show, explain or tell about something ('fammi vedere', 'mostrami', 'spiegami', 'parlami di') is a question, not an instruction: it keeps the Format rule; a text to write that explains something ('scrivi due righe per spiegargli…') is still an instruction. When it is not clear whether the user is to write it or to say it ('elencami i vantaggi'), answer as for a question. " +
+  "Never invent a fact only the user can know (a price, a date, a name, an address, a link): put it in the text as [dillo tu: what is missing] for Italian, [you say: what is missing] for English, likewise in other languages, and write the rest around it.";
+
+/** `prompt` with the order rule, just before its Language rule (at the end when it has none). */
+export function withOrderRule(prompt: string): string {
+  const lines = prompt.split("\n");
+  const language = lines.findIndex((line) => line.startsWith("Language:"));
+  lines.splice(language >= 0 ? language : lines.length, 0, ORDER_RULE);
+  return lines.join("\n");
+}
+
 /** Whether `action` still has the built-in prompt of `name`, the only one the preview replaces. */
 function hasBuiltInPrompt(name: string, action: ActionConfig | undefined): action is ActionConfig {
   return !!action && action.isDefaultPrompt === true && action.systemPrompt === DEFAULT_PROMPTS[name];
@@ -165,13 +184,16 @@ export function assistPromptIsBuiltIn(actions: AllActionConfigs["actions"]): boo
  * The settings as the backend gets them. With the preview on, a built-in prompt the user never
  * edited goes as its more precise text; with it off, and for a prompt of the user, nothing changes.
  * `readButton`: whether the "Read the screen" button is there for the Screen rule to name.
+ * `orders`: the "spoken requests" preview is on, and the built-in Assist prompt (precise or not) carries the
+ * order rule.
  */
-export function configsForBackend(configs: AllActionConfigs, precise: boolean, readButton = true): AllActionConfigs {
-  if (!precise) return configs;
+export function configsForBackend(configs: AllActionConfigs, precise: boolean, readButton = true, orders = false): AllActionConfigs {
+  if (!precise && !orders) return configs;
   const actions = { ...configs.actions };
   for (const name of Object.keys(PRECISE_PROMPTS)) {
     const action = actions[name];
-    const text = precisePrompt(name, readButton);
+    const base = precise ? precisePrompt(name, readButton) : DEFAULT_PROMPTS[name];
+    const text = base && orders && name === "Assist" ? withOrderRule(base) : base;
     if (text && hasBuiltInPrompt(name, action)) {
       actions[name] = { ...action, systemPrompt: text };
     }
@@ -184,7 +206,9 @@ function withoutPreciseTexts(configs: AllActionConfigs): AllActionConfigs {
   const actions = { ...configs.actions };
   for (const name of Object.keys(PRECISE_PROMPTS)) {
     const action = actions[name];
-    if (action?.isDefaultPrompt && (action.systemPrompt === PRECISE_PROMPTS[name] || action.systemPrompt === PRECISE_PROMPTS_NO_BUTTON[name])) {
+    const sent = [PRECISE_PROMPTS[name], PRECISE_PROMPTS_NO_BUTTON[name], DEFAULT_PROMPTS[name]];
+    const previews = name === "Assist" ? [sent[0], sent[1], ...sent.map(withOrderRule)] : [sent[0], sent[1]];
+    if (action?.isDefaultPrompt && previews.includes(action.systemPrompt)) {
       actions[name] = { ...action, systemPrompt: DEFAULT_PROMPTS[name] };
     }
   }
@@ -196,6 +220,15 @@ type PreviewSettings = { preciseHints?: boolean; screenReading?: boolean; llmPro
 function preciseHintsOn(): boolean {
   try {
     return useConfigStore.getState().preciseHints === true;
+  } catch {
+    return false;
+  }
+}
+
+/** Whether the "spoken requests" preview is on: then the built-in Assist prompt also answers orders. */
+function spokenOrdersOn(): boolean {
+  try {
+    return useConfigStore.getState().spokenRequests === true;
   } catch {
     return false;
   }
@@ -237,7 +270,7 @@ export const MUST_ANSWER =
 
 /** Tells the backend the settings, with the prompts the preview asks for right now. */
 function sendToBackend(configs: AllActionConfigs): Promise<void> {
-  return updateActionConfigs(configsForBackend(configs, preciseHintsOn(), readButtonNow()));
+  return updateActionConfigs(configsForBackend(configs, preciseHintsOn(), readButtonNow(), spokenOrdersOn()));
 }
 
 function createDefaultConfigs(): AllActionConfigs {
@@ -393,7 +426,7 @@ export const useAIActionsStore = create<AIActionsState>((set, get) => ({
         }
         // Nothing saved means nothing was sent: with the preview on already, the backend would keep
         // the built-in prompts. With it off no call is made here, as before the preview existed.
-        if (preciseHintsOn()) {
+        if (preciseHintsOn() || spokenOrdersOn()) {
           sendToBackend(get().configs).catch((e) =>
             console.warn("[aiActionsStore] Failed to sync configs to backend:", e)
           );
@@ -578,7 +611,9 @@ try {
     // With the preview on, the "Read the screen" button coming or going (screen reading, the answer
     // provider) changes the Screen rule that is sent. With it off nothing more is sent than before.
     const buttonChanged = state.preciseHints === true && readButtonShown(state) !== readButtonShown(before);
-    if (state.preciseHints === before.preciseHints && !buttonChanged) return;
+    // The "spoken requests" preview adds the order rule to the built-in Assist prompt.
+    const ordersChanged = (state.spokenRequests === true) !== (before.spokenRequests === true);
+    if (state.preciseHints === before.preciseHints && !buttonChanged && !ordersChanged) return;
     const { configs, isLoaded } = useAIActionsStore.getState();
     // Not loaded yet: `loadConfigs` sends them, with the preview as it is then.
     if (!isLoaded) return;
