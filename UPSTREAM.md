@@ -16,7 +16,7 @@ modifica di ARK Shoulder è un commit sopra quella base, quindi
 ## Cosa è stato tolto o cambiato
 
 - **Solo Windows**: tolti macOS e Linux (configurazioni, script, job di CI e di rilascio).
-- **Niente trascrizione in cloud** né traduzione in cloud: la trascrizione resta sul PC.
+- **Trascrizione tramite il servizio scelto** (OpenAI o Google): l'audio esce dal PC verso quel servizio. Niente traduzione in cloud.
 - **Niente `tauri-plugin-shell`** e niente avvio di Codex / Claude Code (agenti a riga di comando).
 - **Niente server MCP** e integrazioni con altre app di intelligenza artificiale.
 - **Aggiornamenti automatici** puntati al nostro dominio (oggi segnaposto `.invalid`,

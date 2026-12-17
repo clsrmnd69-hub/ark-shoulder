@@ -19,6 +19,7 @@ Solo l'ultima versione pubblicata.
 
 - L'accesso a ChatGPT (OAuth PKCE su `auth.openai.com`) e le chiavi API stanno solo
   nel Gestione credenziali di Windows dell'utente; la finestra del programma non li legge.
-- L'audio non esce dal PC; al fornitore scelto parte solo testo.
+- L'audio della riunione va al servizio scelto (OpenAI o Google) per la trascrizione; con «legge lo schermo»
+  acceso, anche le immagini dello schermo vanno al servizio scelto (Claude o Gemini). L'utente decide dal menu.
 - Nessuna telemetria. Gli indirizzi di rete usati sono elencati in `AUDIT-NEXQ.md`.
 - Gli aggiornamenti si installano solo se firmati con la chiave del progetto.
