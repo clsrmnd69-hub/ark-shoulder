@@ -1107,7 +1107,10 @@ mod tests {
     async fn no_key_means_no_connection_attempt() {
         let mut stt = CartesiaSTT::new();
         let (tx, _rx) = mpsc::channel(16);
-        assert!(stt.start_stream(tx).await.unwrap_err().to_string().contains("Add your Cartesia API key"));
+        let err = stt.start_stream(tx).await.unwrap_err();
+        let coded = crate::stt::user_error_of(err.as_ref());
+        assert_eq!(coded.code, "stt.keyMissing");
+        assert_eq!(coded.params["provider"], "Cartesia");
         assert!(stt.test_connection().await.is_err());
     }
 
